@@ -1077,6 +1077,16 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .moods button:not(.on) .mb2,#app .moods button:not(.on) .mb{opacity:1!important;filter:none!important}
 #app .moods button.on .mb2{transform:scale(1.06);box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #253A30}
 #app .ask.memo{padding-top:12px}
+/* edit sheet: drops from the top like 「지금 뭐 해요?」 */
+#app .selsheet{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;max-width:520px;margin:0 auto;z-index:31;cursor:default;padding:12px 14px 14px;gap:10px;background:rgba(255,253,247,.96);box-shadow:0 14px 30px -10px rgba(60,40,0,.45)}
+#app .selsheet .nh{display:flex;align-items:center;gap:8px}
+#app .selsheet .nh b{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:22px;color:#253A30}
+#app .selsheet .nh .ai{box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+#app .selsheet .nh span{margin-left:auto;font-size:13px;color:#7d857f;font-weight:700}
+#app .selsheet .nh .nx{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:rgba(37,58,48,.08);color:#253A30;cursor:pointer;padding:0;margin-left:8px}
+#app .selsheet .ask{background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border:0!important}
+#app .selsheet .ask.chg .ans>button{padding-top:12px!important;padding-bottom:12px!important;font-size:14px}
+#app .selsheet .moods{margin:4px 0 8px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1220,7 +1230,7 @@ function j7html(){
  const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
  const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
- if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${colorOf(e.c,e.s)}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:(e.m||e.f)&&!J7.chg?`<div class="memoview">${e.f?moodBean(e.f):''}${e.m?`<p>${esc(e.m)}</p>`:''}</div>`:'');else J7.sel=null}
+ if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selsheet nt open"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span>${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:'')+'</div>';else J7.sel=null}
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','한 일','주','달','년'],ix=J7.spage||0;J7.page=ix;
   const tc=cellsOf(today0()),tt={};tc.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});
   const tr=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]).slice(0,6),tm=tr.length?tr[0][2]:1;
@@ -1299,7 +1309,7 @@ const MOUTH=['','M9 17Q15 11.5 21 17','M10 16Q15 13.5 20 16','M10.5 15H19.5','M9
 function engrave(f){return `<svg class="jface" viewBox="0 0 30 22" aria-hidden="true"><circle cx="9" cy="7" r="2.3"/><circle cx="21" cy="7" r="2.3"/><path d="${MOUTH[f]}" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>`}
 function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFullYear(),T.getMonth()+o,1);return `<div class="molab">${f.getFullYear()!==T.getFullYear()?f.getFullYear()+'년 ':''}${f.getMonth()+1}월</div><div class="mowrap ${J7.mdir||''}">${scopeView('month',o).html}</div>`}
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
-document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
+document.addEventListener('pointerdown',e=>{if(J7.sel||J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
  const p=document.createElement('i');p.className='presspart';p.style.left=(k/n*100)+'%';p.style.width=(100/n)+'%';b.appendChild(p);const off=()=>{p.remove();document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)};document.addEventListener('pointerup',()=>setTimeout(off,120));document.addEventListener('pointercancel',off)},true);
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
 function rerender(){J7.drop=new Set();render()}
@@ -1312,7 +1322,7 @@ function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks
 // tap outside an open card or panel closes it (and does nothing else)
 document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7.sheet)return;let shut=false;
  if(J7.notif==='open'&&!inn('#notif')){if(J7.notifSrc==='hourly')J7.snooze=Date.now()+10*60*1000;J7.adding=null;closeNotif(false);shut=true}
- else if(J7.sel&&!inn('.selbar,.ask,.memoview,.jar [data-b]')){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
+ else if(J7.sel&&!inn('.selsheet')){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
  else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.making=false;shut=true;rerender()}
  if(shut){e.stopPropagation();e.preventDefault()}},true);
 const app=document.getElementById('app');
