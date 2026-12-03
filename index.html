@@ -1317,7 +1317,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위 묻는 중</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
+function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 기록</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
 function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;const blanks=w.filter(([,e])=>!e).length;
