@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>시간젤리</title>
+<title>하루젤리</title>
 <meta name="theme-color" content="#FBF7EF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="시간젤리">
+<meta name="apple-mobile-web-app-title" content="하루젤리">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -978,13 +978,13 @@ render();
 if(!S.setup){J7.sheet=true;renderSheet()}
 setInterval(()=>tick(),15000);setTimeout(()=>tick(),1500);
 
-// ---- 시간젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
+// ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
 if(S.theme==null)S.theme='B';
 if(!S.history)S.history=[];
 const app=document.getElementById('app');
 const applyTheme=()=>{app.classList.remove('thA','thB','thC');app.classList.add('th'+S.theme)};applyTheme();
-const brand=app.querySelector('.apphd span');if(brand)brand.textContent='시간젤리';
+const brand=app.querySelector('.apphd span');if(brand)brand.textContent='하루젤리';
 const untilT=i=>i>=48?'자정':`${i<24?'오전':'오후'} ${Math.floor(i/2)%12===0?12:Math.floor(i/2)%12}:${i%2?'30':'00'}`;
 function active(){const t=S.train;return !!(t&&!t.ended&&t.date===dk(new Date())&&nowSlot()<t.until)}
 function view(){if(J7.view==='log')return 'log';if(active())return 'on';if(S.train)return 'summary';return 'start'}
@@ -1042,7 +1042,7 @@ j7html=function(){const v=view();const box=document.getElementById('v7in');box.c
  if(v==='start')return startHtml();
  if(v==='summary')return summaryHtml();
  if(v==='on'){if(!J7.scope)J7.scope='day';if(J7.scope==='day')J7.off=0;box.classList.toggle('on-day',J7.scope==='day');return onHead()+baseHtml()+onFoot()}
- return `<button class="tr-back" data-train-back="1">‹ 시간젤리</button>`+baseHtml()};
+ return `<button class="tr-back" data-train-back="1">‹ 하루젤리</button>`+baseHtml()};
 
 // hourly question only while training is on
 const baseTick=tick;
@@ -1072,7 +1072,7 @@ sheetHtml=function(){const h=baseSheet();if(!h)return h;
  const row=`<div class="srow"><span>디자인</span><div class="thpick">${[['A','밤'],['B','크림'],['C','노랑']].map(([k,l])=>`<button data-theme="${k}" class="sw${k} ${S.theme===k?'on':''}" aria-pressed="${S.theme===k}">${l}</button>`).join('')}</div></div>`;
  return h.replace('<div class="srow"><label for="bed">',row+'<div class="srow"><label for="bed">')};
 // notification card brand
-const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>시간젤리</b>')};
+const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>하루젤리</b>')};
 window.trainerPrefs=()=>S.train?{date:S.train.date,until:S.train.until}:null;
 render();
 })();
@@ -1105,8 +1105,8 @@ async function disable(){P.state='busy';renderSheet();const sub=await getSub();
  if(sub){try{await post('/api/unsubscribe',{endpoint:sub.endpoint})}catch(e){}try{await sub.unsubscribe()}catch(e){}}P.state='off';renderSheet()}
 async function test(){const sub=await getSub();if(!sub)return;P.note='5초 안에 알림이 와요. 앱을 닫고 기다려 보세요.';renderSheet();try{await post('/api/test',{endpoint:sub.endpoint})}catch(e){}}
 const TXT={on:'트레이닝을 켠 날에는 앱을 닫아도 매시간 알림이 와요.',off:'켜 두면 트레이닝을 켠 날에 앱을 닫아도 매시간 알림이 와요.',busy:'잠시만요…',
- denied:'알림이 막혀 있어요. 휴대폰 설정 → 알림에서 시간젤리를 허용해 주세요.',
- 'needs-install':'아이폰은 먼저 Safari 아래 공유 버튼 → 「홈 화면에 추가」를 누르고, 홈 화면의 시간젤리로 열어 주세요.',
+ denied:'알림이 막혀 있어요. 휴대폰 설정 → 알림에서 하루젤리를 허용해 주세요.',
+ 'needs-install':'아이폰은 먼저 Safari 아래 공유 버튼 → 「홈 화면에 추가」를 누르고, 홈 화면의 하루젤리로 열어 주세요.',
  unsupported:'이 브라우저는 알림을 받을 수 없어요. 안드로이드는 크롬, 아이폰은 Safari로 열어 주세요.',error:'켜지 못했어요. 한 번 더 눌러 주세요.',unknown:'확인 중이에요.'};
 const base=sheetHtml;
 sheetHtml=function(){const h=base();if(!h)return h;const st=P.state;

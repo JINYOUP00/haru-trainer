@@ -1,4 +1,4 @@
-// 시간젤리 service worker (GitHub Pages): offline copy + hourly question as a notification
+// 하루젤리 service worker (GitHub Pages): offline copy + hourly question as a notification
 const CACHE = 'ta-v2';
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(() => {})); self.skipWaiting(); });

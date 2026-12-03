@@ -1,6 +1,6 @@
 {
- "name": "시간젤리",
- "short_name": "시간젤리",
+ "name": "하루젤리",
+ "short_name": "하루젤리",
  "lang": "ko",
  "start_url": "./",
  "scope": "./",
