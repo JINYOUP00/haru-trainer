@@ -964,7 +964,7 @@ async function refresh(){const reg=await regP;
  if(J7.sheet)renderSheet()}
 async function enable(){P.state='busy';renderSheet();
  try{const perm=await Notification.requestPermission();if(perm!=='granted'){P.state=perm==='denied'?'denied':'off';renderSheet();return}
-  const reg=await regP;const k=(await (await fetch(API+'/api/vapid')).text()).trim();
+  await regP;const reg=await navigator.serviceWorker.ready;const k=(await (await fetch(API+'/api/vapid')).text()).trim();
   const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k)});
   await post('/api/subscribe',{sub:sub.toJSON(),...prefs()});P.state='on'}catch(e){P.state='error'}
  renderSheet()}
