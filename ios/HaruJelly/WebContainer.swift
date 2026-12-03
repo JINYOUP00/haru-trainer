@@ -10,6 +10,8 @@ struct WebContainer: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.userContentController.add(context.coordinator, name: "haru")
+        // tell the web screen which language the app runs in (i18n.js reads it)
+        config.userContentController.addUserScript(WKUserScript(source: "window.HARU_LANG='\(L10n.lang)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         config.websiteDataStore = .default()
         let web = WKWebView(frame: .zero, configuration: config)
         web.isOpaque = false

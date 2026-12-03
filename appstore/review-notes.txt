@@ -1,0 +1,17 @@
+Notes for App Review (paste into App Store Connect → App Review Information → Notes)
+
+Haru Jelly is a day log. On a day the user turns it on, the app asks "What are you up to?" at a chosen interval (30 min / 1 h / 2 h) until a chosen end time, and each answer is stacked as a "jelly" on the day's wall.
+
+Native features in this build:
+- Local notifications scheduled by the app (UNUserNotificationCenter) with action buttons: "Yes, still <activity>", up to six frequent activities, and "Something else". Answers are recorded without opening the app.
+- The same actionable notifications work on a paired Apple Watch.
+- Sleep hours are respected: no notifications are scheduled during them.
+- The interface follows the device language (Korean, English, Japanese, Simplified Chinese, Spanish, French).
+
+How to test:
+1. Open the app, tap "Get started", then the big yellow "Start" button.
+2. Settings (top-right) → "Try a question now" shows a question, or wait for the next interval.
+3. Lock the phone; when the notification arrives, press and hold it and tap an activity. Open the app: the jelly is filled in.
+4. "Done for today" shows the day's wrap-up.
+
+No sign-in is required. Records are stored on the device only. The optional "Jelly Friends" feature uses a user-chosen ID (no personal information); a sample friend can be shown in Settings → "Show a sample friend".
