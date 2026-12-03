@@ -71,7 +71,7 @@ final class Notifier {
     private func registerCategory(_ plan: Plan) {
         var actions: [UNNotificationAction] = []
         if let act = plan.act { actions.append(UNNotificationAction(identifier: "same", title: "네, 계속 \(act)", options: [])) }
-        for b in plan.buttons.prefix(3) { actions.append(UNNotificationAction(identifier: "act|\(b.c)|\(b.s)", title: b.s, options: [])) }
+        for b in plan.buttons.prefix(6) { actions.append(UNNotificationAction(identifier: "act|\(b.c)|\(b.s)", title: b.s, options: [])) }
         actions.append(UNNotificationAction(identifier: "open", title: "다른 거 해요", options: [.foreground]))
         center.setNotificationCategories([UNNotificationCategory(identifier: "ask", actions: actions, intentIdentifiers: [], options: [])])
     }
@@ -99,7 +99,7 @@ final class Notifier {
                 if let old = p.cur { rest.insert(old, at: 0) }
                 p.cur = chosen
                 p.act = Notifier.statusName(chosen.s)
-                p.buttons = Array(rest.prefix(3))
+                p.buttons = Array(rest.prefix(6))
                 apply(p)
             }
         } else {

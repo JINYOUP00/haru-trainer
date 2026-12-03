@@ -1636,7 +1636,7 @@ const NATIVE=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.mess
 let natLast='';
 function natTop(cur){const cnt={};const t=today0();for(let k=0;k<14;k++){const d=new Date(t);d.setDate(d.getDate()-k);cellsOf(d).forEach(e=>{if(!e||e.a)return;const key=e.c+'|'+e.s;cnt[key]=(cnt[key]||0)+1})}
  allButtons().forEach(([c,s])=>{const key=c+'|'+s;cnt[key]=(cnt[key]||0)+.01});
- return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k])=>{const[c,s]=k.split('|');return{c,s}}).filter(x=>!(cur&&x.c===cur.c&&x.s===cur.s)).slice(0,3)}
+ return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k])=>{const[c,s]=k.split('|');return{c,s}}).filter(x=>!(cur&&x.c===cur.c&&x.s===cur.s)).slice(0,6)}
 function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active();const e=on?curEntry():null;
  const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,
   act:e?actName(e.s):null,cur:e?{c:e.c,s:e.s}:null,buttons:natTop(e)};
