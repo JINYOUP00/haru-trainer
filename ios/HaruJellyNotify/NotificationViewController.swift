@@ -136,12 +136,12 @@ struct JellyChip: View {
 
 enum Jelly {
     // same colors as the app (app.js JC / ACOL)
-    static let cat: [String: UInt32] = ["work": 0x8E2F3E, "grow": 0xB8C47E, "health": 0x7CC3DA, "rel": 0xF4A47F, "fun": 0xF7CF5C, "life": 0xCDB9A0]
+    static let cat: [String: UInt32] = ["work": 0x8B4B56, "grow": 0xB8C47E, "health": 0x7CC3DA, "rel": 0xF4A47F, "fun": 0xF7CF5C, "life": 0xCDB9A0]
     static let act: [String: UInt32] = ["식사": 0xF39A4B]
     static let defaults: [Notifier.Btn] = [.init(c: "health", s: "운동"), .init(c: "grow", s: "독서"), .init(c: "fun", s: "SNS"), .init(c: "life", s: "식사"),
                                           .init(c: "life", s: "집안일"), .init(c: "rel", s: "친구"), .init(c: "work", s: "업무")]
     static func color(_ b: Notifier.Btn) -> Color { Color(hex: act[b.s] ?? cat[b.c] ?? 0xCDB9A0) }
-    static func isDark(_ c: Color) -> Bool { c == Color(hex: 0x8E2F3E) }
+    static func isDark(_ c: Color) -> Bool { c == Color(hex: 0x8B4B56) }
 }
 
 extension Color {
