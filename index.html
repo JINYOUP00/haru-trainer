@@ -848,6 +848,11 @@ html,body{margin:0}
 @keyframes trDuster{from{transform:rotate(-28deg)}to{transform:rotate(26deg)}}
 @keyframes trDust{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.9}100%{transform:translate(10px,-14px) scale(1.2);opacity:0}}
 .tr-run.m-dust .bean{right:26px}.tr-run.m-dust .shadow{right:29px}
+/* 지금 뭐 해요? — bigger title with a live clock */
+#notif .nb.nbig{display:flex;align-items:center;gap:12px;padding-top:2px}
+#notif .nb.nbig>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+#notif .nb.nbig b{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:24px;line-height:1.15;color:#253A30}
+#notif .nclock{width:44px;height:44px;flex:none;filter:drop-shadow(0 3px 4px rgba(160,120,20,.25))}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1009,11 +1014,13 @@ const hourKey=()=>{const d=new Date(),k=per();return k===2?dk(d)+'@'+d.getHours(
 function nextAskText(){const k=per(),n=nowSlot();let x=(Math.floor(n/k)+1)*k;for(let j=0;j<48;j++,x+=k){const sl=x%48;if(!inSleep(sl))return `다음 질문은 ${Math.floor(sl/2)}:${sl%2?'30':'00'}`}return ''}
 function askRange(){const t=today0(),cs=cellsOf(t),n=nowSlot();const o=[n];for(let j=1;j<per();j++){const i=n-j;if(i<0||cs[i]||inSleep(i))break;o.unshift(i)}return o.filter(i=>!cs[i])}
 function addForm(ctx){return J7.adding===ctx?`<div class="addf"><input id="addname" maxlength="6" placeholder="활동 이름 (예: 공부)" value="${esc(J7.addName||'')}" enterkeyhint="done"><span>어떤 색으로 할까요?</span><div class="addc">${CATS.map(k=>`<button data-addcat="${k}" data-addctx="${ctx}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div></div>`:''}
+function clockSvg(){const d=new Date(),h=d.getHours()%12,m=d.getMinutes();const ha=(h+m/60)*30,ma=m*6;
+ return `<svg class="nclock" viewBox="0 0 44 44" aria-label="지금 ${d.getHours()}시 ${m}분"><defs><linearGradient id="ncg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE9A6"/><stop offset="1" stop-color="#F7CF5C"/></linearGradient></defs><circle cx="22" cy="22" r="20" fill="url(#ncg)"/><circle cx="22" cy="22" r="15.5" fill="#FFFDF7"/>${[0,90,180,270].map(a=>`<rect x="21.2" y="7.8" width="1.6" height="3" rx=".8" fill="#C9BFA9" transform="rotate(${a} 22 22)"/>`).join('')}<line x1="22" y1="22" x2="22" y2="14" stroke="#253A30" stroke-width="2.6" stroke-linecap="round" transform="rotate(${ha} 22 22)"/><line x1="22" y1="22" x2="22" y2="10.5" stroke="#253A30" stroke-width="1.8" stroke-linecap="round" transform="rotate(${ma} 22 22)"/><circle cx="22" cy="22" r="2" fill="#E98F78"/><ellipse cx="14" cy="9" rx="4" ry="2" fill="#fff" opacity=".6" transform="rotate(-30 14 9)"/></svg>`}
 function notifHtml(){const st=J7.notif;if(!st)return '';
  const head=`<div class="nh"><i class="ai"></i><b>TIME ACCOUNT</b><span>지금</span></div>`;
  if(st==='banner')return `<div class="nt" data-nt="open" role="button" tabindex="0">${head}<div class="nb"><b>지금 뭐 해요?</b><span>눌러서 바로 답하기</span></div></div>`;
  if(st==='open'){const r=askRange();const cs=cellsOf(today0());let k=(r[0]||nowSlot())-1;while(k>=0&&!cs[k])k--;const prev=k>=0?cs[k]:null;
-  return `<div class="nt open">${head}<div class="nb"><b>지금 뭐 해요?</b><span>${r.length?`${slotT(r[0])}–${slotT(r[r.length-1]+1)} 칸에 채워져요`:'이번 칸은 이미 채웠어요'}</span></div>
+  return `<div class="nt open">${head}<div class="nb nbig">${clockSvg()}<div><b>지금 뭐 해요?</b>${r.length?`<span>${slotT(r[0])}–${slotT(r[r.length-1]+1)} 칸에 채워져요</span>`:''}</div></div>
   <div class="nchips">${allButtons().map(([c,s])=>`<button data-nc="${c}" data-ns="${esc(s)}" style="--jc:${colorOf(c,s)}">${esc(s)}</button>`).join('')}<button data-addopen="n" class="addbtn">${J7.adding==='n'?'닫기':'＋ 추가'}</button></div>${addForm('n')}
   <div class="nfoot">${J7.notifSrc==='hourly'&&r.length?'<button data-nt="skip">이번 시간 건너뛰기</button><button data-nt="later">10분 뒤에 다시</button>':'<button data-nt="close">닫기</button>'}</div></div>`}
  if(st==='done')return `<div class="nt done">${head}<div class="nb"><b>${esc(J7.lastAns)} 젤리 채웠어요</b><span>${nextAskText()}</span></div></div>`;
