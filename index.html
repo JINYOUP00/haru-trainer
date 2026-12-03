@@ -637,6 +637,10 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 .tr-big{background:radial-gradient(circle at 27% 21%,rgba(255,255,255,.75) 0 2.5%,rgba(255,255,255,0) 7%),linear-gradient(180deg,color-mix(in srgb,var(--tacc) 62%,#fff),var(--tacc))}
 #app .rank{justify-content:center}#app .rank .bc{max-width:64px}
 .thC .tr-sum .tr-h1{font-size:46px}
+/* change a logged block */
+#app .selbar button.on{background:var(--tacc);color:var(--tonacc)}
+#app .ask.chg{margin-top:-4px}
+#app .ask.chg .q{font-size:14px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -750,7 +754,7 @@ function j7html(){
  const tabs=`<div class="scope7">${[['day','오늘'],['week','주'],['month','월'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
  const top=tabs+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
- if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${JC[e.c]}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-clear="1">비우기</button><button data-selx="1" aria-label="닫기">×</button></div>`;else J7.sel=null}
+ if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${JC[e.c]}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-chg="1" class="${J7.chg?'on':''}">${J7.chg?'그만':'바꾸기'}</button><button data-clear="1">비우기</button><button data-selx="1" aria-label="닫기">×</button></div>`+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().filter(([c,x])=>!(c===e.c&&x===e.s)).map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" style="--jc:${JC[c]}">${esc(x)}</button>`).join('')}</div></div>`:'');else J7.sel=null}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
  <div class="pager" id="j7pager">
   <div class="pg"><div class="jar ${sc}">${sc==='day'?sqRows(cs,nowi,start):SV.html}</div></div>
@@ -831,9 +835,11 @@ app.addEventListener('click',e=>{const T=e.target;
   return}
  if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));J7.page=0;J7.sel=null;J7.target=null;rerender();return}
  if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.sel=null;rerender();return}
- if(q('[data-selx]')){J7.sel=null;rerender();return}
+ if(q('[data-chg]')){J7.chg=!J7.chg;rerender();return}
+ if((b=q('[data-chc]'))){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,{c:b.dataset.chc,s:b.dataset.chs});J7.sel=null;J7.chg=false;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
+ if(q('[data-selx]')){J7.chg=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,inSleep(i)?0:null);J7.sel=null;rerender();return}
- if((b=q('.jar [data-b]'))){const i=+b.dataset.b,n=+b.dataset.n;J7.sel=J7.sel&&J7.sel.i===i?null:{i,n};J7.askOpen=false;rerender();return}
+ if((b=q('.jar [data-b]'))){const i=+b.dataset.b,n=+b.dataset.n;J7.sel=J7.sel&&J7.sel.i===i?null:{i,n};J7.chg=false;J7.askOpen=false;rerender();return}
  if((b=q('.jar [data-e]'))){J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
