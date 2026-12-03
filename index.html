@@ -1119,6 +1119,9 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 /* bottom buttons: equal size, clear gap */
 #app .tr-cta2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important}
 #app .tr-cta2>.tr-btn{width:100%!important;min-width:0;flex:none!important;margin:0!important;box-sizing:border-box}
+#app .bar7{position:relative}
+#app .bar7 .bpct{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12px;font-weight:700;color:#fff;opacity:.62;mix-blend-mode:soft-light;margin:0;pointer-events:none}
+#app .bar7 .bpct{mix-blend-mode:normal;opacity:.55;text-shadow:0 1px 1px rgba(0,0,0,.12)}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1363,7 +1366,7 @@ function barsOf(list,big,none){const tt={};let tot=0;list.forEach(cs=>cs.forEach
  const all=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]);
  const tr=all.filter((x,i)=>i<6&&(i===0||x[2]/tot>=.04)),sm=all.slice(tr.length),tm=tr.length?tr[0][2]:1;
  const dots=sm.length?`<div class="rdots">${sm.map(([c,lab,h])=>`<i style="--jc:${colorOf(c,lab)}" title="${esc(lab)} ${Math.round(h*2)/2}시간" aria-label="${esc(lab)}"></i>`).join('')}</div>`:'';
- return tr.length?dots+tr.map(([c,lab,h],ri)=>`<div class="bc"><div class="bpct">${Math.round(h/tot*100)}%</div><div class="hrs">${h>=10?Math.round(h):Math.round(h*2)/2}</div><div class="bar7" style="height:${Math.max(8,h/tm*70)}%;--jc:${colorOf(c,lab)};animation-delay:${ri*.08}s"></div><div class="bl">${esc(lab)}</div></div>`).join(''):`<div class="none7">${none||'이 기간엔 채운 젤리가 없어요'}</div>`}
+ return tr.length?dots+tr.map(([c,lab,h],ri)=>`<div class="bc"><div class="hrs">${h>=10?Math.round(h):Math.round(h*2)/2}</div><div class="bar7" style="height:${Math.max(8,h/tm*70)}%;--jc:${colorOf(c,lab)};animation-delay:${ri*.08}s"><span class="bpct">${Math.round(h/tot*100)}%</span></div><div class="bl">${esc(lab)}</div></div>`).join(''):`<div class="none7">${none||'이 기간엔 채운 젤리가 없어요'}</div>`}
 function periodRange(k){const T=today0();let a,b=T,lab;
  if(k==='week'){a=new Date(T);a.setDate(a.getDate()-((a.getDay()+6)%7));lab='이번 주'}
  else if(k==='month'){const o=J7.moff||0;a=new Date(T.getFullYear(),T.getMonth()+o,1);const e=new Date(T.getFullYear(),T.getMonth()+o+1,0);if(e<T)b=e;lab=`${a.getMonth()+1}월`}
