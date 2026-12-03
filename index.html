@@ -1315,9 +1315,13 @@ function notifHtml(){const st=J7.notif;if(!st)return '';
   <div class="nfoot">${J7.notifSrc==='hourly'&&r.length?'<button data-nt="skip">이번 시간 건너뛰기</button><button data-nt="later">10분 뒤에 다시</button>':''}</div></div>`}
  if(st==='done')return `<div class="nt done">${head}<div class="nb"><b>${esc(J7.lastAns)} 젤리 채웠어요</b><span>${nextAskText()}</span></div></div>`;
  return ''}
-function renderNotif(){document.getElementById('notif').innerHTML=notifHtml()}
+function renderNotif(){document.getElementById('notif').innerHTML=notifHtml();if(J7._wasOpen&&J7.notif!=='open')clearSysNote();J7._wasOpen=J7.notif==='open'}
 const BASE_TITLE=document.title;
-function showBanner(){J7.notif='banner';J7.notifSrc='hourly';renderNotif();if(document.hidden)document.title='● 지금 뭐 해요?';try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}}
+// app open at question time: open the sheet and also drop the system banner from the top
+function sysNote(){try{if(!('Notification' in window)||Notification.permission!=='granted'||!navigator.serviceWorker)return;const r=askRange(),pv=prevEntry(r),a=pv?actName(pv.s):'';
+ navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification(pv?`아직 ${a} 중이에요?`:'지금 뭐 해요?',{body:pv?'그대로면 「네, 계속」만 눌러요':'눌러서 바로 답하기',tag:'ask',renotify:true,icon:'icon-192.png',badge:'badge-96.png',actions:pv?[{action:'same',title:'네, 계속'},{action:'open',title:'다른 거 해요'}]:[{action:'open',title:'답하기'}]})).catch(()=>{})}catch(_){}}
+function clearSysNote(){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g&&g.getNotifications({tag:'ask'}).then(ns=>ns.forEach(n=>n.close()))).catch(()=>{})}catch(_){}}
+function showBanner(){J7.notif='open';J7.notifSrc='hourly';renderNotif();sysNote();if(document.hidden)document.title='● 지금 뭐 해요?';try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}}
 function closeNotif(markAsked){if(markAsked){S.asked[hourKey()]=1;const keep={};Object.keys(S.asked).slice(-60).forEach(k=>keep[k]=1);S.asked=keep;save()}J7.notif=null;document.title=BASE_TITLE;renderNotif()}
 function tick(){const d=new Date(),k=dk(d),s=nowSlot();
  if(k!==J7.lastDk||s!==J7.lastSlot){const rolled=J7.lastDk&&k!==J7.lastDk;J7.lastDk=k;J7.lastSlot=s;if(rolled&&J7.off<0&&J7.scope==='day')J7.off--;if(!J7.sheet)render()}

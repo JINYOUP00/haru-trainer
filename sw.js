@@ -16,6 +16,9 @@ self.addEventListener('push', e => {
     return self.registration.showNotification(cont ? `아직 ${v.act} 중이에요?` : '지금 뭐 해요?', {
       body: cont ? '그대로면 「네, 계속」만 눌러요' : '눌러서 바로 답하기', tag: 'ask', renotify: true, icon: 'icon-192.png', badge: 'badge-96.png',
       actions: cont ? [{ action: 'same', title: '네, 계속' }, { action: 'open', title: '다른 거 해요' }] : [{ action: 'open', title: '답하기' }],
+    }).then(() => self.clients.matchAll({ type: 'window' })).then(list => {
+      // app already on screen: open the question sheet at the same time as the banner
+      list.filter(c => c.visibilityState === 'visible').forEach(c => c.postMessage({ type: 'ask' }));
     });
   }));
 });

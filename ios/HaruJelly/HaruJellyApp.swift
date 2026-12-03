@@ -26,6 +26,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        // and open the question sheet in the app at the same moment
+        Notifier.shared.pendingOpen = true
+        DispatchQueue.main.async { NotificationCenter.default.post(name: Notifier.openAsk, object: nil) }
         completionHandler([.banner, .list, .sound])
     }
 
