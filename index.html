@@ -911,12 +911,12 @@ function notifHtml(){const st=J7.notif;if(!st)return '';
  if(st==='open'){const r=askRange();const cs=cellsOf(today0());let k=(r[0]||nowSlot())-1;while(k>=0&&!cs[k])k--;const prev=k>=0?cs[k]:null;
   return `<div class="nt open">${head}<div class="nb"><b>지금 뭐 해요?</b><span>${r.length?`${slotT(r[0])}–${slotT(r[r.length-1]+1)} 칸에 채워져요`:'이번 칸은 이미 채웠어요'}</span></div>
   <div class="nchips">${prev?`<button data-nsame="1" class="same">같은 거 계속 · ${esc(prev.s)}</button>`:''}${allButtons().map(([c,s])=>`<button data-nc="${c}" data-ns="${esc(s)}" style="--jc:${JC[c]}">${esc(s)}</button>`).join('')}<button data-addopen="n" class="addbtn">${J7.adding==='n'?'닫기':'＋ 추가'}</button></div>${addForm('n')}
-  <div class="nfoot"><button data-nt="skip">건너뛰기</button><button data-nt="later">10분 뒤</button></div></div>`}
+  <div class="nfoot">${J7.notifSrc==='hourly'&&r.length?'<button data-nt="skip">이번 시간 건너뛰기</button><button data-nt="later">10분 뒤에 다시</button>':'<button data-nt="close">닫기</button>'}</div></div>`}
  if(st==='done')return `<div class="nt done">${head}<div class="nb"><b>${esc(J7.lastAns)} 젤리 채웠어요</b><span>${nextAskText()}</span></div></div>`;
  return ''}
 function renderNotif(){document.getElementById('notif').innerHTML=notifHtml()}
 const BASE_TITLE=document.title;
-function showBanner(){J7.notif='banner';renderNotif();if(document.hidden)document.title='● 지금 뭐 해요?';try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}}
+function showBanner(){J7.notif='banner';J7.notifSrc='hourly';renderNotif();if(document.hidden)document.title='● 지금 뭐 해요?';try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}}
 function closeNotif(markAsked){if(markAsked){S.asked[hourKey()]=1;const keep={};Object.keys(S.asked).slice(-60).forEach(k=>keep[k]=1);S.asked=keep;save()}J7.notif=null;document.title=BASE_TITLE;renderNotif()}
 function tick(){const d=new Date(),k=dk(d),s=nowSlot();
  if(k!==J7.lastDk||s!==J7.lastSlot){const rolled=J7.lastDk&&k!==J7.lastDk;J7.lastDk=k;J7.lastSlot=s;if(rolled&&J7.off<0&&J7.scope==='day')J7.off--;if(!J7.sheet)render()}
@@ -951,6 +951,12 @@ function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks
  const t=J7.target!=null&&bl.includes(J7.target)?J7.target:bl[0];setCell(vd,t,{c:v.c,s:v.s});J7.drop=new Set([t]);
  const nx=bl.find(i=>i>t);J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif()}
 
+// tap outside an open card or panel closes it (and does nothing else)
+document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7.sheet)return;let shut=false;
+ if(J7.notif==='open'&&!inn('#notif')){if(J7.notifSrc==='hourly')J7.snooze=Date.now()+10*60*1000;J7.adding=null;closeNotif(false);shut=true}
+ else if(J7.sel&&!inn('.selbar,.ask,.memoview,.jar [data-b]')){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
+ else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.making=false;shut=true;rerender()}
+ if(shut){e.stopPropagation();e.preventDefault()}},true);
 const app=document.getElementById('app');
 app.addEventListener('click',e=>{const T=e.target;
  const q=s=>T.closest(s);let b;
@@ -965,7 +971,8 @@ app.addEventListener('click',e=>{const T=e.target;
   if(J7.scope==='day'&&J7.off===0){J7.drop=new Set(r);render()}renderNotif();
   clearTimeout(J7._nt);J7._nt=setTimeout(()=>{if(J7.notif==='done'){J7.notif=null;renderNotif()}},2200);return}
  if((b=q('[data-nt],[data-nc],[data-nsame]'))){const nt=b.dataset.nt;
-  if(nt==='open'){J7.notif='open';renderNotif();return}
+  if(nt==='open'){J7.notif='open';J7.notifSrc='hourly';renderNotif();return}
+  if(nt==='close'){J7.adding=null;closeNotif(false);return}
   if(nt==='skip'){closeNotif(true);return}
   if(nt==='later'){J7.snooze=Date.now()+10*60*1000;closeNotif(false);return}
   const r=askRange();let v;
@@ -1007,7 +1014,7 @@ app.addEventListener('click',e=>{const T=e.target;
 app.addEventListener('keydown',e=>{
  if(e.target.id==='memoin'&&e.key==='Enter'){e.preventDefault();saveMemo();return}
  if(e.target.id==='j7free'&&e.key==='Enter'){const t=e.target.value.trim();if(!t)return;fillAsk({c:'life',s:t});const i=document.getElementById('j7free');i&&i.focus()}
- if(e.target.matches('[data-nt="open"]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();J7.notif='open';renderNotif()}});
+ if(e.target.matches('[data-nt="open"]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();J7.notif='open';J7.notifSrc='hourly';renderNotif()}});
 app.addEventListener('input',e=>{if(e.target.id==='mkname')J7.mkName=e.target.value;if(e.target.id==='addname')J7.addName=e.target.value;if(e.target.id==='memoin')J7.memoText=e.target.value});
 app.addEventListener('change',e=>{if(e.target.id==='bed'||e.target.id==='wake'){S[e.target.id]=+e.target.value;save();rerender()}});
 
@@ -1098,10 +1105,10 @@ const sync=()=>{try{window.pushSync&&window.pushSync()}catch(e){}};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme]');if(!b)return;e.stopPropagation();
  if(b.dataset.trainOn){const sel=document.getElementById('trainUntil');const u=sel?+sel.value:48;S.lastUntil=u;
   S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};J7.scope='day';J7.spage=0;J7.off=0;save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
-  setTimeout(()=>{J7.notif='open';renderNotif()},700);return}
+  setTimeout(()=>{J7.notifSrc='manual';J7.notif='open';renderNotif()},700);return}
  if(b.dataset.trainEnd){S.train.until=Math.max(S.train.start+1,nowSlot()+1);S.train.ended=true;save();sync();J7.lastView='summary';render();return}
  if(b.dataset.trainSave){const w=windowCells();S.history.push({date:S.train.date,hours:w.filter(([,x])=>x&&!x.a).length/2});S.history=S.history.slice(-400);S.train=null;save();sync();J7.lastView='start';render();return}
- if(b.dataset.trainAsk){J7.notif='open';renderNotif();return}
+ if(b.dataset.trainAsk){J7.notifSrc='manual';J7.notif='open';renderNotif();return}
  if(b.dataset.trainLog){J7.view='log';J7.scope='week';J7.off=0;J7.lastView='log';render();return}
  if(b.dataset.trainBack){J7.view=null;J7.lastView=view();render();return}
  if(b.dataset.theme){S.theme=b.dataset.theme;save();applyTheme();renderSheet();return}
@@ -1162,7 +1169,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-push],[data-pus
 app.addEventListener('click',e=>{if(e.target.closest('#hourly'))setTimeout(sync,0)});
 app.addEventListener('change',e=>{if(e.target.id==='bed'||e.target.id==='wake')sync()});
 // arriving from a notification: open the question, or fill "같은 거 계속" right away
-function fromNotif(kind){if(!S.setup)return;J7.notif='open';renderNotif();
+function fromNotif(kind){if(!S.setup)return;J7.notifSrc='hourly';J7.notif='open';renderNotif();
  if(kind==='same'){const b=document.querySelector('#notif [data-nsame]');if(b)b.click()}}
 const q=new URLSearchParams(location.search);const k=q.has('same')?'same':q.has('ask')?'ask':null;
 if(k){history.replaceState(null,'',location.pathname);setTimeout(()=>fromNotif(k),300)}
