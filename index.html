@@ -917,6 +917,35 @@ html,body{margin:0}
 .v7 .yr .sjl{font-size:11px}
 .jar.week .molab,.jar.year .molab{position:absolute;top:10px;right:14px;font-size:12px;font-weight:700;color:var(--tmut,#7d857f)}
 .v7 .wk{padding-top:18px}
+/* beans 10% bigger */
+.tr-run{zoom:1.1;height:58px;margin-left:7px}
+/* 친구: smaller faces */
+.tr-run.m-rel2 .eye{width:3px;height:4.5px;top:11px;right:9px}.tr-run.m-rel2 .eye+.eye{right:14px}
+.tr-run.m-rel2 .mouth{width:6px;height:3.5px;border-width:1.5px;right:9px;top:17px}
+/* SNS: slouched, lazily scrolling a phone */
+.tr-run.m-sns .bean{animation:none}
+.tr-run.m-sns .bd{transform-origin:30% 100%;animation:trSlouch 3.2s ease-in-out infinite}
+.tr-run.m-sns .shadow{animation:none;width:40px;right:14px}
+.tr-run.m-sns .eye{height:3px;top:15px;border-radius:2px}
+.tr-run .phone{position:absolute;right:-9px;top:10px;width:11px;height:17px;border-radius:3px;background:#3E4A43;transform:rotate(14deg);z-index:3;animation:trPh 3.2s ease-in-out infinite}
+.tr-run .phone .pscr{position:absolute;inset:2px 1.5px;border-radius:1.5px;background:#CFEAF7;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:2px 1.5px}
+.tr-run .phone .pscr i{display:block;height:2.5px;border-radius:1px;background:#8FC3DD;flex:none;animation:trScroll 1.6s linear infinite}
+.tr-run.m-sns .zz{position:absolute;right:42px;bottom:40px;font-size:11px;font-weight:700;color:#9AA39C;animation:trZz 3.2s ease-in-out infinite}
+@keyframes trSlouch{0%,100%{transform:scale(1.14,.84) rotate(-6deg)}50%{transform:scale(1.18,.8) rotate(-9deg) translateY(1px)}}
+@keyframes trPh{0%,100%{transform:rotate(14deg)}50%{transform:rotate(10deg) translateY(1px)}}
+@keyframes trScroll{from{transform:translateY(0)}to{transform:translateY(-4.5px)}}
+@keyframes trZz{0%,100%{opacity:0;transform:translateY(2px)}50%{opacity:.9;transform:translateY(-3px)}}
+.tr-run.m-sns .bean{right:28px}.tr-run.m-sns .shadow{right:28px}
+.tr-run .phone{right:-11px;top:9px;width:9px;height:14px;border-radius:2.5px}
+.tr-run .phone .pscr{inset:1.5px 1.2px;padding:1.5px 1px;gap:1.5px}
+.tr-run .phone .pscr i{height:2px}
+.tr-run.m-sns .zz{right:66px;bottom:38px}
+/* equal-looking gaps: no long drop shadow eating the row gap */
+#app .jar.day .j7.f{box-shadow:inset 0 -6px 10px -5px color-mix(in srgb,var(--jc) 55%,#000),0 1px 1.5px -1px rgba(0,0,0,.25)}
+.tr-run .phone .pscr{width:auto;height:auto}
+.tr-run .phone .pscr{width:auto!important;height:auto!important;left:1.2px!important;right:1.2px!important;top:1.5px!important;bottom:1.5px!important}
+.tr-run .phone .pscr i{width:auto!important;position:static!important}
+.tr-run .phone .pscr i:nth-child(2){margin-right:2px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1249,6 +1278,7 @@ function workHours(){const cs=cellsOf(today0()),n=nowSlot();let k=-1;for(const i
 function beanHtml(cat,col,hrs,act){const m=['fun','rel','health','grow','life'].includes(cat)?cat:'work';
  const pre={work:'<div class="dots"></div><i class="puff"></i>',fun:'<i class="zz">z</i><i class="zz">z</i>',rel:`<span class="pal-sh"></span><div class="pal">${FACE}</div><i class="heart">${HEART}</i>`,health:'',grow:'',life:'<i class="steam"></i><i class="steam"></i>'}[m];
  if(act==='집안일')return `<div class="tr-run m-dust" style="--bean:${col||JC.life}" aria-hidden="true"><i class="dust d1"></i><i class="dust d2"></i><i class="dust d3"></i><span class="shadow"></span><div class="bean"><i class="duster"><svg viewBox="0 0 20 46" width="16" height="37"><rect x="8.7" y="26" width="2.6" height="19" rx="1.3" fill="#8A5A3B"/><rect x="7.6" y="25" width="4.8" height="3.6" rx="1.4" fill="#C99A3C"/><circle cx="8.4" cy="4" r="3.2" fill="#E28FA8"/><circle cx="11.6" cy="4" r="3.2" fill="#E28FA8"/><circle cx="8.4" cy="7" r="4.6" fill="#E28FA8"/><circle cx="11.6" cy="7" r="4.6" fill="#E28FA8"/><circle cx="8.4" cy="10.5" r="5.6" fill="#E28FA8"/><circle cx="11.6" cy="10.5" r="5.6" fill="#E28FA8"/><circle cx="8.4" cy="14" r="6" fill="#E28FA8"/><circle cx="11.6" cy="14" r="6" fill="#E28FA8"/><circle cx="8.4" cy="17.5" r="5.8" fill="#E28FA8"/><circle cx="11.6" cy="17.5" r="5.8" fill="#E28FA8"/><circle cx="8.4" cy="21" r="5" fill="#E28FA8"/><circle cx="11.6" cy="21" r="5" fill="#E28FA8"/><circle cx="8.4" cy="24" r="3.8" fill="#E28FA8"/><circle cx="11.6" cy="24" r="3.8" fill="#E28FA8"/><circle cx="8.8" cy="4" r="2.0" fill="#F4BFCF"/><circle cx="11.2" cy="4" r="2.0" fill="#F4BFCF"/><circle cx="8.8" cy="7" r="2.9" fill="#F4BFCF"/><circle cx="11.2" cy="7" r="2.9" fill="#F4BFCF"/><circle cx="8.8" cy="10.5" r="3.5" fill="#F4BFCF"/><circle cx="11.2" cy="10.5" r="3.5" fill="#F4BFCF"/><circle cx="8.8" cy="14" r="3.7" fill="#F4BFCF"/><circle cx="11.2" cy="14" r="3.7" fill="#F4BFCF"/><circle cx="8.8" cy="17.5" r="3.6" fill="#F4BFCF"/><circle cx="11.2" cy="17.5" r="3.6" fill="#F4BFCF"/><circle cx="8.8" cy="21" r="3.1" fill="#F4BFCF"/><circle cx="11.2" cy="21" r="3.1" fill="#F4BFCF"/><circle cx="8.8" cy="24" r="2.4" fill="#F4BFCF"/><circle cx="11.2" cy="24" r="2.4" fill="#F4BFCF"/><path d="M10 6 l-3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 9 l3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 12 l-4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 15 l4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 18 l-4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 21 l3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/></svg></i><b class="bd">${FACE}</b></div></div>`;
+ if(act==='SNS')return `<div class="tr-run m-sns" style="--bean:${col||JC.fun}" aria-hidden="true"><span class="shadow"></span><div class="bean"><b class="bd">${FACE}</b><i class="phone"><i class="pscr"><i></i><i></i><i></i></i></i></div><i class="zz">~</i></div>`;
  if(m==='rel')return `<div class="tr-run m-rel2" style="--bean:${col||JC.rel}" aria-hidden="true"><span class="shadow osh"></span><div class="orb"><div class="ob o1"><b class="bd">${FACE}</b></div><div class="ob o2"><b class="bd" style="--c:#F7CF5C">${FACE}</b></div></div><i class="heart">${HEART}</i></div>`;
  const nd=m==='work'?(hrs>=2?3:hrs>=1?1:0):0;const inBean=({health:'<i class="htie"></i><i class="sweat"></i><i class="bbar"><i class="hh h1"></i><i class="hh h2"></i></i>',grow:'<i class="milk"></i>'}[m]||'')+[...Array(nd)].map((_,k)=>`<i class="wsw w${k+1}"></i>`).join('');
  const inBody=m==='life'?'<i class="apron"></i>':m==='health'?'<i class="hband"></i>':'';
@@ -1263,7 +1293,7 @@ function statusText(){const cs=cellsOf(today0()),n=nowSlot();let k=-1;for(const 
 window.beanHtml=beanHtml;
 function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);const hrs=Math.floor(el/3600000)+1;
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
- const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요')+` · ${untilT(t.until)} 종료`;
+ const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><span class="tr-pill"><i></i>${esc(statusText())}</span>
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">젤리생성</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
