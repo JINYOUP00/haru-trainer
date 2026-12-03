@@ -905,7 +905,7 @@ function j7html(){
  const chip=(c,s,mine)=>`<button data-c="${c}" data-s="${s}" class="${mine?'mine':''}" style="--jc:${colorOf(c,s)}">${s}</button>`;
  const ask=bl.length?`<div class="ask"><div class="q">${slotT(tgt)}–${slotT(tgt+1)}<span>뭐 했어요?</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}</div>
   <div class="ans">${ANS.map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}</div>
-  <div class="row2">${prev?`<button class="same" data-same="1">같은 거 계속 · ${prev.s}</button>`:''}<button class="more" data-make="1">${J7.making?'닫기':'＋ 직접'}</button></div>
+  <div class="row2"><button class="more" data-make="1">${J7.making?'닫기':'＋ 직접'}</button></div>
   ${J7.making?`<div class="mk"><input id="j7free" placeholder="한 번만 쓰기 (Enter)" enterkeyhint="done"><div class="mkline"><input id="mkname" maxlength="6" placeholder="버튼으로 저장할 이름" value="${esc(J7.mkName)}"></div><div class="mkc">${CATS.map(k=>`<button data-cat="${k}" class="${J7.mkCat===k?'on':''}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div><div class="mkgo"><button data-mksave="1" class="save">버튼 만들기</button></div></div>`:''}</div>`:'';
  let SV=null,ranked;
  if(sc==='day'){const tot={};cs.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tot[k]=(tot[k]||0)+.5});ranked=Object.entries(tot).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]})}
@@ -944,7 +944,7 @@ function notifHtml(){const st=J7.notif;if(!st)return '';
  if(st==='banner')return `<div class="nt" data-nt="open" role="button" tabindex="0">${head}<div class="nb"><b>지금 뭐 해요?</b><span>눌러서 바로 답하기</span></div></div>`;
  if(st==='open'){const r=askRange();const cs=cellsOf(today0());let k=(r[0]||nowSlot())-1;while(k>=0&&!cs[k])k--;const prev=k>=0?cs[k]:null;
   return `<div class="nt open">${head}<div class="nb"><b>지금 뭐 해요?</b><span>${r.length?`${slotT(r[0])}–${slotT(r[r.length-1]+1)} 칸에 채워져요`:'이번 칸은 이미 채웠어요'}</span></div>
-  <div class="nchips">${prev?`<button data-nsame="1" class="same">같은 거 계속 · ${esc(prev.s)}</button>`:''}${allButtons().map(([c,s])=>`<button data-nc="${c}" data-ns="${esc(s)}" style="--jc:${colorOf(c,s)}">${esc(s)}</button>`).join('')}<button data-addopen="n" class="addbtn">${J7.adding==='n'?'닫기':'＋ 추가'}</button></div>${addForm('n')}
+  <div class="nchips">${allButtons().map(([c,s])=>`<button data-nc="${c}" data-ns="${esc(s)}" style="--jc:${colorOf(c,s)}">${esc(s)}</button>`).join('')}<button data-addopen="n" class="addbtn">${J7.adding==='n'?'닫기':'＋ 추가'}</button></div>${addForm('n')}
   <div class="nfoot">${J7.notifSrc==='hourly'&&r.length?'<button data-nt="skip">이번 시간 건너뛰기</button><button data-nt="later">10분 뒤에 다시</button>':'<button data-nt="close">닫기</button>'}</div></div>`}
  if(st==='done')return `<div class="nt done">${head}<div class="nb"><b>${esc(J7.lastAns)} 젤리 채웠어요</b><span>${nextAskText()}</span></div></div>`;
  return ''}
@@ -1104,7 +1104,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요')+` · ${untilT(t.until)} 종료`;
  return `<div class="tr-on-head"><span class="tr-pill"><i></i>${esc(statusText())}</span>
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${beanHtml(curCat(),(e=>e?colorOf(e.c,e.s):null)(curEntry()))}</div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">한 일 등록</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
+function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">젤리생성</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
 function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;const blanks=w.filter(([,e])=>!e).length;

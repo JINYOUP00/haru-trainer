@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   e.waitUntil(self.registration.showNotification('지금 뭐 해요?', {
     body: '눌러서 바로 답하기', tag: 'ask', renotify: true, icon: 'icon-192.png', badge: 'badge-96.png',
-    actions: [{ action: 'same', title: '같은 거 계속' }, { action: 'open', title: '답하기' }],
+    actions: [{ action: 'open', title: '답하기' }],
   }));
 });
 self.addEventListener('notificationclick', e => {
