@@ -743,6 +743,10 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 #app .memoview span{font-size:20px;line-height:1}
 #app .memoview p{margin:0;font-size:14px;line-height:1.5;color:var(--tsfg);min-width:0;overflow-wrap:anywhere}
 #app .selbar{gap:5px}#app .selbar span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app .selbar button{padding:6px 8px}
+/* check-in + stop, one row */
+.tr-cta2{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.tr-cta2 .tr-btn{font-size:18px;padding:15px 8px;white-space:nowrap}
+.tr-stop{background:var(--tsurf)!important;color:var(--tsfg)!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.06)!important}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1019,7 +1023,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const nx=(Math.floor(nowSlot()/2)+1)*2;const next=nx<t.until?`다음 체크인 ${Math.floor(nx/2)}:00`:'곧 끝나요';
  return `<div class="tr-on-head"><span class="tr-pill"><i></i>트레이닝 중 · ${untilT(t.until)}까지</span>
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${beanHtml(curCat())}</div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta"><button class="tr-btn" data-train-ask="1">지금 체크인하기</button><button class="tr-link" data-train-end="1">오늘 트레이닝 끝내기</button></div>`}
+function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">체크인하기</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
 function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;const blanks=w.filter(([,e])=>!e).length;
