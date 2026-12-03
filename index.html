@@ -1219,7 +1219,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
  if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));J7.page=0;J7.sel=null;J7.target=null;rerender();return}
- if(J7.swipe&&(b=q('.pager.swipe .jar.week,.pager.swipe .jar.month,.pager.swipe .jar.year'))&&(b.classList.contains('graph')||!q('[data-day],[data-mon]')||(b.classList.contains('week')&&!q('.sjf,.sjl')))){const k=['week','month','year'].find(x=>b.classList.contains(x));if(!(J7.mj&&Date.now()-J7.mj<400)){J7.pgr=J7.pgr||{};J7.pgr[k]=!J7.pgr[k];rerender()}return}
+ if(J7.swipe&&(b=q('.pager.swipe .jar.week,.pager.swipe .jar.month,.pager.swipe .jar.year'))&&(b.classList.contains('graph')||b.classList.contains('year')||!q('[data-day],[data-mon]')||(b.classList.contains('week')&&!q('.sjf,.sjl')))){const k=['week','month','year'].find(x=>b.classList.contains(x));if(!(J7.mj&&Date.now()-J7.mj<400)){J7.pgr=J7.pgr||{};J7.pgr[k]=!J7.pgr[k];rerender()}return}
  if((b=q('.jar [data-day],.jar [data-mon]'))){const isDay=b.dataset.day!=null,off=+(isDay?b.dataset.day:b.dataset.mon);
   if(J7.swipe&&isDay&&off===0){const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:0,behavior:'smooth'});return}
   J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
