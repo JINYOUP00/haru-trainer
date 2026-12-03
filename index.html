@@ -747,6 +747,23 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 .tr-cta2{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
 .tr-cta2 .tr-btn{font-size:18px;padding:15px 8px;white-space:nowrap}
 .tr-stop{background:var(--tsurf)!important;color:var(--tsfg)!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.06)!important}
+/* training view: fixed wall, 40% taller jelly, swipe 하루/주/달/년 */
+html,body{overscroll-behavior:none}
+#v7in.mode-on{overflow:hidden}
+.mode-on .pager.swipe{overscroll-behavior-x:contain}
+.mode-on .pager.swipe .pg{justify-content:flex-end}
+.mode-on .pager.swipe .jar{flex:1;overflow:hidden;justify-content:flex-end}
+.mode-on .jar.day .j7{height:56px;border-radius:17px}
+.mode-on .jar.day .jgrid{gap:7px}
+.sdots{display:flex;justify-content:center;align-items:center;gap:6px}
+.sdots button{display:flex;align-items:center;gap:5px;border:0;background:none;padding:2px 3px;cursor:pointer;font:inherit}
+.sdots button i{display:block;width:6px;height:6px;border-radius:3px;background:var(--tline)}
+.sdots button.on i{width:16px;background:var(--tfg)}
+.sdots button b{font-size:11px;font-weight:700;color:var(--tfg)}
+#app .sdots button i{background:var(--tline)}#app .sdots button.on i{background:var(--tfg)}
+.tr-cta2 .tr-btn{padding:13px 8px}
+#v7in.mode-on{gap:8px}
+html,body{margin:0}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -863,6 +880,10 @@ function j7html(){
  const top=tabs+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
  if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${JC[e.c]}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-memo="1" class="${J7.memo?'on':''}">${J7.memo?'닫기':'메모'}</button><button data-chg="1" class="${J7.chg?'on':''}">${J7.chg?'그만':'바꾸기'}</button><button data-clear="1">비우기</button><button data-selx="1" aria-label="닫기">×</button></div>`+(J7.memo?`<div class="ask memo"><div class="q">이 시간, 어땠어요?</div><div class="moods">${MOODS.map((x,k)=>`<button data-mood="${k+1}" class="${e.f===k+1?'on':''}" aria-label="기분 ${k+1}">${x}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="짧은 메모 (안 써도 돼요)" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:(e.m||e.f)&&!J7.chg?`<div class="memoview">${e.f?`<span>${MOODS[e.f-1]}</span>`:''}${e.m?`<p>${esc(e.m)}</p>`:''}</div>`:'')+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().filter(([c,x])=>!(c===e.c&&x===e.s)).map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" style="--jc:${JC[c]}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'닫기':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
+ if(J7.swipe){const SCS=['day','week','month','year'],LB=['하루','주','달','년'],ix=Math.max(0,SCS.indexOf(sc));J7.page=ix;
+  const pages=SCS.map(k=>`<div class="pg"><div class="jar ${k}">${k==='day'?sqRows(cellsOf(today0()),nowiOf(today0()),gridStart(cellsOf(today0()),nowiOf(today0()))):scopeView(k,0).html}</div></div>`).join('');
+  return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
+ <div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
  <div class="pager" id="j7pager">
   <div class="pg"><div class="jar ${sc}">${sc==='day'?sqRows(cs,nowi,start):SV.html}</div></div>
@@ -912,7 +933,7 @@ function sheetHtml(){if(!J7.sheet)return '';const first=!S.setup;
 function renderSheet(){document.getElementById('sheet').innerHTML=sheetHtml()}
 
 function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;
- pg.onscroll=()=>{clearTimeout(pg._t);pg._t=setTimeout(()=>{const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}},90)}}
+ pg.onscroll=()=>{clearTimeout(pg._t);pg._t=setTimeout(()=>{const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&J7.swipe){J7.page=n;J7.scope=['day','week','month','year'][n];J7.off=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();render();return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}},90)}}
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
 function rerender(){J7.drop=new Set();render()}
 
@@ -952,6 +973,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
  if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));J7.page=0;J7.sel=null;J7.target=null;rerender();return}
+ if((b=q('[data-swp]'))){const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:+b.dataset.swp*pg.clientWidth,behavior:'smooth'});return}
  if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=false;rerender();return}
  if(q('[data-memo]')){J7.memo=!J7.memo;J7.chg=false;J7.memoText=null;rerender();if(J7.memo){const i=document.getElementById('memoin');i&&i.focus({preventScroll:true})}return}
@@ -1016,12 +1038,15 @@ function beanHtml(cat){const m=['fun','rel','health','grow','life'].includes(cat
  const inBean={health:'<i class="db"></i><i class="sweat"></i>',grow:'<i class="milk"></i>'}[m]||'';
  const inBody=m==='life'?'<i class="apron"></i>':'';
  return `<div class="tr-run m-${m}" style="--bean:${JC[m]}" aria-hidden="true">${pre}<span class="shadow"></span><div class="bean">${inBean}<b class="bd">${inBody}${FACE}</b></div></div>`}
-function curCat(){const t=S.train;const cs=cellsOf(today0());for(let i=nowSlot();i>=(t?t.start:0);i--){const e=cs[i];if(e&&!e.a)return e.c}return 'work'}
+function curEntry(){const t=S.train;const cs=cellsOf(today0());for(let i=nowSlot();i>=(t?t.start:0);i--){const e=cs[i];if(e&&!e.a)return e}return null}
+function curCat(){const e=curEntry();return e?e.c:'work'}
+const STATUS={'친구':'사교','SNS':'SNS'};
+function statusText(){const e=curEntry();if(!e)return '시작 준비';const w=STATUS[e.s]||e.s;return w+' 중'}
 window.beanHtml=beanHtml;
 function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);const hrs=Math.floor(el/3600000)+1;
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
  const nx=(Math.floor(nowSlot()/2)+1)*2;const next=nx<t.until?`다음 체크인 ${Math.floor(nx/2)}:00`:'곧 끝나요';
- return `<div class="tr-on-head"><span class="tr-pill"><i></i>트레이닝 중 · ${untilT(t.until)}까지</span>
+ return `<div class="tr-on-head"><span class="tr-pill"><i></i>${esc(statusText())} · ${untilT(t.until)}까지</span>
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${beanHtml(curCat())}</div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">체크인하기</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
@@ -1045,7 +1070,8 @@ const baseHtml=j7html;
 j7html=function(){const v=view();const box=document.getElementById('v7in');box.className='mode-'+v;
  if(v==='start')return startHtml();
  if(v==='summary')return summaryHtml();
- if(v==='on'){if(!J7.scope)J7.scope='day';if(J7.scope==='day')J7.off=0;box.classList.toggle('on-day',J7.scope==='day');return onHead()+baseHtml()+onFoot()}
+ J7.swipe=v==='on';
+ if(v==='on'){if(!J7.scope)J7.scope='day';J7.off=0;return onHead()+baseHtml()+onFoot()}
  return `<button class="tr-back" data-train-back="1">‹ 하루젤리</button>`+baseHtml()};
 
 // hourly question only while training is on
