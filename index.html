@@ -641,6 +641,16 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 #app .selbar button.on{background:var(--tacc);color:var(--tonacc)}
 #app .ask.chg{margin-top:-4px}
 #app .ask.chg .q{font-size:14px}
+/* add your own activity */
+#app .addbtn{background:transparent!important;color:var(--tmut)!important;box-shadow:inset 0 0 0 1.5px var(--tline)!important;border-style:dashed}
+#app .addf{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:10px;border-radius:16px;background:rgba(255,255,255,.55)}
+#app .addf input{font:inherit;font-size:15px;border:0;border-radius:12px;padding:10px 12px;background:#fff;color:#253A30;outline:none;box-shadow:inset 0 0 0 1.5px #E6DCC8}
+#app .addf input:focus{box-shadow:inset 0 0 0 2px #F7CF5C}
+#app .addf span{font-size:12px;color:#7A6F5A}
+#app .addc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#app .addc button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:12px;padding:9px 4px;cursor:pointer;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.18);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--jc) 62%,#fff),var(--jc));box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+#app .ask.chg .ans{display:flex!important;flex-wrap:wrap!important;gap:6px;overflow:visible!important}#app .ask.chg .ans button{flex:0 0 auto;padding:7px 12px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -662,7 +672,7 @@ document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbe
 const C={work:{n:'일'},grow:{n:'성장'},health:{n:'건강'},rel:{n:'관계'},fun:{n:'여가'},life:{n:'생활'}};
 const JC={work:'#7FB59A',grow:'#B8C47E',health:'#7CC3DA',rel:'#F4A47F',fun:'#F7CF5C',life:'#CDB9A0'};
 const CATS=Object.keys(C);
-const ANS=[['health','운동'],['grow','독서'],['fun','영상'],['fun','SNS'],['life','식사'],['rel','친구'],['work','업무']];
+const ANS=[['health','운동'],['grow','독서'],['fun','SNS'],['life','식사'],['rel','친구'],['work','업무']];
 const WD7=['월','화','수','목','금','토','일'],WDK=['일','월','화','수','목','금','토'];
 const KEY='ta-jelly-v1';
 const DEF={v:1,since:null,days:{},bed:46,wake:14,hourly:true,custom:[],asked:{},setup:false};
@@ -754,7 +764,7 @@ function j7html(){
  const tabs=`<div class="scope7">${[['day','오늘'],['week','주'],['month','월'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
  const top=tabs+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
- if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${JC[e.c]}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-chg="1" class="${J7.chg?'on':''}">${J7.chg?'그만':'바꾸기'}</button><button data-clear="1">비우기</button><button data-selx="1" aria-label="닫기">×</button></div>`+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().filter(([c,x])=>!(c===e.c&&x===e.s)).map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" style="--jc:${JC[c]}">${esc(x)}</button>`).join('')}</div></div>`:'');else J7.sel=null}
+ if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${JC[e.c]}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-chg="1" class="${J7.chg?'on':''}">${J7.chg?'그만':'바꾸기'}</button><button data-clear="1">비우기</button><button data-selx="1" aria-label="닫기">×</button></div>`+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().filter(([c,x])=>!(c===e.c&&x===e.s)).map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" style="--jc:${JC[c]}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'닫기':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
  <div class="pager" id="j7pager">
   <div class="pg"><div class="jar ${sc}">${sc==='day'?sqRows(cs,nowi,start):SV.html}</div></div>
@@ -766,12 +776,13 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','
 const hourKey=()=>{const d=new Date();return dk(d)+'@'+d.getHours()};
 function nextAskText(){const h=new Date().getHours();for(let k=1;k<=24;k++){const x=(h+k)%24;if(!inSleep(x*2))return `다음 질문은 ${x}:00`}return ''}
 function askRange(){const t=today0(),cs=cellsOf(t),n=nowSlot();const o=[n];if(n>0&&!cs[n-1]&&!inSleep(n-1))o.unshift(n-1);return o.filter(i=>!cs[i])}
+function addForm(ctx){return J7.adding===ctx?`<div class="addf"><input id="addname" maxlength="6" placeholder="활동 이름 (예: 공부)" value="${esc(J7.addName||'')}" enterkeyhint="done"><span>어떤 색으로 할까요?</span><div class="addc">${CATS.map(k=>`<button data-addcat="${k}" data-addctx="${ctx}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div></div>`:''}
 function notifHtml(){const st=J7.notif;if(!st)return '';
  const head=`<div class="nh"><i class="ai"></i><b>TIME ACCOUNT</b><span>지금</span></div>`;
  if(st==='banner')return `<div class="nt" data-nt="open" role="button" tabindex="0">${head}<div class="nb"><b>지금 뭐 해요?</b><span>눌러서 바로 답하기</span></div></div>`;
  if(st==='open'){const r=askRange();const cs=cellsOf(today0());let k=(r[0]||nowSlot())-1;while(k>=0&&!cs[k])k--;const prev=k>=0?cs[k]:null;
   return `<div class="nt open">${head}<div class="nb"><b>지금 뭐 해요?</b><span>${r.length?`${slotT(r[0])}–${slotT(r[r.length-1]+1)} 칸에 채워져요`:'이번 칸은 이미 채웠어요'}</span></div>
-  <div class="nchips">${prev?`<button data-nsame="1" class="same">같은 거 계속 · ${esc(prev.s)}</button>`:''}${allButtons().map(([c,s])=>`<button data-nc="${c}" data-ns="${esc(s)}" style="--jc:${JC[c]}">${esc(s)}</button>`).join('')}</div>
+  <div class="nchips">${prev?`<button data-nsame="1" class="same">같은 거 계속 · ${esc(prev.s)}</button>`:''}${allButtons().map(([c,s])=>`<button data-nc="${c}" data-ns="${esc(s)}" style="--jc:${JC[c]}">${esc(s)}</button>`).join('')}<button data-addopen="n" class="addbtn">${J7.adding==='n'?'닫기':'＋ 추가'}</button></div>${addForm('n')}
   <div class="nfoot"><button data-nt="skip">건너뛰기</button><button data-nt="later">10분 뒤</button></div></div>`}
  if(st==='done')return `<div class="nt done">${head}<div class="nb"><b>${esc(J7.lastAns)} 젤리 채웠어요</b><span>${nextAskText()}</span></div></div>`;
  return ''}
@@ -816,6 +827,14 @@ app.addEventListener('click',e=>{const T=e.target;
  const q=s=>T.closest(s);let b;
  if(q('[data-set]')){J7.sheet=true;J7.wipe=false;renderSheet();return}
  // notification banner
+ if((b=q('[data-addopen]'))){const c=b.dataset.addopen;J7.adding=J7.adding===c?null:c;J7.addName='';if(c==='n')renderNotif();else rerender();const i=document.getElementById('addname');i&&i.focus();return}
+ if((b=q('[data-addcat]'))){const n=(J7.addName||'').trim();if(!n){const i=document.getElementById('addname');i&&i.focus();return}
+  const cat=b.dataset.addcat,ctx=b.dataset.addctx;if(!allButtons().some(([c,x])=>x===n))S.custom.push([cat,n]);save();J7.adding=null;J7.addName='';
+  const v={c:cat,s:n};
+  if(ctx==='chg'){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,v);J7.sel=null;J7.chg=false;rerender();return}
+  const r=askRange();r.forEach(i=>setCell(today0(),i,v));J7.lastAns=v.s;J7.notif='done';S.asked[hourKey()]=1;save();document.title=BASE_TITLE;
+  if(J7.scope==='day'&&J7.off===0){J7.drop=new Set(r);render()}renderNotif();
+  clearTimeout(J7._nt);J7._nt=setTimeout(()=>{if(J7.notif==='done'){J7.notif=null;renderNotif()}},2200);return}
  if((b=q('[data-nt],[data-nc],[data-nsame]'))){const nt=b.dataset.nt;
   if(nt==='open'){J7.notif='open';renderNotif();return}
   if(nt==='skip'){closeNotif(true);return}
@@ -852,7 +871,7 @@ app.addEventListener('click',e=>{const T=e.target;
 app.addEventListener('keydown',e=>{
  if(e.target.id==='j7free'&&e.key==='Enter'){const t=e.target.value.trim();if(!t)return;fillAsk({c:'life',s:t});const i=document.getElementById('j7free');i&&i.focus()}
  if(e.target.matches('[data-nt="open"]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();J7.notif='open';renderNotif()}});
-app.addEventListener('input',e=>{if(e.target.id==='mkname')J7.mkName=e.target.value});
+app.addEventListener('input',e=>{if(e.target.id==='mkname')J7.mkName=e.target.value;if(e.target.id==='addname')J7.addName=e.target.value});
 app.addEventListener('change',e=>{if(e.target.id==='bed'||e.target.id==='wake'){S[e.target.id]=+e.target.value;save();rerender()}});
 
 J7.lastDk=dk(new Date());J7.lastSlot=nowSlot();
