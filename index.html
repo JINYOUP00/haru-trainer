@@ -753,8 +753,8 @@ html,body{overscroll-behavior:none}
 .mode-on .pager.swipe{overscroll-behavior-x:contain}
 .mode-on .pager.swipe .pg{justify-content:flex-end}
 .mode-on .pager.swipe .jar{flex:1;overflow:hidden;justify-content:flex-end}
-.mode-on .jar.day .j7{height:56px;border-radius:17px}
-.mode-on .jar.day .jgrid{gap:7px}
+
+
 .sdots{display:flex;justify-content:center;align-items:center;gap:6px}
 .sdots button{display:flex;align-items:center;gap:5px;border:0;background:none;padding:2px 3px;cursor:pointer;font:inherit}
 .sdots button i{display:block;width:6px;height:6px;border-radius:3px;background:var(--tline)}
@@ -764,6 +764,11 @@ html,body{overscroll-behavior:none}
 .tr-cta2 .tr-btn{padding:13px 8px}
 #v7in.mode-on{gap:8px}
 html,body{margin:0}
+/* even gaps on the training wall */
+.mode-on .jar.day{gap:7px}
+.mode-on .jar.day .jgrid{flex:0 0 auto}
+.mode-on .jar.day .noon{margin:-7px 0 0;height:0}
+.mode-on .pager.swipe .pg2 .jar{justify-content:stretch}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -880,8 +885,11 @@ function j7html(){
  const top=tabs+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
  if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${JC[e.c]}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-memo="1" class="${J7.memo?'on':''}">${J7.memo?'닫기':'메모'}</button><button data-chg="1" class="${J7.chg?'on':''}">${J7.chg?'그만':'바꾸기'}</button><button data-clear="1">비우기</button><button data-selx="1" aria-label="닫기">×</button></div>`+(J7.memo?`<div class="ask memo"><div class="q">이 시간, 어땠어요?</div><div class="moods">${MOODS.map((x,k)=>`<button data-mood="${k+1}" class="${e.f===k+1?'on':''}" aria-label="기분 ${k+1}">${x}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="짧은 메모 (안 써도 돼요)" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:(e.m||e.f)&&!J7.chg?`<div class="memoview">${e.f?`<span>${MOODS[e.f-1]}</span>`:''}${e.m?`<p>${esc(e.m)}</p>`:''}</div>`:'')+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().filter(([c,x])=>!(c===e.c&&x===e.s)).map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" style="--jc:${JC[c]}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'닫기':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
- if(J7.swipe){const SCS=['day','week','month','year'],LB=['하루','주','달','년'],ix=Math.max(0,SCS.indexOf(sc));J7.page=ix;
-  const pages=SCS.map(k=>`<div class="pg"><div class="jar ${k}">${k==='day'?sqRows(cellsOf(today0()),nowiOf(today0()),gridStart(cellsOf(today0()),nowiOf(today0()))):scopeView(k,0).html}</div></div>`).join('');
+ if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','한 일','주','달','년'],ix=J7.spage||0;J7.page=ix;
+  const tc=cellsOf(today0()),tt={};tc.forEach(e=>{if(!e)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});
+  const tr=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]).slice(0,6),tm=tr.length?tr[0][2]:1;
+  const tbars=tr.length?tr.map(([c,lab,h],ri)=>`<div class="bc"><div class="hrs">${Math.round(h*2)/2}</div><div class="bar7" style="height:${Math.max(8,h/tm*70)}%;--jc:${JC[c]};animation-delay:${ri*.08}s"></div><div class="bl">${esc(lab)}</div></div>`).join(''):'<div class="none7">아직 채운 젤리가 없어요</div>';
+  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar"><div class="rank">${tbars}</div></div></div>`:`<div class="pg"><div class="jar ${k}">${k==='day'?sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):scopeView(k,0).html}</div></div>`).join('');
   return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
@@ -933,7 +941,7 @@ function sheetHtml(){if(!J7.sheet)return '';const first=!S.setup;
 function renderSheet(){document.getElementById('sheet').innerHTML=sheetHtml()}
 
 function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;
- pg.onscroll=()=>{clearTimeout(pg._t);pg._t=setTimeout(()=>{const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&J7.swipe){J7.page=n;J7.scope=['day','week','month','year'][n];J7.off=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();render();return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}},90)}}
+ pg.onscroll=()=>{clearTimeout(pg._t);pg._t=setTimeout(()=>{const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}},90)}}
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
 function rerender(){J7.drop=new Set();render()}
 
@@ -1085,7 +1093,7 @@ J7.lastView=view();
 const sync=()=>{try{window.pushSync&&window.pushSync()}catch(e){}};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme]');if(!b)return;e.stopPropagation();
  if(b.dataset.trainOn){const sel=document.getElementById('trainUntil');const u=sel?+sel.value:48;S.lastUntil=u;
-  S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};J7.scope='day';J7.off=0;save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
+  S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};J7.scope='day';J7.spage=0;J7.off=0;save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
   setTimeout(()=>{J7.notif='open';renderNotif()},700);return}
  if(b.dataset.trainEnd){S.train.until=Math.max(S.train.start+1,nowSlot()+1);S.train.ended=true;save();sync();J7.lastView='summary';render();return}
  if(b.dataset.trainSave){const w=windowCells();S.history.push({date:S.train.date,hours:w.filter(([,x])=>x&&!x.a).length/2});S.history=S.history.slice(-400);S.train=null;save();sync();J7.lastView='start';render();return}
