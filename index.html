@@ -780,6 +780,34 @@ html,body{margin:0}
 /* unlogged time: light-gray jelly */
 #app .j7.f.gray{opacity:.95}
 #app .j7.f.gray.tgt{box-shadow:0 0 0 2.5px #F7CF5C!important}
+/* mood = little jelly bean faces */
+#app .moods button{filter:none;opacity:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;font-size:inherit}
+#app .moods button small{font-size:10px;color:var(--tsmut,#7A6F5A);font-weight:700}
+#app .moods button:not(.on) .mb{filter:saturate(.35);opacity:.7}
+#app .moods button.on small{color:var(--tsfg,#253A30)}
+.mb{position:relative;display:inline-block;width:34px;height:29px;--c:#CDB9A0;flex:none}
+.mb.m1{--c:#A7B3C3}.mb.m2{--c:#B9C2B6}.mb.m3{--c:#CDB9A0}.mb.m4{--c:#9CCB8F}.mb.m5{--c:#F7CF5C}
+.mb b{position:absolute;inset:0;border-radius:58% 46% 48% 52%/62% 60% 42% 40%;
+ background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.85) 0 7%,rgba(255,255,255,0) 15%),linear-gradient(180deg,color-mix(in srgb,var(--c) 58%,#fff),var(--c));
+ box-shadow:inset 0 -5px 7px -4px color-mix(in srgb,var(--c) 50%,#000),inset 0 2px 1px rgba(255,255,255,.55)}
+.mb .ey{position:absolute;top:10px;width:4px;height:5px;border-radius:3px;background:#253A30}
+.mb .ey{left:11px}.mb .ey+.ey{left:19px}
+.mb .mo{position:absolute;left:13px;top:18px;width:8px;height:4px}
+.mb .ck{display:none}
+/* 1 지쳤어요: shut eyes, wobbly frown */
+.mb.m1 .ey{height:2px;top:12px;width:5px;transform:rotate(-15deg)}.mb.m1 .ey+.ey{transform:rotate(15deg)}
+.mb.m1 .mo{border:2px solid #253A30;border-bottom:0;border-radius:8px 8px 0 0;top:19px}
+/* 2 별로: frown */
+.mb.m2 .mo{border:2px solid #253A30;border-bottom:0;border-radius:8px 8px 0 0;height:3px}
+/* 3 그냥: flat */
+.mb.m3 .mo{height:2px;background:#253A30;border-radius:1px;top:19px}
+/* 4 좋아요: smile */
+.mb.m4 .mo{border:2px solid #253A30;border-top:0;border-radius:0 0 8px 8px}
+/* 5 최고: happy eyes, open grin, blush */
+.mb.m5 .ey{height:4px;width:6px;background:none;border:2px solid #253A30;border-bottom:0;border-radius:6px 6px 0 0;top:9px}.mb.m5 .ey{left:9px}.mb.m5 .ey+.ey{left:19px}
+.mb.m5 .mo{left:12px;width:10px;height:6px;background:#253A30;border-radius:0 0 7px 7px;top:16px}
+.mb.m5 .ck{display:block;position:absolute;left:5px;right:5px;top:16px;height:4px;background:radial-gradient(circle at 3px 2px,#F08A7E 0 3px,transparent 3.5px) left/8px 4px no-repeat,radial-gradient(circle at 5px 2px,#F08A7E 0 3px,transparent 3.5px) right/8px 4px no-repeat;opacity:.6}
+#app .memoview .mb{transform:scale(.9)}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -833,6 +861,8 @@ const J7={drop:new Set(),first:true,page:0,scope:'day',off:0,askOpen:false,notif
 function viewDate(){const d=today0();d.setDate(d.getDate()+(J7.scope==='day'?J7.off:0));return d}
 
 const MOODS=['😫','😕','😐','🙂','😆'];
+const MOODN=['지쳤어요','별로','그냥','좋아요','최고'];
+const moodBean=k=>`<span class="mb m${k}" aria-hidden="true"><b><i class="ey"></i><i class="ey"></i><i class="mo"></i><i class="ck"></i></b></span>`;
 function blockSet(vd,patch){for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++){const o=cellsOf(vd)[i];if(o)setCell(vd,i,Object.assign({},o,patch,{a:undefined}))}}
 const HPR=4,SPR=HPR*2;
 // continuous wall: awake time only, filled from the bottom-left in order; unlogged past time = light-gray jelly
@@ -918,7 +948,7 @@ function j7html(){
  const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
  const top=tabs+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
- if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${colorOf(e.c,e.s)}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-memo="1" class="${J7.memo?'on':''}">${J7.memo?'닫기':'메모'}</button><button data-chg="1" class="${J7.chg?'on':''}">${J7.chg?'그만':'바꾸기'}</button><button data-clear="1">비우기</button><button data-selx="1" aria-label="닫기">×</button></div>`+(J7.memo?`<div class="ask memo"><div class="q">시간별 한 줄 메모</div><div class="moods">${MOODS.map((x,k)=>`<button data-mood="${k+1}" class="${e.f===k+1?'on':''}" aria-label="기분 ${k+1}">${x}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="짧은 메모 (안 써도 돼요)" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:(e.m||e.f)&&!J7.chg?`<div class="memoview">${e.f?`<span>${MOODS[e.f-1]}</span>`:''}${e.m?`<p>${esc(e.m)}</p>`:''}</div>`:'')+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().filter(([c,x])=>!(c===e.c&&x===e.s)).map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'닫기':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
+ if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${colorOf(e.c,e.s)}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-memo="1" class="${J7.memo?'on':''}">${J7.memo?'닫기':'메모'}</button><button data-chg="1" class="${J7.chg?'on':''}">${J7.chg?'그만':'바꾸기'}</button><button data-clear="1">비우기</button><button data-selx="1" aria-label="닫기">×</button></div>`+(J7.memo?`<div class="ask memo"><div class="q">시간별 한 줄 메모</div><div class="moods">${MOODS.map((x,k)=>`<button data-mood="${k+1}" class="${e.f===k+1?'on':''}" aria-label="${MOODN[k]}">${moodBean(k+1)}<small>${MOODN[k]}</small></button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="짧은 메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:(e.m||e.f)&&!J7.chg?`<div class="memoview">${e.f?moodBean(e.f):''}${e.m?`<p>${esc(e.m)}</p>`:''}</div>`:'')+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().filter(([c,x])=>!(c===e.c&&x===e.s)).map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'닫기':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','한 일','주','달','년'],ix=J7.spage||0;J7.page=ix;
   const tc=cellsOf(today0()),tt={};tc.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});
   const tr=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]).slice(0,6),tm=tr.length?tr[0][2]:1;
