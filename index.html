@@ -808,6 +808,15 @@ html,body{margin:0}
 .mb.m5 .mo{left:12px;width:10px;height:6px;background:#253A30;border-radius:0 0 7px 7px;top:16px}
 .mb.m5 .ck{display:block;position:absolute;left:5px;right:5px;top:16px;height:4px;background:radial-gradient(circle at 3px 2px,#F08A7E 0 3px,transparent 3.5px) left/8px 4px no-repeat,radial-gradient(circle at 5px 2px,#F08A7E 0 3px,transparent 3.5px) right/8px 4px no-repeat;opacity:.6}
 #app .memoview .mb{transform:scale(.9)}
+/* one left edge for everything (20px gutter): header, pill, numbers, wall, buttons */
+#app .apphd{padding:2px 0 0}
+.tr-on-head{padding:4px 0 0}
+.tr-head{padding:10px 0 0}
+.tr-foot{padding:0 0 6px}
+.tr-pill{padding:6px 12px 6px 10px}
+.tr-cta2{padding:2px 0 14px}
+#app .tr-sub{margin:0}
+.tr-subrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1133,7 +1142,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요')+` · ${untilT(t.until)} 종료`;
  return `<div class="tr-on-head"><span class="tr-pill"><i></i>${esc(statusText())}</span>
-  <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${beanHtml(curCat(),(e=>e?colorOf(e.c,e.s):null)(curEntry()))}</div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
+  <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${beanHtml(curCat(),(e=>e?colorOf(e.c,e.s):null)(curEntry()))}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">젤리생성</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
 function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
