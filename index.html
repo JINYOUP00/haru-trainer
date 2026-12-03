@@ -876,6 +876,11 @@ html,body{margin:0}
 /* equal side margins on the 한 일 page */
 #app .pg2 .jar>.rank{margin:0;padding-left:0;padding-right:0;width:100%;box-sizing:border-box}
 #app .pg2 .jar{padding-left:12px;padding-right:12px}
+/* period graph (tap week/month/year) */
+.mode-on .pager.swipe .jar.graph{position:relative;justify-content:stretch;padding-left:12px;padding-right:12px;cursor:pointer}
+.jar.graph .molab{position:absolute;top:10px;right:14px;font-size:12px;font-weight:700;color:var(--tmut,#7d857f)}
+#app .jar.graph>.rank{margin:0;padding:28px 0 0;width:100%;box-sizing:border-box;justify-content:center}
+.mode-on .pager.swipe .jar.week,.mode-on .pager.swipe .jar.year{position:relative}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1021,7 +1026,7 @@ function j7html(){
   const tc=cellsOf(today0()),tt={};tc.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});
   const tr=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]).slice(0,6),tm=tr.length?tr[0][2]:1;
   const tbars=tr.length?tr.map(([c,lab,h],ri)=>`<div class="bc"><div class="hrs">${Math.round(h*2)/2}</div><div class="bar7" style="height:${Math.max(8,h/tm*70)}%;--jc:${colorOf(c,lab)};animation-delay:${ri*.08}s"></div><div class="bl">${esc(lab)}</div></div>`).join(''):'<div class="none7">아직 채운 젤리가 없어요</div>';
-  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar"><div class="rank">${tbars}</div></div></div>`:`<div class="pg"><div class="jar ${k}">${k==='day'?sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):(k==='month'?monPage():scopeView(k,0).html)}</div></div>`).join('');
+  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar"><div class="rank">${tbars}</div></div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''}">${k==='day'?sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
   return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
@@ -1076,8 +1081,17 @@ function sheetHtml(){if(!J7.sheet)return '';const first=!S.setup;
 function renderSheet(){document.getElementById('sheet').innerHTML=sheetHtml()}
 
 function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;
- const mj=pg.querySelector('.jar.month');if(mj){let y0=null,x0=0;mj.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});mj.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.3){mj._sw=Date.now();monGo(dy<0?1:-1)}});mj.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX)||Math.abs(e.deltaY)<20)return;e.preventDefault();if(Date.now()-(J7._mw||0)<500)return;J7._mw=Date.now();monGo(e.deltaY>0?1:-1)},{passive:false})}
- pg.onscroll=()=>{clearTimeout(pg._t);pg._t=setTimeout(()=>{const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.moff=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}},90)}}
+ const mj=pg.querySelector('.jar.month:not(.graph)');if(mj){let y0=null,x0=0;mj.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});mj.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.3){J7.mj=Date.now();monGo(dy<0?1:-1)}});mj.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX)||Math.abs(e.deltaY)<20)return;e.preventDefault();if(Date.now()-(J7._mw||0)<500)return;J7._mw=Date.now();monGo(e.deltaY>0?1:-1)},{passive:false})}
+ pg.onscroll=()=>{clearTimeout(pg._t);pg._t=setTimeout(()=>{const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.moff=0;J7.pgr={};J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}},90)}}
+function barsOf(list,big){const tt={};list.forEach(cs=>cs.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5}));
+ const tr=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]).slice(0,6),tm=tr.length?tr[0][2]:1;
+ return tr.length?tr.map(([c,lab,h],ri)=>`<div class="bc"><div class="hrs">${h>=10?Math.round(h):Math.round(h*2)/2}</div><div class="bar7" style="height:${Math.max(8,h/tm*70)}%;--jc:${colorOf(c,lab)};animation-delay:${ri*.08}s"></div><div class="bl">${esc(lab)}</div></div>`).join(''):'<div class="none7">이 기간엔 채운 젤리가 없어요</div>'}
+function periodGraph(k){const T=today0();let a,b=T,lab;
+ if(k==='week'){a=new Date(T);a.setDate(a.getDate()-((a.getDay()+6)%7));lab='이번 주 한 일'}
+ else if(k==='month'){const o=J7.moff||0;a=new Date(T.getFullYear(),T.getMonth()+o,1);const e=new Date(T.getFullYear(),T.getMonth()+o+1,0);if(e<T)b=e;lab=`${a.getMonth()+1}월 한 일`}
+ else{a=new Date(T.getFullYear(),0,1);lab=`${T.getFullYear()}년 한 일`}
+ const list=[];for(const d=new Date(a);d<=b;d.setDate(d.getDate()+1))list.push(cellsOf(new Date(d)));
+ return `<div class="molab">${lab}</div><div class="rank pgr ${J7.anim2?'':''}">${barsOf(list)}</div>`}
 function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFullYear(),T.getMonth()+o,1);return `<div class="molab">${f.getFullYear()!==T.getFullYear()?f.getFullYear()+'년 ':''}${f.getMonth()+1}월</div><div class="mowrap ${J7.mdir||''}">${scopeView('month',o).html}</div>`}
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
@@ -1114,6 +1128,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(nt==='later'){J7.snooze=Date.now()+10*60*1000;closeNotif(false);return}
   const r=askRange();let v;
   if(b.dataset.nsame){const cs=cellsOf(today0());let k=(r[0]||nowSlot())-1;while(k>=0&&!cs[k])k--;if(k<0)return;v={c:cs[k].c,s:cs[k].s}}else v={c:b.dataset.nc,s:b.dataset.ns};
+  if(!r.length)r.push(nowSlot());
   r.forEach(i=>setCell(today0(),i,{c:v.c,s:v.s}));J7.lastAns=v.s;J7.notif='done';S.asked[hourKey()]=1;save();document.title=BASE_TITLE;
   if(J7.scope==='day'&&J7.off===0){J7.drop=new Set(r);render()}renderNotif();
   clearTimeout(J7._nt);J7._nt=setTimeout(()=>{if(J7.notif==='done'){J7.notif=null;renderNotif()}},2200);return}
@@ -1126,6 +1141,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
  if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));J7.page=0;J7.sel=null;J7.target=null;rerender();return}
+ if(J7.swipe&&(b=q('.pager.swipe .jar.week,.pager.swipe .jar.month,.pager.swipe .jar.year'))&&(b.classList.contains('graph')||!q('[data-day],[data-mon]')||(b.classList.contains('week')&&!q('.sjf,.sjl')))){const k=['week','month','year'].find(x=>b.classList.contains(x));if(!(J7.mj&&Date.now()-J7.mj<400)){J7.pgr=J7.pgr||{};J7.pgr[k]=!J7.pgr[k];rerender()}return}
  if((b=q('.jar [data-day],.jar [data-mon]'))){const isDay=b.dataset.day!=null,off=+(isDay?b.dataset.day:b.dataset.mon);
   if(J7.swipe&&isDay&&off===0){const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:0,behavior:'smooth'});return}
   J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
