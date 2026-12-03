@@ -1060,6 +1060,11 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 .tr-run .grass i{width:15px;height:2.6px;left:0;bottom:4px}
 .tr-run .grass .g1{transform:rotate(-24deg);width:14px}.tr-run .grass .g2{transform:rotate(-4deg);width:17px}.tr-run .grass .g3{transform:rotate(16deg);width:12px}
 .tr-run.m-eat .bean{right:26px}.tr-run.m-eat .shadow{right:29px}
+/* 업무: compact "..." trail right behind the running bean */
+.tr-run .dots{left:auto;right:58px;width:36px;bottom:10px;height:8px;overflow:hidden}
+.tr-run .dots::before{inset:0 -12px 0 0;background:radial-gradient(circle at 4px 4px,color-mix(in srgb,var(--bean) 50%,#fff) 0 2.6px,transparent 3px) 0 0/12px 8px repeat-x;animation:trDots3 .72s linear infinite;-webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
+@keyframes trDots3{to{transform:translateX(-12px)}}
+.tr-run .puff{right:50px;width:8px;height:8px;bottom:9px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1490,7 +1495,7 @@ async function frSync(){const f=S.fr;if(!f||!f.id||FR.busy)return;FR.busy=true;
 setInterval(frSync,60e3);setTimeout(frSync,1500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)frSync()});
 function frSame(){const e=curEntry();if(!e)return [];const out=FR.list.filter(x=>x.st&&x.st.s===e.s);
- if(S.frDemo)out.unshift({id:'젤리친구',st:{s:e.s,c:e.c},demo:1});return out.slice(0,3)}
+ if(S.frDemo&&e.s==='업무')out.unshift({id:'젤리친구',st:{s:'업무',c:'work'},demo:1});return out.slice(0,3)}
 function friendBeans(){const fs=frSame();if(!fs.length)return '';
  return fs.map((x,k)=>`<button class="frb" data-fr="${esc(x.id)}" style="right:${62+k*44}px;--bean:${colorOf(x.st.c,x.st.s)};${colorOf(x.st.c,x.st.s)==='#565B5A'?'--ink:#F4F0E7;':''}animation-delay:${-.18*(k+1)}s" aria-label="${esc(x.id)} 응원하기"><span class="shadow"></span><b class="bd" style="animation-delay:${-.18*(k+1)}s"><i class="eye"></i><i class="eye"></i></b><small>${esc(x.id)}</small>${J7.frSel===x.id?`<span class="frcheer" data-cheer="${esc(x.id)}">응원하기</span>`:''}</button>`).join('')}
 window.friendBeans=friendBeans;
@@ -1512,7 +1517,7 @@ const baseSheet2=sheetHtml;
 sheetHtml=function(){const h=baseSheet2();if(!h||!S.setup)return h;const f=S.fr;
  const body=!f?`<div class="frrow"><input id="frid" maxlength="12" placeholder="내 아이디 정하기" autocomplete="off"><button data-frmake="1">만들기</button></div>`
   :`<p class="frme">내 아이디 <b>${esc(f.id)}</b></p><div class="frrow"><input id="fradd" maxlength="12" placeholder="친구 아이디" autocomplete="off"><button data-fradd="1">친구 추가</button></div>${(f.list||[]).length?`<div class="mylist">${f.list.map(x=>`<span style="--jc:#F7CF5C">${esc(x)}<button data-frdel="${esc(x)}" aria-label="${esc(x)} 친구 끊기">×</button></span>`).join('')}</div>`:''}`;
- const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p><div class="srow"><span>예시 친구 보기</span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
+ const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p><div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
  return h.replace('<div class="sgrp"><div class="slab">내 버튼</div>',sec+'<div class="sgrp"><div class="slab">내 버튼</div>')};
 
 // ---- iPhone app bridge: the native shell schedules local notifications with action buttons (also on Apple Watch) ----
