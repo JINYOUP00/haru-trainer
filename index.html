@@ -1067,7 +1067,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const nx=(Math.floor(nowSlot()/2)+1)*2;const next=nx<t.until?`다음 체크인 ${Math.floor(nx/2)}:00`:'곧 끝나요';
  return `<div class="tr-on-head"><span class="tr-pill"><i></i>${esc(statusText())} · ${untilT(t.until)}까지</span>
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${beanHtml(curCat())}</div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">체크인하기</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
+function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">한 일 등록</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
 function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;const blanks=w.filter(([,e])=>!e).length;
