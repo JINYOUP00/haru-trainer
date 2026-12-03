@@ -1116,6 +1116,9 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .bc .bpct{font-size:11px;font-weight:700;color:#7d857f;margin-bottom:-3px}
 #app .tr-stats b.tr-topact{font-size:20px;line-height:1.3}
 #app .tr-sum .tr-h1{font-size:34px;line-height:1.2}
+/* bottom buttons: equal size, clear gap */
+#app .tr-cta2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important}
+#app .tr-cta2>.tr-btn{width:100%!important;min-width:0;flex:none!important;margin:0!important;box-sizing:border-box}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
