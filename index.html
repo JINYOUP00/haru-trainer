@@ -769,6 +769,7 @@ html,body{margin:0}
 .mode-on .jar.day .jgrid{flex:0 0 auto}
 .mode-on .jar.day .noon{margin:-7px 0 0;height:0}
 .mode-on .pager.swipe .pg2 .jar{justify-content:stretch}
+#app .jar [data-day],#app .jar [data-mon]{cursor:pointer}#app .jar [data-day]:active .sjb,#app .jar [data-mon]:active .sjb{transform:scale(.94)}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -842,23 +843,23 @@ function mixOf(d){const t=today0();if(d>t)return null;const cs=cellsOf(d);const 
  cs.forEach(e=>{if(e){m[e.c]=(m[e.c]||0)+.5;any=1}});return any?m:null}
 function addMix(a,b){CATS.forEach(c=>a[c]=(a[c]||0)+(b[c]||0));return a}
 function sumMix(m){return CATS.reduce((x,c)=>x+(m[c]||0),0)}
-function sjar(m,full,label,cls){
- if(!m)return `<div class="sj ${cls||''} empty"><div class="sjb"></div>${label?`<span class="sjl">${label}</span>`:''}</div>`;
+function sjar(m,full,label,cls,at){at=at||'';
+ if(!m)return `<div class="sj ${cls||''} empty" ${at}><div class="sjb"></div>${label?`<span class="sjl">${label}</span>`:''}</div>`;
  const seg=CATS.filter(c=>m[c]>0).map(c=>`<i style="flex-grow:${m[c]};--jc:${JC[c]}"></i>`).join('');
  const h=Math.min(100,sumMix(m)/full*100);
- return `<div class="sj ${cls||''}"><div class="sjb"><div class="sjf" style="height:${h}%">${seg}</div></div>${label?`<span class="sjl">${label}</span>`:''}</div>`}
+ return `<div class="sj ${cls||''}" ${at}><div class="sjb"><div class="sjf" style="height:${h}%">${seg}</div></div>${label?`<span class="sjl">${label}</span>`:''}</div>`}
 function scopeView(sc,off){let html='',title='',agg={};const T=today0();
  if(sc==='week'){const mon=new Date(T);mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+off*7);
-  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const m=mixOf(d);if(m)addMix(agg,m);html+=sjar(m,24,WD7[i],d.getTime()===T.getTime()?'today':'')}
+  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const m=mixOf(d);if(m)addMix(agg,m);const dd=Math.round((d-T)/864e5);html+=sjar(m,24,WD7[i],d.getTime()===T.getTime()?'today':'',dd<=0?`data-day="${dd}" role="button"`:'')}
   const sun=new Date(mon);sun.setDate(mon.getDate()+6);title=`${mon.getMonth()+1}월 ${mon.getDate()}일 – ${sun.getMonth()===mon.getMonth()?'':sun.getMonth()+1+'월 '}${sun.getDate()}일`;
   html=`<div class="wk">${html}</div>`}
  else if(sc==='month'){const f=new Date(T.getFullYear(),T.getMonth()+off,1);const days=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
   const lead=(f.getDay()+6)%7;let g=WD7.map(w=>`<span class="mh">${w}</span>`).join('')+'<span></span>'.repeat(lead);
-  for(let i=1;i<=days;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);const m=mixOf(d);if(m)addMix(agg,m);g+=sjar(m,24,i,(d.getTime()===T.getTime()?'today ':'')+'mini')}
+  for(let i=1;i<=days;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);const m=mixOf(d);if(m)addMix(agg,m);const dd=Math.round((d-T)/864e5);g+=sjar(m,24,i,(d.getTime()===T.getTime()?'today ':'')+'mini',dd<=0?`data-day="${dd}" role="button"`:'')}
   title=`${f.getFullYear()}년 ${f.getMonth()+1}월`;html=`<div class="mo">${g}</div>`}
  else{const y=T.getFullYear()+off;for(let mo=0;mo<12;mo++){const days=new Date(y,mo+1,0).getDate();const m={};let n=0;
    for(let i=1;i<=days;i++){const x=mixOf(new Date(y,mo,i));if(x){addMix(m,x);n++}}
-   if(n)addMix(agg,m);html+=sjar(n?m:null,days*24,mo+1,(y===T.getFullYear()&&mo===T.getMonth())?'today':'')}
+   if(n)addMix(agg,m);const mo2=(y-T.getFullYear())*12+mo-T.getMonth();html+=sjar(n?m:null,days*24,mo+1,(y===T.getFullYear()&&mo===T.getMonth())?'today':'',mo2<=0?`data-mon="${mo2}" role="button"`:'')}
   title=`${y}년`;html=`<div class="yr">${html}</div>`}
  return {html,title,agg}}
 
@@ -981,6 +982,9 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
  if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));J7.page=0;J7.sel=null;J7.target=null;rerender();return}
+ if((b=q('.jar [data-day],.jar [data-mon]'))){const isDay=b.dataset.day!=null,off=+(isDay?b.dataset.day:b.dataset.mon);
+  if(J7.swipe&&isDay&&off===0){const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:0,behavior:'smooth'});return}
+  J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
  if((b=q('[data-swp]'))){const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:+b.dataset.swp*pg.clientWidth,behavior:'smooth'});return}
  if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=false;rerender();return}
