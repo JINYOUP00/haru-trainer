@@ -188,6 +188,11 @@
     '친구 아이디': ["Friend's ID", '友だちのID', '朋友的 ID', 'ID del amigo', "ID de l'ami"],
     '친구 추가': ['Add friend', '友だち追加', '添加好友', 'Añadir', 'Ajouter'],
     '나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.': ['Friends doing the same thing as you hop along next to your jelly.', '同じことをしている友だちは、ゼリーの横で一緒に跳ねます。', '和你做同一件事的朋友，会在你的果冻旁一起蹦跳。', 'Los amigos que hacen lo mismo que tú saltan junto a tu gelatina.', 'Les amis qui font la même chose que vous sautillent à côté de votre gelée.'],
+    '내 아이디 지우기': ['Delete my ID', '自分のIDを削除', '删除我的 ID', 'Eliminar mi ID', 'Supprimer mon ID'],
+    '정말 지울까요? 친구 목록과 응원 기록도 함께 지워지고 되돌릴 수 없어요.': ['Delete it? Your friend list and cheers will be deleted too, and this can’t be undone.', '本当に削除しますか？友だちリストと応援の記録も消え、元に戻せません。', '确定要删除吗？好友列表和加油记录也会一起删除，且无法恢复。', '¿Seguro? También se borrarán tu lista de amigos y los ánimos, y no se puede deshacer.', 'Vraiment supprimer ? Votre liste d’amis et vos encouragements seront aussi effacés, sans retour possible.'],
+    '취소': ['Cancel', 'キャンセル', '取消', 'Cancelar', 'Annuler'],
+    '아이디를 지웠어요. 친구 목록도 함께 지워졌어요': ['Your ID was deleted, along with your friend list', 'IDを削除しました。友だちリストも削除されました', 'ID 已删除，好友列表也一并删除了', 'Tu ID se eliminó, junto con tu lista de amigos', 'Votre ID a été supprimé, ainsi que votre liste d’amis'],
+    '지금은 지울 수 없어요. 잠시 뒤에 다시 해 주세요': ["Can't delete it right now. Try again in a bit", '今は削除できません。少ししてからもう一度どうぞ', '现在无法删除，请稍后再试', 'Ahora no se puede eliminar. Inténtalo más tarde', 'Suppression impossible pour le moment. Réessayez plus tard'],
     '복구 코드 복사': ['Copy recovery code', '復元コードをコピー', '复制恢复码', 'Copiar código', 'Copier le code'],
     '예시 친구 보기': ['Show a sample friend', 'サンプルの友だちを見る', '查看示例好友', 'Ver amigo de ejemplo', "Voir un ami d'exemple"],
     '젤리친구는 업무 중일 때만 같이 뛰어요': ['The sample friend only hops while you work', 'サンプルの友だちは仕事中だけ一緒に跳ねます', '示例好友只在你工作时一起蹦跳', 'El amigo de ejemplo solo salta mientras trabajas', "L'ami d'exemple ne sautille que pendant le travail"]
