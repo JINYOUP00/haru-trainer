@@ -34,6 +34,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         nc.addObserver(self, selector: #selector(flush), name: Notifier.didQueue, object: nil)
         nc.addObserver(self, selector: #selector(flush), name: UIApplication.didBecomeActiveNotification, object: nil)
         nc.addObserver(self, selector: #selector(openAsk), name: Notifier.openAsk, object: nil)
+        nc.addObserver(self, selector: #selector(openIfPending), name: UIApplication.didBecomeActiveNotification, object: nil)
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -60,6 +61,11 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         web.evaluateJavaScript("window.haruNative ? window.haruNative.apply(\(json)) : -1") { result, error in
             if error == nil, let n = result as? Int, n >= 0 { Notifier.shared.clearQueue() }
         }
+    }
+
+    /// A tap on the banner can arrive before the page is visible; try again once the app is in front.
+    @objc func openIfPending() {
+        if Notifier.shared.pendingOpen { openAsk() }
     }
 
     @objc func openAsk() {

@@ -22,9 +22,11 @@ self.addEventListener('push', e => {
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const kind = e.action === 'same' ? 'same' : 'ask';
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+  // remember the tap so the app opens the question even if the message below is lost
+  const pend = caches.open('ta-state').then(c => c.put('pend', new Response(JSON.stringify({ kind, t: Date.now() }), { headers: { 'content-type': 'application/json' } }))).catch(() => {});
+  e.waitUntil(pend.then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     const c = list.find(x => x.url.startsWith(self.registration.scope));
     if (c) { c.postMessage({ type: kind }); return c.focus(); }
     return self.clients.openWindow(self.registration.scope + '?' + kind + '=1');
-  }));
+  })));
 });
