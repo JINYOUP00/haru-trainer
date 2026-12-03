@@ -956,6 +956,15 @@ button.tr-pill{border:0;font:inherit;font-size:12px;font-weight:700;cursor:point
 #app .j7 .jface{fill:color-mix(in srgb,var(--jc) 45%,#000);stroke:color-mix(in srgb,var(--jc) 45%,#000);opacity:.6;filter:drop-shadow(0 1px 0 rgba(255,255,255,.3))}
 #app .j7 .jface{left:50%;top:50%;width:auto;height:22%;max-height:none;aspect-ratio:30/22;transform:translate(-50%,-50%);opacity:.42}
 #app .j7.f[data-md]::after{inset:0 9px auto auto;width:7px;height:12px;border-radius:0 0 1px 1px;background:rgba(255,255,255,.85);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);box-shadow:none}
+/* mood faces: one yellow, rounded-square jelly (icon style) */
+.mb,.mb.m1,.mb.m2,.mb.m3,.mb.m4,.mb.m5{width:32px;height:32px;--c:#F7CF5C}
+.mb b{border-radius:10px!important;background:radial-gradient(ellipse 14% 11% at 25% 18%,rgba(255,255,255,.95) 0 55%,rgba(255,255,255,0) 100%),radial-gradient(120% 60% at 50% -5%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),linear-gradient(180deg,#FCE6A0,#F7CF5C 52%,#EDB83A)!important;box-shadow:inset 0 -4px 6px -2px rgba(170,115,0,.5),inset 0 1.5px 1px rgba(255,255,255,.65)!important}
+.mb .ey{top:12px}.mb .ey{left:10px}.mb .ey+.ey{left:18px}
+.mb .mo{left:12px;top:20px}
+.mb.m1 .ey{top:14px}.mb.m1 .mo{top:21px}.mb.m3 .mo{top:21px}
+.mb.m5 .ey{top:11px;left:8px}.mb.m5 .ey+.ey{left:18px}.mb.m5 .mo{left:11px;top:18px}
+.mb.m5 .ck{top:18px;left:4px;right:4px}
+#app .moods button:not(.on) .mb{filter:none;opacity:.55}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
