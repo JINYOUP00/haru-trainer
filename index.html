@@ -1062,12 +1062,15 @@ function beanHtml(cat){const m=['fun','rel','health','grow','life'].includes(cat
 function curEntry(){const t=S.train;const cs=cellsOf(today0());for(let i=nowSlot();i>=(t?t.start:0);i--){const e=cs[i];if(e&&!e.a)return e}return null}
 function curCat(){const e=curEntry();return e?e.c:'work'}
 const STATUS={'친구':'사교','SNS':'SNS'};
-function statusText(){const e=curEntry();if(!e)return '시작 준비';const w=STATUS[e.s]||e.s;return w+' 중'}
+const hm=i=>untilT(i);
+function statusText(){const cs=cellsOf(today0()),n=nowSlot();let k=-1;for(const i of [n,n-1])if(i>=0&&cs[i]&&!cs[i].a){k=i;break}
+ if(k<0)return '지금 뭐 해요?';const e=cs[k];let a=k;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c===e.c&&cs[a-1].s===e.s)a--;
+ return `${STATUS[e.s]||e.s} 중 · ${hm(a)}부터`}
 window.beanHtml=beanHtml;
 function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);const hrs=Math.floor(el/3600000)+1;
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
- const nx=(Math.floor(nowSlot()/2)+1)*2;const next=nx<t.until?`다음 체크인 ${Math.floor(nx/2)}:00`:'곧 끝나요';
- return `<div class="tr-on-head"><span class="tr-pill"><i></i>${esc(statusText())} · ${untilT(t.until)}까지</span>
+ const nx=(Math.floor(nowSlot()/2)+1)*2;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요')+` · ${untilT(t.until)}에 끝나요`;
+ return `<div class="tr-on-head"><span class="tr-pill"><i></i>${esc(statusText())}</span>
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${beanHtml(curCat())}</div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">한 일 등록</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
