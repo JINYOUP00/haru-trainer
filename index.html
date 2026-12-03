@@ -950,6 +950,10 @@ html,body{margin:0}
 .v7 .j7.sel{transform:none!important}
 .v7 .j7.sel.jpud{transform:none}
 button.tr-pill{border:0;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+/* mood engraved in the jelly centre: 35 : 30 : 35 */
+#app .jar.day .j7.f{position:relative}
+#app .j7 .jface{position:absolute;left:35%;width:30%;top:50%;transform:translateY(-50%);max-height:40%;fill:rgba(0,0,0,.2);stroke:rgba(0,0,0,.2);filter:drop-shadow(0 1px 0 rgba(255,255,255,.35));pointer-events:none;overflow:visible}
+#app .j7 .jface{fill:color-mix(in srgb,var(--jc) 45%,#000);stroke:color-mix(in srgb,var(--jc) 45%,#000);opacity:.6;filter:drop-shadow(0 1px 0 rgba(255,255,255,.3))}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1019,8 +1023,8 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    while(q+n<part.length&&same(it,part[q+n]))n++;
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
    if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sel=J7.sel&&J7.sel.i===it.i?'sel':'';
-    let md='';for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&(x.f||x.m)){md='1';break}}
-    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}"></div>`}
+    let md='',mf=0;for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&x.m)md='1';if(x&&x.f&&!mf)mf=x.f}
+    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?engrave(mf):''}</div>`}
    else{const tg=J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
     row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}"></div>`}
    q+=n;k+=n}
@@ -1164,6 +1168,8 @@ function periodGraph(k){const T=today0();let a,b=T,lab;
  else{a=new Date(T.getFullYear(),0,1);lab=`${T.getFullYear()}년 한 일`}
  const list=[];for(const d=new Date(a);d<=b;d.setDate(d.getDate()+1))list.push(cellsOf(new Date(d)));
  return `<div class="molab">${lab}</div><div class="rank pgr ${J7.anim2?'':''}">${barsOf(list)}</div>`}
+const MOUTH=['','M9 17Q15 11.5 21 17','M10 16Q15 13.5 20 16','M10.5 15H19.5','M9.5 13.5Q15 18 20.5 13.5','M8.5 12.5Q15 20.5 21.5 12.5'];
+function engrave(f){return `<svg class="jface" viewBox="0 0 30 22" aria-hidden="true"><circle cx="9" cy="7" r="2.3"/><circle cx="21" cy="7" r="2.3"/><path d="${MOUTH[f]}" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>`}
 function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFullYear(),T.getMonth()+o,1);return `<div class="molab">${f.getFullYear()!==T.getFullYear()?f.getFullYear()+'년 ':''}${f.getMonth()+1}월</div><div class="mowrap ${J7.mdir||''}">${scopeView('month',o).html}</div>`}
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
