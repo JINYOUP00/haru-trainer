@@ -1126,6 +1126,13 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .tr-foot>*{white-space:nowrap}
 /* 업무 = burgundy: light text on its chips */
 #app [data-nc="work"],#app [data-chc="work"]{color:#F8EEE8!important}
+#app .frwipebtn{color:#A0413F}
+#app .frwipe{margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(160,65,63,.08)}
+#app .frwipe p{margin:0 0 8px;font-size:12px;color:#6a3a36}
+#app .frwipe .frwipeyes{background:#A0413F;color:#fff}
+#app .frwipe .frrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#app .frwipe .frrow button{width:100%;padding:10px 0;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:14px}
+#app .frwipe .frrow .ghost{background:#EEE6D7;color:#253A30}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1611,7 +1618,9 @@ app.addEventListener('click',async e=>{
   const r=await frApi('cheer',{id:S.fr.id,key:S.fr.key,to});frToast(r.ok?`${to}님에게 응원을 보냈어요`:'응원을 못 보냈어요. 잠시 뒤에 다시 해 주세요');return}
  const fb=e.target.closest('[data-fr]');if(fb){e.stopPropagation();J7.frSel=J7.frSel===fb.dataset.fr?null:fb.dataset.fr;render();return}
  if(J7.frSel&&!e.target.closest('.frb')){J7.frSel=null;render()}
- const b=e.target.closest('[data-frmake],[data-fradd],[data-frdel],[data-frdemo],[data-frinvite],[data-frcode],[data-frrestore]');if(!b)return;e.stopPropagation();
+ const b=e.target.closest('[data-frmake],[data-fradd],[data-frdel],[data-frdemo],[data-frinvite],[data-frcode],[data-frrestore],[data-frwipe]');if(!b)return;e.stopPropagation();
+ if(b.dataset.frwipe){const v=b.dataset.frwipe;if(v==='ask'){J7.frWipe=true;J7.frMsg='';renderSheet();return}if(v==='no'){J7.frWipe=false;renderSheet();return}
+  const r=await frApi('delete',{id:S.fr.id,key:S.fr.key});if(r.ok){delete S.fr;FR.list=[];J7.frWipe=false;J7.frShowCode=false;J7.frMsg='아이디를 지웠어요. 친구 목록도 함께 지워졌어요';save();render()}else{J7.frMsg='지금은 지울 수 없어요. 잠시 뒤에 다시 해 주세요'}renderSheet();return}
  if(b.dataset.frinvite){const url=location.origin+location.pathname+'?f='+encodeURIComponent(S.fr.id);const text=`하루젤리에서 같이 해요! 같은 걸 하고 있으면 내 젤리 옆에서 같이 뛰어요. 내 아이디: ${S.fr.id}`;
   try{if(navigator.share){await navigator.share({title:'하루젤리',text,url});return}}catch(_){return}
   try{await navigator.clipboard.writeText(text+'\n'+url);J7.frMsg='초대 링크를 복사했어요. 친구에게 붙여넣어 보내 주세요'}catch(_){J7.frMsg='초대 링크: '+url}renderSheet();return}
@@ -1629,7 +1638,7 @@ const baseSheet2=sheetHtml;
 sheetHtml=function(){const h=baseSheet2();if(!h||!S.setup)return h;const f=S.fr;
  const body=!f?`${S.frInvite?`<p class="frme"><b>${esc(S.frInvite)}</b>님이 초대했어요. 아이디를 만들면 바로 친구가 돼요.</p>`:''}<div class="frrow"><input id="frid" maxlength="12" placeholder="내 아이디 정하기" autocomplete="off"><button data-frmake="1">만들기</button></div><details class="frmore"><summary>쓰던 아이디가 있어요</summary><div class="frrow"><input id="frcodein" placeholder="복구 코드" autocomplete="off"><button data-frrestore="1">불러오기</button></div></details>`
   :`<p class="frme">내 아이디 <b>${esc(f.id)}</b></p><button class="frinv" data-frinvite="1">친구 초대하기</button><div class="frrow"><input id="fradd" maxlength="12" placeholder="친구 아이디" autocomplete="off"><button data-fradd="1">친구 추가</button></div>${(f.list||[]).length?`<div class="mylist">${f.list.map(x=>`<span style="--jc:#F7CF5C">${esc(x)}<button data-frdel="${esc(x)}" aria-label="${esc(x)} 친구 끊기">×</button></span>`).join('')}</div>`:''}`;
- const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p>${f?`<button class="ghost frcodebtn" data-frcode="1">복구 코드 복사</button>${J7.frShowCode?'':''}`:''}<div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
+ const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p>${f?`<button class="ghost frcodebtn" data-frcode="1">복구 코드 복사</button>`+(J7.frWipe?`<div class="frwipe"><p>정말 지울까요? 친구 목록과 응원 기록도 함께 지워지고 되돌릴 수 없어요.</p><div class="frrow"><button data-frwipe="yes" class="frwipeyes">지우기</button><button data-frwipe="no" class="ghost">취소</button></div></div>`:`<button class="ghost frwipebtn" data-frwipe="ask">내 아이디 지우기</button>`):''}<div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
  return h.replace('<div class="sgrp"><div class="slab">내 버튼</div>',sec+'<div class="sgrp"><div class="slab">내 버튼</div>')};
 
 // ---- iPhone app bridge: the native shell schedules local notifications with action buttons (also on Apple Watch) ----
