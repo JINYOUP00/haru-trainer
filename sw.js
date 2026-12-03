@@ -10,9 +10,13 @@ self.addEventListener('fetch', e => {
     .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./'))));
 });
 self.addEventListener('push', e => {
-  e.waitUntil(self.registration.showNotification('지금 뭐 해요?', {
-    body: '눌러서 바로 답하기', tag: 'ask', renotify: true, icon: 'icon-192.png', badge: 'badge-96.png',
-    actions: [{ action: 'open', title: '답하기' }],
+  e.waitUntil(caches.open('ta-state').then(c => c.match('last')).then(r => r ? r.json() : {}).catch(() => ({})).then(v => {
+    const d = new Date(), day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    const cont = v && v.act && v.day === day && Date.now() - v.t < 6 * 3600e3;
+    return self.registration.showNotification(cont ? `아직 ${v.act} 중이에요?` : '지금 뭐 해요?', {
+      body: cont ? '그대로면 「네, 계속」만 눌러요' : '눌러서 바로 답하기', tag: 'ask', renotify: true, icon: 'icon-192.png', badge: 'badge-96.png',
+      actions: cont ? [{ action: 'same', title: '네, 계속' }, { action: 'open', title: '다른 거 해요' }] : [{ action: 'open', title: '답하기' }],
+    });
   }));
 });
 self.addEventListener('notificationclick', e => {

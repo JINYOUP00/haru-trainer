@@ -881,6 +881,36 @@ html,body{margin:0}
 .jar.graph .molab{position:absolute;top:10px;right:14px;font-size:12px;font-weight:700;color:var(--tmut,#7d857f)}
 #app .jar.graph>.rank{margin:0;padding:28px 0 0;width:100%;box-sizing:border-box;justify-content:center}
 .mode-on .pager.swipe .jar.week,.mode-on .pager.swipe .jar.year{position:relative}
+/* 이어가기 확인 */
+#notif .ncont{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 4px;padding:13px 14px;border:0;border-radius:16px;background:#F7CF5C;color:#253A30;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+#notif .ncont i{width:14px;height:14px;border-radius:5px;background:var(--jc);flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+#notif .nalt{font-size:12px;font-weight:700;color:#7d857f;margin:10px 2px 6px}
+/* 바꾸기 picker = same chips as 젤리생성 */
+#app .ask.chg .ans{gap:6px!important;padding-top:4px}
+#app .ask.chg .ans button{padding:9px 12px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -3px 5px -2px color-mix(in srgb,var(--jc) 60%,#000)}
+#app .ask.chg .ans button.cur{outline:2.5px solid #253A30;outline-offset:2px}
+#app .ask.chg .ans button.addbtn{box-shadow:inset 0 0 0 1.5px var(--tline)!important}
+/* 운동: headband + barbell curl */
+.tr-run.m-health .bean,.tr-run.m-health .shadow{animation:none}
+.tr-run.m-health .bd{animation:trCurlB 1.3s ease-in-out infinite}
+.tr-run .hband{position:absolute;left:-2px;right:-2px;top:6px;height:5px;background:#E9604F;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.12);z-index:2}
+.tr-run .htie{position:absolute;left:-7px;top:6px;width:9px;height:4px;border-radius:2px;background:#E9604F;transform-origin:100% 50%;animation:trTie .65s ease-in-out infinite;z-index:1}
+.tr-run .htie::after{content:"";position:absolute;left:1px;top:3px;width:8px;height:3.5px;border-radius:2px;background:#D9503F;transform:rotate(24deg);transform-origin:100% 0}
+.tr-run .bbar{position:absolute;left:-9px;right:-9px;bottom:3px;height:3px;border-radius:2px;background:#5E6B63;z-index:3;animation:trCurl 1.3s ease-in-out infinite}
+.tr-run .bbar::before,.tr-run .bbar::after{content:"";position:absolute;top:-6px;width:6px;height:15px;border-radius:3px;background:#3E4A43}
+.tr-run .bbar::before{left:-2px}.tr-run .bbar::after{right:-2px}
+.tr-run .bbar .hh{position:absolute;top:-2.5px;width:8px;height:8px;border-radius:50%;background:var(--bean);box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.15)}
+.tr-run .bbar .h1{left:13px}.tr-run .bbar .h2{right:13px}
+@keyframes trCurl{0%,12%{transform:translateY(0)}45%,58%{transform:translateY(-14px)}90%,100%{transform:translateY(0)}}
+@keyframes trCurlB{0%,12%{transform:scale(1,1)}45%,58%{transform:scale(1.06,.93)}90%,100%{transform:scale(1,1)}}
+@keyframes trTie{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.tr-run .bbar,.tr-run .htie,.tr-run.m-health .bd{animation:none}}
+/* clearer feather duster */
+.tr-run .duster{width:20px;height:34px;right:-14px;bottom:6px;background:none;border-radius:0;transform-origin:50% 95%}
+.tr-run .duster::after{content:none}
+.tr-run .duster svg{display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.08))}
+.tr-run .dust.d1{right:-4px;bottom:44px}.tr-run .dust.d2{right:-12px;bottom:36px}.tr-run .dust.d3{right:2px;bottom:50px}
+.tr-run .duster{width:16px;height:37px;right:-12px;bottom:4px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1006,7 +1036,7 @@ function j7html(){
  const tgt=J7.target!=null?J7.target:bl[0];
  let pi=tgt-1;while(pi>=0&&!cs[pi])pi--;const prev=pi>=0?cs[pi]:null;
  const chip=(c,s,mine)=>`<button data-c="${c}" data-s="${s}" class="${mine?'mine':''}" style="--jc:${colorOf(c,s)}">${s}</button>`;
- const ask=bl.length?`<div class="ask"><div class="q">${slotT(tgt)}–${slotT(tgt+1)}<span>뭐 했어요?</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}</div>
+ const ask=bl.length?`<div class="ask"><div class="q">${slotT(tgt)}–${slotT(tgt+1)}<span>칸 채우기</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}</div>
   <div class="ans">${ANS.map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}</div>
   <div class="row2"><button class="more" data-make="1">${J7.making?'✕':'＋ 직접'}</button></div>
   ${J7.making?`<div class="mk"><input id="j7free" placeholder="한 번만 쓰기 (Enter)" enterkeyhint="done"><div class="mkline"><input id="mkname" maxlength="6" placeholder="버튼으로 저장할 이름" value="${esc(J7.mkName)}"></div><div class="mkc">${CATS.map(k=>`<button data-cat="${k}" class="${J7.mkCat===k?'on':''}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div><div class="mkgo"><button data-mksave="1" class="save">버튼 만들기</button></div></div>`:''}</div>`:'';
@@ -1019,9 +1049,9 @@ function j7html(){
  const pg=J7.page;
  const title=sc==='day'?`${vd.getMonth()+1}월 ${vd.getDate()}일 ${WDK[vd.getDay()]}${J7.off===0?'<small>오늘</small>':''}`:SV.title;
  const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
- const top=tabs+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
+ const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
- if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${colorOf(e.c,e.s)}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-chg="1" class="${J7.chg?'on':''}" aria-pressed="${!!J7.chg}">바꾸기</button></div>`+(J7.memo?`<div class="ask memo"><div class="q">어땠어요?</div><div class="moods">${MOODS.map((x,k)=>`<button data-mood="${k+1}" class="${e.f===k+1?'on':''}" aria-label="${MOODN[k]}">${moodBean(k+1)}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="짧은 메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:(e.m||e.f)&&!J7.chg?`<div class="memoview">${e.f?moodBean(e.f):''}${e.m?`<p>${esc(e.m)}</p>`:''}</div>`:'')+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().filter(([c,x])=>!(c===e.c&&x===e.s)).map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
+ if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${colorOf(e.c,e.s)}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-chg="1" class="${J7.chg?'on':''}" aria-pressed="${!!J7.chg}">바꾸기</button></div>`+(J7.memo?`<div class="ask memo"><div class="q">어땠어요?</div><div class="moods">${MOODS.map((x,k)=>`<button data-mood="${k+1}" class="${e.f===k+1?'on':''}" aria-label="${MOODN[k]}">${moodBean(k+1)}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="짧은 메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:(e.m||e.f)&&!J7.chg?`<div class="memoview">${e.f?moodBean(e.f):''}${e.m?`<p>${esc(e.m)}</p>`:''}</div>`:'')+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','한 일','주','달','년'],ix=J7.spage||0;J7.page=ix;
   const tc=cellsOf(today0()),tt={};tc.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});
   const tr=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]).slice(0,6),tm=tr.length?tr[0][2]:1;
@@ -1031,7 +1061,7 @@ function j7html(){
  <div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
  <div class="pager" id="j7pager">
-  <div class="pg"><div class="jar ${sc}">${sc==='day'?sqRows(cs,nowi,start):SV.html}</div></div>
+  <div class="pg"><div class="jar ${sc}">${sc==='day'?(J7.off<0&&!cs.some(e=>e&&!e.a)?'<div class="none7 dayempty">이날은 기록이 없어요</div>':sqRows(cs,nowi,start)):SV.html}</div></div>
   <div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar"><div class="rank">${bars}</div></div></div></div>
  ${pg?'':`<div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div>`}<div class="dots"><i class="${pg?'':'on'}"></i><i class="${pg?'on':''}"></i></div>`}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -1044,11 +1074,14 @@ function askRange(){const t=today0(),cs=cellsOf(t),n=nowSlot();const o=[n];for(l
 function addForm(ctx){return J7.adding===ctx?`<div class="addf"><input id="addname" maxlength="6" placeholder="활동 이름 (예: 공부)" value="${esc(J7.addName||'')}" enterkeyhint="done"><span>어떤 색으로 할까요?</span><div class="addc">${CATS.map(k=>`<button data-addcat="${k}" data-addctx="${ctx}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div></div>`:''}
 function clockSvg(){const d=new Date(),h=d.getHours()%12,m=d.getMinutes();const ha=(h+m/60)*30,ma=m*6;
  return `<svg class="nclock" viewBox="0 0 44 44" aria-label="지금 ${d.getHours()}시 ${m}분"><defs><linearGradient id="ncg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE9A6"/><stop offset="1" stop-color="#F7CF5C"/></linearGradient></defs><circle cx="22" cy="22" r="20" fill="url(#ncg)"/><circle cx="22" cy="22" r="15.5" fill="#FFFDF7"/>${[0,90,180,270].map(a=>`<rect x="21.2" y="7.8" width="1.6" height="3" rx=".8" fill="#C9BFA9" transform="rotate(${a} 22 22)"/>`).join('')}<line x1="22" y1="22" x2="22" y2="14" stroke="#253A30" stroke-width="2.6" stroke-linecap="round" transform="rotate(${ha} 22 22)"/><line x1="22" y1="22" x2="22" y2="10.5" stroke="#253A30" stroke-width="1.8" stroke-linecap="round" transform="rotate(${ma} 22 22)"/><circle cx="22" cy="22" r="2" fill="#E98F78"/><ellipse cx="14" cy="9" rx="4" ry="2" fill="#fff" opacity=".6" transform="rotate(-30 14 9)"/></svg>`}
+function actName(x){return (typeof STATUS!=='undefined'&&STATUS[x])||x}
+function prevEntry(r){const cs=cellsOf(today0());let k=r.length?r[0]-1:nowSlot();while(k>=0&&(!cs[k]||cs[k].a))k--;return k>=0?cs[k]:null}
 function notifHtml(){const st=J7.notif;if(!st)return '';
  const head=`<div class="nh"><i class="ai"></i><b>하루젤리</b><span>지금</span>${st==='open'?`<button class="nx" data-nt="close" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`:''}</div>`;
  if(st==='banner')return `<div class="nt" data-nt="open" role="button" tabindex="0">${head}<div class="nb"><b>지금 뭐 해요?</b><span>눌러서 바로 답하기</span></div></div>`;
- if(st==='open'){const r=askRange();const cs=cellsOf(today0());let k=(r[0]||nowSlot())-1;while(k>=0&&!cs[k])k--;const prev=k>=0?cs[k]:null;
-  return `<div class="nt open">${head}<div class="nb nbig">${clockSvg()}<div><b>지금 뭐 해요?</b>${r.length?`<span>${slotT(r[0])}–${slotT(r[r.length-1]+1)} 칸에 채워져요</span>`:''}</div></div>
+ if(st==='open'){const r=askRange();const prev=prevEntry(r);const act=prev?actName(prev.s):'';
+  return `<div class="nt open">${head}<div class="nb nbig">${clockSvg()}<div><b>${prev?`아직 ${esc(act)} 중이에요?`:'지금 뭐 해요?'}</b>${r.length?`<span>${slotT(r[0])}–${slotT(r[r.length-1]+1)} 칸에 채워져요</span>`:''}</div></div>
+  ${prev?`<button class="ncont" data-nsame="1" style="--jc:${colorOf(prev.c,prev.s)}"><i></i>네, 계속 ${esc(act)} 중</button><div class="nalt">다른 걸 하고 있어요</div>`:''}
   <div class="nchips">${allButtons().map(([c,s])=>`<button data-nc="${c}" data-ns="${esc(s)}" style="--jc:${colorOf(c,s)}">${esc(s)}</button>`).join('')}<button data-addopen="n" class="addbtn">${J7.adding==='n'?'✕':'＋ 추가'}</button></div>${addForm('n')}
   <div class="nfoot">${J7.notifSrc==='hourly'&&r.length?'<button data-nt="skip">이번 시간 건너뛰기</button><button data-nt="later">10분 뒤에 다시</button>':''}</div></div>`}
  if(st==='done')return `<div class="nt done">${head}<div class="nb"><b>${esc(J7.lastAns)} 젤리 채웠어요</b><span>${nextAskText()}</span></div></div>`;
@@ -1127,7 +1160,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(nt==='skip'){closeNotif(true);return}
   if(nt==='later'){J7.snooze=Date.now()+10*60*1000;closeNotif(false);return}
   const r=askRange();let v;
-  if(b.dataset.nsame){const cs=cellsOf(today0());let k=(r[0]||nowSlot())-1;while(k>=0&&!cs[k])k--;if(k<0)return;v={c:cs[k].c,s:cs[k].s}}else v={c:b.dataset.nc,s:b.dataset.ns};
+  if(b.dataset.nsame){const pe=prevEntry(r);if(!pe)return;v={c:pe.c,s:pe.s}}else v={c:b.dataset.nc,s:b.dataset.ns};
   if(!r.length)r.push(nowSlot());
   r.forEach(i=>setCell(today0(),i,{c:v.c,s:v.s}));J7.lastAns=v.s;J7.notif='done';S.asked[hourKey()]=1;save();document.title=BASE_TITLE;
   if(J7.scope==='day'&&J7.off===0){J7.drop=new Set(r);render()}renderNotif();
@@ -1209,10 +1242,10 @@ function workHours(){const cs=cellsOf(today0()),n=nowSlot();let k=-1;for(const i
  if(k<0||cs[k].c!=='work')return 0;let a=k;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c==='work')a--;return (k-a+1)/2}
 function beanHtml(cat,col,hrs,act){const m=['fun','rel','health','grow','life'].includes(cat)?cat:'work';
  const pre={work:'<div class="dots"></div><i class="puff"></i>',fun:'<i class="zz">z</i><i class="zz">z</i>',rel:`<span class="pal-sh"></span><div class="pal">${FACE}</div><i class="heart">${HEART}</i>`,health:'',grow:'',life:'<i class="steam"></i><i class="steam"></i>'}[m];
- if(act==='집안일')return `<div class="tr-run m-dust" style="--bean:${col||JC.life}" aria-hidden="true"><i class="dust d1"></i><i class="dust d2"></i><i class="dust d3"></i><span class="shadow"></span><div class="bean"><i class="duster"></i><b class="bd">${FACE}</b></div></div>`;
+ if(act==='집안일')return `<div class="tr-run m-dust" style="--bean:${col||JC.life}" aria-hidden="true"><i class="dust d1"></i><i class="dust d2"></i><i class="dust d3"></i><span class="shadow"></span><div class="bean"><i class="duster"><svg viewBox="0 0 20 46" width="16" height="37"><rect x="8.7" y="26" width="2.6" height="19" rx="1.3" fill="#8A5A3B"/><rect x="7.6" y="25" width="4.8" height="3.6" rx="1.4" fill="#C99A3C"/><circle cx="8.4" cy="4" r="3.2" fill="#E28FA8"/><circle cx="11.6" cy="4" r="3.2" fill="#E28FA8"/><circle cx="8.4" cy="7" r="4.6" fill="#E28FA8"/><circle cx="11.6" cy="7" r="4.6" fill="#E28FA8"/><circle cx="8.4" cy="10.5" r="5.6" fill="#E28FA8"/><circle cx="11.6" cy="10.5" r="5.6" fill="#E28FA8"/><circle cx="8.4" cy="14" r="6" fill="#E28FA8"/><circle cx="11.6" cy="14" r="6" fill="#E28FA8"/><circle cx="8.4" cy="17.5" r="5.8" fill="#E28FA8"/><circle cx="11.6" cy="17.5" r="5.8" fill="#E28FA8"/><circle cx="8.4" cy="21" r="5" fill="#E28FA8"/><circle cx="11.6" cy="21" r="5" fill="#E28FA8"/><circle cx="8.4" cy="24" r="3.8" fill="#E28FA8"/><circle cx="11.6" cy="24" r="3.8" fill="#E28FA8"/><circle cx="8.8" cy="4" r="2.0" fill="#F4BFCF"/><circle cx="11.2" cy="4" r="2.0" fill="#F4BFCF"/><circle cx="8.8" cy="7" r="2.9" fill="#F4BFCF"/><circle cx="11.2" cy="7" r="2.9" fill="#F4BFCF"/><circle cx="8.8" cy="10.5" r="3.5" fill="#F4BFCF"/><circle cx="11.2" cy="10.5" r="3.5" fill="#F4BFCF"/><circle cx="8.8" cy="14" r="3.7" fill="#F4BFCF"/><circle cx="11.2" cy="14" r="3.7" fill="#F4BFCF"/><circle cx="8.8" cy="17.5" r="3.6" fill="#F4BFCF"/><circle cx="11.2" cy="17.5" r="3.6" fill="#F4BFCF"/><circle cx="8.8" cy="21" r="3.1" fill="#F4BFCF"/><circle cx="11.2" cy="21" r="3.1" fill="#F4BFCF"/><circle cx="8.8" cy="24" r="2.4" fill="#F4BFCF"/><circle cx="11.2" cy="24" r="2.4" fill="#F4BFCF"/><path d="M10 6 l-3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 9 l3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 12 l-4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 15 l4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 18 l-4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 21 l3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/></svg></i><b class="bd">${FACE}</b></div></div>`;
  if(m==='rel')return `<div class="tr-run m-rel2" style="--bean:${col||JC.rel}" aria-hidden="true"><span class="shadow osh"></span><div class="orb"><div class="ob o1"><b class="bd">${FACE}</b></div><div class="ob o2"><b class="bd" style="--c:#F7CF5C">${FACE}</b></div></div><i class="heart">${HEART}</i></div>`;
- const nd=m==='work'?(hrs>=2?3:hrs>=1?1:0):0;const inBean=({health:'<i class="db"></i><i class="sweat"></i>',grow:'<i class="milk"></i>'}[m]||'')+[...Array(nd)].map((_,k)=>`<i class="wsw w${k+1}"></i>`).join('');
- const inBody=m==='life'?'<i class="apron"></i>':'';
+ const nd=m==='work'?(hrs>=2?3:hrs>=1?1:0):0;const inBean=({health:'<i class="htie"></i><i class="sweat"></i><i class="bbar"><i class="hh h1"></i><i class="hh h2"></i></i>',grow:'<i class="milk"></i>'}[m]||'')+[...Array(nd)].map((_,k)=>`<i class="wsw w${k+1}"></i>`).join('');
+ const inBody=m==='life'?'<i class="apron"></i>':m==='health'?'<i class="hband"></i>':'';
  return `<div class="tr-run m-${m}" style="--bean:${col||JC[m]};${col==='#565B5A'||(!col&&m==='work')?'--ink:#F4F0E7':''}" aria-hidden="true">${pre}<span class="shadow"></span><div class="bean">${inBean}<b class="bd">${inBody}${FACE}</b></div></div>`}
 function curEntry(){const t=S.train;const cs=cellsOf(today0());for(let i=nowSlot();i>=(t?t.start:0);i--){const e=cs[i];if(e&&!e.a)return e}return null}
 function curCat(){const e=curEntry();return e?e.c:'work'}
@@ -1336,6 +1369,11 @@ function fromNotif(kind){if(!S.setup)return;J7.notifSrc='hourly';J7.notif='open'
 const q=new URLSearchParams(location.search);const k=q.has('same')?'same':q.has('ask')?'ask':null;
 if(k){history.replaceState(null,'',location.pathname);setTimeout(()=>fromNotif(k),300)}
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type)fromNotif(e.data.type)});
+// remember the latest activity so the push can ask 「아직 OO 중이에요?」
+function writeLast(){try{const cs=cellsOf(today0());let k=nowSlot();while(k>=0&&(!cs[k]||cs[k].a))k--;const e=k>=0?cs[k]:null;const d=today0();
+ const v=e?{act:actName(e.s),day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),t:Date.now()}:{};
+ if('caches' in window)caches.open('ta-state').then(c=>c.put('last',new Response(JSON.stringify(v),{headers:{'content-type':'application/json'}}))).catch(()=>{})}catch(_){}}
+app.addEventListener('click',()=>setTimeout(writeLast,400));document.addEventListener('click',e=>{if(e.target.closest('#notif'))setTimeout(writeLast,400)});writeLast();
 refresh();
 })();
 </script>
