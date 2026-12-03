@@ -1366,7 +1366,7 @@ function periodRange(k){const T=today0();let a,b=T,lab;
 function periodGraph(k){const {list,lab}=periodRange(k);return `<div class="molab">${lab}</div><div class="rank pgr">${barsOf(list)}</div>`}
 function catPct(k){return pctOf(periodRange(k).list)}
 function rankCells(){const d=new Date(today0());d.setDate(d.getDate()+(J7.rday||0));return cellsOf(d)}
-function legendPct(ix){const k=['day','rank','week','month','year'][ix];return ix===1?pctOf([rankCells()]):ix>=2&&(J7.pgr||{})[k]?catPct(k):null}
+function legendPct(ix){const k=['day','rank','week','month','year'][ix];return ix===1?(J7.pie?null:pctOf([rankCells()])):ix>=2&&(J7.pgr||{})[k]?catPct(k):null}
 function pctOf(list){const t={};let n=0;list.forEach(cs=>cs.forEach(e=>{if(!e||e.a)return;t[e.c]=(t[e.c]||0)+1;n++}));return n?Object.fromEntries(CATS.map(c=>[c,Math.round((t[c]||0)/n*100)])):null}
 const MOUTH=['','M9 17Q15 11.5 21 17','M10 16Q15 13.5 20 16','M10.5 15H19.5','M9.5 13.5Q15 18 20.5 13.5','M8.5 12.5Q15 20.5 21.5 12.5'];
 function engrave(f){return `<svg class="jface" viewBox="0 0 30 22" aria-hidden="true"><circle cx="9" cy="7" r="2.3"/><circle cx="21" cy="7" r="2.3"/><path d="${MOUTH[f]}" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>`}
