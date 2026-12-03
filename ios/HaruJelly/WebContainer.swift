@@ -1,0 +1,82 @@
+import SwiftUI
+import WebKit
+
+/// The 하루젤리 web app, with a bridge so the app can schedule notifications and receive answers.
+struct WebContainer: UIViewRepresentable {
+    static let url = URL(string: "https://jinyoup00.github.io/haru-trainer/")!
+
+    func makeCoordinator() -> Bridge { Bridge() }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let config = WKWebViewConfiguration()
+        config.userContentController.add(context.coordinator, name: "haru")
+        config.websiteDataStore = .default()
+        let web = WKWebView(frame: .zero, configuration: config)
+        web.isOpaque = false
+        web.backgroundColor = UIColor(red: 0.984, green: 0.969, blue: 0.937, alpha: 1)
+        web.scrollView.bounces = false
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.navigationDelegate = context.coordinator
+        context.coordinator.web = web
+        web.load(URLRequest(url: WebContainer.url, cachePolicy: .reloadRevalidatingCacheData))
+        return web
+    }
+
+    func updateUIView(_ uiView: WKWebView, context: Context) {}
+}
+
+final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
+    weak var web: WKWebView?
+
+    override init() {
+        super.init()
+        let nc = NotificationCenter.default
+        nc.addObserver(self, selector: #selector(flush), name: Notifier.didQueue, object: nil)
+        nc.addObserver(self, selector: #selector(flush), name: UIApplication.didBecomeActiveNotification, object: nil)
+        nc.addObserver(self, selector: #selector(openAsk), name: Notifier.openAsk, object: nil)
+    }
+
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
+        switch type {
+        case "ready":
+            flush()
+            if Notifier.shared.pendingOpen { openAsk() }
+        case "schedule":
+            guard let data = try? JSONSerialization.data(withJSONObject: body),
+                  let plan = try? JSONDecoder().decode(Notifier.Plan.self, from: data) else { return }
+            Notifier.shared.apply(plan)
+        default:
+            break
+        }
+    }
+
+    /// Hand answers picked on the notification (or the Watch) to the web app.
+    @objc func flush() {
+        guard let web = web else { return }
+        let q = Notifier.shared.queue()
+        guard !q.isEmpty, let data = try? JSONSerialization.data(withJSONObject: q),
+              let json = String(data: data, encoding: .utf8) else { return }
+        web.evaluateJavaScript("window.haruNative ? window.haruNative.apply(\(json)) : -1") { result, error in
+            if error == nil, let n = result as? Int, n >= 0 { Notifier.shared.clearQueue() }
+        }
+    }
+
+    @objc func openAsk() {
+        guard let web = web else { return }
+        web.evaluateJavaScript("window.haruNative ? (document.dispatchEvent(new CustomEvent('haru-ask')), 1) : -1") { result, _ in
+            if let n = result as? Int, n == 1 { Notifier.shared.pendingOpen = false }
+        }
+    }
+
+    // Links to other sites open in Safari.
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        if let url = action.request.url, url.host != WebContainer.url.host, action.navigationType == .linkActivated {
+            UIApplication.shared.open(url)
+            decisionHandler(.cancel)
+        } else {
+            decisionHandler(.allow)
+        }
+    }
+}
