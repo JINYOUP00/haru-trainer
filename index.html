@@ -1114,6 +1114,8 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .rank .rdots i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--jc) 55%,#fff),var(--jc));box-shadow:0 1px 2px rgba(0,0,0,.18)}
 #app .keys7 .kpct{font-weight:700;color:#253A30;margin-left:1px}
 #app .bc .bpct{font-size:11px;font-weight:700;color:#7d857f;margin-bottom:-3px}
+#app .tr-stats b.tr-topact{font-size:20px;line-height:1.3}
+#app .tr-sum .tr-h1{font-size:34px;line-height:1.2}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1512,18 +1514,20 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
-function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
- const hours=filled.length/2;const blanks=w.filter(([,e])=>!e).length;
+function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=cellsOf(dd),dend=t.date===dk(new Date())?nowSlot()+1:48;const w=[];for(let i=0;i<dend;i++)w.push([i,dc[i]]);const filled=w.filter(([,e])=>e&&!e.a);
+ const hours=filled.length/2;
  let best={n:0};for(let k=0;k<w.length;){const e=w[k][1];if(!e||e.a){k++;continue}let n=1;while(k+n<w.length&&w[k+n][1]&&w[k+n][1].c===e.c&&w[k+n][1].s===e.s)n++;if(n>best.n)best={n,i:w[k][0],s:e.s};k+=n}
  const tot={};filled.forEach(([,e])=>{const k=e.c+'|'+e.s;tot[k]=(tot[k]||0)+.5});const ranked=Object.entries(tot).map(([k,h])=>{const[c,s]=k.split('|');return[c,s,h]}).sort((a,b)=>b[2]-a[2]).slice(0,6);
  const mx=ranked.length?ranked[0][2]:1;const fmt=h=>Math.round(h*2)/2;
  const bars=ranked.length?ranked.map(([c,l,h],i)=>`<div class="bc"><div class="hrs">${fmt(h)}</div><div class="bar7" style="height:${Math.max(8,h/mx*70)}%;--jc:${colorOf(c,l)};animation-delay:${i*.08}s"></div><div class="bl">${esc(l)}</div></div>`).join(''):'<div class="none7">채운 젤리가 없어요</div>';
- const note=best.n>=2?`${slotT(best.i)}부터 ${slotT(best.i+best.n)}까지 ${esc(best.s)}에 가장 길게 몰입했어요. 다음 빡센 날도 이 시간에 가장 어려운 일을 넣어 보세요.`:'체크인이 쌓이면 가장 길게 몰입한 구간을 알려드릴게요.';
+ const top=ranked[0],PR={work:'일에 꾸준히 집중했어요. 오늘 정말 단단했어요.',grow:'나를 키우는 데 시간을 썼어요. 내일의 내가 고마워할 거예요.',health:'몸을 챙긴 하루였어요. 정말 잘했어요.',rel:'소중한 사람들과 함께한 하루였어요. 멋져요.',fun:'즐거움으로 채운 하루, 그것도 잘한 거예요.',life:'생활을 차곡차곡 챙겼어요. 그것도 큰 일이에요.'};
+ const head=top?`${esc(top[1])} ${fmt(top[2])}시간, 잘했어요!`:'오늘, 수고했어요.';
+ const note=top?(PR[top[0]]||'오늘 하루를 알차게 채웠어요.')+(best.n>=2?` ${slotT(best.i)}부터 ${slotT(best.i+best.n)}까지 ${esc(best.s)}에 가장 길게 몰입했어요.`:''):'내일은 젤리를 하나씩 채워 봐요.';
  const endT=untilT(Math.min(t.until,t.date===dk(new Date())?nowSlot():t.until));
  return `<div class="tr-sum">
-  <div class="tr-head"><span class="tr-eyebrow">${endT} · 트레이닝 종료</span><h1 class="tr-h1">오늘, 해냈어요.</h1></div>
-  <div class="tr-stats"><div><span>채운 시간</span><b>${fmt(hours)}<small>시간</small></b></div><div><span>빈칸</span><b>${blanks}<small>개</small></b></div><div><span>최장 몰입</span><b>${fmt(best.n/2)}<small>시간</small></b></div></div>
-  <div class="jar tr-chart"><span class="tr-ct">오늘을 채운 것</span><div class="rank go">${bars}</div></div>
+  <div class="tr-head"><span class="tr-eyebrow">${endT} · 트레이닝 종료</span><h1 class="tr-h1">${head}</h1></div>
+  <div class="tr-stats"><div><span>채운 시간</span><b>${fmt(hours)}<small>시간</small></b></div><div><span>가장 많이</span><b class="tr-topact">${top?esc(top[1]):'-'}</b></div><div><span>최장 몰입</span><b>${fmt(best.n/2)}<small>시간</small></b></div></div>
+  <div class="jar tr-chart"><span class="tr-ct">${dd.getMonth()+1}월 ${dd.getDate()}일</span><div class="rank go">${bars}</div></div>
   <div class="tr-note"><i></i><p>${note}</p></div>
   <button class="tr-btn tr-done" data-train-save="1">저장하고 쉬기</button>
  </div>`}
