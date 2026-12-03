@@ -863,9 +863,9 @@ html,body{margin:0}
 .v7{--G:3px}
 .mode-on .jar.day{gap:3px}
 /* pudding wobble when a jelly is created */
-.v7 .j7.pud{animation:jpud 1.1s cubic-bezier(.3,.7,.4,1) both;transform-origin:50% 100%}
+.v7 .j7.jpud{animation:jpud 1.1s cubic-bezier(.3,.7,.4,1) both;transform-origin:50% 100%}
 @keyframes jpud{0%{transform:translateY(-70px) scale(.85,1.2);opacity:0}12%{opacity:1}30%{transform:translateY(0) scale(1.28,.68)}42%{transform:translateY(-5px) scale(.84,1.18)}54%{transform:scale(1.14,.86)}65%{transform:scale(.93,1.08)}76%{transform:scale(1.06,.95)}86%{transform:scale(.98,1.02)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.v7 .j7.pud{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.v7 .j7.jpud{animation:none!important}}
 /* month page: label + vertical swipe */
 .mode-on .pager.swipe .jar.month{position:relative;touch-action:pan-x}
 .jar.month .molab{position:absolute;top:10px;right:14px;font-size:12px;font-weight:700;color:var(--tmut,#7d857f);letter-spacing:.02em}
@@ -946,6 +946,10 @@ html,body{margin:0}
 .tr-run .phone .pscr{width:auto!important;height:auto!important;left:1.2px!important;right:1.2px!important;top:1.5px!important;bottom:1.5px!important}
 .tr-run .phone .pscr i{width:auto!important;position:static!important}
 .tr-run .phone .pscr i:nth-child(2){margin-right:2px}
+/* selected jelly: no size change, gaps stay fixed */
+.v7 .j7.sel{transform:none!important}
+.v7 .j7.sel.jpud{transform:none}
+button.tr-pill{border:0;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1016,7 +1020,7 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
    if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sel=J7.sel&&J7.sel.i===it.i?'sel':'';
     let md='';for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&(x.f||x.m)){md='1';break}}
-    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'pud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}"></div>`}
+    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}"></div>`}
    else{const tg=J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
     row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}"></div>`}
    q+=n;k+=n}
@@ -1031,7 +1035,7 @@ function sqRowsOld(cs,nowi,START){let rows='';const nRows=Math.ceil((48-START)/S
     const isNew=[...Array(n)].some((_,q)=>J7.drop.has(i+q));
     const delay=J7.first?`animation-delay:${.2+(nRows-1-r)*.1+k*.03}s`:'';
     const sel=J7.sel&&J7.sel.i===i?'sel':'';let md='';for(let q=0;q<n;q++){const x=cs[i+q];if(x.f||x.m){md=x.f?MOODS[x.f-1]:'✎';break}}
-    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'pud':''} ${n===1?'half':''}" data-b="${i}" data-n="${n}" ${md?`data-md="${md}"`:''} title="${e.s} ${slotT(i)}–${slotT(i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}"></div>`;
+    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${i}" data-n="${n}" ${md?`data-md="${md}"`:''} title="${e.s} ${slotT(i)}–${slotT(i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}"></div>`;
     i+=n}
    else{const st=i===nowi?'now':i<nowi?'past':'fut';const tg=J7.target===i&&J7.askOpen?'tgt':'';
     row+=`<div class="j7 ${st} ${tg}" ${st==='fut'?'':`data-e="${i}"`} title="${slotT(i)}" style="grid-column:${k+1}"></div>`;i++}
@@ -1294,9 +1298,9 @@ window.beanHtml=beanHtml;
 function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);const hrs=Math.floor(el/3600000)+1;
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
- return `<div class="tr-on-head"><span class="tr-pill"><i></i>${esc(statusText())}</span>
+ return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-ask="1">젤리생성</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
+function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위 묻는 중</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
 function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;const blanks=w.filter(([,e])=>!e).length;
@@ -1331,7 +1335,7 @@ tick=function(){const was=J7.lastView,v=view();
 J7.lastView=view();
 
 const sync=()=>{try{window.pushSync&&window.pushSync()}catch(e){}};
-app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme],[data-every]');if(!b)return;e.stopPropagation();
+app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme],[data-every],[data-train-cycle]');if(!b)return;e.stopPropagation();
  if(b.dataset.trainOn){const sel=document.getElementById('trainUntil');const u=sel?+sel.value:48;S.lastUntil=u;
   S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};J7.scope='day';J7.spage=0;J7.off=0;save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
   setTimeout(()=>{J7.notifSrc='manual';J7.notif='open';renderNotif()},700);return}
@@ -1340,6 +1344,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data
  if(b.dataset.trainAsk){J7.notifSrc='manual';J7.notif='open';renderNotif();return}
  if(b.dataset.trainLog){J7.view='log';J7.scope='week';J7.off=0;J7.lastView='log';render();return}
  if(b.dataset.trainBack){J7.view=null;J7.lastView=view();render();return}
+ if(b.dataset.trainCycle){S.every=({30:60,60:120,120:30})[S.every||60];save();sync();render();return}
  if(b.dataset.every){S.every=+b.dataset.every;save();sync();renderSheet();render();return}
  if(b.dataset.theme){S.theme=b.dataset.theme;save();applyTheme();renderSheet();return}
 },true);
