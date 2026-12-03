@@ -23,7 +23,9 @@ final class Notifier {
     }
 
     private let center = UNUserNotificationCenter.current()
-    private let defaults = UserDefaults.standard
+    /// Shared with the notification extension (expanded banner), so a pick there reaches the app.
+    static let group = "group.io.github.jinyoup00.harujelly"
+    private let defaults = UserDefaults(suiteName: Notifier.group) ?? .standard
     private let ids = (0..<64).map { "ask-\($0)" }
     var pendingOpen = false
 
@@ -87,27 +89,36 @@ final class Notifier {
         let id = response.actionIdentifier
         let t = response.notification.date.timeIntervalSince1970 * 1000
         if id == "same" {
-            enqueue(["t": t, "same": true])
+            keepSame(t: t)
         } else if id.hasPrefix("act|") {
             let parts = id.split(separator: "|", maxSplits: 2).map(String.init)
             guard parts.count == 3 else { return }
-            enqueue(["t": t, "c": parts[1], "s": parts[2]])
-            // Keep the next questions right even if the app stays closed.
-            if var p = savedPlan() {
-                let chosen = Btn(c: parts[1], s: parts[2])
-                var rest = p.buttons.filter { $0 != chosen }
-                if let old = p.cur { rest.insert(old, at: 0) }
-                p.cur = chosen
-                p.act = Notifier.statusName(chosen.s)
-                p.buttons = Array(rest.prefix(6))
-                apply(p)
-            }
+            pick(Btn(c: parts[1], s: parts[2]), t: t)
         } else {
             // 「다른 거 해요」 or a plain tap: open the app on the question.
             pendingOpen = true
             DispatchQueue.main.async { NotificationCenter.default.post(name: Notifier.openAsk, object: nil) }
         }
     }
+
+    /// 「네, 계속」 from the notification or the expanded banner.
+    func keepSame(t: Double) { enqueue(["t": t, "same": true]) }
+
+    /// An activity picked on the notification, the Watch or the expanded banner.
+    func pick(_ chosen: Btn, t: Double) {
+        enqueue(["t": t, "c": chosen.c, "s": chosen.s])
+        // Keep the next questions right even if the app stays closed.
+        if var p = savedPlan() {
+            var rest = p.buttons.filter { $0 != chosen }
+            if let old = p.cur, old != chosen { rest.insert(old, at: 0) }
+            p.cur = chosen
+            p.act = Notifier.statusName(chosen.s)
+            p.buttons = Array(rest.prefix(6))
+            apply(p)
+        }
+    }
+
+    func currentPlan() -> Plan? { savedPlan() }
 
     static func statusName(_ s: String) -> String { ["친구": "사교"][s] ?? s }
 

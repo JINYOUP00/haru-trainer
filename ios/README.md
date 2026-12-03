@@ -1,12 +1,15 @@
 # 하루젤리 아이폰 앱
 
-GitHub Pages의 하루젤리 화면을 그대로 띄우는 아이폰 앱이에요. 앱이 직접 알림을 예약하고, 알림에 「네, 계속 업무」, 자주 하는 활동 3개, 「다른 거 해요」 버튼을 붙여요. 아이폰이 잠겨 있으면 애플워치에도 같은 버튼이 떠요.
+GitHub Pages의 하루젤리 화면을 그대로 띄우는 아이폰 앱이에요. 앱이 직접 알림을 예약하고, 알림을 꾹 누르면 젤리 버튼 화면이 펼쳐져서 앱을 열지 않고 바로 고를 수 있어요. 애플워치에는 「네, 계속 업무」, 자주 하는 활동 6개, 「다른 거 해요」 버튼이 떠요.
 
 ## 내 아이폰에 설치하기 (무료 Apple ID로 가능)
 1. 이 저장소를 Mac에 내려받아요. GitHub에서 **Code → Download ZIP**을 누르거나 `git clone`을 써요.
 2. `ios/HaruJelly.xcodeproj`를 더블클릭해서 Xcode로 열어요.
-3. 왼쪽에서 **HaruJelly** 프로젝트를 누르고 **Signing & Capabilities**로 가서, **Team**에 내 Apple ID를 골라요. 목록에 없으면 「Add an Account…」로 로그인해요.
-   - 「bundle identifier is not available」 오류가 나면 Bundle Identifier 끝에 아무 글자나 붙여요. 예: `io.github.jinyoup00.harujelly2`
+3. 왼쪽에서 **HaruJelly** 프로젝트를 누르고 **Signing & Capabilities**로 가서, 타깃 두 개 모두 **Team**을 골라요(개발자 계정).
+   - **HaruJelly** (앱)
+   - **HaruJellyNotify** (알림을 꾹 눌렀을 때 펼쳐지는 젤리 버튼 화면)
+   - 두 타깃 모두 **App Groups**에 `group.io.github.jinyoup00.harujelly`가 체크돼 있어야 해요. 빨간 경고가 뜨면 그 옆의 「Try Again」이나 ↻를 누르면 Xcode가 등록해 줘요.
+   - 「bundle identifier is not available」 오류가 나면 두 타깃의 Bundle Identifier 앞부분을 똑같이 바꿔요. 예: `…harujelly2`, `…harujelly2.notify` (App Group 이름도 같이 바꿔요)
 4. 아이폰을 케이블로 Mac에 연결하고, 위쪽 기기 목록에서 내 아이폰을 골라 ▶︎(Run)을 눌러요.
 5. 처음 한 번은 아이폰에서 두 가지를 해 줘요.
    - **설정 → 개인정보 보호 및 보안 → 개발자 모드**를 켜요(재시동).
@@ -17,5 +20,6 @@ GitHub Pages의 하루젤리 화면을 그대로 띄우는 아이폰 앱이에�
 
 ## 동작 방식
 - 화면에서 기록하면 앱이 다음 알림을 다시 예약해요. 묻는 간격, 끝나는 시간, 잠자는 시간을 따르고, 지금 활동을 넣어 「아직 업무 중이에요?」로 물어요.
+- 알림을 꾹 누르면 「아직 OO 중이에요?」 화면이 펼쳐져요. 「네, 계속」, 활동 젤리, 「이번 시간 건너뛰기」, 「10분 뒤에 다시」를 앱을 열지 않고 고를 수 있어요.
 - 알림에서 누른 답은 앱에 보관해 뒀다가, 앱을 열면 그 시간 칸에 젤리로 채워요. 「네, 계속」을 누르면 바로 전 활동으로 지난 빈칸까지 채워요.
 - 앱 안에서는 기존 웹 푸시를 쓰지 않아요. 홈 화면 웹앱을 같이 쓰면 알림이 두 번 올 수 있으니, 웹앱의 「휴대폰 알림」은 꺼 주세요.

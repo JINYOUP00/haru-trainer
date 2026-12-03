@@ -18,6 +18,11 @@ enum L10n {
         "askBody":  ["길게 눌러서 바로 골라요", "Press and hold to pick right away", "長押ししてすぐ選べます", "长按即可直接选择", "Mantén pulsado para elegir", "Appui long pour choisir"],
         "contBody": ["그대로면 「네, 계속」만 눌러요", "Same as before? Just tap “Yes, still”", "同じなら「はい、続けてる」を押すだけ", "没变的话点「是的，还在」就好", "¿Lo mismo? Toca «Sí, sigo»", "Pareil ? Touchez « Oui, toujours »"],
         "other":    ["다른 거 해요", "Something else", "別のこと", "在做别的", "Otra cosa", "Autre chose"],
+        "elseLbl":  ["다른 걸 하고 있어요", "I'm doing something else", "別のことをしてる", "在做别的事", "Estoy con otra cosa", "Je fais autre chose"],
+        "skip":     ["이번 시간 건너뛰기", "Skip this one", "今回はスキップ", "这次跳过", "Saltar esta vez", "Passer cette fois"],
+        "later":    ["10분 뒤에 다시", "Ask again in 10 min", "10分後にもう一度", "10分钟后再问", "En 10 min otra vez", "Dans 10 min"],
+        "inApp":    ["앱에서", "In app", "アプリで", "在应用中", "En la app", "Dans l'app"],
+        "filled":   ["젤리 채웠어요", "Jelly filled", "ゼリーを埋めました", "果冻已填好", "Gelatina lista", "Gelée ajoutée"],
     ]
 
     private static let acts: [String: [String]] = [
