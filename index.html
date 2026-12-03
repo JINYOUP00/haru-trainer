@@ -1260,7 +1260,7 @@ function j7html(){
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','한 일','주','달','년'],ix=J7.spage||0;J7.page=ix;
   const tc=cellsOf(today0()),rdD=new Date(today0());rdD.setDate(rdD.getDate()+(J7.rday||0));const rc=J7.rday?cellsOf(rdD):tc,tt={};rc.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});
   const tall=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]),tr=tall.slice(0,6),tm=tr.length?tr[0][2]:1;
-  const rlab=J7.rday?`<div class="molab">${rdD.getMonth()+1}월 ${rdD.getDate()}일</div>`:'';
+  const rlab=`<div class="molab">${rdD.getMonth()+1}월 ${rdD.getDate()}일</div>`;
   const tbars=barsOf([rc],0,'아직 채운 젤리가 없어요');
   const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div></div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
   return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
@@ -1359,9 +1359,9 @@ function barsOf(list,big,none){const tt={};let tot=0;list.forEach(cs=>cs.forEach
  const dots=sm.length?`<div class="rdots">${sm.map(([c,lab,h])=>`<i style="--jc:${colorOf(c,lab)}" title="${esc(lab)} ${Math.round(h*2)/2}시간" aria-label="${esc(lab)}"></i>`).join('')}</div>`:'';
  return tr.length?dots+tr.map(([c,lab,h],ri)=>`<div class="bc"><div class="hrs">${h>=10?Math.round(h):Math.round(h*2)/2}</div><div class="bar7" style="height:${Math.max(8,h/tm*70)}%;--jc:${colorOf(c,lab)};animation-delay:${ri*.08}s"></div><div class="bl">${esc(lab)}</div></div>`).join(''):`<div class="none7">${none||'이 기간엔 채운 젤리가 없어요'}</div>`}
 function periodRange(k){const T=today0();let a,b=T,lab;
- if(k==='week'){a=new Date(T);a.setDate(a.getDate()-((a.getDay()+6)%7));lab='이번 주 한 일'}
- else if(k==='month'){const o=J7.moff||0;a=new Date(T.getFullYear(),T.getMonth()+o,1);const e=new Date(T.getFullYear(),T.getMonth()+o+1,0);if(e<T)b=e;lab=`${a.getMonth()+1}월 한 일`}
- else{a=new Date(T.getFullYear(),0,1);lab=`${T.getFullYear()}년 한 일`}
+ if(k==='week'){a=new Date(T);a.setDate(a.getDate()-((a.getDay()+6)%7));lab='이번 주'}
+ else if(k==='month'){const o=J7.moff||0;a=new Date(T.getFullYear(),T.getMonth()+o,1);const e=new Date(T.getFullYear(),T.getMonth()+o+1,0);if(e<T)b=e;lab=`${a.getMonth()+1}월`}
+ else{a=new Date(T.getFullYear(),0,1);lab=`${T.getFullYear()}년`}
  const list=[];for(const d=new Date(a);d<=b;d.setDate(d.getDate()+1))list.push(cellsOf(new Date(d)));return {list,lab}}
 function periodGraph(k){const {list,lab}=periodRange(k);return `<div class="molab">${lab}</div><div class="rank pgr">${barsOf(list)}</div>`}
 function catPct(k){return pctOf(periodRange(k).list)}
