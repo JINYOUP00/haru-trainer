@@ -651,6 +651,24 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 #app .addc button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:12px;padding:9px 4px;cursor:pointer;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.18);
  background:linear-gradient(180deg,color-mix(in srgb,var(--jc) 62%,#fff),var(--jc));box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
 #app .ask.chg .ans{display:flex!important;flex-wrap:wrap!important;gap:6px;overflow:visible!important}#app .ask.chg .ans button{flex:0 0 auto;padding:7px 12px}
+/* running bean jelly next to N시간째 (시안 4 · 다리 없이) */
+.tr-hrs{align-items:flex-end}
+.tr-hrs>b,.tr-hrs>span{align-self:baseline}
+.tr-run{position:relative;flex:1;min-width:0;height:60px;margin-left:8px;--bean:#7FB59A}
+.tr-run .bean{position:absolute;right:14px;bottom:12px;width:40px;height:34px}
+.tr-run .bd{position:absolute;inset:0;border-radius:58% 46% 48% 52%/62% 60% 42% 40%;transform-origin:50% 100%;
+ background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.85) 0 7%,rgba(255,255,255,0) 15%),linear-gradient(180deg,color-mix(in srgb,var(--bean) 58%,#fff),var(--bean));
+ box-shadow:inset 0 -6px 9px -5px color-mix(in srgb,var(--bean) 50%,#000),inset 0 2px 1px rgba(255,255,255,.55);animation:trHop .72s cubic-bezier(.3,0,.5,1) infinite}
+.tr-run .eye{position:absolute;width:4px;height:6px;border-radius:3px;background:#253A30;top:12px;right:9px}.tr-run .eye+.eye{right:16px}
+@keyframes trHop{0%{transform:translateY(0) scale(1.16,.8)}14%{transform:translateY(-2px) scale(.9,1.12)}50%{transform:translateY(-15px) scale(.97,1.03) rotate(-4deg)}86%{transform:translateY(-1px) scale(.94,1.08)}100%{transform:translateY(0) scale(1.16,.8)}}
+.tr-run .shadow{position:absolute;right:17px;bottom:6px;width:34px;height:6px;border-radius:50%;background:rgba(60,50,20,.14);animation:trSh .72s cubic-bezier(.3,0,.5,1) infinite}
+@keyframes trSh{0%,100%{transform:scaleX(1.1);opacity:1}50%{transform:scaleX(.55);opacity:.5}}
+.tr-run .dots{position:absolute;left:0;right:64px;bottom:8px;height:12px;overflow:hidden}
+.tr-run .dots::before{content:"";position:absolute;inset:0 -44px 0 0;background:radial-gradient(circle at 6px 6px,color-mix(in srgb,var(--bean) 55%,#fff) 0 4px,transparent 4.5px) 0 0/44px 12px repeat-x;animation:trDots .72s linear infinite;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%)}
+@keyframes trDots{to{transform:translateX(-44px)}}
+.tr-run .puff{position:absolute;right:52px;bottom:8px;width:10px;height:10px;border-radius:50%;background:var(--tline);animation:trPuff .72s ease-out infinite}
+@keyframes trPuff{0%{transform:translateX(0) scale(.4);opacity:.9}100%{transform:translateX(-26px) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tr-run *,.tr-run .dots::before{animation:none!important}}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -910,7 +928,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
  const nx=(Math.floor(nowSlot()/2)+1)*2;const next=nx<t.until?`다음 체크인 ${Math.floor(nx/2)}:00`:'곧 끝나요';
  return `<div class="tr-on-head"><span class="tr-pill"><i></i>트레이닝 중 · ${untilT(t.until)}까지</span>
-  <div class="tr-hrs"><b>${hrs}</b><span>시간째</span></div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
+  <div class="tr-hrs"><b>${hrs}</b><span>시간째</span><div class="tr-run" aria-hidden="true"><div class="dots"></div><i class="puff"></i><span class="shadow"></span><div class="bean"><b class="bd"><i class="eye"></i><i class="eye"></i></b></div></div></div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta"><button class="tr-btn" data-train-ask="1">지금 체크인하기</button><button class="tr-link" data-train-end="1">오늘 트레이닝 끝내기</button></div>`}
 
 function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
