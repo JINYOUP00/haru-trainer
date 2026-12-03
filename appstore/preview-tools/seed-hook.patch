@@ -1,0 +1,23 @@
+diff --git a/ios/HaruJelly/WebContainer.swift b/ios/HaruJelly/WebContainer.swift
+index e4ab892..d7bace8 100644
+--- a/ios/HaruJelly/WebContainer.swift
++++ b/ios/HaruJelly/WebContainer.swift
+@@ -12,6 +12,9 @@ struct WebContainer: UIViewRepresentable {
+         config.userContentController.add(context.coordinator, name: "haru")
+         // tell the web screen which language the app runs in (i18n.js reads it)
+         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_LANG='\(L10n.lang)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
++        if let seed = ProcessInfo.processInfo.environment["HARU_SEED"], let js = try? String(contentsOfFile: seed, encoding: .utf8) {
++            config.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
++        }
+         config.websiteDataStore = .default()
+         let web = WKWebView(frame: .zero, configuration: config)
+         web.isOpaque = false
+@@ -20,7 +23,7 @@ struct WebContainer: UIViewRepresentable {
+         web.scrollView.contentInsetAdjustmentBehavior = .never
+         web.navigationDelegate = context.coordinator
+         context.coordinator.web = web
+-        web.load(URLRequest(url: WebContainer.url, cachePolicy: .reloadRevalidatingCacheData))
++        web.load(URLRequest(url: ProcessInfo.processInfo.environment["HARU_URL"].flatMap(URL.init(string:)) ?? WebContainer.url, cachePolicy: .reloadRevalidatingCacheData))
+         return web
+     }
+ 
