@@ -1012,6 +1012,29 @@ button.tr-pill{border:0;font:inherit;font-size:12px;font-weight:700;cursor:point
 #app .memoview .mb2{width:30px;height:30px;border-radius:10px}
 .mb2 svg{transform:translateY(-12%) scale(1.55)}#app .j7 .mb2.eng svg{transform:none}
 html.native .pushrow,html.native [data-pushtest]{display:none!important}
+/* 성장: 으쌰으쌰 힘주며 조금씩 커지기 */
+.tr-run.m-grow .bean{animation:none}
+.tr-run.m-grow .bd{transform-origin:50% 100%;animation:trGrow 4.2s cubic-bezier(.3,.7,.4,1) infinite}
+.tr-run.m-grow .shadow{animation:trGrowSh 4.2s cubic-bezier(.3,.7,.4,1) infinite}
+.tr-run .ef{position:absolute;top:-4px;width:2.5px;height:7px;border-radius:2px;background:#9AA06A;opacity:0;transform-origin:50% 100%;animation:trEf 1.4s ease-out infinite}
+.tr-run .ef.e1{left:4px;transform:rotate(-35deg)}.tr-run .ef.e2{left:18px;top:-8px}.tr-run .ef.e3{right:4px;transform:rotate(35deg)}
+.tr-run .spk{position:absolute;right:-6px;top:-10px;width:9px;height:9px;opacity:0;background:#F7CF5C;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:trSpk 4.2s ease-out infinite}
+@keyframes trGrow{
+ 0%{transform:scale(.82)}
+ 8%{transform:scale(.9,.72)} 16%{transform:scale(.84,.94)} 22%{transform:scale(.88)}
+ 32%{transform:scale(.96,.78)} 40%{transform:scale(.9,1.02)} 46%{transform:scale(.94)}
+ 56%{transform:scale(1.04,.84)} 64%{transform:scale(.98,1.08)} 70%{transform:scale(1.02)}
+ 80%{transform:scale(1.12,.9)} 88%{transform:scale(1.06,1.12)} 94%{transform:scale(1.1)}
+ 100%{transform:scale(.82)}}
+@keyframes trGrowSh{0%,100%{transform:scaleX(.8)}94%{transform:scaleX(1.1)}}
+@keyframes trEf{0%,10%{opacity:0}18%{opacity:.9}40%,100%{opacity:0}}
+@keyframes trSpk{0%,86%{opacity:0;transform:scale(.4) rotate(0)}92%{opacity:1;transform:scale(1.1) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+@media (prefers-reduced-motion:reduce){.tr-run.m-grow .bd,.tr-run .ef,.tr-run .spk{animation:none}}
+/* 30-minute selection inside a merged jelly */
+.v7 .j7.sel{filter:none!important}
+#app .j7 .selpart,#app .j7 .presspart{position:absolute;top:0;bottom:0;border-radius:inherit;pointer-events:none}
+#app .j7 .selpart{box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.9),inset 0 3px 8px rgba(0,0,0,.28);background:rgba(0,0,0,.08)}
+#app .j7 .presspart{background:rgba(0,0,0,.16);box-shadow:inset 0 4px 10px rgba(0,0,0,.3)}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1083,9 +1106,9 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    let n=1;const same=(a,b)=>b&&!b.now&&b.i===a.i+n&&(a.e?b.e&&b.e.c===a.e.c&&b.e.s===a.e.s:!b.e);
    while(q+n<part.length&&same(it,part[q+n]))n++;
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
-   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sel=J7.sel&&J7.sel.i===it.i?'sel':'';
+   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0?'sel':'';
     let md='',mf=0;for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&x.m)md='1';if(x&&x.f&&!mf)mf=x.f}
-    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}</div>`}
+    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${sk>=0?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
    else{const tg=J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
     row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}"></div>`}
    q+=n;k+=n}
@@ -1233,6 +1256,8 @@ const MOUTH=['','M9 17Q15 11.5 21 17','M10 16Q15 13.5 20 16','M10.5 15H19.5','M9
 function engrave(f){return `<svg class="jface" viewBox="0 0 30 22" aria-hidden="true"><circle cx="9" cy="7" r="2.3"/><circle cx="21" cy="7" r="2.3"/><path d="${MOUTH[f]}" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>`}
 function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFullYear(),T.getMonth()+o,1);return `<div class="molab">${f.getFullYear()!==T.getFullYear()?f.getFullYear()+'년 ':''}${f.getMonth()+1}월</div><div class="mowrap ${J7.mdir||''}">${scopeView('month',o).html}</div>`}
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
+ const p=document.createElement('i');p.className='presspart';p.style.left=(k/n*100)+'%';p.style.width=(100/n)+'%';b.appendChild(p);const off=()=>{p.remove();document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)};document.addEventListener('pointerup',()=>setTimeout(off,120));document.addEventListener('pointercancel',off)},true);
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
 function rerender(){J7.drop=new Set();render()}
 
@@ -1288,12 +1313,12 @@ app.addEventListener('click',e=>{const T=e.target;
  if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=!J7.chg;J7.memoText=null;rerender();return}
  if(q('[data-memo]')){J7.memo=!J7.memo;J7.chg=false;J7.memoText=null;rerender();if(J7.memo){const i=document.getElementById('memoin');i&&i.focus({preventScroll:true})}return}
- if((b=q('[data-mood]'))){const vd=viewDate(),e=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;blockSet(vd,{f:e&&e.f===f?undefined:f});rerender();return}
+ if((b=q('[data-mood]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;const patch={f:c0&&c0.f===f?undefined:f};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}blockSet(vd,patch);J7.sel=null;J7.memo=false;J7.chg=false;J7.memoText=null;rerender();return}
  if(q('[data-memosave]')){saveMemo();return}
  if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.sel=null;J7.chg=false;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,inSleep(i)?0:null);J7.sel=null;rerender();return}
- if((b=q('.jar [data-b]'))){const i=+b.dataset.b,n=+b.dataset.n;J7.sel=J7.sel&&J7.sel.i===i?null:{i,n};J7.chg=false;J7.memo=!!J7.sel;J7.memoText=null;J7.askOpen=false;rerender();return}
+ if((b=q('.jar [data-b]'))){const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;J7.sel=J7.sel&&J7.sel.i===i?null:{i,n};J7.chg=false;J7.memo=!!J7.sel;J7.memoText=null;J7.askOpen=false;rerender();return}
  if((b=q('.jar [data-e]'))){J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
@@ -1351,7 +1376,7 @@ function beanHtml(cat,col,hrs,act){const m=['fun','rel','health','grow','life'].
  if(act==='집안일')return `<div class="tr-run m-dust" style="--bean:${col||JC.life}" aria-hidden="true"><i class="dust d1"></i><i class="dust d2"></i><i class="dust d3"></i><span class="shadow"></span><div class="bean"><i class="duster"><svg viewBox="0 0 20 46" width="16" height="37"><rect x="8.7" y="26" width="2.6" height="19" rx="1.3" fill="#8A5A3B"/><rect x="7.6" y="25" width="4.8" height="3.6" rx="1.4" fill="#C99A3C"/><circle cx="8.4" cy="4" r="3.2" fill="#E28FA8"/><circle cx="11.6" cy="4" r="3.2" fill="#E28FA8"/><circle cx="8.4" cy="7" r="4.6" fill="#E28FA8"/><circle cx="11.6" cy="7" r="4.6" fill="#E28FA8"/><circle cx="8.4" cy="10.5" r="5.6" fill="#E28FA8"/><circle cx="11.6" cy="10.5" r="5.6" fill="#E28FA8"/><circle cx="8.4" cy="14" r="6" fill="#E28FA8"/><circle cx="11.6" cy="14" r="6" fill="#E28FA8"/><circle cx="8.4" cy="17.5" r="5.8" fill="#E28FA8"/><circle cx="11.6" cy="17.5" r="5.8" fill="#E28FA8"/><circle cx="8.4" cy="21" r="5" fill="#E28FA8"/><circle cx="11.6" cy="21" r="5" fill="#E28FA8"/><circle cx="8.4" cy="24" r="3.8" fill="#E28FA8"/><circle cx="11.6" cy="24" r="3.8" fill="#E28FA8"/><circle cx="8.8" cy="4" r="2.0" fill="#F4BFCF"/><circle cx="11.2" cy="4" r="2.0" fill="#F4BFCF"/><circle cx="8.8" cy="7" r="2.9" fill="#F4BFCF"/><circle cx="11.2" cy="7" r="2.9" fill="#F4BFCF"/><circle cx="8.8" cy="10.5" r="3.5" fill="#F4BFCF"/><circle cx="11.2" cy="10.5" r="3.5" fill="#F4BFCF"/><circle cx="8.8" cy="14" r="3.7" fill="#F4BFCF"/><circle cx="11.2" cy="14" r="3.7" fill="#F4BFCF"/><circle cx="8.8" cy="17.5" r="3.6" fill="#F4BFCF"/><circle cx="11.2" cy="17.5" r="3.6" fill="#F4BFCF"/><circle cx="8.8" cy="21" r="3.1" fill="#F4BFCF"/><circle cx="11.2" cy="21" r="3.1" fill="#F4BFCF"/><circle cx="8.8" cy="24" r="2.4" fill="#F4BFCF"/><circle cx="11.2" cy="24" r="2.4" fill="#F4BFCF"/><path d="M10 6 l-3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 9 l3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 12 l-4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 15 l4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 18 l-4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 21 l3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/></svg></i><b class="bd">${FACE}</b></div></div>`;
  if(act==='SNS')return `<div class="tr-run m-sns" style="--bean:${col||JC.fun}" aria-hidden="true"><span class="shadow"></span><div class="bean"><b class="bd">${FACE}</b><i class="phone"><i class="pscr"><i></i><i></i><i></i></i></i></div><i class="zz">~</i></div>`;
  if(m==='rel')return `<div class="tr-run m-rel2" style="--bean:${col||JC.rel}" aria-hidden="true"><span class="shadow osh"></span><div class="orb"><div class="ob o1"><b class="bd">${FACE}</b></div><div class="ob o2"><b class="bd" style="--c:#F7CF5C">${FACE}</b></div></div><i class="heart">${HEART}</i></div>`;
- const nd=m==='work'?(hrs>=2?3:hrs>=1?1:0):0;const inBean=({health:'<i class="htie"></i><i class="sweat"></i><i class="bbar"><i class="hh h1"></i><i class="hh h2"></i></i>',grow:'<i class="milk"></i>'}[m]||'')+[...Array(nd)].map((_,k)=>`<i class="wsw w${k+1}"></i>`).join('');
+ const nd=m==='work'?(hrs>=2?3:hrs>=1?1:0):0;const inBean=({health:'<i class="htie"></i><i class="sweat"></i><i class="bbar"><i class="hh h1"></i><i class="hh h2"></i></i>',grow:'<i class="ef e1"></i><i class="ef e2"></i><i class="ef e3"></i><i class="spk"></i>'}[m]||'')+[...Array(nd)].map((_,k)=>`<i class="wsw w${k+1}"></i>`).join('');
  const inBody=m==='life'?'<i class="apron"></i>':m==='health'?'<i class="hband"></i>':'';
  return `<div class="tr-run m-${m}" style="--bean:${col||JC[m]};${col==='#565B5A'||(!col&&m==='work')?'--ink:#F4F0E7':''}" aria-hidden="true">${pre}<span class="shadow"></span><div class="bean">${inBean}<b class="bd">${inBody}${FACE}</b></div></div>`}
 function curEntry(){const t=S.train;const cs=cellsOf(today0());for(let i=nowSlot();i>=(t?t.start:0);i--){const e=cs[i];if(e&&!e.a)return e}return null}
