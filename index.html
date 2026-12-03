@@ -965,6 +965,16 @@ button.tr-pill{border:0;font:inherit;font-size:12px;font-weight:700;cursor:point
 .mb.m5 .ey{top:11px;left:8px}.mb.m5 .ey+.ey{left:18px}.mb.m5 .mo{left:11px;top:18px}
 .mb.m5 .ck{top:18px;left:4px;right:4px}
 #app .moods button:not(.on) .mb{filter:none;opacity:.55}
+/* picker: no white tile behind faces */
+#app .moods button,#app .moods button.on{background:none!important;box-shadow:none!important}
+#app .moods button.on .mb{transform:scale(1.12)}
+/* engraved face = same face as the picker, tone-on-tone */
+#app .j7 .mb.eng{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.6);opacity:.42;pointer-events:none;--ec:color-mix(in srgb,var(--jc) 45%,#000);filter:drop-shadow(0 .6px 0 rgba(255,255,255,.35))}
+#app .j7 .mb.eng b{background:none!important;box-shadow:none!important}
+#app .j7 .mb.eng .ey,#app .j7 .mb.eng.m3 .mo,#app .j7 .mb.eng.m5 .mo{background:var(--ec)}
+#app .j7 .mb.eng.m5 .ey{background:none;border-color:var(--ec)}
+#app .j7 .mb.eng .mo{border-color:var(--ec)}
+#app .j7 .mb.eng .ck{display:none}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1035,7 +1045,7 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
    if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sel=J7.sel&&J7.sel.i===it.i?'sel':'';
     let md='',mf=0;for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&x.m)md='1';if(x&&x.f&&!mf)mf=x.f}
-    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?engrave(mf):''}</div>`}
+    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb ','class="mb eng '):''}</div>`}
    else{const tg=J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
     row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}"></div>`}
    q+=n;k+=n}
