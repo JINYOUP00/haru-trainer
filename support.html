@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하루젤리 · Support</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#FBF7EF;--card:#F3ECDF;--ink:#253A30;--sub:#7A6F5A;--acc:#F7CF5C}
+@media (prefers-color-scheme:dark){:root{--bg:#1E2621;--card:#2A332D;--ink:#F4F0E7;--sub:#B9AE98}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","PingFang SC",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 16px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+header img{width:44px;height:44px;border-radius:12px}
+header b{font-size:18px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+nav button{font:inherit;font-size:14px;border:0;border-radius:12px;padding:6px 12px;background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--acc);color:#253A30;font-weight:700}
+h1{font-size:26px;line-height:1.3;margin:20px 0 4px}
+h2{font-size:18px;margin:28px 0 6px}
+p,li{color:var(--ink)}
+.date{color:var(--sub);font-size:14px;margin:0}
+.box{background:var(--card);border-radius:16px;padding:14px 16px;margin:16px 0}
+ul{padding-left:20px}
+a{color:inherit}
+section[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon-192.png" alt=""><b id="appname">하루젤리</b></header>
+<nav aria-label="Language">
+ <button data-l="ko">한국어</button><button data-l="en">English</button><button data-l="ja">日本語</button><button data-l="zh">简体中文</button><button data-l="es">Español</button><button data-l="fr">Français</button>
+</nav>
+
+<section data-l="ko" lang="ko">
+<h1>도움말과 문의</h1>
+<div class="box">하루젤리는 「오늘은 제대로 보내고 싶다」 싶은 날에 켜는 하루 기록 앱이에요. 정한 간격마다 「지금 뭐 해요?」 하고 살짝 물어보고, 답한 시간은 젤리로 쌓여요.</div>
+<h2>기록은 어디에 저장되나요?</h2>
+<p>내 휴대폰에만 저장돼요. 다른 휴대폰으로 옮기는 기능은 아직 없어요.</p>
+<h2>알림이 안 와요.</h2>
+<p>휴대폰 설정 → 알림에서 하루젤리를 허용했는지 확인해 주세요. 알림은 하루를 켠 날, 끝나는 시간 전까지, 잠자는 시간이 아닐 때만 와요.</p>
+<h2>애플워치에서도 답할 수 있나요?</h2>
+<p>네. 아이폰이 잠겨 있을 때 워치에 뜬 알림의 버튼을 누르면 바로 기록돼요.</p>
+<h2>기록을 모두 지우고 싶어요.</h2>
+<p>설정 → 「기록 모두 지우기」를 두 번 눌러 주세요.</p>
+<h2>젤리친구 아이디를 지우고 싶어요.</h2>
+<p>아래 문의처로 아이디를 알려 주시면 지워 드려요.</p>
+<h2>문의하기</h2>
+<p>궁금한 점이나 고칠 점은 <a href="https://github.com/jinyoup00/haru-trainer/issues">GitHub Issues</a>에 남겨 주세요.</p>
+<p><a href="privacy.html">개인정보 처리방침</a></p>
+</section>
+
+<section data-l="en" lang="en" hidden>
+<h1>Help & Support</h1>
+<div class="box">Haru Jelly is a day log you turn on when you want to make the most of a day. It gently asks “What are you up to?” at your interval, and every answer stacks up as a jelly.</div>
+<h2>Where are my records stored?</h2>
+<p>Only on your phone. Moving them to another phone is not available yet.</p>
+<h2>I don't get notifications.</h2>
+<p>Check that Haru Jelly is allowed in Settings → Notifications. Notifications come only on days you turn it on, before your end time and outside your sleep hours.</p>
+<h2>Can I answer on Apple Watch?</h2>
+<p>Yes. When your iPhone is locked, tap a button on the notification on your watch and it is logged right away.</p>
+<h2>How do I delete all records?</h2>
+<p>Go to Settings → “Delete all records” and tap it twice.</p>
+<h2>How do I delete my Jelly Friends ID?</h2>
+<p>Send us your ID through the contact below and we will delete it.</p>
+<h2>Contact</h2>
+<p>Questions or problems? Leave a note on <a href="https://github.com/jinyoup00/haru-trainer/issues">GitHub Issues</a>.</p>
+<p><a href="privacy.html">Privacy Policy</a></p>
+</section>
+
+<section data-l="ja" lang="ja" hidden>
+<h1>ヘルプとお問い合わせ</h1>
+<div class="box">ハルゼリーは「今日はしっかり過ごしたい」日にオンにする一日の記録アプリです。決めた間隔で「今なにしてる？」とそっと聞き、答えた時間がゼリーとして積もります。</div>
+<h2>記録はどこに保存されますか？</h2>
+<p>あなたのスマホにだけ保存されます。別のスマホへの移行機能はまだありません。</p>
+<h2>通知が来ません。</h2>
+<p>設定 → 通知 でハルゼリーが許可されているか確認してください。通知はオンにした日の、終わる時間まで、睡眠時間以外にだけ届きます。</p>
+<h2>Apple Watchでも答えられますか？</h2>
+<p>はい。iPhoneがロック中なら、ウォッチの通知のボタンを押すとすぐ記録されます。</p>
+<h2>記録をすべて消したいです。</h2>
+<p>設定 →「記録をすべて消す」を2回押してください。</p>
+<h2>ゼリー友だちのIDを消したいです。</h2>
+<p>下記の窓口にIDをお知らせいただければ削除します。</p>
+<h2>お問い合わせ</h2>
+<p>ご質問や不具合は <a href="https://github.com/jinyoup00/haru-trainer/issues">GitHub Issues</a> にお寄せください。</p>
+<p><a href="privacy.html">プライバシーポリシー</a></p>
+</section>
+
+<section data-l="zh" lang="zh-Hans" hidden>
+<h1>帮助与支持</h1>
+<div class="box">哈鲁果冻是在你想认真过好一天时打开的每日记录应用。它会按你设定的间隔轻声问「现在在做什么？」，每次回答都会堆成一颗果冻。</div>
+<h2>记录保存在哪里？</h2>
+<p>只保存在你的手机上。暂不支持迁移到其他手机。</p>
+<h2>收不到通知。</h2>
+<p>请在 设置 → 通知 中确认已允许哈鲁果冻。通知只会在你开启的当天、结束时间之前、且不在睡眠时间时发送。</p>
+<h2>可以在 Apple Watch 上回答吗？</h2>
+<p>可以。iPhone 锁定时，点手表上通知里的按钮即可直接记录。</p>
+<h2>想删除全部记录。</h2>
+<p>请到 设置 →「删除全部记录」并连点两次。</p>
+<h2>想删除果冻好友 ID。</h2>
+<p>请通过下方联系方式告诉我们你的 ID，我们会帮你删除。</p>
+<h2>联系我们</h2>
+<p>有问题或建议，请在 <a href="https://github.com/jinyoup00/haru-trainer/issues">GitHub Issues</a> 留言。</p>
+<p><a href="privacy.html">隐私政策</a></p>
+</section>
+
+<section data-l="es" lang="es" hidden>
+<h1>Ayuda y soporte</h1>
+<div class="box">Haru Jelly es un registro del día que activas cuando quieres aprovechar al máximo una jornada. Te pregunta con suavidad «¿Qué haces ahora?» en cada intervalo y cada respuesta se apila como una gelatina.</div>
+<h2>¿Dónde se guardan mis registros?</h2>
+<p>Solo en tu teléfono. Todavía no se pueden pasar a otro teléfono.</p>
+<h2>No me llegan las notificaciones.</h2>
+<p>Comprueba que Haru Jelly está permitida en Ajustes → Notificaciones. Solo llegan los días que la activas, antes de la hora de fin y fuera de tus horas de sueño.</p>
+<h2>¿Puedo responder desde el Apple Watch?</h2>
+<p>Sí. Con el iPhone bloqueado, toca un botón de la notificación en el reloj y se registra al instante.</p>
+<h2>¿Cómo borro todos los registros?</h2>
+<p>Ve a Ajustes → «Borrar todos los registros» y tócalo dos veces.</p>
+<h2>¿Cómo borro mi ID de Amigos gelatina?</h2>
+<p>Envíanos tu ID por el contacto de abajo y lo borraremos.</p>
+<h2>Contacto</h2>
+<p>¿Dudas o problemas? Escríbenos en <a href="https://github.com/jinyoup00/haru-trainer/issues">GitHub Issues</a>.</p>
+<p><a href="privacy.html">Política de privacidad</a></p>
+</section>
+
+<section data-l="fr" lang="fr" hidden>
+<h1>Aide et assistance</h1>
+<div class="box">Haru Jelly est un journal de la journée que vous activez quand vous voulez vraiment profiter d'une journée. Il demande doucement « Tu fais quoi, là ? » à votre rythme, et chaque réponse s'empile en gelée.</div>
+<h2>Où sont stockées mes données ?</h2>
+<p>Uniquement sur votre téléphone. Le transfert vers un autre téléphone n'est pas encore disponible.</p>
+<h2>Je ne reçois pas de notifications.</h2>
+<p>Vérifiez que Haru Jelly est autorisée dans Réglages → Notifications. Elles arrivent seulement les jours où vous l'activez, avant l'heure de fin et hors de vos heures de sommeil.</p>
+<h2>Puis-je répondre depuis l'Apple Watch ?</h2>
+<p>Oui. Quand l'iPhone est verrouillé, touchez un bouton de la notification sur la montre et c'est noté aussitôt.</p>
+<h2>Comment tout effacer ?</h2>
+<p>Allez dans Réglages → « Tout effacer » et touchez deux fois.</p>
+<h2>Comment supprimer mon ID Amis gelée ?</h2>
+<p>Envoyez-nous votre ID via le contact ci-dessous et nous le supprimerons.</p>
+<h2>Contact</h2>
+<p>Une question ou un problème ? Écrivez-nous sur <a href="https://github.com/jinyoup00/haru-trainer/issues">GitHub Issues</a>.</p>
+<p><a href="privacy.html">Politique de confidentialité</a></p>
+</section>
+
+</main>
+<script src="page-lang.js"></script>
+</body>
+</html>

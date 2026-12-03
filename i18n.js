@@ -1,0 +1,347 @@
+// 하루젤리 i18n: shows the app in the device language (ko, en, ja, zh, es, fr).
+// Korean is the source text; for other languages this script swaps the Korean text on screen
+// (text, placeholder, aria-label, title) as it appears, so the app code itself stays in Korean.
+// Override for testing: ?lang=en (remembered), ?lang=auto to go back to the device language.
+(function () {
+  var LANGS = ['en', 'ja', 'zh', 'es', 'fr'];
+  function pick() {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q === 'auto') localStorage.removeItem('haru-lang');
+      else if (q) localStorage.setItem('haru-lang', q);
+      var saved = localStorage.getItem('haru-lang');
+      if (saved) return saved;
+    } catch (e) {}
+    var list = (window.HARU_LANG ? [window.HARU_LANG] : []).concat(navigator.languages || [navigator.language || 'ko']);
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i] || '').toLowerCase().slice(0, 2);
+      if (l === 'ko' || LANGS.indexOf(l) >= 0) return l;
+    }
+    return 'en';
+  }
+  var lang = pick();
+  if (lang !== 'ko' && LANGS.indexOf(lang) < 0) lang = 'en';
+  window.HARU_LANG = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  if (lang === 'ko') { window.haruT = function (s) { return s; }; return; }
+  var L = LANGS.indexOf(lang);
+
+  //            ko                         en                         ja                       zh                    es                          fr
+  var D = {
+    '하루젤리': ['Haru Jelly', 'ハルゼリー', '哈鲁果冻', 'Haru Jelly', 'Haru Jelly'],
+    '설정': ['Settings', '設定', '设置', 'Ajustes', 'Réglages'],
+    // categories (the color picker) and activities
+    '성장': ['Growth', '成長', '成长', 'Crecer', 'Grandir'],
+    '건강': ['Health', '健康', '健康', 'Salud', 'Santé'],
+    '관계': ['People', '人とのつながり', '人际', 'Personas', 'Proches'],
+    '여가': ['Leisure', '余暇', '休闲', 'Ocio', 'Loisirs'],
+    '생활': ['Daily life', '暮らし', '生活', 'Vida diaria', 'Quotidien'],
+    '식사': ['Meal', '食事', '吃饭', 'Comida', 'Repas'],
+    '운동': ['Exercise', '運動', '运动', 'Ejercicio', 'Sport'],
+    '독서': ['Reading', '読書', '阅读', 'Lectura', 'Lecture'],
+    '집안일': ['Chores', '家事', '家务', 'Tareas', 'Ménage'],
+    '친구': ['Friends', '友だち', '朋友', 'Amigos', 'Amis'],
+    '업무': ['Work', '仕事', '工作', 'Trabajo', 'Travail'],
+    '사교': ['Socializing', '交流', '社交', 'Socializar', 'Entre amis'],
+    'SNS': ['Social media', 'SNS', '社交媒体', 'Redes', 'Réseaux'],
+    '수면': ['Sleep', '睡眠', '睡眠', 'Dormir', 'Sommeil'],
+    '잠': ['Sleep', '睡眠', '睡眠', 'Dormir', 'Sommeil'],
+    '공부': ['Study', '勉強', '学习', 'Estudio', 'Études'],
+    // moods
+    '지침': ['Tired', 'つかれた', '累了', 'Cansado', 'Fatigué'],
+    '슬픔': ['Sad', 'かなしい', '难过', 'Triste', 'Triste'],
+    '화남': ['Angry', 'むかっ', '生气', 'Enfadado', 'Fâché'],
+    '그냥 좋아': ['Good', 'いい感じ', '还不错', 'Bien', 'Bien'],
+    '뿌듯': ['Proud', 'やりきった', '有成就感', 'Orgulloso', 'Fier'],
+    '최고': ['The best', 'さいこう', '超棒', 'Genial', 'Génial'],
+    '그저 그래': ['Meh', 'まあまあ', '一般般', 'Normal', 'Bof'],
+    // weekdays (일 alone = Sunday; the category 일 is handled below)
+    '월': ['Mon', '月', '周一', 'lun', 'lun'], '화': ['Tue', '火', '周二', 'mar', 'mar'], '수': ['Wed', '水', '周三', 'mié', 'mer'],
+    '목': ['Thu', '木', '周四', 'jue', 'jeu'], '금': ['Fri', '金', '周五', 'vie', 'ven'], '토': ['Sat', '土', '周六', 'sáb', 'sam'],
+    '일': ['Work', '仕事', '工作', 'Trabajo', 'Travail'], // the category; weekday 일 (Sunday) is handled in T()
+    // jelly wall and pages
+    '지금': ['Now', '今', '现在', 'Ahora', 'Maintenant'],
+    '오늘': ['Today', '今日', '今天', 'Hoy', "Aujourd'hui"],
+    '하루': ['Day', '日', '日', 'Día', 'Jour'],
+    '주': ['Week', '週', '周', 'Semana', 'Semaine'],
+    '달': ['Month', '月', '月', 'Mes', 'Mois'],
+    '년': ['Year', '年', '年', 'Año', 'Année'],
+    '이전': ['Previous', '前へ', '上一页', 'Anterior', 'Précédent'],
+    '다음': ['Next', '次へ', '下一页', 'Siguiente', 'Suivant'],
+    '이번 주': ['This week', '今週', '本周', 'Esta semana', 'Cette semaine'],
+    '한 일': ['What I did', 'やったこと', '做了什么', 'Lo que hice', "Ce que j'ai fait"],
+    '자정': ['Midnight', '0:00', '午夜', 'Medianoche', 'Minuit'],
+    '칸 채우기': ['Fill this slot', 'をうめる', '填这一格', 'Llenar', 'Remplir'],
+    '＋ 직접': ['＋ Custom', '＋ 自分で', '＋ 自定义', '＋ Otro', '＋ Autre'],
+    '한 번만 쓰기 (Enter)': ['Just this once (Enter)', '今回だけ (Enter)', '仅这一次 (Enter)', 'Solo esta vez (Enter)', 'Juste cette fois (Entrée)'],
+    '버튼으로 저장할 이름': ['Name for a new button', 'ボタンにする名前', '保存为按钮的名称', 'Nombre del botón', 'Nom du bouton'],
+    '버튼 만들기': ['Make button', 'ボタンを作る', '创建按钮', 'Crear botón', 'Créer le bouton'],
+    '아직 채운 젤리가 없어요': ['No jelly yet', 'まだゼリーがありません', '还没有果冻', 'Aún no hay gelatinas', 'Pas encore de gelée'],
+    '닫기': ['Close', '閉じる', '关闭', 'Cerrar', 'Fermer'],
+    '＋ 추가': ['＋ Add', '＋ 追加', '＋ 添加', '＋ Añadir', '＋ Ajouter'],
+    '메모': ['Note', 'メモ', '备注', 'Nota', 'Note'],
+    '저장': ['Save', '保存', '保存', 'Guardar', 'OK'],
+    '이날은 기록이 없어요': ['Nothing logged this day', 'この日は記録がありません', '这天没有记录', 'Sin registros este día', 'Rien de noté ce jour-là'],
+    '이 기간엔 채운 젤리가 없어요': ['No jelly in this period', 'この期間はゼリーがありません', '这段时间没有果冻', 'Sin gelatinas en este periodo', 'Pas de gelée sur cette période'],
+    '채운 젤리가 없어요': ['No jelly yet', 'ゼリーがありません', '没有果冻', 'No hay gelatinas', 'Pas de gelée'],
+    '지금 뭐 해요?': ['What are you up to?', '今なにしてる？', '现在在做什么？', '¿Qué haces ahora?', 'Tu fais quoi, là ?'],
+    '● 지금 뭐 해요?': ['● What are you up to?', '● 今なにしてる？', '● 现在在做什么？', '● ¿Qué haces ahora?', '● Tu fais quoi, là ?'],
+    '활동 이름 (예: 공부)': ['Activity (e.g. Study)', '活動名（例：勉強）', '活动名称（例：学习）', 'Actividad (p. ej. Estudio)', 'Activité (ex. Études)'],
+    '어떤 색으로 할까요?': ['Pick a color', '何色にする？', '选个颜色吧', '¿De qué color?', 'Quelle couleur ?'],
+    '눌러서 바로 답하기': ['Tap to answer', 'タップして答える', '点一下回答', 'Toca para responder', 'Touchez pour répondre'],
+    '다른 걸 하고 있어요': ["I'm doing something else", '別のことをしてる', '在做别的事', 'Estoy haciendo otra cosa', 'Je fais autre chose'],
+    '이번 시간 건너뛰기': ['Skip this time', '今回はスキップ', '这次跳过', 'Saltar esta vez', 'Passer cette fois'],
+    '10분 뒤에 다시': ['Ask again in 10 min', '10分後にもう一度', '10分钟后再问', 'En 10 min otra vez', 'Dans 10 min'],
+    '그대로면 「네, 계속」만 눌러요': ['Same as before? Just tap “Yes, still”', '同じなら「はい、続けてる」を押すだけ', '没变的话点「是的，还在」就好', '¿Lo mismo? Toca «Sí, sigo»', 'Pareil ? Touchez « Oui, toujours »'],
+    '네, 계속': ['Yes, still', 'はい、続けてる', '是的，还在', 'Sí, sigo', 'Oui, toujours'],
+    '계속': ['Still', '続ける', '继续', 'Sigo', 'Toujours'],
+    '다른 거 해요': ['Something else', '別のこと', '在做别的', 'Otra cosa', 'Autre chose'],
+    '답하기': ['Answer', '答える', '回答', 'Responder', 'Répondre'],
+    '같은 거 계속': ['Same as before', '同じことを続ける', '继续同一件事', 'Lo mismo', 'Toujours pareil'],
+    // settings
+    '잠자는 시간을 알려주세요': ['When do you sleep?', '寝る時間を教えてください', '告诉我你的睡眠时间', '¿Cuándo duermes?', 'Quand dormez-vous ?'],
+    '이 시간에는 묻지 않고, 젤리 벽에서도 비워 둬요.': ["I won't ask during these hours, and they stay empty on your jelly wall.", 'この時間は質問せず、ゼリーの壁も空けておきます。', '这段时间不会打扰你，果冻墙上也会留空。', 'No preguntaré en esas horas y quedarán vacías en tu muro.', 'Je ne poserai pas de question pendant ces heures, elles restent vides sur le mur.'],
+    '잠드는 시간': ['Bedtime', '寝る時間', '睡觉时间', 'Hora de dormir', 'Coucher'],
+    '일어나는 시간': ['Wake-up time', '起きる時間', '起床时间', 'Hora de despertar', 'Réveil'],
+    '매시간 「지금 뭐 해요?」': ['Ask “What are you up to?”', '「今なにしてる？」と聞く', '定时问「现在在做什么？」', 'Preguntar «¿Qué haces?»', 'Demander « Tu fais quoi ? »'],
+    '「지금 뭐 해요?」 묻기': ['Ask “What are you up to?”', '「今なにしてる？」と聞く', '问「现在在做什么？」', 'Preguntar «¿Qué haces?»', 'Demander « Tu fais quoi ? »'],
+    '내 버튼': ['My buttons', 'マイボタン', '我的按钮', 'Mis botones', 'Mes boutons'],
+    '지우기': ['Delete', '消す', '删除', 'Borrar', 'Supprimer'],
+    '빈칸 채우기에서 ＋ 직접을 눌러 만들 수 있어요.': ['Tap ＋ Custom when filling a slot to make one.', '空き枠をうめる時に「＋ 自分で」から作れます。', '填空格时点「＋ 自定义」就能创建。', 'Crea uno con ＋ Otro al llenar un hueco.', 'Créez-en un avec ＋ Autre en remplissant une case.'],
+    '지금 질문 받아보기': ['Try a question now', '今すぐ質問を受ける', '现在试一下提问', 'Probar una pregunta', 'Essayer une question'],
+    '한 번 더 누르면 모두 지워져요': ['Tap again to delete everything', 'もう一度押すとすべて消えます', '再点一次会全部删除', 'Toca otra vez para borrarlo todo', 'Touchez encore pour tout effacer'],
+    '기록 모두 지우기': ['Delete all records', '記録をすべて消す', '删除全部记录', 'Borrar todos los registros', 'Tout effacer'],
+    '시작하기': ['Get started', 'はじめる', '开始', 'Empezar', 'Commencer'],
+    '기록은 이 휴대폰에만 저장돼요.': ['Your records stay on this phone.', '記録はこのスマホにだけ保存されます。', '记录只保存在这部手机上。', 'Tus registros se guardan solo en este teléfono.', 'Vos données restent sur ce téléphone.'],
+    '묻는 간격': ['Ask every', '質問の間隔', '提问间隔', 'Preguntar cada', 'Demander toutes les'],
+    '30분': ['30 min', '30分', '30分钟', '30 min', '30 min'],
+    '1시간': ['1 hour', '1時間', '1小时', '1 hora', '1 heure'],
+    '2시간': ['2 hours', '2時間', '2小时', '2 horas', '2 heures'],
+    '30분 단위': ['Every 30 min', '30分ごと', '每30分钟', 'Cada 30 min', 'Toutes les 30 min'],
+    '1시간 단위': ['Every hour', '1時間ごと', '每小时', 'Cada hora', 'Toutes les heures'],
+    '2시간 단위': ['Every 2 hours', '2時間ごと', '每2小时', 'Cada 2 horas', 'Toutes les 2 h'],
+    '디자인': ['Theme', 'デザイン', '主题', 'Tema', 'Thème'],
+    '밤': ['Night', '夜', '夜晚', 'Noche', 'Nuit'],
+    '크림': ['Cream', 'クリーム', '奶油', 'Crema', 'Crème'],
+    '노랑': ['Yellow', 'イエロー', '黄色', 'Amarillo', 'Jaune'],
+    '휴대폰 알림': ['Phone notifications', 'スマホ通知', '手机通知', 'Notificaciones', 'Notifications'],
+    '알림 지금 받아보기': ['Send a test notification', '今すぐ通知を試す', '现在试一条通知', 'Probar una notificación', 'Tester une notification'],
+    '젤리 쌓기를 켠 날에는 앱을 닫아도 정한 간격마다 알림이 와요.': ["On days you turn it on, you'll get a nudge at your interval, even with the app closed.", 'オンにした日は、アプリを閉じていても決めた間隔で通知が届きます。', '开启的那天，即使关掉应用，也会按设定间隔提醒你。', 'Los días que lo activas, recibirás un aviso en cada intervalo aunque cierres la app.', "Les jours où vous l'activez, une notification arrive à chaque intervalle, même app fermée."],
+    '켜 두면 젤리 쌓기를 켠 날에 앱을 닫아도 정한 간격마다 알림이 와요.': ["Turn this on to get a nudge at your interval on the days you start, even with the app closed.", 'オンにすると、ゼリーを積む日はアプリを閉じていても決めた間隔で通知が届きます。', '打开后，在开启的那天即使关掉应用也会按间隔提醒你。', 'Actívalo para recibir un aviso en cada intervalo los días que empieces, aunque cierres la app.', "Activez-le pour être notifié à chaque intervalle les jours où vous commencez, même app fermée."],
+    '잠시만요…': ['One moment…', '少々お待ちください…', '请稍等…', 'Un momento…', 'Un instant…'],
+    '알림이 막혀 있어요. 휴대폰 설정 → 알림에서 하루젤리를 허용해 주세요.': ['Notifications are blocked. Allow Haru Jelly in Settings → Notifications.', '通知がオフになっています。設定 → 通知 でハルゼリーを許可してください。', '通知被关闭了。请在 设置 → 通知 中允许哈鲁果冻。', 'Las notificaciones están bloqueadas. Permite Haru Jelly en Ajustes → Notificaciones.', 'Les notifications sont bloquées. Autorisez Haru Jelly dans Réglages → Notifications.'],
+    '아이폰은 먼저 Safari 아래 공유 버튼 → 「홈 화면에 추가」를 누르고, 홈 화면의 하루젤리로 열어 주세요.': ['On iPhone, tap Share → “Add to Home Screen” in Safari, then open Haru Jelly from your Home Screen.', 'iPhoneはSafariの共有ボタン →「ホーム画面に追加」を押して、ホーム画面のハルゼリーから開いてください。', 'iPhone 请先在 Safari 点 分享 →「添加到主屏幕」，再从主屏幕打开哈鲁果冻。', 'En iPhone, toca Compartir → «Añadir a pantalla de inicio» en Safari y abre Haru Jelly desde ahí.', "Sur iPhone, touchez Partager → « Sur l'écran d'accueil » dans Safari, puis ouvrez Haru Jelly depuis l'écran d'accueil."],
+    '이 브라우저는 알림을 받을 수 없어요. 안드로이드는 크롬, 아이폰은 Safari로 열어 주세요.': ["This browser can't get notifications. Use Chrome on Android or Safari on iPhone.", 'このブラウザは通知を受け取れません。AndroidはChrome、iPhoneはSafariで開いてください。', '此浏览器无法接收通知。安卓请用 Chrome，iPhone 请用 Safari 打开。', 'Este navegador no admite notificaciones. Usa Chrome en Android o Safari en iPhone.', 'Ce navigateur ne reçoit pas les notifications. Utilisez Chrome sur Android ou Safari sur iPhone.'],
+    '켜지 못했어요. 한 번 더 눌러 주세요.': ["Couldn't turn it on. Please tap once more.", 'オンにできませんでした。もう一度押してください。', '没能打开，请再点一次。', 'No se pudo activar. Toca otra vez.', "Impossible de l'activer. Touchez encore une fois."],
+    '확인 중이에요.': ['Checking…', '確認中です。', '正在确认。', 'Comprobando…', 'Vérification…'],
+    '5초 안에 알림이 와요. 앱을 닫고 기다려 보세요.': ['A notification will arrive within 5 seconds. Close the app and wait.', '5秒以内に通知が届きます。アプリを閉じて待ってみてください。', '5秒内会收到通知。关掉应用等一下吧。', 'Llegará una notificación en 5 segundos. Cierra la app y espera.', "Une notification arrive dans 5 secondes. Fermez l'app et patientez."],
+    // day trainer
+    '오늘은 어떤': ['What jelly will', '今日はどんな', '今天会堆起', '¿Qué gelatinas', 'Quelles gelées'],
+    '젤리가 쌓일까요?': ['stack up today?', 'ゼリーが積もるかな？', '什么样的果冻呢？', 'se apilarán hoy?', "s'empileront aujourd'hui ?"],
+    '켜면 끝나는 시간까지 가끔 살짝 물어볼게요.': ["Once it's on, I'll check in gently now and then until your end time.", 'オンにすると、終わる時間までときどきそっと聞きますね。', '打开后，到结束时间前会偶尔轻轻问你一声。', 'Al activarlo, te preguntaré de vez en cuando hasta la hora de fin.', "Une fois activé, je vous demanderai de temps en temps jusqu'à l'heure de fin."],
+    '잠자는 시간엔 조용히 있어요.': ["I'll stay quiet while you sleep.", '寝ている時間は静かにしています。', '睡觉时间我会保持安静。', 'Mientras duermes, silencio.', 'Silence pendant votre sommeil.'],
+    '켜기': ['Start', 'はじめる', '开始', 'Empezar', 'Démarrer'],
+    '끝나는 시간': ['Ends at', '終わる時間', '结束时间', 'Termina a las', 'Fin à'],
+    '이번 주 쌓은 날': ['Days stacked this week', '今週積んだ日', '本周堆积的天数', 'Días de esta semana', 'Jours cette semaine'],
+    '기록 보기': ['See records', '記録を見る', '查看记录', 'Ver registros', 'Historique'],
+    '곧 끝나요': ['Almost done', 'もうすぐ終わり', '快结束了', 'Ya casi', 'Bientôt fini'],
+    '시간째': ['h so far', '時間目', '小时了', 'h en marcha', 'h déjà'],
+    '시간': ['h', '時間', '小时', 'h', 'h'],
+    '오늘은 그만': ['Done for today', '今日はここまで', '今天就到这里', 'Basta por hoy', 'Terminer'],
+    '오늘, 수고했어요.': ['You did well today.', '今日もおつかれさま。', '今天辛苦了。', 'Hoy lo hiciste bien.', 'Bravo pour aujourd’hui.'],
+    '일에 꾸준히 집중했어요. 오늘 정말 단단했어요.': ['You stayed focused on work. A really solid day.', '仕事にしっかり集中できました。今日はとても力強い一日でした。', '你一直专注在工作上，今天非常扎实。', 'Te mantuviste enfocado en el trabajo. Un día muy sólido.', 'Vous êtes resté concentré sur le travail. Une journée vraiment solide.'],
+    '나를 키우는 데 시간을 썼어요. 내일의 내가 고마워할 거예요.': ['You spent time growing. Tomorrow-you will thank you.', '自分を育てる時間を過ごしました。明日の自分が感謝するはず。', '你把时间花在成长上，明天的你会感谢你。', 'Dedicaste tiempo a crecer. Tu yo de mañana te lo agradecerá.', 'Vous avez pris du temps pour grandir. Vous-de-demain vous remerciera.'],
+    '몸을 챙긴 하루였어요. 정말 잘했어요.': ['You took care of your body today. Well done.', '体をいたわる一日でした。本当によくできました。', '今天好好照顾了身体，真棒。', 'Hoy cuidaste tu cuerpo. Muy bien hecho.', 'Vous avez pris soin de votre corps. Bien joué.'],
+    '소중한 사람들과 함께한 하루였어요. 멋져요.': ['A day spent with people who matter. Lovely.', '大切な人と過ごした一日でした。すてきです。', '和重要的人一起度过的一天，真好。', 'Un día con gente que importa. Precioso.', 'Une journée avec ceux qui comptent. Magnifique.'],
+    '즐거움으로 채운 하루, 그것도 잘한 거예요.': ['A day filled with fun — that counts too.', '楽しさで満たした一日。それも大事なことです。', '用快乐填满的一天，这也很棒。', 'Un día lleno de diversión: eso también cuenta.', 'Une journée pleine de plaisir, ça compte aussi.'],
+    '생활을 차곡차곡 챙겼어요. 그것도 큰 일이에요.': ['You looked after daily life, bit by bit. That’s a big deal too.', '暮らしをこつこつ整えました。それも大きなことです。', '你把生活一点点打理好了，这也是大事。', 'Cuidaste tu día a día poco a poco. Eso también es mucho.', 'Vous avez pris soin du quotidien, petit à petit. C’est important aussi.'],
+    '오늘 하루를 알차게 채웠어요.': ['You filled your day well.', '今日一日をしっかり満たしました。', '今天过得很充实。', 'Llenaste bien tu día.', 'Vous avez bien rempli votre journée.'],
+    '내일은 젤리를 하나씩 채워 봐요.': ["Tomorrow, let's stack them one jelly at a time.", '明日はゼリーをひとつずつ積んでみましょう。', '明天一颗一颗地堆果冻吧。', 'Mañana, vamos gelatina a gelatina.', 'Demain, on empile une gelée à la fois.'],
+    '채운 시간': ['Time filled', '満たした時間', '填满的时间', 'Tiempo lleno', 'Temps rempli'],
+    '가장 많이': ['Most', 'いちばん多い', '最多', 'Lo que más', 'Le plus'],
+    '최장 몰입': ['Longest focus', '最長の集中', '最长专注', 'Mayor enfoque', 'Plus long focus'],
+    '저장하고 쉬기': ['Save and rest', '保存して休む', '保存并休息', 'Guardar y descansar', 'Enregistrer et se reposer'],
+    '‹ 하루젤리': ['‹ Haru Jelly', '‹ ハルゼリー', '‹ 哈鲁果冻', '‹ Haru Jelly', '‹ Haru Jelly'],
+    // friends
+    '젤리친구': ['Jelly friend', 'ゼリー友だち', '果冻好友', 'Amigo gelatina', 'Ami gelée'],
+    '응원하기': ['Cheer', '応援する', '加油', 'Animar', 'Encourager'],
+    '젤리친구에게 응원을 보냈어요': ['Cheer sent to your jelly friend', 'ゼリー友だちに応援を送りました', '已给果冻好友加油', 'Ánimo enviado a tu amigo', 'Encouragement envoyé'],
+    '응원을 못 보냈어요. 잠시 뒤에 다시 해 주세요': ["Couldn't send the cheer. Try again in a bit", '応援を送れませんでした。少ししてからもう一度どうぞ', '加油没发出去，请稍后再试', 'No se pudo enviar. Inténtalo más tarde', "Échec de l'envoi. Réessayez dans un moment"],
+    '초대 링크를 복사했어요. 친구에게 붙여넣어 보내 주세요': ['Invite link copied. Paste it to a friend', '招待リンクをコピーしました。友だちに貼り付けて送ってください', '邀请链接已复制，粘贴发给朋友吧', 'Enlace copiado. Pégalo y envíaselo a un amigo', "Lien copié. Collez-le pour l'envoyer à un ami"],
+    '복구 코드를 복사했어요. 메모장 같은 곳에 보관해 주세요': ['Recovery code copied. Keep it somewhere safe, like your notes', '復元コードをコピーしました。メモなどに保管してください', '恢复码已复制，请保存在备忘录等地方', 'Código copiado. Guárdalo en un lugar seguro, como tus notas', 'Code copié. Gardez-le en lieu sûr, par ex. dans vos notes'],
+    '복구 코드 모양이 달라요': ["That doesn't look like a recovery code", '復元コードの形式が違います', '恢复码格式不对', 'Ese código no parece válido', 'Ce code ne semble pas valide'],
+    '코드가 맞지 않아요': ["The code doesn't match", 'コードが一致しません', '代码不匹配', 'El código no coincide', 'Le code ne correspond pas'],
+    '아이디는 2~12자, 한글·영문 소문자·숫자·_만 돼요': ['IDs are 2–12 characters: lowercase letters, numbers, _ or Hangul', 'IDは2〜12文字、英小文字・数字・_・ハングルのみ', 'ID 为 2–12 个字符，仅限小写字母、数字、_ 或韩文', 'El ID tiene 2–12 caracteres: minúsculas, números o _', "L'ID fait 2 à 12 caractères : minuscules, chiffres ou _"],
+    '이미 있는 아이디예요': ['That ID is taken', 'そのIDは使われています', '这个 ID 已被使用', 'Ese ID ya existe', 'Cet ID est déjà pris'],
+    '지금은 만들 수 없어요. 잠시 뒤에 다시 해 주세요': ["Can't create it right now. Try again in a bit", '今は作れません。少ししてからもう一度どうぞ', '现在无法创建，请稍后再试', 'Ahora no se puede. Inténtalo más tarde', 'Impossible pour le moment. Réessayez plus tard'],
+    '그런 아이디가 없어요': ["There's no such ID", 'そのIDは見つかりません', '没有这个 ID', 'Ese ID no existe', "Cet ID n'existe pas"],
+    '친구 추가가 안 됐어요': ["Couldn't add the friend", '友だちを追加できませんでした', '没能添加好友', 'No se pudo añadir', "Impossible d'ajouter cet ami"],
+    '초대한 친구를 찾지 못했어요': ["Couldn't find the friend who invited you", '招待した友だちが見つかりません', '找不到邀请你的朋友', 'No encontramos a quien te invitó', "Impossible de trouver l'ami qui vous a invité"],
+    '님이 초대했어요. 아이디를 만들면 바로 친구가 돼요.': [" invited you. Make an ID and you're friends right away.", ' さんから招待されました。IDを作るとすぐ友だちになれます。', ' 邀请了你。创建 ID 后马上成为好友。', ' te invitó. Crea un ID y seréis amigos al instante.', " vous a invité. Créez un ID et vous serez amis tout de suite."],
+    '내 아이디 정하기': ['Choose my ID', '自分のIDを決める', '设置我的 ID', 'Elegir mi ID', 'Choisir mon ID'],
+    '만들기': ['Create', '作る', '创建', 'Crear', 'Créer'],
+    '쓰던 아이디가 있어요': ['I already have an ID', '前のIDがあります', '我已有 ID', 'Ya tengo un ID', "J'ai déjà un ID"],
+    '복구 코드': ['Recovery code', '復元コード', '恢复码', 'Código de recuperación', 'Code de récupération'],
+    '불러오기': ['Restore', '読み込む', '恢复', 'Recuperar', 'Restaurer'],
+    '내 아이디': ['My ID', '自分のID', '我的 ID', 'Mi ID', 'Mon ID'],
+    '친구 초대하기': ['Invite a friend', '友だちを招待', '邀请朋友', 'Invitar a un amigo', 'Inviter un ami'],
+    '친구 아이디': ["Friend's ID", '友だちのID', '朋友的 ID', 'ID del amigo', "ID de l'ami"],
+    '친구 추가': ['Add friend', '友だち追加', '添加好友', 'Añadir', 'Ajouter'],
+    '나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.': ['Friends doing the same thing as you hop along next to your jelly.', '同じことをしている友だちは、ゼリーの横で一緒に跳ねます。', '和你做同一件事的朋友，会在你的果冻旁一起蹦跳。', 'Los amigos que hacen lo mismo que tú saltan junto a tu gelatina.', 'Les amis qui font la même chose que vous sautillent à côté de votre gelée.'],
+    '복구 코드 복사': ['Copy recovery code', '復元コードをコピー', '复制恢复码', 'Copiar código', 'Copier le code'],
+    '예시 친구 보기': ['Show a sample friend', 'サンプルの友だちを見る', '查看示例好友', 'Ver amigo de ejemplo', "Voir un ami d'exemple"],
+    '젤리친구는 업무 중일 때만 같이 뛰어요': ['The sample friend only hops while you work', 'サンプルの友だちは仕事中だけ一緒に跳ねます', '示例好友只在你工作时一起蹦跳', 'El amigo de ejemplo solo salta mientras trabajas', "L'ami d'exemple ne sautille que pendant le travail"]
+  };
+
+  function tr(s) { var v = D[s]; return v ? v[L] : s; }
+  var MONTHS = {
+    en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+    fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+  };
+  var MONTHL = {
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+  };
+  function md(m, d) { // month + day
+    m = +m; d = +d;
+    if (lang === 'ja') return m + '月' + d + '日';
+    if (lang === 'zh') return m + '月' + d + '日';
+    if (lang === 'en') return MONTHS.en[m - 1] + ' ' + d;
+    return d + ' ' + MONTHS[lang][m - 1];
+  }
+  function wd(k) { return k === '일' ? ['Sun', '日', '周日', 'dom', 'dim'][L] : tr(k); }
+  function mdw(m, d, w) {
+    if (lang === 'ja') return md(m, d) + '（' + wd(w) + '）';
+    if (lang === 'zh') return md(m, d) + ' ' + wd(w);
+    if (lang === 'en') return wd(w) + ', ' + md(m, d);
+    return wd(w) + ' ' + md(m, d);
+  }
+  function month(m) { m = +m; return (lang === 'ja' || lang === 'zh') ? m + '月' : (lang === 'en' ? MONTHL.en[m - 1] : MONTHL[lang][m - 1]); }
+  function hm(ampm, h, mi) { // 오전/오후 h:mm → local style
+    h = +h % 12; if (ampm === '오후') h += 12;
+    if (lang === 'en') { var hh = h % 12 || 12; return hh + ':' + mi + ' ' + (h < 12 ? 'AM' : 'PM'); }
+    return h + ':' + mi;
+  }
+  // when activity names are words (Korean defaults), translate them; user-made names stay as typed
+  function A(x) { return T(x); }
+
+  var P = [
+    [/^(\d+)월 (\d+)일 (.)(?:요일)?$/, function (m) { return mdw(m[1], m[2], m[3]); }],
+    [/^(\d+)월 (\d+)일$/, function (m) { return md(m[1], m[2]); }],
+    [/^(\d+)월 (\d+)일 – (?:(\d+)월 )?(\d+)일$/, function (m) { return md(m[1], m[2]) + ' – ' + (m[3] ? md(m[3], m[4]) : ((lang === 'ja' || lang === 'zh') ? m[4] + '日' : (lang === 'en' ? m[4] : md(m[1], m[4])))); }],
+    [/^(\d{4})년 (\d+)월$/, function (m) { return (lang === 'ja' || lang === 'zh') ? m[1] + '年' + (+m[2]) + '月' : month(m[2]) + ' ' + m[1]; }],
+    [/^(\d{4})년$/, function (m) { return (lang === 'ja' || lang === 'zh') ? m[1] + '年' : m[1]; }],
+    [/^(\d+)월$/, function (m) { return month(m[1]); }],
+    [/^(오전|오후) (\d+):(\d+)$/, function (m) { return hm(m[1], m[2], m[3]); }],
+    [/^(\d+)일$/, function (m) { return [m[1] + (m[1] === '1' ? ' day' : ' days'), m[1] + '日', m[1] + '天', m[1] + (m[1] === '1' ? ' día' : ' días'), m[1] + (m[1] === '1' ? ' jour' : ' jours')][L]; }],
+    [/^기록 안 됨 (.+)$/, function (m) { return ['Not logged', '未記録', '未记录', 'Sin registro', 'Non noté'][L] + ' ' + m[1]; }],
+    [/^(\d+)칸 남음$/, function (m) { return [m[1] + ' left', 'のこり' + m[1], '还剩' + m[1] + '格', 'quedan ' + m[1], 'encore ' + m[1]][L]; }],
+    [/^빈칸 (\d+)개 채우기$/, function (m) { return ['Fill ' + m[1] + ' empty', '空き' + m[1] + '個をうめる', '填' + m[1] + '个空格', 'Llenar ' + m[1] + ' huecos', 'Remplir ' + m[1] + ' cases'][L]; }],
+    [/^다음 질문은 (.+)$/, function (m) { return ['Next question at ', '次の質問は', '下次提问 ', 'Próxima pregunta: ', 'Prochaine question à '][L] + A(m[1]); }],
+    [/^다음 기록 (.+)$/, function (m) { return ['Next at ', '次は', '下次 ', 'Siguiente: ', 'Prochaine à '][L] + A(m[1]); }],
+    [/^아직 (.+) 중이에요\?$/, function (m) { var a = A(m[1]); return ['Still on ' + a + '?', 'まだ' + a + '中？', '还在' + a + '吗？', '¿Sigues con ' + a + '?', 'Toujours : ' + a + ' ?'][L]; }],
+    [/^네, 계속 (.+) 중$/, function (m) { var a = A(m[1]); return ['Yes, still ' + a, 'はい、' + a + '続行中', '是的，还在' + a, 'Sí, sigo con ' + a, 'Oui, toujours ' + a][L]; }],
+    [/^(.+) 젤리 채웠어요$/, function (m) { var a = A(m[1]); return [a + ' jelly added', a + 'ゼリーを積みました', '已堆上' + a + '果冻', 'Gelatina de ' + a + ' añadida', 'Gelée ' + a + ' ajoutée'][L]; }],
+    [/^(.+) 칸에 채워져요$/, function (m) { return ['Fills ', '', '填入 ', 'Se llena ', 'Remplit '][L] + m[1] + ['', ' をうめます', '', '', ''][L]; }],
+    [/^지금 (\d+)시 (\d+)분$/, function (m) { return tr('지금') + ' ' + m[1] + ':' + ('0' + m[2]).slice(-2); }],
+    [/^(.+) 중 · (.+)부터$/, function (m) { var a = A(m[1]); return [a + ' · since ', a + '中 · ', a + ' · 从', a + ' · desde las ', a + ' · depuis '][L] + A(m[2]) + ['', 'から', '开始', '', ''][L]; }],
+    [/^(.+) 단위$/, function (m) { return ['Every ', '', '每', 'Cada ', 'Toutes les '][L] + tr(m[1]) + ['', 'ごと', '', '', ''][L]; }],
+    [/^(.+) · 오늘 마무리$/, function (m) { return A(m[1]) + ' · ' + ["Today's wrap-up", '今日のまとめ', '今日总结', 'Resumen del día', 'Bilan du jour'][L]; }],
+    [/^(.+) (\d+(?:\.\d+)?)시간, 잘했어요!$/, function (m) { var a = A(m[1]); return [m[2] + 'h of ' + a + '. Well done!', a + ' ' + m[2] + '時間、よくできました！', a + ' ' + m[2] + '小时，做得好！', a + ': ' + m[2] + ' h. ¡Bien hecho!', a + ' : ' + m[2] + ' h. Bravo !'][L]; }],
+    [/^([\s\S]*?) ?(\S+)부터 (\S+)까지 (.+)에 가장 길게 몰입했어요\.$/, function (m) {
+      var a = A(m[4]), pre = m[1] ? tr(m[1]) + ' ' : '';
+      return pre + ['Your longest focus was ' + a + ', ' + m[2] + '–' + m[3] + '.', m[2] + '〜' + m[3] + 'の' + a + 'にいちばん長く集中しました。', m[2] + '到' + m[3] + '专注' + a + '最久。', 'Tu mayor enfoque: ' + a + ', de ' + m[2] + ' a ' + m[3] + '.', 'Votre plus long focus : ' + a + ', de ' + m[2] + ' à ' + m[3] + '.'][L];
+    }],
+    [/^(.+) (\d+(?:\.\d+)?)시간$/, function (m) { return A(m[1]) + ' ' + m[2] + tr('시간'); }],
+    [/^(.+) 보기$/, function (m) { return ['View ', '', '查看', 'Ver ', 'Voir '][L] + tr(m[1]) + ['', 'を見る', '', '', ''][L]; }],
+    [/^(.+) 지우기$/, function (m) { return tr('지우기') + ' ' + A(m[1]); }],
+    [/^(.+) 친구 끊기$/, function (m) { return ['Unfriend ', m[1] + ' さんとの友だちをやめる', '删除好友 ', 'Quitar a ', 'Retirer '][L] + (L === 1 ? '' : m[1]); }],
+    [/^(.+) 응원하기$/, function (m) { return ['Cheer ', m[1] + ' さんを応援', '给' + m[1] + '加油', 'Animar a ', 'Encourager '][L] + (L === 1 || L === 2 ? '' : m[1]); }],
+    [/^(.+)님이 응원했어요!$/, function (m) { return [m[1] + ' cheered you on!', m[1] + ' さんが応援してくれました！', m[1] + ' 为你加油了！', '¡' + m[1] + ' te animó!', m[1] + ' vous encourage !'][L]; }],
+    [/^(.+)님과 친구가 됐어요$/, function (m) { return ["You're now friends with " + m[1], m[1] + ' さんと友だちになりました', '你和 ' + m[1] + ' 成为好友了', 'Ahora eres amigo de ' + m[1], 'Vous êtes maintenant ami avec ' + m[1]][L]; }],
+    [/^(.+)님에게 응원을 보냈어요$/, function (m) { return ['Cheer sent to ' + m[1], m[1] + ' さんに応援を送りました', '已给 ' + m[1] + ' 加油', 'Ánimo enviado a ' + m[1], 'Encouragement envoyé à ' + m[1]][L]; }],
+    [/^(.+) 아이디를 불러왔어요$/, function (m) { return ['Restored ID ' + m[1], 'ID ' + m[1] + ' を読み込みました', '已恢复 ID ' + m[1], 'ID ' + m[1] + ' recuperado', 'ID ' + m[1] + ' restauré'][L]; }],
+    [/^초대 링크: ([\s\S]+)$/, function (m) { return ['Invite link: ', '招待リンク：', '邀请链接：', 'Enlace de invitación: ', "Lien d'invitation : "][L] + m[1]; }],
+    [/^복구 코드: ([\s\S]+)$/, function (m) { return tr('복구 코드') + ': ' + m[1]; }],
+    [/^하루젤리에서 같이 해요! 같은 걸 하고 있으면 내 젤리 옆에서 같이 뛰어요\. 내 아이디: ([\s\S]+)$/, function (m) {
+      return ["Join me on Haru Jelly! When we're doing the same thing, your jelly hops next to mine. My ID: ", 'ハルゼリーで一緒にやろう！同じことをしていると、私のゼリーの横で一緒に跳ねるよ。私のID：', '一起来用哈鲁果冻吧！我们做同一件事时，你的果冻会在我的旁边一起蹦跳。我的 ID：', '¡Únete a Haru Jelly! Cuando hacemos lo mismo, tu gelatina salta junto a la mía. Mi ID: ', "Rejoins-moi sur Haru Jelly ! Quand on fait la même chose, ta gelée sautille à côté de la mienne. Mon ID : "][L] + m[1];
+    }],
+    // jelly tooltip: "업무 9:00–9:30"
+    [/^(\S+) (\d+:\d\d–\d+:\d\d)$/, function (m) { return A(m[1]) + ' ' + m[2]; }]
+  ];
+
+  var HANGUL = /[가-힣]/;
+  var cache = {};
+  function T(s, ctx) {
+    if (!s || !HANGUL.test(s)) return s;
+    var lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0], core = s.trim();
+    if (ctx === 'wd' && core === '일') return lead + ['Sun', '日', '周日', 'dom', 'dim'][L] + tail;
+    var hit = cache[core];
+    if (hit === undefined) {
+      hit = D[core] ? D[core][L] : null;
+      if (hit == null) for (var i = 0; i < P.length; i++) { var m = core.match(P[i][0]); if (m) { hit = P[i][1](m); break; } }
+      cache[core] = hit;
+    }
+    return hit == null ? s : lead + hit + tail;
+  }
+  window.haruT = function (s) { return T(s); };
+
+  var ATTRS = ['placeholder', 'aria-label', 'title'];
+  function ctxOf(el) { return el && el.closest && el.closest('.sjl') ? 'wd' : ''; }
+  function doText(n) {
+    var p = n.parentNode; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'TEXTAREA') return;
+    var v = n.nodeValue; if (!HANGUL.test(v)) return;
+    var t = T(v, ctxOf(p)); if (t !== v) n.nodeValue = t;
+  }
+  function doEl(el) {
+    for (var i = 0; i < ATTRS.length; i++) {
+      var v = el.getAttribute(ATTRS[i]);
+      if (v && HANGUL.test(v)) { var t = T(v); if (t !== v) el.setAttribute(ATTRS[i], t); }
+    }
+    if (el.nodeName === 'OPTION' || el.nodeName === 'TITLE') { /* handled through their text nodes */ }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1) { if (root.nodeName === 'SCRIPT' || root.nodeName === 'STYLE') return; doEl(root); }
+    var w = document.createTreeWalker(root, 5, null), n;
+    while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else doEl(n); }
+  }
+  var mo = new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (r.type === 'childList') for (var j = 0; j < r.addedNodes.length; j++) walk(r.addedNodes[j]);
+      else if (r.type === 'characterData') doText(r.target);
+      else if (r.type === 'attributes') doEl(r.target);
+    }
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  function all() { walk(document.documentElement); document.title = T(document.title); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+
+  // text the app copies or shares (friend invite) goes out in the same language
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var w0 = navigator.clipboard.writeText.bind(navigator.clipboard);
+      navigator.clipboard.writeText = function (s) { return w0(String(s).split('\n').map(function (x) { return T(x); }).join('\n')); };
+    }
+    if (navigator.share) {
+      var s0 = navigator.share.bind(navigator);
+      navigator.share = function (o) { o = Object.assign({}, o); if (o.text) o.text = T(o.text); if (o.title) o.title = T(o.title); return s0(o); };
+    }
+  } catch (e) {}
+  // notifications the page shows itself (the banner while the app is open)
+  try {
+    if (window.ServiceWorkerRegistration && ServiceWorkerRegistration.prototype.showNotification) {
+      var n0 = ServiceWorkerRegistration.prototype.showNotification;
+      ServiceWorkerRegistration.prototype.showNotification = function (title, o) {
+        o = Object.assign({}, o || {});
+        if (o.body) o.body = T(o.body);
+        if (o.actions) o.actions = o.actions.map(function (x) { return Object.assign({}, x, { title: T(x.title) }); });
+        return n0.call(this, T(title), o);
+      };
+    }
+  } catch (e) {}
+})();

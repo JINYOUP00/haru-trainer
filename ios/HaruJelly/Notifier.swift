@@ -41,8 +41,8 @@ final class Notifier {
         let minutesNow = Int(now.timeIntervalSince(day0) / 60)
         var minute = (minutesNow / step + 1) * step
         var n = 0
-        let title = plan.act.map { "아직 \($0) 중이에요?" } ?? "지금 뭐 해요?"
-        let body = plan.act == nil ? "길게 눌러서 바로 골라요" : "그대로면 「네, 계속」만 눌러요"
+        let title = plan.act.map { L10n.still($0) } ?? L10n.t("ask")
+        let body = plan.act == nil ? L10n.t("askBody") : L10n.t("contBody")
         while minute < until * 30 && n < ids.count {
             let slot = minute / 30
             if !inSleep(slot, plan) {
@@ -70,9 +70,9 @@ final class Notifier {
 
     private func registerCategory(_ plan: Plan) {
         var actions: [UNNotificationAction] = []
-        if let act = plan.act { actions.append(UNNotificationAction(identifier: "same", title: "네, 계속 \(act)", options: [])) }
-        for b in plan.buttons.prefix(6) { actions.append(UNNotificationAction(identifier: "act|\(b.c)|\(b.s)", title: b.s, options: [])) }
-        actions.append(UNNotificationAction(identifier: "open", title: "다른 거 해요", options: [.foreground]))
+        if let act = plan.act { actions.append(UNNotificationAction(identifier: "same", title: L10n.same(act), options: [])) }
+        for b in plan.buttons.prefix(6) { actions.append(UNNotificationAction(identifier: "act|\(b.c)|\(b.s)", title: L10n.act(b.s), options: [])) }
+        actions.append(UNNotificationAction(identifier: "open", title: L10n.t("other"), options: [.foreground]))
         center.setNotificationCategories([UNNotificationCategory(identifier: "ask", actions: actions, intentIdentifiers: [], options: [])])
     }
 
