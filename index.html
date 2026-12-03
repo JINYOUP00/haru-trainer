@@ -1133,6 +1133,9 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .frwipe .frrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #app .frwipe .frrow button{width:100%;padding:10px 0;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:14px}
 #app .frwipe .frrow .ghost{background:#EEE6D7;color:#253A30}
+/* gloss follows the jelly's shape: a soft pill along the top edge */
+#app .j7.f:not([data-md])::after{left:9px;right:auto;top:6px;width:calc(100% - 18px);max-width:none;height:7px;aspect-ratio:auto;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.3) 40%,rgba(255,255,255,0) 72%);filter:blur(.6px)}
+#app .j7.f.half:not([data-md])::after{left:7px;width:calc(100% - 14px);height:6px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
