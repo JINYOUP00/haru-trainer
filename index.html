@@ -1122,6 +1122,9 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .bar7{position:relative}
 #app .bar7 .bpct{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12px;font-weight:700;color:#fff;opacity:.62;mix-blend-mode:soft-light;margin:0;pointer-events:none}
 #app .bar7 .bpct{mix-blend-mode:normal;opacity:.55;text-shadow:0 1px 1px rgba(0,0,0,.12)}
+#app .tr-foot>*{white-space:nowrap}
+/* 업무 = burgundy: light text on its chips */
+#app [data-nc="work"],#app [data-chc="work"]{color:#F8EEE8!important}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1141,7 +1144,7 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
 const C={work:{n:'일'},grow:{n:'성장'},health:{n:'건강'},rel:{n:'관계'},fun:{n:'여가'},life:{n:'생활'}};
-const JC={work:'#565B5A',grow:'#B8C47E',health:'#7CC3DA',rel:'#F4A47F',fun:'#F7CF5C',life:'#CDB9A0'};
+const JC={work:'#8E2F3E',grow:'#B8C47E',health:'#7CC3DA',rel:'#F4A47F',fun:'#F7CF5C',life:'#CDB9A0'};
 const ACOL={'식사':'#F39A4B'};
 const colorOf=(c,s)=>ACOL[s]||JC[c];
 const CATS=Object.keys(C);
@@ -1485,11 +1488,11 @@ function startHtml(){const now=nowSlot();let u=S.lastUntil!=null?S.lastUntil:(S.
  const w=weekDots();const d=new Date();
  return `<div class="tr-start">
   <div class="tr-head"><span class="tr-eyebrow">${d.getMonth()+1}월 ${d.getDate()}일 ${WDK[d.getDay()]}요일</span>
-  <h1 class="tr-h1">오늘,<br>빡세게 갈까요?</h1>
-  <p class="tr-sub">켜면 끝나는 시간까지 매시간 체크인해요.<br>잠자는 시간엔 조용히 있어요.</p></div>
+  <h1 class="tr-h1">오늘은 어떤<br>젤리가 쌓일까요?</h1>
+  <p class="tr-sub">켜면 끝나는 시간까지 가끔 살짝 물어볼게요.<br>잠자는 시간엔 조용히 있어요.</p></div>
   <button class="tr-big" data-train-on="1"><span>켜기</span></button>
   <div class="tr-card"><label for="trainUntil">끝나는 시간</label><select id="trainUntil">${opts}</select></div>
-  <div class="tr-foot"><span>이번 주 빡센 날</span><span class="tr-dots">${w.h}</span><b>${w.n}일</b><button class="tr-link" data-train-log="1">기록 보기</button></div>
+  <div class="tr-foot"><span>이번 주 쌓은 날</span><span class="tr-dots">${w.h}</span><b>${w.n}일</b><button class="tr-link" data-train-log="1">기록 보기</button></div>
  </div>`}
 
 const FACE='<i class="eye"></i><i class="eye"></i><i class="mouth"></i>';
@@ -1504,7 +1507,7 @@ function beanHtml(cat,col,hrs,act){const m=['fun','rel','health','grow','life'].
  if(m==='rel')return `<div class="tr-run m-rel2" style="--bean:${col||JC.rel}" aria-hidden="true"><span class="shadow osh"></span><div class="orb"><div class="ob o1"><b class="bd">${FACE}</b></div><div class="ob o2"><b class="bd" style="--c:#F7CF5C">${FACE}</b></div></div><i class="heart">${HEART}</i></div>`;
  const nd=m==='work'?(hrs>=2?3:hrs>=1?1:0):0;const inBean=({health:'<i class="htie"></i><i class="sweat"></i><i class="bbar"><i class="hh h1"></i><i class="hh h2"></i></i>',grow:'<i class="ef e1"></i><i class="ef e2"></i><i class="ef e3"></i><i class="spk"></i>'}[m]||'')+[...Array(nd)].map((_,k)=>`<i class="wsw w${k+1}"></i>`).join('');
  const inBody=m==='life'?'<i class="apron"></i>':m==='health'?'<i class="hband"></i>':'';
- return `<div class="tr-run m-${m}" style="--bean:${col||JC[m]};${col==='#565B5A'||(!col&&m==='work')?'--ink:#F4F0E7':''}" aria-hidden="true">${pre}<span class="shadow"></span><div class="bean">${inBean}<b class="bd">${inBody}${FACE}</b></div></div>`}
+ return `<div class="tr-run m-${m}" style="--bean:${col||JC[m]};${col==='#8E2F3E'||(!col&&m==='work')?'--ink:#F4F0E7':''}" aria-hidden="true">${pre}<span class="shadow"></span><div class="bean">${inBean}<b class="bd">${inBody}${FACE}</b></div></div>`}
 function curEntry(){const t=S.train;const cs=cellsOf(today0());for(let i=nowSlot();i>=(t?t.start:0);i--){const e=cs[i];if(e&&!e.a)return e}return null}
 function curCat(){const e=curEntry();return e?e.c:'work'}
 const STATUS={'친구':'사교','SNS':'SNS'};
@@ -1531,7 +1534,7 @@ function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=
  const note=top?(PR[top[0]]||'오늘 하루를 알차게 채웠어요.')+(best.n>=2?` ${slotT(best.i)}부터 ${slotT(best.i+best.n)}까지 ${esc(best.s)}에 가장 길게 몰입했어요.`:''):'내일은 젤리를 하나씩 채워 봐요.';
  const endT=untilT(Math.min(t.until,t.date===dk(new Date())?nowSlot():t.until));
  return `<div class="tr-sum">
-  <div class="tr-head"><span class="tr-eyebrow">${endT} · 트레이닝 종료</span><h1 class="tr-h1">${head}</h1></div>
+  <div class="tr-head"><span class="tr-eyebrow">${endT} · 오늘 마무리</span><h1 class="tr-h1">${head}</h1></div>
   <div class="tr-stats"><div><span>채운 시간</span><b>${fmt(hours)}<small>시간</small></b></div><div><span>가장 많이</span><b class="tr-topact">${top?esc(top[1]):'-'}</b></div><div><span>최장 몰입</span><b>${fmt(best.n/2)}<small>시간</small></b></div></div>
   <div class="jar tr-chart"><span class="tr-ct">${dd.getMonth()+1}월 ${dd.getDate()}일</span><div class="rank go">${bars}</div></div>
   <div class="tr-note"><i></i><p>${note}</p></div>
@@ -1599,7 +1602,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)frSync()})
 function frSame(){const e=curEntry();if(!e)return [];const out=FR.list.filter(x=>x.st&&x.st.s===e.s);
  if(S.frDemo&&e.s==='업무')out.unshift({id:'젤리친구',st:{s:'업무',c:'work'},demo:1});return out.slice(0,3)}
 function friendBeans(){const fs=frSame();if(!fs.length)return '';
- return fs.map((x,k)=>`<button class="frb" data-fr="${esc(x.id)}" style="right:${62+k*44}px;--bean:${colorOf(x.st.c,x.st.s)};${colorOf(x.st.c,x.st.s)==='#565B5A'?'--ink:#F4F0E7;':''}animation-delay:${-.18*(k+1)}s" aria-label="${esc(x.id)} 응원하기"><span class="shadow"></span><b class="bd" style="animation-delay:${-.18*(k+1)}s"><i class="eye"></i><i class="eye"></i></b><small>${esc(x.id)}</small>${J7.frSel===x.id?`<span class="frcheer" data-cheer="${esc(x.id)}">응원하기</span>`:''}</button>`).join('')}
+ return fs.map((x,k)=>`<button class="frb" data-fr="${esc(x.id)}" style="right:${62+k*44}px;--bean:${colorOf(x.st.c,x.st.s)};${colorOf(x.st.c,x.st.s)==='#8E2F3E'?'--ink:#F4F0E7;':''}animation-delay:${-.18*(k+1)}s" aria-label="${esc(x.id)} 응원하기"><span class="shadow"></span><b class="bd" style="animation-delay:${-.18*(k+1)}s"><i class="eye"></i><i class="eye"></i></b><small>${esc(x.id)}</small>${J7.frSel===x.id?`<span class="frcheer" data-cheer="${esc(x.id)}">응원하기</span>`:''}</button>`).join('')}
 window.friendBeans=friendBeans;
 app.addEventListener('click',async e=>{
  const ch=e.target.closest('[data-cheer]');if(ch){e.stopPropagation();const to=ch.dataset.cheer;J7.frSel=null;render();
@@ -1679,7 +1682,7 @@ async function enable(){P.state='busy';renderSheet();
 async function disable(){P.state='busy';renderSheet();const sub=await getSub();
  if(sub){try{await post('/api/unsubscribe',{endpoint:sub.endpoint})}catch(e){}try{await sub.unsubscribe()}catch(e){}}P.state='off';renderSheet()}
 async function test(){const sub=await getSub();if(!sub)return;P.note='5초 안에 알림이 와요. 앱을 닫고 기다려 보세요.';renderSheet();try{await post('/api/test',{endpoint:sub.endpoint})}catch(e){}}
-const TXT={on:'트레이닝을 켠 날에는 앱을 닫아도 정한 간격마다 알림이 와요.',off:'켜 두면 트레이닝을 켠 날에 앱을 닫아도 정한 간격마다 알림이 와요.',busy:'잠시만요…',
+const TXT={on:'젤리 쌓기를 켠 날에는 앱을 닫아도 정한 간격마다 알림이 와요.',off:'켜 두면 젤리 쌓기를 켠 날에 앱을 닫아도 정한 간격마다 알림이 와요.',busy:'잠시만요…',
  denied:'알림이 막혀 있어요. 휴대폰 설정 → 알림에서 하루젤리를 허용해 주세요.',
  'needs-install':'아이폰은 먼저 Safari 아래 공유 버튼 → 「홈 화면에 추가」를 누르고, 홈 화면의 하루젤리로 열어 주세요.',
  unsupported:'이 브라우저는 알림을 받을 수 없어요. 안드로이드는 크롬, 아이폰은 Safari로 열어 주세요.',error:'켜지 못했어요. 한 번 더 눌러 주세요.',unknown:'확인 중이에요.'};
