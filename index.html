@@ -953,12 +953,12 @@ function sjar(m,full,label,cls,at){at=at||'';
  return `<div class="sj ${cls||''}" ${at}><div class="sjb"><div class="sjf" style="height:${h}%">${seg}</div></div>${label?`<span class="sjl">${label}</span>`:''}</div>`}
 function scopeView(sc,off){let html='',title='',agg={};const T=today0();
  if(sc==='week'){const mon=new Date(T);mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+off*7);
-  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const m=mixOf(d);if(m)addMix(agg,m);const dd=Math.round((d-T)/864e5);html+=sjar(m,24,WD7[i],d.getTime()===T.getTime()?'today':'',dd<=0?`data-day="${dd}" role="button"`:'')}
+  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const m=mixOf(d);if(m)addMix(agg,m);const dd=Math.round((d-T)/864e5);html+=sjar(m,m?sumMix(m):24,WD7[i],d.getTime()===T.getTime()?'today':'',dd<=0?`data-day="${dd}" role="button"`:'')}
   const sun=new Date(mon);sun.setDate(mon.getDate()+6);title=`${mon.getMonth()+1}월 ${mon.getDate()}일 – ${sun.getMonth()===mon.getMonth()?'':sun.getMonth()+1+'월 '}${sun.getDate()}일`;
   html=`<div class="wk">${html}</div>`}
  else if(sc==='month'){const f=new Date(T.getFullYear(),T.getMonth()+off,1);const days=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
   const lead=(f.getDay()+6)%7;let g=WD7.map(w=>`<span class="mh">${w}</span>`).join('')+'<span></span>'.repeat(lead);
-  for(let i=1;i<=days;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);const m=mixOf(d);if(m)addMix(agg,m);const dd=Math.round((d-T)/864e5);g+=sjar(m,24,i,(d.getTime()===T.getTime()?'today ':'')+'mini',dd<=0?`data-day="${dd}" role="button"`:'')}
+  for(let i=1;i<=days;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);const m=mixOf(d);if(m)addMix(agg,m);const dd=Math.round((d-T)/864e5);g+=sjar(m,m?sumMix(m):24,i,(d.getTime()===T.getTime()?'today ':'')+'mini',dd<=0?`data-day="${dd}" role="button"`:'')}
   title=`${f.getFullYear()}년 ${f.getMonth()+1}월`;html=`<div class="mo">${g}</div>`}
  else{const y=T.getFullYear()+off;for(let mo=0;mo<12;mo++){const days=new Date(y,mo+1,0).getDate();const m={};let n=0;
    for(let i=1;i<=days;i++){const x=mixOf(new Date(y,mo,i));if(x){addMix(m,x);n++}}
