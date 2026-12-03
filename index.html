@@ -1102,6 +1102,13 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .rankjar>.molab{position:absolute;top:8px;right:12px;z-index:2}
 #app .pcut line{stroke:#FBF7EE;stroke-width:1.4;stroke-linecap:round;animation:fadeIn .4s .6s both}
 @keyframes fadeIn{from{opacity:0}}
+/* puffy jelly cake slices */
+#app .pied{filter:none}
+#app .pied svg{background:none;border-radius:0;overflow:visible}
+#app .pied .pw{animation:pwIn .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pwIn{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+#app .jar.day{position:relative}
+#app .jar.day>.daylab{position:absolute;top:8px;right:12px;z-index:2;margin:0;pointer-events:none}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1251,12 +1258,12 @@ function j7html(){
   const tall=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]),tr=tall.slice(0,6),tm=tr.length?tr[0][2]:1;
   const rlab=J7.rday?`<div class="molab">${rdD.getMonth()+1}월 ${rdD.getDate()}일</div>`:'';
   const tbars=tr.length?tr.map(([c,lab,h],ri)=>`<div class="bc"><div class="hrs">${Math.round(h*2)/2}</div><div class="bar7" style="height:${Math.max(8,h/tm*70)}%;--jc:${colorOf(c,lab)};animation-delay:${ri*.08}s"></div><div class="bl">${esc(lab)}</div></div>`).join(''):'<div class="none7">아직 채운 젤리가 없어요</div>';
-  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}${J7.pie&&tall.length?pieHtml(tall):`<div class="rank">${tbars}</div>`}</div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''}">${k==='day'?sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
+  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}${J7.pie&&tall.length?pieHtml(tall):`<div class="rank">${tbars}</div>`}</div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
   return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
  <div class="pager" id="j7pager">
-  <div class="pg"><div class="jar ${sc}">${sc==='day'?(J7.off<0&&!cs.some(e=>e&&!e.a)?'<div class="none7 dayempty">이날은 기록이 없어요</div>':sqRows(cs,nowi,start)):SV.html}</div></div>
+  <div class="pg"><div class="jar ${sc}">${sc==='day'?`<div class="molab daylab">${viewDate().getMonth()+1}월 ${viewDate().getDate()}일</div>`+(J7.off<0&&!cs.some(e=>e&&!e.a)?'<div class="none7 dayempty">이날은 기록이 없어요</div>':sqRows(cs,nowi,start)):SV.html}</div></div>
   <div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar"><div class="rank">${bars}</div></div></div></div>
  ${pg?'':`<div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div>`}<div class="dots"><i class="${pg?'':'on'}"></i><i class="${pg?'on':''}"></i></div>`}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -1271,9 +1278,28 @@ function clockSvg(){const d=new Date(),h=d.getHours()%12,m=d.getMinutes();const 
  return `<svg class="nclock" viewBox="0 0 44 44" aria-label="지금 ${d.getHours()}시 ${m}분"><defs><linearGradient id="ncg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE9A6"/><stop offset="1" stop-color="#F7CF5C"/></linearGradient></defs><circle cx="22" cy="22" r="20" fill="url(#ncg)"/><circle cx="22" cy="22" r="15.5" fill="#FFFDF7"/>${[0,90,180,270].map(a=>`<rect x="21.2" y="7.8" width="1.6" height="3" rx=".8" fill="#C9BFA9" transform="rotate(${a} 22 22)"/>`).join('')}<line x1="22" y1="22" x2="22" y2="14" stroke="#253A30" stroke-width="2.6" stroke-linecap="round" transform="rotate(${ha} 22 22)"/><line x1="22" y1="22" x2="22" y2="10.5" stroke="#253A30" stroke-width="1.8" stroke-linecap="round" transform="rotate(${ma} 22 22)"/><circle cx="22" cy="22" r="2" fill="#E98F78"/><ellipse cx="14" cy="9" rx="4" ry="2" fill="#fff" opacity=".6" transform="rotate(-30 14 9)"/></svg>`}
 function actName(x){return (typeof STATUS!=='undefined'&&STATUS[x])||x}
 function prevEntry(r){const cs=cellsOf(today0());let k=r.length?r[0]-1:nowSlot();while(k>=0&&(!cs[k]||cs[k].a))k--;return k>=0?cs[k]:null}
-function pieHtml(list){const tot=list.reduce((a,x)=>a+x[2],0);let acc=0;
- const sl=list.map(([c,lab,h],i)=>{const f=h/tot*100,r=`<circle r="25" cx="50" cy="50" pathLength="100" stroke="${colorOf(c,lab)}" stroke-dasharray="${f.toFixed(2)} 100" transform="rotate(${(-90+acc*3.6).toFixed(2)} 50 50)" style="animation-delay:${(i*.12).toFixed(2)}s"/>`;acc+=f;return r}).join('');let a2=0;const cuts=list.length>1?list.map(x=>{const an=(-90+a2*3.6)*Math.PI/180;a2+=x[2]/tot*100;return `<line x1="50" y1="50" x2="${(50+50*Math.cos(an)).toFixed(2)}" y2="${(50+50*Math.sin(an)).toFixed(2)}"/>`}).join(''):'';
- return `<div class="pie7"><div class="pied"><svg viewBox="0 0 100 100" aria-hidden="true">${sl}<g class="pcut">${cuts}</g></svg><i class="pieg"></i></div><div class="pkeys">${list.map(([c,lab,h])=>`<span><i style="--jc:${colorOf(c,lab)}"></i>${esc(lab)}<b>${Math.round(h*2)/2}</b></span>`).join('')}</div></div>`}
+function pieHtml(list){const tot=list.reduce((a,x)=>a+x[2],0);let acc=0;const W=7,R=46-W/2,E=W/2+1.3;
+ const sl=list.map(([c,lab,h],i)=>{const f=h/tot,a0=-Math.PI/2+acc*2*Math.PI,a1=a0+f*2*Math.PI,mid=(a0+a1)/2,half=(a1-a0)/2;acc+=f;const col=colorOf(c,lab);let d,ox=50,oy=50;
+  if(list.length===1)d=`M${50-R} 50a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0z`;
+  else{const k=half<Math.PI/2?Math.min(E/Math.sin(half),R*.55):0;ox=50+k*Math.cos(mid);oy=50+k*Math.sin(mid);
+   const b0=Math.asin(Math.min(1,E/R)),q0=a0+(half<Math.PI/2?b0:b0),q1=a1-b0,pt=a=>[(50+R*Math.cos(a)).toFixed(2),(50+R*Math.sin(a)).toFixed(2)];
+   const lead=half>=Math.PI/2?`M${(50+E*Math.cos(a0+Math.PI/2)).toFixed(2)} ${(50+E*Math.sin(a0+Math.PI/2)).toFixed(2)}`:`M${ox.toFixed(2)} ${oy.toFixed(2)}`;
+   const tail=half>=Math.PI/2?`L${(50+E*Math.cos(a1-Math.PI/2)).toFixed(2)} ${(50+E*Math.sin(a1-Math.PI/2)).toFixed(2)}`:'';
+   const p0=pt(q0),p1=pt(q1);d=`${lead}L${p0[0]} ${p0[1]}A${R} ${R} 0 ${(q1-q0)>Math.PI?1:0} 1 ${p1[0]} ${p1[1]}${tail}Z`}
+  return `<g class="pw" style="animation-delay:${(i*.1).toFixed(2)}s;transform-origin:${ox.toFixed(1)}px ${oy.toFixed(1)}px"><path d="${d}" fill="${col}" stroke="${col}" stroke-width="${W}" stroke-linejoin="round" filter="url(#pjj)"/><path d="${d}" fill="url(#pjh)" style="mix-blend-mode:screen"/></g>`}).join('');
+ const defs=`<defs><radialGradient id="pjh" cx=".33" cy=".26" r=".32"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="pjj" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="erode" radius="4.5" result="er"/><feGaussianBlur in="er" stdDeviation="3.5" result="erb"/><feOffset in="erb" dx="-1.5" dy="-2.5" result="hl0"/>
+<feFlood flood-color="#fff" flood-opacity=".16"/><feComposite in2="hl0" operator="in" result="hl"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="4" result="bb"/><feOffset in="bb" dx="1" dy="-4" result="bo"/>
+<feComposite in="SourceAlpha" in2="bo" operator="arithmetic" k2="1" k3="-1" result="bot"/>
+<feFlood flood-color="#1e1400" flood-opacity=".34"/><feComposite in2="bot" operator="in" result="botc"/>
+<feOffset in="bb" dy="2.5" result="to"/><feComposite in="SourceAlpha" in2="to" operator="arithmetic" k2="1" k3="-1" result="top"/>
+<feFlood flood-color="#fff" flood-opacity=".38"/><feComposite in2="top" operator="in" result="topc"/>
+<feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="botc"/><feMergeNode in="hl"/><feMergeNode in="topc"/></feMerge>
+<feComposite in="m" in2="SourceAlpha" operator="in" result="lit"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="sh"/><feOffset in="sh" dy="2.2" result="sh2"/><feFlood flood-color="#5a3c10" flood-opacity=".3"/><feComposite in2="sh2" operator="in" result="shc"/>
+<feMerge><feMergeNode in="shc"/><feMergeNode in="lit"/></feMerge></filter></defs>`;
+ return `<div class="pie7"><div class="pied"><svg viewBox="0 0 100 100" aria-hidden="true">${defs}${sl}</svg></div><div class="pkeys">${list.map(([c,lab,h])=>`<span><i style="--jc:${colorOf(c,lab)}"></i>${esc(lab)}<b>${Math.round(h*2)/2}</b></span>`).join('')}</div></div>`}
 function chipCols(){const c=Math.ceil((allButtons().length+1)/2),v=Math.min(c,5);return `grid-template-columns:repeat(${c},calc((100% - ${(v-1)*6}px)/${v}))`}
 function notifHtml(){const st=J7.notif;if(!st)return '';
  const head=`<div class="nh"><i class="ai"></i><b>하루젤리</b><span>지금</span>${st==='open'?`<button class="nx" data-nt="close" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`:''}</div>`;
