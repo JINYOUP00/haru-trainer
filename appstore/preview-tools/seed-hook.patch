@@ -1,5 +1,5 @@
 diff --git a/ios/HaruJelly/WebContainer.swift b/ios/HaruJelly/WebContainer.swift
-index e4ab892..fe703cf 100644
+index e4ab892..d7bace8 100644
 --- a/ios/HaruJelly/WebContainer.swift
 +++ b/ios/HaruJelly/WebContainer.swift
 @@ -12,6 +12,9 @@ struct WebContainer: UIViewRepresentable {
@@ -12,3 +12,12 @@ index e4ab892..fe703cf 100644
          config.websiteDataStore = .default()
          let web = WKWebView(frame: .zero, configuration: config)
          web.isOpaque = false
+@@ -20,7 +23,7 @@ struct WebContainer: UIViewRepresentable {
+         web.scrollView.contentInsetAdjustmentBehavior = .never
+         web.navigationDelegate = context.coordinator
+         context.coordinator.web = web
+-        web.load(URLRequest(url: WebContainer.url, cachePolicy: .reloadRevalidatingCacheData))
++        web.load(URLRequest(url: ProcessInfo.processInfo.environment["HARU_URL"].flatMap(URL.init(string:)) ?? WebContainer.url, cachePolicy: .reloadRevalidatingCacheData))
+         return web
+     }
+ 
