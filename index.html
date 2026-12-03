@@ -950,6 +950,116 @@ html,body{margin:0}
 .v7 .j7.sel{transform:none!important}
 .v7 .j7.sel.jpud{transform:none}
 button.tr-pill{border:0;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+/* mood engraved in the jelly centre: 35 : 30 : 35 */
+#app .jar.day .j7.f{position:relative}
+#app .j7 .jface{position:absolute;left:35%;width:30%;top:50%;transform:translateY(-50%);max-height:40%;fill:rgba(0,0,0,.2);stroke:rgba(0,0,0,.2);filter:drop-shadow(0 1px 0 rgba(255,255,255,.35));pointer-events:none;overflow:visible}
+#app .j7 .jface{fill:color-mix(in srgb,var(--jc) 45%,#000);stroke:color-mix(in srgb,var(--jc) 45%,#000);opacity:.6;filter:drop-shadow(0 1px 0 rgba(255,255,255,.3))}
+#app .j7 .jface{left:50%;top:50%;width:auto;height:22%;max-height:none;aspect-ratio:30/22;transform:translate(-50%,-50%);opacity:.42}
+#app .j7.f[data-md]::after{inset:0 9px auto auto;width:7px;height:12px;border-radius:0 0 1px 1px;background:rgba(255,255,255,.85);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);box-shadow:none}
+/* mood faces: one yellow, rounded-square jelly (icon style) */
+.mb,.mb.m1,.mb.m2,.mb.m3,.mb.m4,.mb.m5{width:32px;height:32px;--c:#F7CF5C}
+.mb b{border-radius:10px!important;background:radial-gradient(ellipse 14% 11% at 25% 18%,rgba(255,255,255,.95) 0 55%,rgba(255,255,255,0) 100%),radial-gradient(120% 60% at 50% -5%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),linear-gradient(180deg,#FCE6A0,#F7CF5C 52%,#EDB83A)!important;box-shadow:inset 0 -4px 6px -2px rgba(170,115,0,.5),inset 0 1.5px 1px rgba(255,255,255,.65)!important}
+.mb .ey{top:12px}.mb .ey{left:10px}.mb .ey+.ey{left:18px}
+.mb .mo{left:12px;top:20px}
+.mb.m1 .ey{top:14px}.mb.m1 .mo{top:21px}.mb.m3 .mo{top:21px}
+.mb.m5 .ey{top:11px;left:8px}.mb.m5 .ey+.ey{left:18px}.mb.m5 .mo{left:11px;top:18px}
+.mb.m5 .ck{top:18px;left:4px;right:4px}
+#app .moods button:not(.on) .mb{filter:none;opacity:.55}
+/* picker: no white tile behind faces */
+#app .moods button,#app .moods button.on{background:none!important;box-shadow:none!important}
+#app .moods button.on .mb{transform:scale(1.12)}
+/* engraved face = same face as the picker, tone-on-tone */
+#app .j7 .mb.eng{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.6);opacity:.42;pointer-events:none;--ec:color-mix(in srgb,var(--jc) 45%,#000);filter:drop-shadow(0 .6px 0 rgba(255,255,255,.35))}
+#app .j7 .mb.eng b{background:none!important;box-shadow:none!important}
+#app .j7 .mb.eng .ey,#app .j7 .mb.eng.m3 .mo,#app .j7 .mb.eng.m5 .mo{background:var(--ec)}
+#app .j7 .mb.eng.m5 .ey{background:none;border-color:var(--ec)}
+#app .j7 .mb.eng .mo{border-color:var(--ec)}
+#app .j7 .mb.eng .ck{display:none}
+/* engraved (debossed) face, 20% smaller */
+#app .j7 .mb.eng{transform:translate(-50%,-50%) scale(1.28);opacity:.55;--ec:color-mix(in srgb,var(--jc) 40%,#000);filter:drop-shadow(0 .8px 0 rgba(255,255,255,.55)) drop-shadow(0 -.6px 0 rgba(0,0,0,.35))}
+#app .j7 .mb.eng .ey{box-shadow:inset 0 1px 1px rgba(0,0,0,.45)}
+/* friends running alongside */
+.tr-run .frb{position:absolute;bottom:4px;width:34px;height:46px;padding:0;border:0;background:none;cursor:pointer;font:inherit;--ink:#253A30}
+.tr-run .frb .shadow{right:3px;bottom:12px;width:28px}
+.tr-run .frb .bd{position:absolute;left:2px;right:2px;bottom:16px;height:26px;inset:auto 2px 16px 2px;border-radius:58% 46% 48% 52%/62% 60% 42% 40%;
+ background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.9) 0 7%,rgba(255,255,255,0) 14%),linear-gradient(180deg,color-mix(in srgb,var(--bean) 58%,#fff),var(--bean));
+ box-shadow:inset 0 -5px 8px -4px color-mix(in srgb,var(--bean) 50%,#000);animation:trHop .72s cubic-bezier(.3,0,.5,1) infinite}
+.tr-run .frb .eye{top:9px;width:3px;height:5px;right:7px}.tr-run .frb .eye+.eye{right:13px}
+.tr-run .frb small{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:9px;font-weight:700;color:#7A6F5A;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Sans KR",sans-serif}
+.tr-run .frcheer{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);white-space:nowrap;background:#253A30;color:#FFF8E6;font-size:12px;font-weight:700;padding:6px 10px;border-radius:12px;font-family:"Noto Sans KR",sans-serif;z-index:5;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.tr-run .frcheer::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:#253A30;transform:translateX(-50%) rotate(45deg);border-radius:1px}
+#frtoast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);display:flex;align-items:center;gap:8px;background:#FFFDF7;color:#253A30;font:700 14px "Noto Sans KR",sans-serif;padding:11px 16px;border-radius:16px;box-shadow:0 8px 24px -8px rgba(40,30,10,.35);z-index:99;transition:transform .35s cubic-bezier(.3,.7,.4,1);max-width:calc(100% - 32px)}
+#frtoast.show{transform:translate(-50%,0)}
+#frtoast .frheart{width:18px;height:18px;display:block;animation:frBeat .7s ease-in-out 3}
+#frtoast .frheart svg{width:100%;height:100%}
+@keyframes frBeat{50%{transform:scale(1.3)}}
+.frgrp .frrow{display:flex;gap:6px}.frgrp .frrow input{flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--tline,#E2D7C2);background:#FFFDF7;color:#253A30}
+.frgrp .frrow button{border:0;border-radius:12px;padding:0 14px;background:#F7CF5C;color:#253A30;font:inherit;font-weight:700;cursor:pointer}
+.frgrp .frme{margin:0 0 8px;font-size:14px}.frgrp .mylist{margin-top:8px}
+.tr-run:has(.frb) .dots,.tr-run:has(.frb) .puff{display:none}
+/* mood faces 1-A */
+.mb2{position:relative;display:inline-block;flex:none;width:36px;height:36px;border-radius:12px;color:#253A30;
+ background:var(--tile,linear-gradient(180deg,#F9D670,#F4C544));box-shadow:inset 0 -5px 8px -5px rgba(170,115,0,.45),inset 0 1.5px 1px rgba(255,255,255,.6)}
+.mb2 svg{position:absolute;inset:0;width:100%;height:100%;transform:translateY(-8%) scale(1.25)}
+#app .moods{grid-template-columns:repeat(6,1fr)!important}
+#app .moods button:not(.on) .mb2{opacity:.55}
+#app .moods button.on .mb2{transform:scale(1.12)}
+/* engraved on the jelly: same face, no tile, no blush */
+#app .j7 .mb2.eng{position:absolute;left:50%;top:50%;width:auto;height:75%;aspect-ratio:1;background:none;box-shadow:none;border-radius:0;transform:translate(-50%,-58%);
+ color:color-mix(in srgb,var(--jc) 45%,#000);opacity:.5;pointer-events:none;filter:drop-shadow(0 .8px 0 rgba(255,255,255,.6)) drop-shadow(0 -.5px 0 rgba(0,0,0,.12))}
+#app .j7 .mb2.eng svg{transform:none}
+#app .j7 .mb2.eng .bl{display:none}
+#app .memoview .mb2{width:30px;height:30px;border-radius:10px}
+.mb2 svg{transform:translateY(-12%) scale(1.55)}#app .j7 .mb2.eng svg{transform:none}
+html.native .pushrow,html.native [data-pushtest]{display:none!important}
+/* 성장: 으쌰으쌰 힘주며 조금씩 커지기 */
+.tr-run.m-grow .bean{animation:none}
+.tr-run.m-grow .bd{transform-origin:50% 100%;animation:trGrow 4.2s cubic-bezier(.3,.7,.4,1) infinite}
+.tr-run.m-grow .shadow{animation:trGrowSh 4.2s cubic-bezier(.3,.7,.4,1) infinite}
+.tr-run .ef{position:absolute;top:-4px;width:2.5px;height:7px;border-radius:2px;background:#9AA06A;opacity:0;transform-origin:50% 100%;animation:trEf 1.4s ease-out infinite}
+.tr-run .ef.e1{left:4px;transform:rotate(-35deg)}.tr-run .ef.e2{left:18px;top:-8px}.tr-run .ef.e3{right:4px;transform:rotate(35deg)}
+.tr-run .spk{position:absolute;right:-6px;top:-10px;width:9px;height:9px;opacity:0;background:#F7CF5C;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:trSpk 4.2s ease-out infinite}
+@keyframes trGrow{
+ 0%{transform:scale(.82)}
+ 8%{transform:scale(.9,.72)} 16%{transform:scale(.84,.94)} 22%{transform:scale(.88)}
+ 32%{transform:scale(.96,.78)} 40%{transform:scale(.9,1.02)} 46%{transform:scale(.94)}
+ 56%{transform:scale(1.04,.84)} 64%{transform:scale(.98,1.08)} 70%{transform:scale(1.02)}
+ 80%{transform:scale(1.12,.9)} 88%{transform:scale(1.06,1.12)} 94%{transform:scale(1.1)}
+ 100%{transform:scale(.82)}}
+@keyframes trGrowSh{0%,100%{transform:scaleX(.8)}94%{transform:scaleX(1.1)}}
+@keyframes trEf{0%,10%{opacity:0}18%{opacity:.9}40%,100%{opacity:0}}
+@keyframes trSpk{0%,86%{opacity:0;transform:scale(.4) rotate(0)}92%{opacity:1;transform:scale(1.1) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+@media (prefers-reduced-motion:reduce){.tr-run.m-grow .bd,.tr-run .ef,.tr-run .spk{animation:none}}
+/* 30-minute selection inside a merged jelly */
+.v7 .j7.sel{filter:none!important}
+#app .j7 .selpart,#app .j7 .presspart{position:absolute;top:0;bottom:0;border-radius:inherit;pointer-events:none}
+#app .j7 .selpart{box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.9),inset 0 3px 8px rgba(0,0,0,.28);background:rgba(0,0,0,.08)}
+#app .j7 .presspart{background:rgba(0,0,0,.16);box-shadow:inset 0 4px 10px rgba(0,0,0,.3)}
+/* ostrich-feather duster */
+.tr-run .duster{width:22px;height:36px;right:-15px;bottom:6px}
+.tr-run .duster svg{overflow:visible}
+/* 운동: snug headband */
+.tr-run.m-health .bd{overflow:hidden}
+.tr-run .hband{left:0;right:0;top:7px;height:5px;border-radius:0;background:#E9604F;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.3)}
+.tr-run .htie{left:-5px;top:9px;width:7px;height:3.5px}
+.tr-run .htie::after{width:7px;height:3px}
+/* 식사: 풀을 오물오물 */
+.tr-run.m-eat .bean{animation:none}
+.tr-run.m-eat .shadow{animation:none}
+.tr-run.m-eat .bd{animation:trChew .5s ease-in-out infinite}
+.tr-run.m-eat .eye{top:11px;height:5px}
+.tr-run .chk{position:absolute;right:6px;top:18px;width:9px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--bean) 70%,#fff);box-shadow:inset 0 -1px 2px rgba(0,0,0,.12);animation:trCheek .5s ease-in-out infinite}
+.tr-run .grass{position:absolute;right:-3px;top:20px;width:12px;height:10px;z-index:3;transform-origin:0 50%;animation:trGrass 2.4s linear infinite}
+.tr-run .grass i{position:absolute;left:0;bottom:4px;width:11px;height:2.4px;border-radius:2px;background:#79A85A;transform-origin:0 50%}
+.tr-run .grass .g1{transform:rotate(-28deg)}.tr-run .grass .g2{transform:rotate(-6deg);width:13px;background:#8DBB6A}.tr-run .grass .g3{transform:rotate(18deg);width:9px;background:#6C9A4E}
+@keyframes trChew{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95) translateY(.5px)}}
+@keyframes trCheek{0%,100%{transform:scale(1)}50%{transform:scale(1.25,.85)}}
+@keyframes trGrass{0%{transform:scaleX(1) rotate(0)}25%{transform:scaleX(.85) rotate(-6deg)}50%{transform:scaleX(.65) rotate(4deg)}75%{transform:scaleX(.4) rotate(-4deg)}92%{transform:scaleX(.12)}100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.tr-run.m-eat .bd,.tr-run .chk,.tr-run .grass{animation:none}}
+.tr-run .grass{right:-13px;top:19px;width:16px;height:10px}
+.tr-run .grass i{width:15px;height:2.6px;left:0;bottom:4px}
+.tr-run .grass .g1{transform:rotate(-24deg);width:14px}.tr-run .grass .g2{transform:rotate(-4deg);width:17px}.tr-run .grass .g3{transform:rotate(16deg);width:12px}
+.tr-run.m-eat .bean{right:26px}.tr-run.m-eat .shadow{right:29px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1002,9 +1112,12 @@ function blanks(cs,nowi,start){const o=[];for(let i=start;i<Math.min(nowi,48);i+
 const J7={drop:new Set(),first:true,page:0,scope:'day',off:0,askOpen:false,notif:null,making:false,mkName:'',mkCat:'grow',target:null,sel:null,sheet:false,wipe:false};
 function viewDate(){const d=today0();d.setDate(d.getDate()+(J7.scope==='day'?J7.off:0));return d}
 
-const MOODS=['😫','😕','😐','🙂','😆'];
-const MOODN=['지쳤어요','별로','그냥','좋아요','최고'];
-const moodBean=k=>`<span class="mb m${k}" aria-hidden="true"><b><i class="ey"></i><i class="ey"></i><i class="mo"></i><i class="ck"></i></b></span>`;
+const MOODS=[1,2,3,4,5,6];
+const MOODN=["지침", "슬픔", "화남", "그냥 좋아", "뿌듯", "최고"];
+const MOODSVG=["<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M34 52 L44 52\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 52 L66 52\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 64 L54 64\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"39\" cy=\"54\" r=\"3.6\" style=\"fill:currentColor\"/><circle cx=\"61\" cy=\"54\" r=\"3.6\" style=\"fill:currentColor\"/><path d=\"M45 66 Q50 61 55 66\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M34 49 L44 53.5\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66 49 L56 53.5\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 64 L54 64\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g class=\"bl\"><ellipse cx=\"34\" cy=\"61\" rx=\"5\" ry=\"2.6\" fill=\"#F08A7A\" opacity=\".55\"/><ellipse cx=\"66\" cy=\"61\" rx=\"5\" ry=\"2.6\" fill=\"#F08A7A\" opacity=\".55\"/></g><circle cx=\"39\" cy=\"52\" r=\"3.6\" style=\"fill:currentColor\"/><circle cx=\"61\" cy=\"52\" r=\"3.6\" style=\"fill:currentColor\"/><path d=\"M44.5 62.5 Q50 68 55.5 62.5\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><g class=\"bl\"><ellipse cx=\"34\" cy=\"61\" rx=\"5\" ry=\"2.6\" fill=\"#F08A7A\" opacity=\".55\"/><ellipse cx=\"66\" cy=\"61\" rx=\"5\" ry=\"2.6\" fill=\"#F08A7A\" opacity=\".55\"/></g><path d=\"M34 50.5 Q39 56 44 50.5\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 50.5 Q61 56 66 50.5\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44.5 62.5 Q50 68 55.5 62.5\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M34 47.5 L42.5 52 L34 56.5\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66 47.5 L57.5 52 L66 56.5\" fill=\"none\" style=\"stroke:currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 62 L56 62 Q55.5 70 50 70 Q44.5 70 44 62 Z\" style=\"fill:currentColor\"/></svg>"];
+const MOODTILE=["linear-gradient(180deg,#E3DED2,#CFC8B8)", "linear-gradient(180deg,#CFE3EA,#F2D477 72%)", "linear-gradient(180deg,#F6CF5C,#F0A060 70%,#E9805A)", "", "", ""];
+const moodBean=k=>{k=Math.max(1,Math.min(6,k|0));return `<span class="mb2 m${k}" aria-hidden="true"${MOODTILE[k-1]?` style="--tile:${MOODTILE[k-1]}"`:''}>${MOODSVG[k-1]}</span>`};
+if(S&&S.days&&S.moodV!==2){const MAP={1:1,2:2,3:4,4:4,5:6};Object.values(S.days).forEach(d=>Object.values(d).forEach(c=>{if(c&&c.f)c.f=MAP[c.f]||c.f}));S.moodV=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function blockSet(vd,patch){for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++){const o=cellsOf(vd)[i];if(o)setCell(vd,i,Object.assign({},o,patch,{a:undefined}))}}
 const HPR=4,SPR=HPR*2;
 // continuous wall: awake time only, filled from the bottom-left in order; unlogged past time = light-gray jelly
@@ -1018,9 +1131,9 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    let n=1;const same=(a,b)=>b&&!b.now&&b.i===a.i+n&&(a.e?b.e&&b.e.c===a.e.c&&b.e.s===a.e.s:!b.e);
    while(q+n<part.length&&same(it,part[q+n]))n++;
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
-   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sel=J7.sel&&J7.sel.i===it.i?'sel':'';
-    let md='';for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&(x.f||x.m)){md='1';break}}
-    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}"></div>`}
+   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0?'sel':'';
+    let md='',mf=0;for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&x.m)md='1';if(x&&x.f&&!mf)mf=x.f}
+    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${sk>=0?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
    else{const tg=J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
     row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}"></div>`}
    q+=n;k+=n}
@@ -1090,7 +1203,7 @@ function j7html(){
  const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
  const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
- if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${colorOf(e.c,e.s)}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-chg="1" class="${J7.chg?'on':''}" aria-pressed="${!!J7.chg}">바꾸기</button></div>`+(J7.memo?`<div class="ask memo"><div class="q">어땠어요?</div><div class="moods">${MOODS.map((x,k)=>`<button data-mood="${k+1}" class="${e.f===k+1?'on':''}" aria-label="${MOODN[k]}">${moodBean(k+1)}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="짧은 메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:(e.m||e.f)&&!J7.chg?`<div class="memoview">${e.f?moodBean(e.f):''}${e.m?`<p>${esc(e.m)}</p>`:''}</div>`:'')+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
+ if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${colorOf(e.c,e.s)}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-chg="1" class="${J7.chg?'on':''}" aria-pressed="${!!J7.chg}">바꾸기</button></div>`+(J7.memo?`<div class="ask memo"><div class="q">어땠어요?</div><div class="moods">${MOODS.map((x,k)=>`<button data-mood="${k+1}" class="${e.f===k+1?'on':''}" aria-label="${MOODN[k]}">${moodBean(k+1)}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||''))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:(e.m||e.f)&&!J7.chg?`<div class="memoview">${e.f?moodBean(e.f):''}${e.m?`<p>${esc(e.m)}</p>`:''}</div>`:'')+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','한 일','주','달','년'],ix=J7.spage||0;J7.page=ix;
   const tc=cellsOf(today0()),tt={};tc.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});
   const tr=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]).slice(0,6),tm=tr.length?tr[0][2]:1;
@@ -1164,8 +1277,12 @@ function periodGraph(k){const T=today0();let a,b=T,lab;
  else{a=new Date(T.getFullYear(),0,1);lab=`${T.getFullYear()}년 한 일`}
  const list=[];for(const d=new Date(a);d<=b;d.setDate(d.getDate()+1))list.push(cellsOf(new Date(d)));
  return `<div class="molab">${lab}</div><div class="rank pgr ${J7.anim2?'':''}">${barsOf(list)}</div>`}
+const MOUTH=['','M9 17Q15 11.5 21 17','M10 16Q15 13.5 20 16','M10.5 15H19.5','M9.5 13.5Q15 18 20.5 13.5','M8.5 12.5Q15 20.5 21.5 12.5'];
+function engrave(f){return `<svg class="jface" viewBox="0 0 30 22" aria-hidden="true"><circle cx="9" cy="7" r="2.3"/><circle cx="21" cy="7" r="2.3"/><path d="${MOUTH[f]}" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>`}
 function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFullYear(),T.getMonth()+o,1);return `<div class="molab">${f.getFullYear()!==T.getFullYear()?f.getFullYear()+'년 ':''}${f.getMonth()+1}월</div><div class="mowrap ${J7.mdir||''}">${scopeView('month',o).html}</div>`}
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
+ const p=document.createElement('i');p.className='presspart';p.style.left=(k/n*100)+'%';p.style.width=(100/n)+'%';b.appendChild(p);const off=()=>{p.remove();document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)};document.addEventListener('pointerup',()=>setTimeout(off,120));document.addEventListener('pointercancel',off)},true);
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
 function rerender(){J7.drop=new Set();render()}
 
@@ -1213,7 +1330,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
  if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));J7.page=0;J7.sel=null;J7.target=null;rerender();return}
- if(J7.swipe&&(b=q('.pager.swipe .jar.week,.pager.swipe .jar.month,.pager.swipe .jar.year'))&&(b.classList.contains('graph')||!q('[data-day],[data-mon]')||(b.classList.contains('week')&&!q('.sjf,.sjl')))){const k=['week','month','year'].find(x=>b.classList.contains(x));if(!(J7.mj&&Date.now()-J7.mj<400)){J7.pgr=J7.pgr||{};J7.pgr[k]=!J7.pgr[k];rerender()}return}
+ if(J7.swipe&&(b=q('.pager.swipe .jar.week,.pager.swipe .jar.month,.pager.swipe .jar.year'))&&(b.classList.contains('graph')||b.classList.contains('year')||!q('[data-day],[data-mon]')||(b.classList.contains('week')&&!q('.sjf,.sjl')))){const k=['week','month','year'].find(x=>b.classList.contains(x));if(!(J7.mj&&Date.now()-J7.mj<400)){J7.pgr=J7.pgr||{};J7.pgr[k]=!J7.pgr[k];rerender()}return}
  if((b=q('.jar [data-day],.jar [data-mon]'))){const isDay=b.dataset.day!=null,off=+(isDay?b.dataset.day:b.dataset.mon);
   if(J7.swipe&&isDay&&off===0){const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:0,behavior:'smooth'});return}
   J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
@@ -1221,12 +1338,12 @@ app.addEventListener('click',e=>{const T=e.target;
  if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=!J7.chg;J7.memoText=null;rerender();return}
  if(q('[data-memo]')){J7.memo=!J7.memo;J7.chg=false;J7.memoText=null;rerender();if(J7.memo){const i=document.getElementById('memoin');i&&i.focus({preventScroll:true})}return}
- if((b=q('[data-mood]'))){const vd=viewDate(),e=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;blockSet(vd,{f:e&&e.f===f?undefined:f});rerender();return}
+ if((b=q('[data-mood]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;const patch={f:c0&&c0.f===f?undefined:f};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}blockSet(vd,patch);J7.sel=null;J7.memo=false;J7.chg=false;J7.memoText=null;rerender();return}
  if(q('[data-memosave]')){saveMemo();return}
  if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.sel=null;J7.chg=false;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,inSleep(i)?0:null);J7.sel=null;rerender();return}
- if((b=q('.jar [data-b]'))){const i=+b.dataset.b,n=+b.dataset.n;J7.sel=J7.sel&&J7.sel.i===i?null:{i,n};J7.chg=false;J7.memo=!!J7.sel;J7.memoText=null;J7.askOpen=false;rerender();return}
+ if((b=q('.jar [data-b]'))){const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;J7.sel=J7.sel&&J7.sel.i===i?null:{i,n};J7.chg=false;J7.memo=!!J7.sel;J7.memoText=null;J7.askOpen=false;rerender();return}
  if((b=q('.jar [data-e]'))){J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
@@ -1281,10 +1398,11 @@ function workHours(){const cs=cellsOf(today0()),n=nowSlot();let k=-1;for(const i
  if(k<0||cs[k].c!=='work')return 0;let a=k;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c==='work')a--;return (k-a+1)/2}
 function beanHtml(cat,col,hrs,act){const m=['fun','rel','health','grow','life'].includes(cat)?cat:'work';
  const pre={work:'<div class="dots"></div><i class="puff"></i>',fun:'<i class="zz">z</i><i class="zz">z</i>',rel:`<span class="pal-sh"></span><div class="pal">${FACE}</div><i class="heart">${HEART}</i>`,health:'',grow:'',life:'<i class="steam"></i><i class="steam"></i>'}[m];
- if(act==='집안일')return `<div class="tr-run m-dust" style="--bean:${col||JC.life}" aria-hidden="true"><i class="dust d1"></i><i class="dust d2"></i><i class="dust d3"></i><span class="shadow"></span><div class="bean"><i class="duster"><svg viewBox="0 0 20 46" width="16" height="37"><rect x="8.7" y="26" width="2.6" height="19" rx="1.3" fill="#8A5A3B"/><rect x="7.6" y="25" width="4.8" height="3.6" rx="1.4" fill="#C99A3C"/><circle cx="8.4" cy="4" r="3.2" fill="#E28FA8"/><circle cx="11.6" cy="4" r="3.2" fill="#E28FA8"/><circle cx="8.4" cy="7" r="4.6" fill="#E28FA8"/><circle cx="11.6" cy="7" r="4.6" fill="#E28FA8"/><circle cx="8.4" cy="10.5" r="5.6" fill="#E28FA8"/><circle cx="11.6" cy="10.5" r="5.6" fill="#E28FA8"/><circle cx="8.4" cy="14" r="6" fill="#E28FA8"/><circle cx="11.6" cy="14" r="6" fill="#E28FA8"/><circle cx="8.4" cy="17.5" r="5.8" fill="#E28FA8"/><circle cx="11.6" cy="17.5" r="5.8" fill="#E28FA8"/><circle cx="8.4" cy="21" r="5" fill="#E28FA8"/><circle cx="11.6" cy="21" r="5" fill="#E28FA8"/><circle cx="8.4" cy="24" r="3.8" fill="#E28FA8"/><circle cx="11.6" cy="24" r="3.8" fill="#E28FA8"/><circle cx="8.8" cy="4" r="2.0" fill="#F4BFCF"/><circle cx="11.2" cy="4" r="2.0" fill="#F4BFCF"/><circle cx="8.8" cy="7" r="2.9" fill="#F4BFCF"/><circle cx="11.2" cy="7" r="2.9" fill="#F4BFCF"/><circle cx="8.8" cy="10.5" r="3.5" fill="#F4BFCF"/><circle cx="11.2" cy="10.5" r="3.5" fill="#F4BFCF"/><circle cx="8.8" cy="14" r="3.7" fill="#F4BFCF"/><circle cx="11.2" cy="14" r="3.7" fill="#F4BFCF"/><circle cx="8.8" cy="17.5" r="3.6" fill="#F4BFCF"/><circle cx="11.2" cy="17.5" r="3.6" fill="#F4BFCF"/><circle cx="8.8" cy="21" r="3.1" fill="#F4BFCF"/><circle cx="11.2" cy="21" r="3.1" fill="#F4BFCF"/><circle cx="8.8" cy="24" r="2.4" fill="#F4BFCF"/><circle cx="11.2" cy="24" r="2.4" fill="#F4BFCF"/><path d="M10 6 l-3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 9 l3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 12 l-4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 15 l4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 18 l-4 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/><path d="M10 21 l3 -3" stroke="#FFE6EE" stroke-width="1" stroke-linecap="round"/></svg></i><b class="bd">${FACE}</b></div></div>`;
+ if(act==='집안일')return `<div class="tr-run m-dust" style="--bean:${col||JC.life}" aria-hidden="true"><i class="dust d1"></i><i class="dust d2"></i><i class="dust d3"></i><span class="shadow"></span><div class="bean"><i class="duster"><svg viewBox="0 0 28 46" width="22" height="36" overflow="visible"><rect x="12.6" y="18" width="2.8" height="27" rx="1.4" fill="#8A5A3B"/><rect x="11.4" y="17" width="5.2" height="3.6" rx="1.4" fill="#C99A3C"/><ellipse cx="14" cy="16" rx="4.5" ry="4" fill="#7A6658"/><path d="M14 15Q11.1 17.6 8.2 23.9" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q9.4 17.6 6.2 24.1" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q8.1 16.7 5.0 22.9" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q8.4 15.3 5.3 20.5" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q6.9 14.6 2.5 19.2" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q8.9 13.6 3.2 17.5" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q9.7 12.4 4.4 15.0" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q7.8 11.6 3.4 13.3" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q9.6 11.3 6.6 12.4" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q11.1 10.2 8.5 9.7" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q11.6 9.5 9.5 7.9" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q11.7 9.8 10.8 8.1" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q13.2 8.9 13.3 5.5" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q14.2 8.9 15.1 5.6" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q15.5 8.8 17.7 6.1" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q17.5 9.4 19.0 7.7" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q18.5 10.3 20.4 10.1" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q18.6 10.5 21.4 10.7" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q17.9 11.3 22.8 12.5" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q20.1 12.4 24.9 15.1" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q19.8 13.8 23.8 17.7" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q19.8 14.5 24.7 19.2" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q20.1 16.0 25.3 21.7" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q18.7 16.2 21.9 21.9" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q19.8 17.9 23.3 24.8" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q18.1 17.7 20.8 24.2" stroke="#7A6658" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M14 15Q10.4 17.6 8.7 23.7" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q11.3 16.5 8.0 22.2" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q9.7 15.8 6.6 21.4" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q9.6 14.4 6.2 19.0" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q9.1 13.6 3.9 17.5" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q9.5 12.5 6.1 15.2" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q10.0 11.6 5.1 13.2" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q10.1 11.4 7.8 12.5" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q11.3 10.4 8.8 9.9" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q12.3 10.5 11.1 9.5" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q14.2 9.4 12.7 6.8" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q15.0 9.5 15.3 6.9" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q16.4 10.4 16.8 9.3" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q17.8 9.9 19.9 9.1" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q16.6 10.9 20.2 11.5" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q16.9 12.1 20.8 14.2" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q17.9 12.6 21.6 15.4" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q17.4 13.5 21.5 17.2" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q17.8 14.5 22.6 19.0" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q17.9 16.1 22.4 21.8" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q17.6 16.4 21.1 22.2" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q18.8 17.6 21.0 24.1" stroke="#9C8676" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M14 15Q10.8 16.5 9.7 21.9" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q10.7 15.8 8.8 21.0" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q9.8 14.5 8.1 19.1" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q9.7 13.4 7.4 17.0" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q11.2 12.8 8.9 15.6" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q11.7 11.3 9.0 11.9" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q11.6 11.2 10.8 11.4" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q14.1 10.7 13.2 9.0" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q15.1 11.0 14.8 9.7" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q16.8 10.9 18.0 10.8" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q16.4 11.7 19.4 13.0" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q16.2 12.7 19.8 15.4" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q16.9 13.4 20.1 17.1" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q18.0 14.9 21.4 19.9" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q18.4 16.2 20.3 21.8" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/><path d="M14 15Q15.7 16.3 18.0 21.4" stroke="#C2AE9E" stroke-width="0.8" fill="none" stroke-linecap="round"/></svg></i><b class="bd">${FACE}</b></div></div>`;
+ if(act==='식사')return `<div class="tr-run m-eat" style="--bean:${col||JC.life}" aria-hidden="true"><span class="shadow"></span><div class="bean"><b class="bd"><i class="eye"></i><i class="eye"></i><i class="chk"></i></b><i class="grass"><i class="g1"></i><i class="g2"></i><i class="g3"></i></i></div></div>`;
  if(act==='SNS')return `<div class="tr-run m-sns" style="--bean:${col||JC.fun}" aria-hidden="true"><span class="shadow"></span><div class="bean"><b class="bd">${FACE}</b><i class="phone"><i class="pscr"><i></i><i></i><i></i></i></i></div><i class="zz">~</i></div>`;
  if(m==='rel')return `<div class="tr-run m-rel2" style="--bean:${col||JC.rel}" aria-hidden="true"><span class="shadow osh"></span><div class="orb"><div class="ob o1"><b class="bd">${FACE}</b></div><div class="ob o2"><b class="bd" style="--c:#F7CF5C">${FACE}</b></div></div><i class="heart">${HEART}</i></div>`;
- const nd=m==='work'?(hrs>=2?3:hrs>=1?1:0):0;const inBean=({health:'<i class="htie"></i><i class="sweat"></i><i class="bbar"><i class="hh h1"></i><i class="hh h2"></i></i>',grow:'<i class="milk"></i>'}[m]||'')+[...Array(nd)].map((_,k)=>`<i class="wsw w${k+1}"></i>`).join('');
+ const nd=m==='work'?(hrs>=2?3:hrs>=1?1:0):0;const inBean=({health:'<i class="htie"></i><i class="sweat"></i><i class="bbar"><i class="hh h1"></i><i class="hh h2"></i></i>',grow:'<i class="ef e1"></i><i class="ef e2"></i><i class="ef e3"></i><i class="spk"></i>'}[m]||'')+[...Array(nd)].map((_,k)=>`<i class="wsw w${k+1}"></i>`).join('');
  const inBody=m==='life'?'<i class="apron"></i>':m==='health'?'<i class="hband"></i>':'';
  return `<div class="tr-run m-${m}" style="--bean:${col||JC[m]};${col==='#565B5A'||(!col&&m==='work')?'--ink:#F4F0E7':''}" aria-hidden="true">${pre}<span class="shadow"></span><div class="bean">${inBean}<b class="bd">${inBody}${FACE}</b></div></div>`}
 function curEntry(){const t=S.train;const cs=cellsOf(today0());for(let i=nowSlot();i>=(t?t.start:0);i--){const e=cs[i];if(e&&!e.a)return e}return null}
@@ -1299,8 +1417,8 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
-  <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위 묻는 중</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
+  <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
+function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 기록</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
 function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;const blanks=w.filter(([,e])=>!e).length;
@@ -1358,6 +1476,65 @@ sheetHtml=function(){const h=baseSheet();if(!h)return h;
  return h.replace('<div class="srow"><label for="bed">',row+'<div class="srow"><label for="bed">').replace('매시간 「지금 뭐 해요?」','「지금 뭐 해요?」 묻기').replace(/(<div class="srow"><label for="hourly">[\s\S]*?<\/button><\/div>)/,'$1'+row0)};
 // notification card brand
 const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>하루젤리</b>')};
+// ---- 친구: 같은 걸 하는 친구가 옆에서 같이 뜀, 응원하기 ----
+const FR={list:[],busy:false,t:0};
+const frApi=(p,o)=>fetch((window.API_BASE||'')+'/api/f/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}).then(r=>r.json().then(j=>({ok:r.ok,status:r.status,...j}))).catch(()=>({ok:false,error:'net'}));
+const frKey=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
+function frToast(msg){let el=document.getElementById('frtoast');if(!el){el=document.createElement('div');el.id='frtoast';document.body.appendChild(el)}
+ el.innerHTML=`<i class="frheart">${HEART}</i><span>${esc(msg)}</span>`;el.className='show';clearTimeout(el._t);el._t=setTimeout(()=>{el.className=''},3200)}
+async function frSync(){const f=S.fr;if(!f||!f.id||FR.busy)return;FR.busy=true;
+ const e=active()?curEntry():null;const r=await frApi('sync',{id:f.id,key:f.key,st:e?{s:e.s,c:e.c,since:S.train&&S.train.startMs}:null});FR.busy=false;
+ if(r.ok){const before=JSON.stringify(FR.list);FR.list=r.friends||[];f.list=FR.list.map(x=>x.id);save();
+  (r.cheers||[]).slice(-3).forEach((c,k)=>setTimeout(()=>frToast(`${c.from}님이 응원했어요!`),k*1400));
+  if(before!==JSON.stringify(FR.list)&&view()==='on'&&!J7.notif&&!J7.sheet)render()}}
+setInterval(frSync,60e3);setTimeout(frSync,1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)frSync()});
+function frSame(){const e=curEntry();if(!e)return [];const out=FR.list.filter(x=>x.st&&x.st.s===e.s);
+ if(S.frDemo)out.unshift({id:'젤리친구',st:{s:e.s,c:e.c},demo:1});return out.slice(0,3)}
+function friendBeans(){const fs=frSame();if(!fs.length)return '';
+ return fs.map((x,k)=>`<button class="frb" data-fr="${esc(x.id)}" style="right:${62+k*44}px;--bean:${colorOf(x.st.c,x.st.s)};${colorOf(x.st.c,x.st.s)==='#565B5A'?'--ink:#F4F0E7;':''}animation-delay:${-.18*(k+1)}s" aria-label="${esc(x.id)} 응원하기"><span class="shadow"></span><b class="bd" style="animation-delay:${-.18*(k+1)}s"><i class="eye"></i><i class="eye"></i></b><small>${esc(x.id)}</small>${J7.frSel===x.id?`<span class="frcheer" data-cheer="${esc(x.id)}">응원하기</span>`:''}</button>`).join('')}
+window.friendBeans=friendBeans;
+app.addEventListener('click',async e=>{
+ const ch=e.target.closest('[data-cheer]');if(ch){e.stopPropagation();const to=ch.dataset.cheer;J7.frSel=null;render();
+  if(to==='젤리친구'){frToast('젤리친구에게 응원을 보냈어요');return}
+  const r=await frApi('cheer',{id:S.fr.id,key:S.fr.key,to});frToast(r.ok?`${to}님에게 응원을 보냈어요`:'응원을 못 보냈어요. 잠시 뒤에 다시 해 주세요');return}
+ const fb=e.target.closest('[data-fr]');if(fb){e.stopPropagation();J7.frSel=J7.frSel===fb.dataset.fr?null:fb.dataset.fr;render();return}
+ if(J7.frSel&&!e.target.closest('.frb')){J7.frSel=null;render()}
+ const b=e.target.closest('[data-frmake],[data-fradd],[data-frdel],[data-frdemo]');if(!b)return;e.stopPropagation();
+ if(b.dataset.frdemo){S.frDemo=!S.frDemo;save();renderSheet();return}
+ if(b.dataset.frmake){const v=(document.getElementById('frid').value||'').trim().toLowerCase();if(!/^[a-z0-9_가-힣]{2,12}$/.test(v)){J7.frMsg='아이디는 2~12자, 한글·영문 소문자·숫자·_만 돼요';renderSheet();return}
+  const key=frKey();const r=await frApi('register',{id:v,key});if(r.ok){S.fr={id:v,key,list:[]};save();J7.frMsg='';frSync()}else J7.frMsg=r.error==='taken'?'이미 있는 아이디예요':'지금은 만들 수 없어요. 잠시 뒤에 다시 해 주세요';renderSheet();return}
+ if(b.dataset.fradd){const v=(document.getElementById('fradd').value||'').trim().toLowerCase();if(!v)return;const r=await frApi('add',{id:S.fr.id,key:S.fr.key,friend:v});
+  if(r.ok){S.fr.list=r.friends;save();J7.frMsg=`${v}님과 친구가 됐어요`;frSync()}else J7.frMsg=r.error==='nouser'?'그런 아이디가 없어요':'친구 추가가 안 됐어요';renderSheet();return}
+ if(b.dataset.frdel){const v=b.dataset.frdel;const r=await frApi('remove',{id:S.fr.id,key:S.fr.key,friend:v});if(r.ok){S.fr.list=r.friends;FR.list=FR.list.filter(x=>x.id!==v);save();renderSheet()}return}
+},true);
+const baseSheet2=sheetHtml;
+sheetHtml=function(){const h=baseSheet2();if(!h||!S.setup)return h;const f=S.fr;
+ const body=!f?`<div class="frrow"><input id="frid" maxlength="12" placeholder="내 아이디 정하기" autocomplete="off"><button data-frmake="1">만들기</button></div>`
+  :`<p class="frme">내 아이디 <b>${esc(f.id)}</b></p><div class="frrow"><input id="fradd" maxlength="12" placeholder="친구 아이디" autocomplete="off"><button data-fradd="1">친구 추가</button></div>${(f.list||[]).length?`<div class="mylist">${f.list.map(x=>`<span style="--jc:#F7CF5C">${esc(x)}<button data-frdel="${esc(x)}" aria-label="${esc(x)} 친구 끊기">×</button></span>`).join('')}</div>`:''}`;
+ const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p><div class="srow"><span>예시 친구 보기</span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
+ return h.replace('<div class="sgrp"><div class="slab">내 버튼</div>',sec+'<div class="sgrp"><div class="slab">내 버튼</div>')};
+
+// ---- iPhone app bridge: the native shell schedules local notifications with action buttons (also on Apple Watch) ----
+const NATIVE=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haru);
+let natLast='';
+function natTop(cur){const cnt={};const t=today0();for(let k=0;k<14;k++){const d=new Date(t);d.setDate(d.getDate()-k);cellsOf(d).forEach(e=>{if(!e||e.a)return;const key=e.c+'|'+e.s;cnt[key]=(cnt[key]||0)+1})}
+ allButtons().forEach(([c,s])=>{const key=c+'|'+s;cnt[key]=(cnt[key]||0)+.01});
+ return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k])=>{const[c,s]=k.split('|');return{c,s}}).filter(x=>!(cur&&x.c===cur.c&&x.s===cur.s)).slice(0,3)}
+function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active();const e=on?curEntry():null;
+ const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,
+  act:e?actName(e.s):null,cur:e?{c:e.c,s:e.s}:null,buttons:natTop(e)};
+ const j=JSON.stringify(msg);if(j===natLast)return;natLast=j;try{window.webkit.messageHandlers.haru.postMessage(msg)}catch(_){}}
+window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;let n=0;
+ list.forEach(a=>{const d=new Date(+a.t||Date.now()),day=new Date(d);day.setHours(0,0,0,0);const slot=d.getHours()*2+(d.getMinutes()>=30?1:0);const cs=cellsOf(day);
+  let v=a.c&&a.s?{c:a.c,s:a.s}:null;
+  if(a.same){let k=slot-1;while(k>=0&&(!cs[k]||cs[k].a))k--;if(k<0&&cs[slot]&&!cs[slot].a)k=slot;if(k<0)return;v={c:cs[k].c,s:cs[k].s}}
+  if(!v)return;const p=Math.round((S.every||60)/30);setCell(day,slot,v);n++;
+  for(let j=1;j<p;j++){const i=slot-j;if(i<0||cs[i]||inSleep(i))break;setCell(day,i,v)}});
+ if(n){save();J7.drop=new Set();render()}return n}};
+document.addEventListener('haru-ask',()=>{J7.notifSrc='hourly';J7.notif='open';renderNotif()});
+if(NATIVE){const _r=render;render=function(){_r();nativeSchedule()};document.documentElement.classList.add('native');try{window.webkit.messageHandlers.haru.postMessage({type:'ready'})}catch(_){}}
+
 window.trainerPrefs=()=>S.train?{date:S.train.date,until:S.train.until}:null;
 render();
 })();
