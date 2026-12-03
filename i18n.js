@@ -289,7 +289,7 @@
   window.haruT = function (s) { return T(s); };
 
   var ATTRS = ['placeholder', 'aria-label', 'title'];
-  function ctxOf(el) { return el && el.closest && el.closest('.sjl') ? 'wd' : ''; }
+  function ctxOf(el) { return el && el.closest && el.closest('.sjl, .mh') ? 'wd' : ''; }
   function doText(n) {
     var p = n.parentNode; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'TEXTAREA') return;
     var v = n.nodeValue; if (!HANGUL.test(v)) return;
