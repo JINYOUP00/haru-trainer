@@ -231,6 +231,9 @@
   }
   // when activity names are words (Korean defaults), translate them; user-made names stay as typed
   function A(x) { return T(x); }
+  // English reads better with a verb: "Still working?" rather than "Still on Work?"
+  var ING = { '업무': 'working', '운동': 'exercising', '독서': 'reading', '식사': 'eating', '집안일': 'doing chores', '친구': 'with friends', '사교': 'with friends', 'SNS': 'on social media', '공부': 'studying', '수면': 'sleeping' };
+  function ing(ko) { return ING[ko] || ('on ' + A(ko)); }
 
   var P = [
     [/^(\d+)월 (\d+)일 (.)(?:요일)?$/, function (m) { return mdw(m[1], m[2], m[3]); }],
@@ -246,8 +249,8 @@
     [/^빈칸 (\d+)개 채우기$/, function (m) { return ['Fill ' + m[1] + ' empty', '空き' + m[1] + '個をうめる', '填' + m[1] + '个空格', 'Llenar ' + m[1] + ' huecos', 'Remplir ' + m[1] + ' cases'][L]; }],
     [/^다음 질문은 (.+)$/, function (m) { return ['Next question at ', '次の質問は', '下次提问 ', 'Próxima pregunta: ', 'Prochaine question à '][L] + A(m[1]); }],
     [/^다음 기록 (.+)$/, function (m) { return ['Next at ', '次は', '下次 ', 'Siguiente: ', 'Prochaine à '][L] + A(m[1]); }],
-    [/^아직 (.+) 중이에요\?$/, function (m) { var a = A(m[1]); return ['Still on ' + a + '?', 'まだ' + a + '中？', '还在' + a + '吗？', '¿Sigues con ' + a + '?', 'Toujours : ' + a + ' ?'][L]; }],
-    [/^네, 계속 (.+) 중$/, function (m) { var a = A(m[1]); return ['Yes, still ' + a, 'はい、' + a + '続行中', '是的，还在' + a, 'Sí, sigo con ' + a, 'Oui, toujours ' + a][L]; }],
+    [/^아직 (.+) 중이에요\?$/, function (m) { var a = A(m[1]); return ['Still ' + ing(m[1]) + '?', 'まだ' + a + '中？', '还在' + a + '吗？', '¿Sigues con ' + a + '?', 'Toujours : ' + a + ' ?'][L]; }],
+    [/^네, 계속 (.+) 중$/, function (m) { var a = A(m[1]); return ['Yes, still ' + (ING[m[1]] || a), 'はい、' + a + '続行中', '是的，还在' + a, 'Sí, sigo con ' + a, 'Oui, toujours ' + a][L]; }],
     [/^(.+) 젤리 채웠어요$/, function (m) { var a = A(m[1]); return [a + ' jelly added', a + 'ゼリーを積みました', '已堆上' + a + '果冻', 'Gelatina de ' + a + ' añadida', 'Gelée ' + a + ' ajoutée'][L]; }],
     [/^(.+) 칸에 채워져요$/, function (m) { return ['Fills ', '', '填入 ', 'Se llena ', 'Remplit '][L] + m[1] + ['', ' をうめます', '', '', ''][L]; }],
     [/^지금 (\d+)시 (\d+)분$/, function (m) { return tr('지금') + ' ' + m[1] + ':' + ('0' + m[2]).slice(-2); }],
