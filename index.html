@@ -911,6 +911,12 @@ html,body{margin:0}
 .tr-run .duster svg{display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.08))}
 .tr-run .dust.d1{right:-4px;bottom:44px}.tr-run .dust.d2{right:-12px;bottom:36px}.tr-run .dust.d3{right:2px;bottom:50px}
 .tr-run .duster{width:16px;height:37px;right:-12px;bottom:4px}
+/* year = 3 rows × 4 months */
+#app .v7 .yr,.v7 .yr{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:10px 10px;padding-top:22px;align-self:stretch;width:100%;box-sizing:border-box}
+.v7 .yr .sj{min-height:0}.v7 .yr .sjb{flex:1;width:100%;border-radius:14px}
+.v7 .yr .sjl{font-size:11px}
+.jar.week .molab,.jar.year .molab{position:absolute;top:10px;right:14px;font-size:12px;font-weight:700;color:var(--tmut,#7d857f)}
+.v7 .wk{padding-top:18px}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1025,7 +1031,7 @@ function scopeView(sc,off){let html='',title='',agg={};const T=today0();
   title=`${f.getFullYear()}년 ${f.getMonth()+1}월`;html=`<div class="mo">${g}</div>`}
  else{const y=T.getFullYear()+off;for(let mo=0;mo<12;mo++){const days=new Date(y,mo+1,0).getDate();const m={};let n=0;
    for(let i=1;i<=days;i++){const x=mixOf(new Date(y,mo,i));if(x){addMix(m,x);n++}}
-   if(n)addMix(agg,m);const mo2=(y-T.getFullYear())*12+mo-T.getMonth();html+=sjar(n?m:null,days*24,mo+1,(y===T.getFullYear()&&mo===T.getMonth())?'today':'',mo2<=0?`data-mon="${mo2}" role="button"`:'')}
+   if(n)addMix(agg,m);const mo2=(y-T.getFullYear())*12+mo-T.getMonth();html+=sjar(n?m:null,n?sumMix(m):days*24,(mo+1)+'월',(y===T.getFullYear()&&mo===T.getMonth())?'today':'',mo2<=0?`data-mon="${mo2}" role="button"`:'')}
   title=`${y}년`;html=`<div class="yr">${html}</div>`}
  return {html,title,agg}}
 
