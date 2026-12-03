@@ -40,11 +40,17 @@ enum L10n {
 
     static func act(_ name: String) -> String { acts[name]?[idx] ?? name }
 
+    /// English reads better with a verb: "Still working?" rather than "Still on Work?"
+    private static let ing: [String: String] = [
+        "업무": "working", "운동": "exercising", "독서": "reading", "식사": "eating", "집안일": "doing chores",
+        "친구": "with friends", "사교": "with friends", "SNS": "on social media", "공부": "studying", "수면": "sleeping",
+    ]
+
     /// 「아직 업무 중이에요?」
     static func still(_ act: String) -> String {
         let a = L10n.act(act)
         switch lang {
-        case "en": return "Still on \(a)?"
+        case "en": return "Still \(ing[act] ?? "on \(a)")?"
         case "ja": return "まだ\(a)中？"
         case "zh": return "还在\(a)吗？"
         case "es": return "¿Sigues con \(a)?"
@@ -57,7 +63,7 @@ enum L10n {
     static func same(_ act: String) -> String {
         let a = L10n.act(act)
         switch lang {
-        case "en": return "Yes, still \(a)"
+        case "en": return "Yes, still \(ing[act] ?? a)"
         case "ja": return "はい、\(a)を続ける"
         case "zh": return "是的，还在\(a)"
         case "es": return "Sí, sigo con \(a)"
