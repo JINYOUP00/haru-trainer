@@ -1,6 +1,6 @@
 {
- "name": "하루 트레이너",
- "short_name": "트레이너",
+ "name": "시간젤리",
+ "short_name": "시간젤리",
  "lang": "ko",
  "start_url": "./",
  "scope": "./",

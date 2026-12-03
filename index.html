@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>하루 트레이너</title>
+<title>시간젤리</title>
 <meta name="theme-color" content="#FBF7EF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="트레이너">
+<meta name="apple-mobile-web-app-title" content="시간젤리">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -579,8 +579,7 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 #app .none7{color:var(--tsmut)}
 #app.thA .ask,#app.thC .ask{background:var(--tsurf)!important}#app.thA .ask .q,#app.thC .ask .q{color:var(--tsfg)}
 #app .rank{background:none}
-.mode-on .scope7,.mode-on .pnav{display:none}
-.mode-on .top7{display:none}
+.mode-on.on-day .top7{display:none}
 .tr-fill{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:12px;padding:4px 10px;background:var(--tsurf);color:var(--tsfg);cursor:pointer}
 #v7in.mode-start,#v7in.mode-summary{gap:14px}
 .tr-start,.tr-sum{display:flex;flex-direction:column;gap:16px;height:100%;min-height:0}
@@ -651,24 +650,83 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 #app .addc button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:12px;padding:9px 4px;cursor:pointer;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.18);
  background:linear-gradient(180deg,color-mix(in srgb,var(--jc) 62%,#fff),var(--jc));box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
 #app .ask.chg .ans{display:flex!important;flex-wrap:wrap!important;gap:6px;overflow:visible!important}#app .ask.chg .ans button{flex:0 0 auto;padding:7px 12px}
-/* running bean jelly next to N시간째 (시안 4 · 다리 없이) */
+/* running bean jelly next to N시간째 — pose follows the current activity */
 .tr-hrs{align-items:flex-end}
 .tr-hrs>b,.tr-hrs>span{align-self:baseline}
-.tr-run{position:relative;flex:1;min-width:0;height:60px;margin-left:8px;--bean:#7FB59A}
+.tr-run{position:relative;flex:1;min-width:0;height:64px;margin-left:8px;--bean:#7FB59A;--ink:#253A30}
 .tr-run .bean{position:absolute;right:14px;bottom:12px;width:40px;height:34px}
-.tr-run .bd{position:absolute;inset:0;border-radius:58% 46% 48% 52%/62% 60% 42% 40%;transform-origin:50% 100%;
- background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.85) 0 7%,rgba(255,255,255,0) 15%),linear-gradient(180deg,color-mix(in srgb,var(--bean) 58%,#fff),var(--bean));
- box-shadow:inset 0 -6px 9px -5px color-mix(in srgb,var(--bean) 50%,#000),inset 0 2px 1px rgba(255,255,255,.55);animation:trHop .72s cubic-bezier(.3,0,.5,1) infinite}
-.tr-run .eye{position:absolute;width:4px;height:6px;border-radius:3px;background:#253A30;top:12px;right:9px}.tr-run .eye+.eye{right:16px}
-@keyframes trHop{0%{transform:translateY(0) scale(1.16,.8)}14%{transform:translateY(-2px) scale(.9,1.12)}50%{transform:translateY(-15px) scale(.97,1.03) rotate(-4deg)}86%{transform:translateY(-1px) scale(.94,1.08)}100%{transform:translateY(0) scale(1.16,.8)}}
+.tr-run .bd,.tr-run .pal{position:absolute;border-radius:58% 46% 48% 52%/62% 60% 42% 40%;transform-origin:50% 100%;
+ background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.85) 0 7%,rgba(255,255,255,0) 15%),linear-gradient(180deg,color-mix(in srgb,var(--c,var(--bean)) 58%,#fff),var(--c,var(--bean)));
+ box-shadow:inset 0 -6px 9px -5px color-mix(in srgb,var(--c,var(--bean)) 50%,#000),inset 0 2px 1px rgba(255,255,255,.55)}
+.tr-run .bd{inset:0;animation:trHop .72s cubic-bezier(.3,0,.5,1) infinite}
+.tr-run .eye{position:absolute;width:4px;height:6px;border-radius:3px;background:var(--ink);top:12px;right:9px}.tr-run .eye+.eye{right:16px}
+.tr-run .mouth{position:absolute;display:none;right:10px;top:20px;width:9px;height:5px;border:2px solid var(--ink);border-top:0;border-radius:0 0 8px 8px}
 .tr-run .shadow{position:absolute;right:17px;bottom:6px;width:34px;height:6px;border-radius:50%;background:rgba(60,50,20,.14);animation:trSh .72s cubic-bezier(.3,0,.5,1) infinite}
-@keyframes trSh{0%,100%{transform:scaleX(1.1);opacity:1}50%{transform:scaleX(.55);opacity:.5}}
 .tr-run .dots{position:absolute;left:0;right:64px;bottom:8px;height:12px;overflow:hidden}
 .tr-run .dots::before{content:"";position:absolute;inset:0 -44px 0 0;background:radial-gradient(circle at 6px 6px,color-mix(in srgb,var(--bean) 55%,#fff) 0 4px,transparent 4.5px) 0 0/44px 12px repeat-x;animation:trDots .72s linear infinite;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%)}
+.tr-run .puff{position:absolute;right:52px;bottom:8px;width:10px;height:10px;border-radius:50%;background:var(--tline,#E6DCC8);animation:trPuff .72s ease-out infinite}
+@keyframes trHop{0%{transform:translateY(0) scale(1.16,.8)}14%{transform:translateY(-2px) scale(.9,1.12)}50%{transform:translateY(-15px) scale(.97,1.03) rotate(-4deg)}86%{transform:translateY(-1px) scale(.94,1.08)}100%{transform:translateY(0) scale(1.16,.8)}}
+@keyframes trSh{0%,100%{transform:scaleX(1.1);opacity:1}50%{transform:scaleX(.55);opacity:.5}}
 @keyframes trDots{to{transform:translateX(-44px)}}
-.tr-run .puff{position:absolute;right:52px;bottom:8px;width:10px;height:10px;border-radius:50%;background:var(--tline);animation:trPuff .72s ease-out infinite}
 @keyframes trPuff{0%{transform:translateX(0) scale(.4);opacity:.9}100%{transform:translateX(-26px) scale(1.4);opacity:0}}
-@media (prefers-reduced-motion:reduce){.tr-run *,.tr-run .dots::before{animation:none!important}}
+
+/* 여가: lying down, resting */
+.tr-run.m-fun .bd{animation:trRest 3.2s ease-in-out infinite}
+.tr-run.m-fun .eye{height:2px;top:17px;border-radius:2px}
+.tr-run.m-fun .shadow{animation:none;transform:scaleX(1.25)}
+.tr-run .zz{position:absolute;right:8px;bottom:40px;font:400 15px "Jua","Noto Sans KR",sans-serif;color:var(--tmut,#7A6F5A);opacity:0;animation:trZ 3.2s ease-out infinite}
+.tr-run .zz+.zz{font-size:11px;animation-delay:1.6s}
+@keyframes trRest{0%,100%{transform:scale(1.2,.76)}50%{transform:scale(1.24,.72)}}
+@keyframes trZ{0%{transform:translate(0,6px);opacity:0}25%{opacity:1}100%{transform:translate(12px,-18px);opacity:0}}
+
+/* 관계: a friend pops in, both smile */
+.tr-run.m-rel .mouth{display:block}
+.tr-run.m-rel .bd{animation:trBob 1.1s ease-in-out infinite}
+.tr-run.m-rel .shadow{animation:none}
+.tr-run .pal{right:62px;bottom:12px;width:34px;height:30px;--c:#F7CF5C;transform:scaleX(-1);animation:trPal .5s cubic-bezier(.3,1.6,.6,1) both,trBob2 1.1s ease-in-out .55s infinite}
+.tr-run .pal .eye{top:11px;right:8px}.tr-run .pal .eye+.eye{right:15px}
+.tr-run .pal .mouth{display:block;right:9px;top:18px}
+.tr-run .pal-sh{position:absolute;right:64px;bottom:7px;width:30px;height:5px;border-radius:50%;background:rgba(60,50,20,.14)}
+.tr-run .heart{position:absolute;right:50px;bottom:40px;width:12px;height:12px;opacity:0;animation:trHeart 2.2s ease-out .6s infinite}
+.tr-run .heart svg{display:block;width:100%;height:100%}
+@keyframes trBob{0%,100%{transform:translateY(0) scale(1.04,.96)}50%{transform:translateY(-4px) scale(.98,1.03)}}
+@keyframes trBob2{0%,100%{transform:scaleX(-1) translateY(-4px)}50%{transform:scaleX(-1) translateY(0) scale(1.04,.96)}}
+@keyframes trPal{0%{transform:scaleX(-1) translateY(10px) scale(.2);opacity:0}100%{transform:scaleX(-1);opacity:1}}
+@keyframes trHeart{0%{transform:translateY(4px) scale(.4);opacity:0}25%{transform:translateY(-2px) scale(1);opacity:1}100%{transform:translateY(-16px) scale(.9);opacity:0}}
+
+/* 건강: side steps with a dumbbell */
+.tr-run.m-health .bean{animation:trSide 1.6s ease-in-out infinite}
+.tr-run.m-health .bd{animation:trLift .8s ease-in-out infinite}
+.tr-run.m-health .shadow{animation:trSide 1.6s ease-in-out infinite}
+.tr-run .db{position:absolute;left:2px;right:2px;top:-13px;height:4px;border-radius:2px;background:#5E6B63;animation:trPress .8s ease-in-out infinite}
+.tr-run .db::before,.tr-run .db::after{content:"";position:absolute;top:-5px;width:7px;height:14px;border-radius:3px;background:#3E4A43}
+.tr-run .db::before{left:-3px}.tr-run .db::after{right:-3px}
+.tr-run .sweat{position:absolute;right:-6px;top:2px;width:6px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8EC5E0;opacity:0;animation:trSweat 1.6s ease-in infinite}
+@keyframes trSide{0%,100%{transform:translateX(0)}50%{transform:translateX(-26px)}}
+@keyframes trLift{0%,100%{transform:scale(1.08,.9)}50%{transform:scale(.97,1.04)}}
+@keyframes trPress{0%,100%{transform:translateY(5px)}50%{transform:translateY(-3px)}}
+@keyframes trSweat{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(6px,10px);opacity:0}}
+
+/* 성장: drinking milk */
+.tr-run.m-grow .bd{animation:trSip 2.4s ease-in-out infinite}
+.tr-run.m-grow .shadow{animation:none}
+.tr-run .milk{position:absolute;right:-13px;top:13px;width:12px;height:18px;transform-origin:20% 90%;animation:trCarton 2.4s ease-in-out infinite;z-index:3}
+.tr-run .milk::before{content:"";position:absolute;inset:4px 0 0;border-radius:2px 2px 3px 3px;background:linear-gradient(180deg,#fff 0 40%,#7CC3DA 40% 62%,#fff 62%);box-shadow:inset 0 -2px 0 rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.15)}
+.tr-run .milk::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:#EDE7DA;clip-path:polygon(0 100%,50% 0,100% 100%)}
+@keyframes trSip{0%,30%,100%{transform:rotate(0)}45%,80%{transform:rotate(-9deg) translateX(-1px)}}
+@keyframes trCarton{0%,30%,100%{transform:rotate(0) translate(0,0)}45%,80%{transform:rotate(-50deg) translate(-3px,-2px)}}
+
+/* 생활: apron, swaying like cooking */
+.tr-run.m-life .bd{animation:trSway 1.4s ease-in-out infinite}
+.tr-run.m-life .shadow{animation:none}
+.tr-run .apron{position:absolute;left:10px;right:10px;bottom:1px;height:11px;border-radius:3px 3px 9px 9px;background:#FFF7EC;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
+.tr-run .apron::before{content:"";position:absolute;left:-7px;right:-7px;top:1px;height:2px;border-radius:1px;background:#E98F78}
+.tr-run .apron::after{content:"";position:absolute;left:50%;top:4px;width:7px;height:5px;margin-left:-3.5px;border-radius:1px 1px 3px 3px;background:#F4C9B8}
+.tr-run .steam{position:absolute;right:48px;bottom:20px;width:6px;height:12px;border-radius:6px;background:var(--tline,#E6DCC8);opacity:0;animation:trSteam 1.8s ease-out infinite}
+.tr-run .steam+.steam{right:56px;animation-delay:.9s}
+@keyframes trSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes trSteam{0%{transform:translateY(4px) scaleY(.5);opacity:0}30%{opacity:.9}100%{transform:translateY(-18px) scaleY(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tr-run *,.tr-run .dots::before{animation:none!important}.tr-run .pal{opacity:1}}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -779,7 +837,7 @@ function j7html(){
  const bars=ranked.length?ranked.map(([c,lab,h],ri)=>`<div class="bc"><div class="hrs">${fmt(h)}</div><div class="bar7" style="height:${Math.max(8,h/mx*70)}%;--jc:${JC[c]};animation-delay:${ri*.08}s"></div><div class="bl">${esc(lab)}</div></div>`).join(''):'<div class="none7">아직 채운 젤리가 없어요</div>';
  const pg=J7.page;
  const title=sc==='day'?`${vd.getMonth()+1}월 ${vd.getDate()}일 ${WDK[vd.getDay()]}${J7.off===0?'<small>오늘</small>':''}`:SV.title;
- const tabs=`<div class="scope7">${[['day','오늘'],['week','주'],['month','월'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
+ const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
  const top=tabs+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
  if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selbar"><i style="--jc:${JC[e.c]}"></i><span><b>${esc(e.s)}</b> ${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button data-chg="1" class="${J7.chg?'on':''}">${J7.chg?'그만':'바꾸기'}</button><button data-clear="1">비우기</button><button data-selx="1" aria-label="닫기">×</button></div>`+(J7.chg?`<div class="ask chg"><div class="q">무엇으로 바꿀까요?</div><div class="ans">${allButtons().filter(([c,x])=>!(c===e.c&&x===e.s)).map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" style="--jc:${JC[c]}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'닫기':'＋ 추가'}</button></div>${addForm('chg')}</div>`:'');else J7.sel=null}
@@ -897,13 +955,13 @@ render();
 if(!S.setup){J7.sheet=true;renderSheet()}
 setInterval(()=>tick(),15000);setTimeout(()=>tick(),1500);
 
-// ---- 하루 트레이너: turn it on for a hard day, check in hourly, close the day with a summary ----
+// ---- 시간젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
 if(S.theme==null)S.theme='B';
 if(!S.history)S.history=[];
 const app=document.getElementById('app');
 const applyTheme=()=>{app.classList.remove('thA','thB','thC');app.classList.add('th'+S.theme)};applyTheme();
-const brand=app.querySelector('.apphd span');if(brand)brand.textContent='하루 트레이너';
+const brand=app.querySelector('.apphd span');if(brand)brand.textContent='시간젤리';
 const untilT=i=>i>=48?'자정':`${i<24?'오전':'오후'} ${Math.floor(i/2)%12===0?12:Math.floor(i/2)%12}:${i%2?'30':'00'}`;
 function active(){const t=S.train;return !!(t&&!t.ended&&t.date===dk(new Date())&&nowSlot()<t.until)}
 function view(){if(J7.view==='log')return 'log';if(active())return 'on';if(S.train)return 'summary';return 'start'}
@@ -924,11 +982,20 @@ function startHtml(){const now=nowSlot();let u=S.lastUntil!=null?S.lastUntil:(S.
   <div class="tr-foot"><span>이번 주 빡센 날</span><span class="tr-dots">${w.h}</span><b>${w.n}일</b><button class="tr-link" data-train-log="1">기록 보기</button></div>
  </div>`}
 
+const FACE='<i class="eye"></i><i class="eye"></i><i class="mouth"></i>';
+const HEART='<svg viewBox="0 0 12 12"><path d="M6 11C2 8 .5 6 .5 3.8 .5 2 1.9.8 3.4.8 4.6.8 5.5 1.5 6 2.4 6.5 1.5 7.4.8 8.6.8c1.5 0 2.9 1.2 2.9 3C11.5 6 10 8 6 11z" fill="#F08A7E"/></svg>';
+function beanHtml(cat){const m=['fun','rel','health','grow','life'].includes(cat)?cat:'work';
+ const pre={work:'<div class="dots"></div><i class="puff"></i>',fun:'<i class="zz">z</i><i class="zz">z</i>',rel:`<span class="pal-sh"></span><div class="pal">${FACE}</div><i class="heart">${HEART}</i>`,health:'',grow:'',life:'<i class="steam"></i><i class="steam"></i>'}[m];
+ const inBean={health:'<i class="db"></i><i class="sweat"></i>',grow:'<i class="milk"></i>'}[m]||'';
+ const inBody=m==='life'?'<i class="apron"></i>':'';
+ return `<div class="tr-run m-${m}" style="--bean:${JC[m]}" aria-hidden="true">${pre}<span class="shadow"></span><div class="bean">${inBean}<b class="bd">${inBody}${FACE}</b></div></div>`}
+function curCat(){const t=S.train;const cs=cellsOf(today0());for(let i=nowSlot();i>=(t?t.start:0);i--){const e=cs[i];if(e&&!e.a)return e.c}return 'work'}
+window.beanHtml=beanHtml;
 function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);const hrs=Math.floor(el/3600000)+1;
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
  const nx=(Math.floor(nowSlot()/2)+1)*2;const next=nx<t.until?`다음 체크인 ${Math.floor(nx/2)}:00`:'곧 끝나요';
  return `<div class="tr-on-head"><span class="tr-pill"><i></i>트레이닝 중 · ${untilT(t.until)}까지</span>
-  <div class="tr-hrs"><b>${hrs}</b><span>시간째</span><div class="tr-run" aria-hidden="true"><div class="dots"></div><i class="puff"></i><span class="shadow"></span><div class="bean"><b class="bd"><i class="eye"></i><i class="eye"></i></b></div></div></div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
+  <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${beanHtml(curCat())}</div><p class="tr-sub">${next}${bl?` · <button class="tr-fill" data-askopen="1">${J7.askOpen?'닫기':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta"><button class="tr-btn" data-train-ask="1">지금 체크인하기</button><button class="tr-link" data-train-end="1">오늘 트레이닝 끝내기</button></div>`}
 
 function summaryHtml(){const t=S.train;const w=windowCells();const filled=w.filter(([,e])=>e&&!e.a);
@@ -951,8 +1018,8 @@ const baseHtml=j7html;
 j7html=function(){const v=view();const box=document.getElementById('v7in');box.className='mode-'+v;
  if(v==='start')return startHtml();
  if(v==='summary')return summaryHtml();
- if(v==='on'){J7.scope='day';J7.off=0;return onHead()+baseHtml()+onFoot()}
- return `<button class="tr-back" data-train-back="1">‹ 트레이너</button>`+baseHtml()};
+ if(v==='on'){if(!J7.scope)J7.scope='day';if(J7.scope==='day')J7.off=0;box.classList.toggle('on-day',J7.scope==='day');return onHead()+baseHtml()+onFoot()}
+ return `<button class="tr-back" data-train-back="1">‹ 시간젤리</button>`+baseHtml()};
 
 // hourly question only while training is on
 const baseTick=tick;
@@ -965,7 +1032,7 @@ J7.lastView=view();
 const sync=()=>{try{window.pushSync&&window.pushSync()}catch(e){}};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme]');if(!b)return;e.stopPropagation();
  if(b.dataset.trainOn){const sel=document.getElementById('trainUntil');const u=sel?+sel.value:48;S.lastUntil=u;
-  S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
+  S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};J7.scope='day';J7.off=0;save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
   setTimeout(()=>{J7.notif='open';renderNotif()},700);return}
  if(b.dataset.trainEnd){S.train.until=Math.max(S.train.start+1,nowSlot()+1);S.train.ended=true;save();sync();J7.lastView='summary';render();return}
  if(b.dataset.trainSave){const w=windowCells();S.history.push({date:S.train.date,hours:w.filter(([,x])=>x&&!x.a).length/2});S.history=S.history.slice(-400);S.train=null;save();sync();J7.lastView='start';render();return}
@@ -982,7 +1049,7 @@ sheetHtml=function(){const h=baseSheet();if(!h)return h;
  const row=`<div class="srow"><span>디자인</span><div class="thpick">${[['A','밤'],['B','크림'],['C','노랑']].map(([k,l])=>`<button data-theme="${k}" class="sw${k} ${S.theme===k?'on':''}" aria-pressed="${S.theme===k}">${l}</button>`).join('')}</div></div>`;
  return h.replace('<div class="srow"><label for="bed">',row+'<div class="srow"><label for="bed">')};
 // notification card brand
-const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>하루 트레이너</b>')};
+const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>시간젤리</b>')};
 window.trainerPrefs=()=>S.train?{date:S.train.date,until:S.train.until}:null;
 render();
 })();
@@ -1015,8 +1082,8 @@ async function disable(){P.state='busy';renderSheet();const sub=await getSub();
  if(sub){try{await post('/api/unsubscribe',{endpoint:sub.endpoint})}catch(e){}try{await sub.unsubscribe()}catch(e){}}P.state='off';renderSheet()}
 async function test(){const sub=await getSub();if(!sub)return;P.note='5초 안에 알림이 와요. 앱을 닫고 기다려 보세요.';renderSheet();try{await post('/api/test',{endpoint:sub.endpoint})}catch(e){}}
 const TXT={on:'트레이닝을 켠 날에는 앱을 닫아도 매시간 알림이 와요.',off:'켜 두면 트레이닝을 켠 날에 앱을 닫아도 매시간 알림이 와요.',busy:'잠시만요…',
- denied:'알림이 막혀 있어요. 휴대폰 설정 → 알림에서 TIME ACCOUNT를 허용해 주세요.',
- 'needs-install':'아이폰은 먼저 Safari 아래 공유 버튼 → 「홈 화면에 추가」를 누르고, 홈 화면의 TIME ACCOUNT로 열어 주세요.',
+ denied:'알림이 막혀 있어요. 휴대폰 설정 → 알림에서 시간젤리를 허용해 주세요.',
+ 'needs-install':'아이폰은 먼저 Safari 아래 공유 버튼 → 「홈 화면에 추가」를 누르고, 홈 화면의 시간젤리로 열어 주세요.',
  unsupported:'이 브라우저는 알림을 받을 수 없어요. 안드로이드는 크롬, 아이폰은 Safari로 열어 주세요.',error:'켜지 못했어요. 한 번 더 눌러 주세요.',unknown:'확인 중이에요.'};
 const base=sheetHtml;
 sheetHtml=function(){const h=base();if(!h)return h;const st=P.state;
