@@ -41,6 +41,7 @@
     '독서': ['Reading', '読書', '阅读', 'Lectura', 'Lecture'],
     '집안일': ['Chores', '家事', '家务', 'Tareas', 'Ménage'],
     '친구': ['Friends', '友だち', '朋友', 'Amigos', 'Amis'],
+    '어디에 넣을까요?': ['Which group?', 'どこに入れますか？', '放到哪一类？', '¿En qué grupo?', 'Dans quel groupe ?'],
     '쉬는 중': ['Resting', '休憩中', '休息中', 'Descansando', 'En pause'],
     '아이디를 만들면 친구를 볼 수 있어요': ['Make an ID to see your friends', 'IDを作ると友だちが見られます', '创建ID后就能看到朋友', 'Crea un ID para ver a tus amigos', 'Créez un identifiant pour voir vos amis'],
     '아이디 만들기': ['Make an ID', 'IDを作る', '创建ID', 'Crear ID', 'Créer un identifiant'],
