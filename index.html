@@ -1315,6 +1315,15 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 /* the sheet's close button stays in reach while scrolling */
 #app .sheet>.shx{position:sticky;top:2px;float:none;align-self:flex-end;margin:-6px -4px -32px auto;flex:none;z-index:6;background:rgba(243,236,223,.95);box-shadow:0 2px 6px rgba(37,58,48,.12)}
 
+/* drag-select empty jellies */
+#app .jar .j7.gray{touch-action:none}
+#app .j7.gray .rsel{position:absolute;top:0;bottom:0;border-radius:inherit;background:rgba(247,207,92,.55);box-shadow:inset 0 0 0 2.5px #F7CF5C;pointer-events:none;z-index:2}
+
+/* 살짝 숨기: friends only see 「쉬는 중」 */
+#app .frp-hd .frp-hide{margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;background:rgba(37,58,48,.07);color:#5F6B62;cursor:pointer}
+#app .frp-hd .frp-hide.on{background:#253A30;color:#F4F0E7}
+#app .frp .frp-in{margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(37,58,48,.06);font-size:13px;color:#5F6B62;line-height:1.5}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1389,8 +1398,8 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0||(J7.sel&&J7.sel.info&&it.i<J7.sel.i+J7.sel.n&&it.i+n>J7.sel.i)?(J7.pop&&J7.sel.info?'sel jpop':'sel'):'';
     let md=0,mf=0,lm='',tabs='';for(let z=0;z<n;z++){const x=cs[it.i+z];const m=x&&x.m||'';if(m&&m!==lm&&md<4){md++;const h=hashN(m+'|'+(it.i+z)),h2=hashN(m+'#'+md);tabs+=`<i style="--mc:${x.mc||'#FFFFFF'};--rt:${((h-.5)*9).toFixed(1)}deg;--dy:${((h2-.5)*3).toFixed(1)}px;--dx:${((h-.5)*2.5).toFixed(1)}px"></i>`}lm=m;if(x&&x.f&&!mf)mf=x.f}
     row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?`data-mc="${Math.min(md,4)}"`:''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${md?`<span class="mtabs">${tabs}</span>`:''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
-   else{const tg=J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
-    row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}"></div>`}
+   else{const tg=!(J7.range&&J7.range.length)&&J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
+    row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" data-gn="${n}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}">${rangeHtml(it.i,n)}</div>`}
    q+=n;k+=n}
   for(;k<SPR;k++)row+=`<div class="j7 fut" style="grid-column:${k+1}"></div>`;
   rowsArr.push(`<div class="jgrid">${row}</div>`)}
@@ -1444,7 +1453,7 @@ function j7html(){
  const tgt=J7.target!=null?J7.target:bl[0];
  let pi=tgt-1;while(pi>=0&&!cs[pi])pi--;const prev=pi>=0?cs[pi]:null;
  const chip=(c,s,mine)=>`<button data-c="${c}" data-s="${s}" class="${mine?'mine':''}" style="--jc:${colorOf(c,s)}">${s}</button>`;
- const ask=bl.length?`<div class="ask"><div class="q">${slotT(tgt)}–${slotT(tgt+1)}<span>칸 채우기</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}</div>
+ const ask=bl.length?`<div class="ask"><div class="q">${J7.range&&J7.range.length?`${slotT(J7.range[0])}–${slotT(J7.range[J7.range.length-1]+1)}<span>${J7.range.length}칸 한 번에 채우기</span>`:`${slotT(tgt)}–${slotT(tgt+1)}<span>칸 채우기</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}`}</div>
   <div class="ans">${baseList().map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}</div>
   <div class="row2"><button class="more" data-make="1">${J7.making?'✕':'＋ 직접'}</button></div>
   ${J7.making?`<div class="mk"><input id="j7free" placeholder="한 번만 쓰기 (Enter)" enterkeyhint="done"><div class="mkline"><input id="mkname" maxlength="6" placeholder="버튼으로 저장할 이름" value="${esc(J7.mkName)}"></div><div class="mkc">${CATS.map(k=>`<button data-cat="${k}" class="${J7.mkCat===k?'on':''}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div><div class="mkgo"><button data-mksave="1" class="save">버튼 만들기</button></div></div>`:''}</div>`:'';
@@ -1581,16 +1590,18 @@ function render(){const el=document.getElementById('v7in');el.innerHTML=j7html()
 function rerender(){J7.drop=new Set();render()}
 
 function saveMemo(){if(!J7.sel)return;const vd=viewDate();const t=(J7.memoText!=null?J7.memoText:((cellsOf(vd)[J7.sel.i]||{}).m||blockMemo(cellsOf(vd),J7.sel.i))).trim();blockSet(vd,{m:t||undefined,mc:t?(J7.memoCol||blockMemoCol(cellsOf(vd),J7.sel.i)||undefined):undefined});J7.memo=false;J7.memoText=null;J7.memoCol=null;rerender()}
+function rangeHtml(i0,n){const R=J7.range;if(!R||!R.length)return '';let h='',z=0;while(z<n){if(R.includes(i0+z)){let w=1;while(z+w<n&&R.includes(i0+z+w))w++;h+=`<i class="rsel" style="left:${z/n*100}%;width:${w/n*100}%"></i>`;z+=w}else z++}return h}
 function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi));if(!bl.length)return;
+ if(J7.range&&J7.range.length){const R=J7.range.filter(i=>bl.includes(i));J7.range=null;if(R.length){R.forEach(i=>setCell(vd,i,{c:v.c,s:v.s}));J7.drop=new Set(R);const nx=bl.find(i=>i>R[R.length-1]&&!R.includes(i));J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif();return}}
  const t=J7.target!=null&&bl.includes(J7.target)?J7.target:bl[0];setCell(vd,t,{c:v.c,s:v.s});J7.drop=new Set([t]);
  const nx=bl.find(i=>i>t);J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif()}
 
 // tap outside an open card or panel closes it (and does nothing else)
-document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7.sheet)return;let shut=false;
+document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7.sheet)return;if(J7.dragged&&Date.now()-J7.dragged<500){e.stopPropagation();e.preventDefault();return}let shut=false;
  if(J7.notif==='open'&&!inn('#notif')){if(J7.notifSrc==='hourly')J7.snooze=Date.now()+10*60*1000;J7.adding=null;closeNotif(false);shut=true}
  else if(J7.sel&&inn('.jar [data-b]')){}
  else if(J7.sel&&!inn('.selsheet')){J7.imEdit=null;J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
- else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.making=false;shut=true;rerender()}
+ else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.range=null;J7.making=false;shut=true;rerender()}
  if(shut){e.stopPropagation();e.preventDefault()}},true);
 const app=document.getElementById('app');
 app.addEventListener('click',e=>{const T=e.target;
@@ -1633,7 +1644,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(J7.swipe&&isDay){J7.rday=off;J7.pie=false;J7.anim2=true;render();J7.anim2=false;const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:pg.clientWidth,behavior:'smooth'});return}
   J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
  if((b=q('[data-swp]'))){const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:+b.dataset.swp*pg.clientWidth,behavior:'smooth'});return}
- if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.sel=null;rerender();return}
+ if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.range=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=!J7.chg;J7.memoText=null;rerender();return}
  if(q('[data-memo]')){J7.memo=!J7.memo;J7.chg=false;J7.memoText=null;J7.memoCol=null;rerender();if(J7.memo){const i=document.getElementById('memoin');i&&i.focus({preventScroll:true})}return}
  if((b=q('[data-mood]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;const patch={f:c0&&c0.f===f?undefined:f};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}if(J7.memoCol)patch.mc=J7.memoCol;J7.memoCol=null;blockSet(vd,patch);J7.sel=null;J7.memo=false;J7.chg=false;J7.memoText=null;rerender();return}
@@ -1646,7 +1657,7 @@ app.addEventListener('click',e=>{const T=e.target;
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,inSleep(i)?0:null);J7.sel=null;rerender();return}
  if((b=q('.jar [data-b]'))){J7.imEdit=null;J7.imText=null;const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info)J7.sel={i,n,blk};else if(J7.sel&&J7.sel.info&&J7.sel.i===blk.i&&J7.sel.n===blk.n)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
- if((b=q('.jar [data-e]'))){J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
+ if((b=q('.jar [data-e]'))){J7.range=null;J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
   if(b.dataset.cat){J7.mkCat=b.dataset.cat;rerender();return}
@@ -1720,6 +1731,24 @@ function btnEdClick(q){let b;
  document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault();return}
   if(!J7.wig)return;const b=e.target.closest&&e.target.closest(SEL);e.stopPropagation();e.preventDefault();wig(false);
   if(b){const n=b.dataset.s||b.dataset.ns||b.dataset.chs,k=allButtons().findIndex(([,x])=>x===n);if(k<0)return;J7.edBtn=k;J7.edName=null;J7.edCol=null;J7.edCat=null;J7.edReset=false;J7.sheet='btn';renderSheet()}},true);
+})();
+
+// drag across empty (gray) jellies to pick several empty slots, then one answer fills them all.
+// Press a moment first (a quick swipe still opens the friends list).
+(function(){let a=null,armed=false,moved=false,pid=null,T=null,x0=0,y0=0;
+ const slotAt=(x,y)=>{const el=document.elementFromPoint(x,y);const g=el&&el.closest&&el.closest('.jar .j7.gray[data-e]');if(!g)return null;const r=g.getBoundingClientRect(),n=+g.dataset.gn||1;return +g.dataset.e+Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n)))};
+ const paint=()=>document.querySelectorAll('.jar .j7.gray[data-e]').forEach(g=>{g.querySelectorAll('.rsel').forEach(x=>x.remove());g.classList.remove('tgt');g.insertAdjacentHTML('beforeend',rangeHtml(+g.dataset.e,+g.dataset.gn||1))});
+ const setR=(lo,hi)=>{const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi)),R=[];for(let k=Math.min(lo,hi);k<=Math.max(lo,hi);k++)if(bl.includes(k))R.push(k);if(J7.range&&R.join()===J7.range.join())return;J7.range=R;paint()};
+ const stop=()=>{clearTimeout(T);a=null;armed=false;moved=false;J7.dragging=false};
+ document.addEventListener('pointerdown',e=>{stop();if(J7.sheet||J7.notif==='open')return;const s=slotAt(e.clientX,e.clientY);if(s==null)return;a=s;pid=e.pointerId;x0=e.clientX;y0=e.clientY;
+  T=setTimeout(()=>{if(a==null)return;armed=true;J7.dragging=true;setR(a,a);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},220)},true);
+ document.addEventListener('pointermove',e=>{if(a==null||e.pointerId!==pid)return;
+  if(!armed){if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop();return}
+  const s=slotAt(e.clientX,e.clientY);if(s==null)return;if(s!==a)moved=true;setR(a,s)},true);
+ document.addEventListener('pointerup',e=>{if(a==null)return;const was=armed;stop();if(!was)return;J7.dragged=Date.now();const R=J7.range||[];
+  if(!R.length)J7.range=null;else{J7.target=R[0];J7.askOpen=true;J7.sel=null;J7.making=false}rerender()},true);
+ document.addEventListener('pointercancel',()=>{if(armed){J7.range=null;paint()}stop()},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar .j7.gray'))e.preventDefault()},true);
 })();
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
@@ -1847,7 +1876,7 @@ const frKey=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return [..
 function frToast(msg){let el=document.getElementById('frtoast');if(!el){el=document.createElement('div');el.id='frtoast';document.body.appendChild(el)}
  el.innerHTML=`<i class="frheart">${HEART}</i><span>${esc(msg)}</span>`;el.className='show';clearTimeout(el._t);el._t=setTimeout(()=>{el.className=''},3200)}
 async function frSync(){const f=S.fr;if(!f||!f.id||FR.busy)return;FR.busy=true;
- const e=active()?curEntry():null;const r=await frApi('sync',{id:f.id,key:f.key,st:e?{s:e.s,c:e.c,since:S.train&&S.train.startMs}:null});FR.busy=false;
+ const e=active()?curEntry():null;const r=await frApi('sync',{id:f.id,key:f.key,st:e&&!S.frHide?{s:e.s,c:e.c,since:S.train&&S.train.startMs}:null,inside:!!S.frHide});FR.busy=false;
  if(r.ok){const before=JSON.stringify(FR.list);FR.list=r.friends||[];f.list=FR.list.map(x=>x.id);save();
   (r.cheers||[]).slice(-3).forEach((c,k)=>setTimeout(()=>frToast(`${c.from}님이 응원했어요!`),k*1400));
   if(before!==JSON.stringify(FR.list)&&view()==='on'&&!J7.notif&&!J7.sheet)render()}}
@@ -1869,7 +1898,7 @@ app.addEventListener('click',async e=>{
   const r=await frApi('cheer',{id:S.fr.id,key:S.fr.key,to});frToast(r.ok?`${to}님에게 응원을 보냈어요`:'응원을 못 보냈어요. 잠시 뒤에 다시 해 주세요');return}
  const fb=e.target.closest('[data-fr]');if(fb){e.stopPropagation();J7.frSel=J7.frSel===fb.dataset.fr?null:fb.dataset.fr;render();return}
  if(J7.frSel&&!e.target.closest('.frb')){J7.frSel=null;render()}
- const b=e.target.closest('[data-frmake],[data-fradd],[data-frdel],[data-frdemo],[data-frinvite],[data-frcode],[data-frrestore],[data-frwipe]');if(!b)return;e.stopPropagation();
+ const b=e.target.closest('[data-frmake],[data-fradd],[data-frdel],[data-frdemo],[data-frhide],[data-frinvite],[data-frcode],[data-frrestore],[data-frwipe]');if(!b)return;e.stopPropagation();
  if(b.dataset.frwipe){const v=b.dataset.frwipe;if(v==='ask'){J7.frWipe=true;J7.frMsg='';renderSheet();return}if(v==='no'){J7.frWipe=false;renderSheet();return}
   const r=await frApi('delete',{id:S.fr.id,key:S.fr.key});if(r.ok){delete S.fr;FR.list=[];J7.frWipe=false;J7.frShowCode=false;J7.frMsg='아이디를 지웠어요. 친구 목록도 함께 지워졌어요';save();render()}else{J7.frMsg='지금은 지울 수 없어요. 잠시 뒤에 다시 해 주세요'}renderSheet();return}
  if(b.dataset.frinvite){const url=location.origin+location.pathname+'?f='+encodeURIComponent(S.fr.id);const text=`하루젤리에서 같이 해요! 같은 걸 하고 있으면 내 젤리 옆에서 같이 뛰어요. 내 아이디: ${S.fr.id}`;
@@ -1879,6 +1908,7 @@ app.addEventListener('click',async e=>{
  if(b.dataset.frrestore){const v=(document.getElementById('frcodein').value||'').trim();const m=v.match(/^([a-z0-9_가-힣]{2,12})\.([0-9a-f]{16,})$/);if(!m){J7.frMsg='복구 코드 모양이 달라요';renderSheet();return}
   const r=await frApi('sync',{id:m[1],key:m[2],st:null});if(r.ok){S.fr={id:m[1],key:m[2],list:(r.friends||[]).map(x=>x.id)};FR.list=r.friends||[];save();J7.frMsg=`${m[1]} 아이디를 불러왔어요`}else J7.frMsg='코드가 맞지 않아요';renderSheet();return}
  if(b.dataset.frdemo){S.frDemo=!S.frDemo;save();renderSheet();return}
+ if(b.dataset.frhide){S.frHide=!S.frHide;save();renderSheet();frSync();return}
  if(b.dataset.frmake){const v=(document.getElementById('frid').value||'').trim().toLowerCase();if(!/^[a-z0-9_가-힣]{2,12}$/.test(v)){J7.frMsg='아이디는 2~12자, 한글·영문 소문자·숫자·_만 돼요';renderSheet();return}
   const key=frKey();const r=await frApi('register',{id:v,key});if(r.ok){S.fr={id:v,key,list:[]};save();J7.frMsg='';if(S.frInvite){await frAccept()}frSync()}else J7.frMsg=r.error==='taken'?'이미 있는 아이디예요':'지금은 만들 수 없어요. 잠시 뒤에 다시 해 주세요';renderSheet();return}
  if(b.dataset.fradd){const v=(document.getElementById('fradd').value||'').trim().toLowerCase();if(!v)return;const r=await frApi('add',{id:S.fr.id,key:S.fr.key,friend:v});
@@ -1889,7 +1919,7 @@ const baseSheet2=sheetHtml;
 sheetHtml=function(){const h=baseSheet2();if(!h||!S.setup||J7.sheet!==true)return h;const f=S.fr;
  const body=!f?`${S.frInvite?`<p class="frme"><b>${esc(S.frInvite)}</b>님이 초대했어요. 아이디를 만들면 바로 친구가 돼요.</p>`:''}<div class="frrow"><input id="frid" maxlength="12" placeholder="내 아이디 정하기" autocomplete="off"><button data-frmake="1">만들기</button></div><details class="frmore"><summary>쓰던 아이디가 있어요</summary><div class="frrow"><input id="frcodein" placeholder="복구 코드" autocomplete="off"><button data-frrestore="1">불러오기</button></div></details>`
   :`<p class="frme">내 아이디 <b>${esc(f.id)}</b></p><button class="frinv" data-frinvite="1">친구 초대하기</button><div class="frrow"><input id="fradd" maxlength="12" placeholder="친구 아이디" autocomplete="off"><button data-fradd="1">친구 추가</button></div>${(f.list||[]).length?`<div class="mylist">${f.list.map(x=>`<span style="--jc:#F7CF5C">${esc(x)}<button data-frdel="${esc(x)}" aria-label="${esc(x)} 친구 끊기">×</button></span>`).join('')}</div>`:''}`;
- const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p>${f?`<button class="ghost frcodebtn" data-frcode="1">복구 코드 복사</button>`+(J7.frWipe?`<div class="frwipe"><p>정말 지울까요? 친구 목록과 응원 기록도 함께 지워지고 되돌릴 수 없어요.</p><div class="frrow"><button data-frwipe="yes" class="frwipeyes">지우기</button><button data-frwipe="no" class="ghost">취소</button></div></div>`:`<button class="ghost frwipebtn" data-frwipe="ask">내 아이디 지우기</button>`):''}<div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
+ const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p>${f?`<button class="ghost frcodebtn" data-frcode="1">복구 코드 복사</button>`+(J7.frWipe?`<div class="frwipe"><p>정말 지울까요? 친구 목록과 응원 기록도 함께 지워지고 되돌릴 수 없어요.</p><div class="frrow"><button data-frwipe="yes" class="frwipeyes">지우기</button><button data-frwipe="no" class="ghost">취소</button></div></div>`:`<button class="ghost frwipebtn" data-frwipe="ask">내 아이디 지우기</button>`):''}${f?`<div class="srow"><span>들어가서 하기 <small style="display:block;font-size:11px;opacity:.7">켜 두면 광장에 나가지 않아서 친구에게 보이지 않아요</small></span><button class="tog ${S.frHide?'on':''}" role="switch" aria-checked="${S.frHide?'true':'false'}" aria-label="들어가서 하기" data-frhide="1"><i></i></button></div>`:''}<div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
  return h.replace('<div class="sgrp"><div class="slab">내 버튼</div>',sec+'<div class="sgrp"><div class="slab">내 버튼</div>')};
 
 // ---- iPhone app bridge: the native shell schedules local notifications with action buttons (also on Apple Watch) ----
@@ -1920,14 +1950,15 @@ function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr;let body;
  else{const L=(FR.list||[]).slice();if(S.frDemo)L.unshift({id:'젤리친구',st:{s:'업무',c:'work'},demo:1});
   L.sort((a,b)=>(b.st?1:0)-(a.st?1:0));
   body=L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 친구가 없어요</p><button class="tr-btn" data-frp-set="1">친구 추가하기</button></div>`}
- return `<div class="frp-bg" data-frp-x="1"></div><aside class="frp" role="dialog" aria-label="친구"><div class="frp-hd"><h3>친구</h3><button class="nx" data-frp-x="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>${body}</aside>`}
+ return `<div class="frp-bg" data-frp-x="1"></div><aside class="frp" role="dialog" aria-label="친구"><div class="frp-hd"><h3>광장</h3>${f&&f.id?`<button class="frp-hide${S.frHide?' on':''}" data-frp-hide="1">${S.frHide?'광장으로 나가기':'들어가서 하기'}</button>`:''}<button class="nx" data-frp-x="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>${S.frHide&&f&&f.id?'<p class="frp-in">지금은 안에 들어와 있어요. 친구들 광장에는 내가 보이지 않아요.</p>':''}${body}</aside>`}
 function frPanel(){let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}el.innerHTML=frPanelHtml()}
 function frOpen(v){J7.frOpen=v;frPanel();clearInterval(FR.live);if(v){frSync().then(frPanel);FR.live=setInterval(()=>frSync().then(frPanel),15e3)}}
 app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopPropagation();frOpen(false);return}
+ if(e.target.closest('[data-frp-hide]')){e.stopPropagation();S.frHide=!S.frHide;save();frPanel();frSync();return}
  if(e.target.closest('[data-frp-set]')){e.stopPropagation();frOpen(false);J7.sheet=true;J7.sheetFrom='frp';renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)sheetTo(el)},200);return}},true);
 (()=>{let x0=null,y0=0,t0=0,lft=0;const onDay=()=>{const pg=document.getElementById('j7pager');return view()==='on'&&!J7.sheet&&!J7.sel&&!J7.frOpen&&(!pg||pg.scrollLeft<4)};
  const start=(x,y,tg)=>{x0=null;if(!onDay()||!tg.closest||!tg.closest('#app')||tg.closest('.sheet,.selsheet,#notif,input,textarea,select'))return;x0=x;y0=y;t0=Date.now()};
- const end=(x,y)=>{if(x0==null)return;const dx=x-x0,dy=Math.abs(y-y0);x0=null;if(dx>70&&dy<dx*.6&&Date.now()-t0<900)frOpen(true)};
+ const end=(x,y)=>{if(x0==null)return;if(J7.dragged&&Date.now()-J7.dragged<400){x0=null;return}const dx=x-x0,dy=Math.abs(y-y0);x0=null;if(dx>70&&dy<dx*.6&&Date.now()-t0<900)frOpen(true)};
  document.addEventListener('touchstart',e=>{const t=e.touches[0];start(t.clientX,t.clientY,e.target)},{passive:true});
  document.addEventListener('touchend',e=>{const t=e.changedTouches[0];end(t.clientX,t.clientY)},{passive:true});
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')start(e.clientX,e.clientY,e.target)});
