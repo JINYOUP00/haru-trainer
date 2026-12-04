@@ -27,7 +27,6 @@ final class NotificationController: WKUserNotificationHostingController<Notifica
         ask.save()
         // Only the jellies: no system list of action buttons under them.
         notificationActions = []
-        setNeedsBodyUpdate()
     }
 }
 
