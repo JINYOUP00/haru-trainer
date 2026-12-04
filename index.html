@@ -1165,6 +1165,11 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 #app .selsheet.info .infm{margin-top:10px;background:#F3ECDF;border-radius:14px;padding:10px 12px;font-size:15px;color:#253A30;word-break:break-all}
 #app .selsheet.info .infh{margin-top:10px;font-size:12px;color:#B0A58E;text-align:center}
 #app .sheet.memos{max-height:72%;overflow-y:auto}
+/* 꾸욱: the whole jelly presses down together, then springs back */
+#app .jar .j7.squish{scale:1.03 .86;transform-origin:50% 100%;filter:brightness(.93) saturate(1.1);transition:scale .14s cubic-bezier(.3,.7,.4,1),filter .14s}
+#app .jar .j7.jpop{transform-origin:50% 100%;animation:jpop2 .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes jpop2{0%{scale:1.03 .86}45%{scale:.98 1.07}75%{scale:1.01 .98}100%{scale:1 1}}
+@media (prefers-reduced-motion:reduce){#app .jar .j7.squish{scale:1}#app .jar .j7.jpop{animation:none}}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1236,7 +1241,7 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    let n=1;const same=(a,b)=>b&&!b.now&&b.i===a.i+n&&(a.e?b.e&&b.e.c===a.e.c&&b.e.s===a.e.s:!b.e);
    while(q+n<part.length&&same(it,part[q+n]))n++;
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
-   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0||(J7.sel&&J7.sel.info&&it.i<J7.sel.i+J7.sel.n&&it.i+n>J7.sel.i)?'sel':'';
+   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0||(J7.sel&&J7.sel.info&&it.i<J7.sel.i+J7.sel.n&&it.i+n>J7.sel.i)?(J7.pop&&J7.sel.info?'sel jpop':'sel'):'';
     let md='',mf=0;for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&x.m)md='1';if(x&&x.f&&!mf)mf=x.f}
     row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
    else{const tg=J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
@@ -1424,7 +1429,7 @@ const MOUTH=['','M9 17Q15 11.5 21 17','M10 16Q15 13.5 20 16','M10.5 15H19.5','M9
 function engrave(f){return `<svg class="jface" viewBox="0 0 30 22" aria-hidden="true"><circle cx="9" cy="7" r="2.3"/><circle cx="21" cy="7" r="2.3"/><path d="${MOUTH[f]}" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>`}
 function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFullYear(),T.getMonth()+o,1);return `<div class="molab">${f.getFullYear()!==T.getFullYear()?f.getFullYear()+'년 ':''}${f.getMonth()+1}월</div><div class="mowrap ${J7.mdir||''}">${scopeView('month',o).html}</div>`}
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
-document.addEventListener('pointerdown',e=>{if(J7.sel||J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
+document.addEventListener('pointerdown',e=>{if(J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const bi=+b.dataset.b;if(!J7.sel){squishRun(bi);return}if(!(J7.sel.info&&bi>=J7.sel.i&&bi<J7.sel.i+J7.sel.n))return;const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
  const p=document.createElement('i');p.className='presspart';p.style.left=(k/n*100)+'%';p.style.width=(100/n)+'%';b.appendChild(p);const off=()=>{p.remove();document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)};document.addEventListener('pointerup',()=>setTimeout(off,120));document.addEventListener('pointercancel',off)},true);
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
 function rerender(){J7.drop=new Set();render()}
@@ -1488,7 +1493,7 @@ app.addEventListener('click',e=>{const T=e.target;
  if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.sel=null;J7.chg=false;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,inSleep(i)?0:null);J7.sel=null;rerender();return}
- if((b=q('.jar [data-b]'))){const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&J7.sel.info&&J7.sel.i===blk.i&&J7.sel.n===blk.n)J7.sel={i,n,blk};else J7.sel=blk;J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();return}
+ if((b=q('.jar [data-b]'))){const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&J7.sel.info&&J7.sel.i===blk.i&&J7.sel.n===blk.n)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
  if((b=q('.jar [data-e]'))){J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
@@ -1524,6 +1529,9 @@ function infoHtml(cs,e){const a=J7.sel.i,n=J7.sel.n;let m='',f=0;for(let k=a;k<a
  return `<div class="selsheet nt open info"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span></span><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="inf"><div class="infd"><b>${durT(n)}</b><span>${slotT(a)}–${slotT(a+n)}</span></div>${f?`<span class="inff">${moodBean(f)}</span>`:''}</div>${m?`<div class="infm">${esc(m)}</div>`:''}<div class="infh">한 번 더 누르면 고칠 수 있어요</div></div>`}
 
 function runOf(cs,i){const o=cs[i];let a=i,b=i;if(o){while(a>0&&cs[a-1]&&cs[a-1].c===o.c&&cs[a-1].s===o.s)a--;while(b<47&&cs[b+1]&&cs[b+1].c===o.c&&cs[b+1].s===o.s)b++}return {i:a,n:b-a+1,info:true}}
+
+/* first tap: the whole jelly squishes down as one, then pops back */
+function squishRun(i){const r=runOf(cellsOf(viewDate()),i);const els=[...document.querySelectorAll('.jar [data-b]')].filter(x=>{const b=+x.dataset.b;return b>=r.i&&b<r.i+r.n});els.forEach(x=>x.classList.add('squish'));const off=()=>{els.forEach(x=>x.classList.remove('squish'));document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',off)};const up=()=>setTimeout(off,90);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',off)}
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
@@ -1577,7 +1585,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
-  <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
+  <div class="tr-hrs">${curRunHtml(hrs)}${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta2"><button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
 function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=cellsOf(dd),dend=t.date===dk(new Date())?nowSlot()+1:48;const w=[];for(let i=0;i<dend;i++)w.push([i,dc[i]]);const filled=w.filter(([,e])=>e&&!e.a);
@@ -1713,6 +1721,10 @@ if(NATIVE){const _r=render;render=function(){_r();nativeSchedule()};document.doc
 window.trainerPrefs=()=>S.train?{date:S.train.date,until:S.train.until}:null;
 render();
 })();
+
+/* how long the current activity has been going, from where its jelly run starts */
+function curRunHtml(hrs){const t=S.train,cs=cellsOf(today0()),now=nowSlot();let i=now;while(i>=(t?t.start:0)&&!(cs[i]&&!cs[i].a))i--;if(i<(t?t.start:0)||!cs[i])return `<b>${hrs}</b><span>시간째</span>`;const e=cs[i];let a=i;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c===e.c&&cs[a-1].s===e.s)a--;
+ const st=today0().getTime()+a*1800000;const min=Math.max(0,Math.floor((Date.now()-st)/60000));if(min<60)return `<b>${Math.max(1,min)}</b><span>분째</span>`;const h=Math.floor(min/60),m=min%60>=30?30:0;return `<b>${h}</b><span>시간${m?' 30분':''}째</span>`}
 
 </script>
 <script>
