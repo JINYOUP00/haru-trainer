@@ -1170,6 +1170,14 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 #app .jar .j7.jpop{transform-origin:50% 100%;animation:jpop2 .5s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes jpop2{0%{scale:1.03 .86}45%{scale:.98 1.07}75%{scale:1.01 .98}100%{scale:1 1}}
 @media (prefers-reduced-motion:reduce){#app .jar .j7.squish{scale:1}#app .jar .j7.jpop{animation:none}}
+/* 업무: hop forward to the right (통통), trail of dots a little below the body's middle, 50% longer */
+#app .tr-run.m-work .bean,#app .tr-run.m-work .dots{animation:trFwd 2.88s linear infinite}
+#app .tr-run.m-work .shadow{animation:trSh .72s cubic-bezier(.3,0,.5,1) infinite,trFwd 2.88s linear infinite}
+#app .tr-run.m-work .bd{animation:trHopF .72s cubic-bezier(.3,0,.5,1) infinite}
+#app .tr-run.m-work .dots{right:58px;width:54px;bottom:19px}
+@keyframes trFwd{0%{translate:-34px 0;opacity:0}8%{opacity:1}88%{opacity:1}100%{translate:6px 0;opacity:0}}
+@keyframes trHopF{0%{transform:translateY(0) scale(1.16,.8)}14%{transform:translateY(-2px) scale(.9,1.12) rotate(3deg)}50%{transform:translateY(-15px) scale(.97,1.03) rotate(6deg)}86%{transform:translateY(-1px) scale(.94,1.08) rotate(2deg)}100%{transform:translateY(0) scale(1.16,.8)}}
+@media (prefers-reduced-motion:reduce){#app .tr-run.m-work .bean,#app .tr-run.m-work .dots,#app .tr-run.m-work .shadow{animation:none}}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
