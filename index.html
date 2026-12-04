@@ -1285,6 +1285,14 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 #app div.edreset button{border:0;font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:7px 12px;background:#EFE7D7;color:#253A30;cursor:pointer}
 #app div.edreset button[data-edreset="go"]{background:#253A30;color:#F4F0E7}
 
+/* long-press wiggle edit */
+#app .ans>button[data-s],#app .nchips>button[data-ns],#app button[data-chs]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@keyframes btnWig{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+body.wig #app .ans>button[data-s],body.wig #app .nchips>button[data-ns],body.wig #app button[data-chs]{animation:btnWig .26s ease-in-out infinite;position:relative}
+body.wig #app .ans>button[data-s]:nth-child(2n),body.wig #app .nchips>button[data-ns]:nth-child(2n),body.wig #app button[data-chs]:nth-child(2n){animation-delay:-.13s;animation-duration:.3s}
+body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::after,body.wig #app button[data-chs]::after{content:'';position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:#FFFDF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10.5 3.5l2 2-6.5 6.5H4v-2z' fill='none' stroke='%23253A30' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#app .btnsh .sgrp{margin-top:4px}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1305,7 +1313,7 @@ document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbe
 const C={work:{n:'일'},grow:{n:'성장'},health:{n:'건강'},rel:{n:'관계'},fun:{n:'여가'},life:{n:'생활'}};
 const JC={work:'#3E4558',grow:'#B8C47E',health:'#7CC3DA',rel:'#F4A47F',fun:'#F7CF5C',life:'#CDB9A0'};
 const ACOL={'식사':'#F39A4B'};
-const SWATCH=['#F08A7E','#F4A47F','#F7CF5C','#B8C47E','#7FB59A','#7CC3DA','#8FA8E0','#C9A7E8','#E8A0BF','#CDB9A0','#9A9088','#3E4558'];
+const SWATCH=['#F08A7E','#F7CF5C','#7FB59A','#7CC3DA','#8FA8E0','#C9A7E8'];
 const colorOf=(c,s)=>(S.ccol&&S.ccol[s])||ACOL[s]||JC[c];
 const CATS=Object.keys(C);
 const ANS=[['health','운동'],['grow','독서'],['fun','SNS'],['life','식사'],['life','집안일'],['rel','친구'],['work','업무']];
@@ -1506,7 +1514,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&J7.notif!
 
 // ---- settings sheet ----
 const timeOpts=sel=>{let o='';for(let i=0;i<48;i++)o+=`<option value="${i}" ${i===sel?'selected':''}>${i<24?'오전':'오후'} ${pad(Math.floor(i/2)%12===0?12:Math.floor(i/2)%12)}:${i%2?'30':'00'}</option>`;return o};
-function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHtml();const first=!S.setup;
+function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHtml();if(J7.sheet==='btn')return `<div class="shbg" data-shx="1"></div><div class="sheet btnsh" role="dialog" aria-label="버튼 고치기"><button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h3>버튼 고치기</h3>${btnEditor()}</div>`;const first=!S.setup;
  return `<div class="shbg" data-shx="1"></div><div class="sheet" role="dialog" aria-label="설정">${first?'':`<button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`}
  <h3>${first?'잠자는 시간을 알려주세요':'설정'}</h3>
  <p class="sub">이 시간에는 묻지 않고, 젤리 벽에서도 비워 둬요.</p>
@@ -1593,7 +1601,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-shx]')||q('[data-shdone]')){if(!S.setup){S.setup=true;save()}J7.sheet=false;renderSheet();rerender();setTimeout(tick,600);return}
   if(q('#hourly')){S.hourly=!S.hourly;save();renderSheet();return}
   if((b=q('[data-delbtn]'))){S.custom.splice(+b.dataset.delbtn,1);save();renderSheet();rerender();return}
-  if(btnEdClick(q)){renderSheet();rerender();return}
+  if(btnEdClick(q)){if(J7.sheet==='btn'&&J7.edBtn==null&&!J7.edReset)J7.sheet=false;renderSheet();rerender();return}
   if(q('[data-testask]')){J7.sheet=false;renderSheet();rerender();showBanner();return}
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
@@ -1669,6 +1677,18 @@ function btnEdClick(q){let b;
   if(old){if(k<nb){S.btns=baseList().slice();S.btns[k]=[c,n]}else S.custom[k-nb]=[c,n];if(old[1]!==n||old[0]!==c)renameAct(old[1],n,c)}else S.custom.push([c,n]);
   if(J7.edCol){S.ccol=S.ccol||{};S.ccol[n]=J7.edCol}J7.edBtn=null;J7.edName=null;J7.edCol=null;J7.edCat=null;save();return true}
  return false}
+
+// long-press an activity button: buttons wiggle, tap one to edit it
+(function(){const SEL='.ans>button[data-s],.nchips>button[data-ns],button[data-chs]';let T=null,sx=0,sy=0,fired=false;
+ const wig=on=>{J7.wig=on;document.body.classList.toggle('wig',on)};
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(SEL);if(!b||J7.wig)return;fired=false;sx=e.clientX;sy=e.clientY;clearTimeout(T);T=setTimeout(()=>{fired=true;wig(true);try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}},480)},true);
+ document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(T)},true);
+ ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>clearTimeout(T),true));
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(SEL))e.preventDefault()},true);
+ document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault();return}
+  if(!J7.wig)return;const b=e.target.closest&&e.target.closest(SEL);e.stopPropagation();e.preventDefault();wig(false);
+  if(b){const n=b.dataset.s||b.dataset.ns||b.dataset.chs,k=allButtons().findIndex(([,x])=>x===n);if(k<0)return;J7.edBtn=k;J7.edName=null;J7.edCol=null;J7.edCat=null;J7.edReset=false;J7.sheet='btn';renderSheet()}},true);
+})();
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
@@ -1829,7 +1849,7 @@ app.addEventListener('click',async e=>{
  if(b.dataset.frdel){const v=b.dataset.frdel;const r=await frApi('remove',{id:S.fr.id,key:S.fr.key,friend:v});if(r.ok){S.fr.list=r.friends;FR.list=FR.list.filter(x=>x.id!==v);save();renderSheet()}return}
 },true);
 const baseSheet2=sheetHtml;
-sheetHtml=function(){const h=baseSheet2();if(!h||!S.setup)return h;const f=S.fr;
+sheetHtml=function(){const h=baseSheet2();if(!h||!S.setup||J7.sheet!==true)return h;const f=S.fr;
  const body=!f?`${S.frInvite?`<p class="frme"><b>${esc(S.frInvite)}</b>님이 초대했어요. 아이디를 만들면 바로 친구가 돼요.</p>`:''}<div class="frrow"><input id="frid" maxlength="12" placeholder="내 아이디 정하기" autocomplete="off"><button data-frmake="1">만들기</button></div><details class="frmore"><summary>쓰던 아이디가 있어요</summary><div class="frrow"><input id="frcodein" placeholder="복구 코드" autocomplete="off"><button data-frrestore="1">불러오기</button></div></details>`
   :`<p class="frme">내 아이디 <b>${esc(f.id)}</b></p><button class="frinv" data-frinvite="1">친구 초대하기</button><div class="frrow"><input id="fradd" maxlength="12" placeholder="친구 아이디" autocomplete="off"><button data-fradd="1">친구 추가</button></div>${(f.list||[]).length?`<div class="mylist">${f.list.map(x=>`<span style="--jc:#F7CF5C">${esc(x)}<button data-frdel="${esc(x)}" aria-label="${esc(x)} 친구 끊기">×</button></span>`).join('')}</div>`:''}`;
  const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p>${f?`<button class="ghost frcodebtn" data-frcode="1">복구 코드 복사</button>`+(J7.frWipe?`<div class="frwipe"><p>정말 지울까요? 친구 목록과 응원 기록도 함께 지워지고 되돌릴 수 없어요.</p><div class="frrow"><button data-frwipe="yes" class="frwipeyes">지우기</button><button data-frwipe="no" class="ghost">취소</button></div></div>`:`<button class="ghost frwipebtn" data-frwipe="ask">내 아이디 지우기</button>`):''}<div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;

@@ -120,6 +120,7 @@
     '매시간 「지금 뭐 해요?」': ['Ask “What are you up to?”', '「今なにしてる？」と聞く', '定时问「现在在做什么？」', 'Preguntar «¿Qué haces?»', 'Demander « Tu fais quoi ? »'],
     '「지금 뭐 해요?」 묻기': ['Ask “What are you up to?”', '「今なにしてる？」と聞く', '问「现在在做什么？」', 'Preguntar «¿Qué haces?»', 'Demander « Tu fais quoi ? »'],
     '내 버튼': ['My buttons', 'マイボタン', '我的按钮', 'Mis botones', 'Mes boutons'],
+    '버튼 고치기': ['Edit button', 'ボタンを編集', '编辑按钮', 'Editar botón', 'Modifier le bouton'],
     '지우기': ['Delete', '消す', '删除', 'Borrar', 'Supprimer'],
     '빈칸 채우기에서 ＋ 직접을 눌러 만들 수 있어요.': ['Tap ＋ Custom when filling a slot to make one.', '空き枠をうめる時に「＋ 自分で」から作れます。', '填空格时点「＋ 自定义」就能创建。', 'Crea uno con ＋ Otro al llenar un hueco.', 'Créez-en un avec ＋ Autre en remplissant une case.'],
     '지금 질문 받아보기': ['Try a question now', '今すぐ質問を受ける', '现在试一下提问', 'Probar una pregunta', 'Essayer une question'],
