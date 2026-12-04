@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="i18n.js"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>하루젤리</title>
 <meta name="theme-color" content="#FBF7EF">
 <link rel="manifest" href="manifest.webmanifest?v=jelly1">
@@ -1141,6 +1141,8 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .tr-cta2 .tr-btn.tr-u30{--tacc:#F39A4B}
 #app .tr-cta2 .tr-btn.tr-u60{--tacc:#F5B553}
 #app .tr-cta2 .tr-btn.tr-u120{--tacc:#F7CF5C}
+/* no pinch or double-tap zoom */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1739,6 +1741,7 @@ function writeLast(){try{const cs=cellsOf(today0());let k=nowSlot();while(k>=0&&
 app.addEventListener('click',()=>setTimeout(writeLast,400));document.addEventListener('click',e=>{if(e.target.closest('#notif'))setTimeout(writeLast,400)});writeLast();
 refresh();
 })();
+;['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 </script>
 </body>
 </html>
