@@ -80,7 +80,7 @@
     '닫기': ['Close', '閉じる', '关闭', 'Cerrar', 'Fermer'],
     '＋ 추가': ['＋ Add', '＋ 追加', '＋ 添加', '＋ Añadir', '＋ Ajouter'],
     '메모': ['Note', 'メモ', '备注', 'Nota', 'Note'],
-    '한 번 더 누르면 고칠 수 있어요': ['Tap again to edit', 'もう一度タップで編集', '再点一次即可修改', 'Toca otra vez para editar', 'Touchez encore pour modifier'],
+    '젤리를 한 번 더 누르면 수정할 수 있어요': ['Tap the jelly again to edit', 'ゼリーをもう一度タップすると編集できます', '再点一次果冻即可修改', 'Toca la gelatina otra vez para editar', 'Touchez encore la gelée pour modifier'],
     '아직 메모가 없어요': ['No notes yet', 'まだメモはありません', '还没有备注', 'Aún no hay notas', 'Pas encore de notes'],
     '저장': ['Save', '保存', '保存', 'Guardar', 'OK'],
     '이날은 기록이 없어요': ['Nothing logged this day', 'この日は記録がありません', '这天没有记录', 'Sin registros este día', 'Rien de noté ce jour-là'],
