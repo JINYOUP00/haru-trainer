@@ -216,6 +216,12 @@
     '켜 두면 광장에 나가지 않아서 친구에게 보이지 않아요': ["When on, you stay out of the plaza and friends can't see you", 'オンにすると広場に出ず、友だちに見えません', '开启后不去广场，朋友看不到你', 'Si está activado, no sales a la plaza y tus amigos no te ven', 'Activé, vous restez hors de la place et vos amis ne vous voient pas'],
     '조용히 알림 보내기': ['Quiet notifications', '静かに通知', '静音通知', 'Avisos silenciosos', 'Notifications discrètes'],
     '소리와 진동 없이 알림만 살짝 와요': ['They arrive softly, with no sound or vibration', '音もバイブもなく、そっと届きます', '没有声音和振动，轻轻地送达', 'Llegan sin sonido ni vibración', 'Elles arrivent sans son ni vibration'],
+    '젤리 상자를 톡 눌러 보세요': ['Tap the jelly box', 'ゼリーの箱をタップしてね', '轻点果冻盒子', 'Toca la caja de gelatina', 'Touchez la boîte de gelée'],
+    '나중에 볼게요': ['Maybe later', 'あとで見る', '稍后再看', 'Más tarde', 'Plus tard'],
+    '이번 주에 가장 많이 한 건': ['What you did most this week', '今週いちばん多かったのは', '本周做得最多的是', 'Lo que más hiciste esta semana', 'Ce que vous avez le plus fait cette semaine'],
+    '많이 한 순서': ['Most to least', '多い順', '从多到少', 'De más a menos', 'Du plus au moins'],
+    '하루 중 언제': ['When in the day', '一日のいつ', '一天中的什么时候', '¿Cuándo en el día?', 'À quel moment de la journée'],
+    '고마워요': ['Thank you', 'ありがとう', '谢谢', 'Gracias', 'Merci'],
     '예시 친구 보기': ['Show a sample friend', 'サンプルの友だちを見る', '查看示例好友', 'Ver amigo de ejemplo', "Voir un ami d'exemple"],
     '젤리친구는 업무 중일 때만 같이 뛰어요': ['The sample friend only hops while you work', 'サンプルの友だちは仕事中だけ一緒に跳ねます', '示例好友只在你工作时一起蹦跳', 'El amigo de ejemplo solo salta mientras trabajas', "L'ami d'exemple ne sautille que pendant le travail"]
   };

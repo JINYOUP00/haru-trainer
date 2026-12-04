@@ -1323,6 +1323,81 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .frp-hd .frp-hide{margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;background:rgba(37,58,48,.07);color:#5F6B62;cursor:pointer}
 #app .frp-hd .frp-hide.on{background:#253A30;color:#F4F0E7}
 #app .frp .frp-in{margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(37,58,48,.06);font-size:13px;color:#5F6B62;line-height:1.5}
+/* ---- 7일째 선물 ---- */
+#giftlay .gift-bg{position:fixed;inset:0;background:rgba(37,58,48,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:80;animation:gFade .35s ease}
+#giftlay .gift{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow-y:auto;box-sizing:border-box;z-index:81;background:#FFFDF8;border-radius:30px;padding:26px 22px 22px;color:#253A30;box-shadow:0 24px 60px -20px rgba(37,58,48,.5);animation:gIn .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes gFade{from{opacity:0}}
+@keyframes gIn{from{opacity:0;transform:translate(-50%,-44%) scale(.92)}}
+#giftlay .gift-k{margin:0;font-size:13px;color:#9A8F78;text-align:center}
+#giftlay .gift h2{margin:6px 0 0;font-family:var(--disp,Jua),system-ui;font-weight:400;font-size:24px;line-height:1.3;text-align:center}
+#giftlay .gift-hint{margin:6px 0 0;text-align:center;font-size:14px;color:#7A6F5A}
+#giftlay .gift-later{display:block;margin:12px auto 0;border:0;background:none;font:inherit;font-size:13px;color:#9A8F78;text-decoration:underline;cursor:pointer}
+/* the jelly gift box */
+#giftlay .gbox{position:relative;display:block;width:150px;height:150px;margin:18px auto 4px;border:0;background:none;padding:0;cursor:pointer;animation:gBob 1.6s ease-in-out infinite}
+@keyframes gBob{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-8px) scale(.98,1.02)}60%{transform:translateY(0) scale(1.05,.95)}}
+#giftlay .gb-body{position:absolute;left:18px;right:18px;bottom:6px;height:92px;border-radius:24px 24px 28px 28px;background:radial-gradient(70% 50% at 32% 20%,rgba(255,255,255,.6),transparent 60%),linear-gradient(180deg,#FBDD7E,#F2C24A);box-shadow:inset 0 -8px 12px -4px rgba(150,100,10,.28),0 10px 18px -8px rgba(150,100,10,.45)}
+#giftlay .gb-body::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;transform:translateX(-50%);background:linear-gradient(180deg,#F08A7E,#DE6F64);box-shadow:inset 0 -6px 8px -4px rgba(0,0,0,.15)}
+#giftlay .gb-face{position:absolute;left:50%;top:48px;transform:translateX(-50%);display:flex;gap:44px;z-index:1}
+#giftlay .gb-face b{width:8px;height:11px;border-radius:5px;background:#253A30;display:block}
+#giftlay .gb-lid{position:absolute;left:10px;right:10px;top:34px;height:30px;border-radius:14px;background:radial-gradient(60% 70% at 30% 20%,rgba(255,255,255,.65),transparent 60%),linear-gradient(180deg,#FCE08C,#F4C852);box-shadow:inset 0 -5px 8px -4px rgba(150,100,10,.3),0 4px 8px -4px rgba(150,100,10,.4);z-index:2;transform-origin:20% 100%}
+#giftlay .gb-lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);background:linear-gradient(180deg,#F4998E,#E2756A)}
+#giftlay .gb-bow{position:absolute;top:-22px;width:34px;height:26px;border-radius:50% 50% 45% 45%;background:radial-gradient(60% 50% at 35% 30%,rgba(255,255,255,.55),transparent 60%),#F08A7E;box-shadow:inset 0 -4px 6px -3px rgba(0,0,0,.18)}
+#giftlay .gb-bow.l{left:calc(50% - 36px);transform:rotate(-24deg)}
+#giftlay .gb-bow.r{left:calc(50% + 2px);transform:rotate(24deg)}
+#giftlay .gb-knot{position:absolute;left:50%;top:-10px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#E2756A}
+#giftlay .gbox.open{animation:gShake .35s ease-in-out 2}
+@keyframes gShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) scale(1.03)}75%{transform:rotate(5deg) scale(1.03)}}
+#giftlay .gbox.open .gb-lid{animation:gLid .6s .55s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes gLid{to{transform:translate(-14px,-70px) rotate(-28deg);opacity:0}}
+#giftlay .gb-pop{position:absolute;left:50%;top:60px;width:0;height:0;z-index:3}
+#giftlay .gb-pop i{position:absolute;width:12px;height:12px;border-radius:4px;opacity:0;background:var(--pc)}
+#giftlay .gbox.open .gb-pop i{animation:gPop .8s .6s cubic-bezier(.15,.8,.35,1) forwards}
+@keyframes gPop{0%{opacity:1;transform:translate(0,0) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
+#giftlay .gb-pop .p0{--pc:#7CC3DA;--x:-80px;--y:-70px;--r:40deg}#giftlay .gb-pop .p1{--pc:#B8C47E;--x:70px;--y:-90px;--r:-30deg}
+#giftlay .gb-pop .p2{--pc:#F39A4B;--x:-40px;--y:-110px;--r:80deg;border-radius:50%}#giftlay .gb-pop .p3{--pc:#C9A7E8;--x:96px;--y:-40px;--r:20deg}
+#giftlay .gb-pop .p4{--pc:#F08A7E;--x:-100px;--y:-20px;--r:-60deg;border-radius:50%}#giftlay .gb-pop .p5{--pc:#3E4558;--x:24px;--y:-120px;--r:50deg}
+#giftlay .gb-pop .p6{--pc:#F7CF5C;--x:-66px;--y:-120px;--r:-20deg}#giftlay .gb-pop .p7{--pc:#7FB59A;--x:56px;--y:-128px;--r:70deg;border-radius:50%}
+#giftlay .gb-pop .p8{--pc:#8FA8E0;--x:110px;--y:-96px;--r:-45deg}#giftlay .gb-pop .p9{--pc:#F4A47F;--x:-118px;--y:-86px;--r:15deg}
+#giftlay .gb-pop .p10{--pc:#CDB9A0;--x:0;--y:-140px;--r:90deg}#giftlay .gb-pop .p11{--pc:#E8A0BF;--x:-24px;--y:-80px;--r:-80deg;border-radius:50%}
+#giftlay .gb-pop .p12{--pc:#7CC3DA;--x:34px;--y:-70px;--r:30deg}#giftlay .gb-pop .p13{--pc:#F7CF5C;--x:84px;--y:-130px;--r:-10deg;border-radius:50%}
+/* the report card */
+#giftlay .gstep-card .shx{position:absolute;top:16px;right:16px}
+#giftlay .g-hero{display:flex;align-items:center;gap:16px;margin:16px 0 6px;padding:16px;border-radius:24px;background:color-mix(in srgb,var(--hc,#F7CF5C) 10%,#FFF8EA)}
+#giftlay .g-jelly{position:relative;flex:none;width:84px;height:74px;border-radius:44% 44% 38% 38%/56% 56% 44% 44%;background:radial-gradient(65% 50% at 34% 24%,rgba(255,255,255,.6),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--jc) 75%,#fff),var(--jc));box-shadow:inset 0 -8px 12px -5px rgba(0,0,0,.2),0 10px 16px -10px rgba(0,0,0,.4);animation:gJig 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes gJig{0%,100%{transform:scale(1,1)}10%{transform:scale(1.07,.92)}20%{transform:scale(.96,1.05)}30%{transform:scale(1,1)}}
+#giftlay .g-eyes{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:flex;gap:18px}
+#giftlay .g-eyes b{width:7px;height:10px;border-radius:4px;background:#253A30;display:block}
+#giftlay .g-smile{position:absolute;left:50%;top:42px;width:14px;height:7px;margin-left:-7px;border:2.5px solid #253A30;border-top:0;border-radius:0 0 10px 10px}
+#giftlay .g-ht span{font-size:13px;color:#7A6F5A}
+#giftlay .g-ht h2{text-align:left;margin:2px 0 0;font-size:30px}
+#giftlay .g-ht em{font-style:normal;font-size:15px;font-weight:700;color:#5F6B62}
+#giftlay .g-sec{margin-top:18px}
+#giftlay .g-sec h4{margin:0 0 10px;font-size:13px;font-weight:600;color:#9A8F78}
+#giftlay .g-row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;margin:7px 0}
+#giftlay .g-nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#giftlay .g-bar{height:22px;border-radius:9px;background:rgba(37,58,48,.05);overflow:hidden}
+#giftlay .g-bar i{display:block;height:100%;width:var(--w);border-radius:9px;background:radial-gradient(60% 60% at 30% 20%,rgba(255,255,255,.5),transparent 60%),var(--jc);box-shadow:inset 0 -4px 6px -3px rgba(0,0,0,.18);transform-origin:left;animation:gGrow .7s var(--d) cubic-bezier(.2,1.2,.4,1) both}
+@keyframes gGrow{from{transform:scaleX(0)}}
+#giftlay .g-t{font-size:13px;color:#7A6F5A;white-space:nowrap}
+#giftlay .g-strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}
+#giftlay .g-strip i{height:30px;border-radius:5px;background:var(--jc)}
+#giftlay .g-strip i.e{background:rgba(37,58,48,.06)}
+#giftlay .g-ticks{display:flex;justify-content:space-between;margin-top:4px;font-size:11px;color:#B0A58E}
+#giftlay .g-when{margin:10px 0 0;font-size:14px}
+#giftlay .g-praise{margin:20px 0 0;text-align:center;font-size:15px;line-height:1.6;color:#5F6B62}
+#giftlay .g-ok{display:block;width:100%;margin-top:16px;border:0;border-radius:18px;padding:14px;font:inherit;font-size:16px;font-weight:700;background:#F7CF5C;color:#253A30;box-shadow:inset 0 -4px 0 rgba(150,100,10,.18);cursor:pointer}
+/* header gift button (opened later) */
+#app .apphd .giftb{margin-left:auto;margin-right:8px;position:relative}
+#app .apphd .giftb+.memob{margin-left:0}
+#app .apphd .gb-mini{display:block;width:20px;height:16px;margin:4px auto 0;border-radius:5px;background:linear-gradient(90deg,transparent 8px,#F08A7E 8px,#F08A7E 12px,transparent 12px),#F7CF5C;box-shadow:0 -5px 0 -2px #F2C24A;animation:gBob 1.6s ease-in-out infinite}
+#frpanel.still .frp,#frpanel.still .frp-bg{animation:none!important}
+
+/* info view: the chosen jelly stays a little bigger while its info is shown */
+#app .jar .j7.f.isel{scale:1.06;z-index:3;transform-origin:50% 60%;filter:drop-shadow(0 6px 8px rgba(37,58,48,.22));transition:scale .25s cubic-bezier(.3,1.4,.5,1)}
+#app .jar .j7.f.isel.jpop{transform-origin:50% 100%;animation:jpop3 .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes jpop3{0%{scale:1.03 .86}45%{scale:1.04 1.12}75%{scale:1.07 1.03}100%{scale:1.06}}
+#giftlay .gstep-card .shx{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:rgba(37,58,48,.08);color:#253A30;cursor:pointer;padding:0}
+#giftlay .g-row{grid-template-columns:52px 1fr 64px}#giftlay .g-t{text-align:right}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1395,7 +1470,7 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    let n=1;const same=(a,b)=>b&&!b.now&&b.i===a.i+n&&(a.e?b.e&&b.e.c===a.e.c&&b.e.s===a.e.s:!b.e);
    while(q+n<part.length&&same(it,part[q+n]))n++;
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
-   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0||(J7.sel&&J7.sel.info&&it.i<J7.sel.i+J7.sel.n&&it.i+n>J7.sel.i)?(J7.pop&&J7.sel.info?'sel jpop':'sel'):'';
+   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0||(J7.sel&&J7.sel.info&&it.i<J7.sel.i+J7.sel.n&&it.i+n>J7.sel.i)?(J7.sel.info?(J7.pop?'sel isel jpop':'sel isel'):'sel'):'';
     let md=0,mf=0,lm='',tabs='';for(let z=0;z<n;z++){const x=cs[it.i+z];const m=x&&x.m||'';if(m&&m!==lm&&md<4){md++;const h=hashN(m+'|'+(it.i+z)),h2=hashN(m+'#'+md);tabs+=`<i style="--mc:${x.mc||'#FFFFFF'};--rt:${((h-.5)*9).toFixed(1)}deg;--dy:${((h2-.5)*3).toFixed(1)}px;--dx:${((h-.5)*2.5).toFixed(1)}px"></i>`}lm=m;if(x&&x.f&&!mf)mf=x.f}
     row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?`data-mc="${Math.min(md,4)}"`:''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${md?`<span class="mtabs">${tabs}</span>`:''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
    else{const tg=!(J7.range&&J7.range.length)&&J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
@@ -1952,7 +2027,9 @@ function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr;let body;
   L.sort((a,b)=>(b.st?1:0)-(a.st?1:0));
   body=L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 친구가 없어요</p><button class="tr-btn" data-frp-set="1">친구 추가하기</button></div>`}
  return `<div class="frp-bg" data-frp-x="1"></div><aside class="frp" role="dialog" aria-label="친구"><div class="frp-hd"><h3>광장</h3>${f&&f.id?`<button class="frp-hide${S.frHide?' on':''}" data-frp-hide="1">${S.frHide?'광장으로 나가기':'들어가서 하기'}</button>`:''}<button class="nx" data-frp-x="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>${S.frHide&&f&&f.id?'<p class="frp-in">지금은 안에 들어와 있어요. 친구들 광장에는 내가 보이지 않아요.</p>':''}${body}</aside>`}
-function frPanel(){let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}el.innerHTML=frPanelHtml()}
+function frPanel(){let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}
+ // refreshing an open panel must not replay the slide-in (it looked like a bounce every 15s)
+ const old=el.querySelector('.frp'),top=old?old.scrollTop:0;el.classList.toggle('still',!!old);el.innerHTML=frPanelHtml();const nw=el.querySelector('.frp');if(nw&&top)nw.scrollTop=top}
 function frOpen(v){J7.frOpen=v;frPanel();clearInterval(FR.live);if(v){frSync().then(frPanel);FR.live=setInterval(()=>frSync().then(frPanel),15e3)}}
 app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopPropagation();frOpen(false);return}
  if(e.target.closest('[data-frp-hide]')){e.stopPropagation();S.frHide=!S.frHide;save();frPanel();frSync();return}
@@ -1973,6 +2050,41 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopProp
 /* how long the current activity has been going, from where its jelly run starts */
 function curRunHtml(hrs){const t=S.train,cs=cellsOf(today0()),now=nowSlot();let i=now;while(i>=(t?t.start:0)&&!(cs[i]&&!cs[i].a))i--;if(i<(t?t.start:0)||!cs[i])return `<b>${hrs}</b><span>시간째</span>`;const e=cs[i];let a=i;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c===e.c&&cs[a-1].s===e.s)a--;
  const st=today0().getTime()+a*1800000;const min=Math.max(0,Math.floor((Date.now()-st)/60000));if(min<60)return `<b>${Math.max(1,min)}</b><span>분째</span>`;const h=Math.floor(min/60),m=min%60>=30?30:0;return `<b>${h}</b><span>시간${m?' 30분':''}째</span>`}
+
+// ---- 7일째 선물: every 7 logged days, a gift box opens into a jelly report of the week ----
+function giftDays(){return Object.keys(S.days||{}).filter(k=>Object.values(S.days[k]||{}).some(x=>x&&typeof x==='object'&&!x.a&&x.s)).sort()}
+function giftDue(){const n=Math.floor(giftDays().length/7)*7;if(n<7)return 0;S.gifts=S.gifts||{};return S.gifts[n]?0:n}
+function giftData(){const days=giftDays().slice(-7),tot={},hour=Array.from({length:24},()=>({})),band={};let all=0;
+ days.forEach(k=>{const rec=S.days[k]||{};for(let i=0;i<48;i++){const x=rec[i];if(!x||typeof x!=='object'||x.a||!x.s)continue;const key=x.c+'|'+x.s;tot[key]=(tot[key]||0)+1;all++;const h=Math.floor(i/2);hour[h][key]=(hour[h][key]||0)+1;(band[key]=band[key]||[0,0,0,0])[Math.floor(h/6)]++}});
+ const rank=Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const[c,s]=k.split('|');return{k,c,s,n}});
+ const strip=hour.map(o=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];if(!e)return null;const[c,s]=e[0].split('|');return{c,s,n:Object.values(o).reduce((a,b)=>a+b,0)}});
+ const mx=Math.max(1,...strip.map(x=>x?x.n:0));const top=rank[0];const bi=top?band[top.k].indexOf(Math.max(...band[top.k])):0;
+ const f=k=>{const[y,m,d]=k.split('-').map(Number);return `${m}월 ${d}일`};
+ return {days,from:days.length?f(days[0]):'',to:days.length?f(days[days.length-1]):'',rank,strip,mx,top,band:['새벽','아침','오후','저녁'][bi],bandT:['0–6시','6–12시','12–18시','18–24시'][bi],all}}
+function giftHtml(){const st=J7.gift;if(!st)return '';
+ if(st==='box')return `<div class="gift-bg"></div><div class="gift gstep-box" role="dialog" aria-label="선물"><p class="gift-k">${J7.giftN}일째 선물</p><h2>일주일 동안 쌓인 젤리가<br>선물로 왔어요</h2>
+  <button class="gbox${J7.giftOpening?' open':''}" data-gift-open="1" aria-label="선물 열기"><span class="gb-lid"><i class="gb-bow l"></i><i class="gb-bow r"></i><i class="gb-knot"></i></span><span class="gb-body"><i class="gb-face"><b></b><b></b></i></span><span class="gb-pop">${Array.from({length:14},(_,k)=>`<i class="p${k}"></i>`).join('')}</span></button>
+  <p class="gift-hint">젤리 상자를 톡 눌러 보세요</p><button class="gift-later" data-gift-later="1">나중에 볼게요</button></div>`;
+ const g=giftData();const t=g.top;if(!t)return '';const col=colorOf(t.c,t.s),top=g.rank[0].n;
+ const bars=g.rank.slice(0,4).map((r,k)=>`<div class="g-row" style="--jc:${colorOf(r.c,r.s)};--w:${Math.max(14,r.n/top*100)}%;--d:${.15+k*.08}s"><span class="g-nm">${esc(r.s)}</span><span class="g-bar"><i></i></span><span class="g-t">${durT(r.n)}</span></div>`).join('');
+ const strip=g.strip.map((x,h)=>`<i style="${x?`--jc:${colorOf(x.c,x.s)};opacity:${(.35+.65*x.n/g.mx).toFixed(2)}`:''}" class="${x?'':'e'}"></i>`).join('');
+ return `<div class="gift-bg"></div><div class="gift gstep-card" role="dialog" aria-label="일주일 선물"><button class="shx" data-gift-done="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <p class="gift-k">${g.from} – ${g.to} · ${g.days.length}일</p>
+  <div class="g-hero"><span class="g-jelly" style="--jc:${col}"><i class="g-eyes"><b></b><b></b></i><i class="g-smile"></i></span><div class="g-ht"><span>이번 주에 가장 많이 한 건</span><h2>${esc(t.s)}</h2><em>${durT(t.n)}</em></div></div>
+  <div class="g-sec"><h4>많이 한 순서</h4>${bars}</div>
+  <div class="g-sec"><h4>하루 중 언제</h4><div class="g-strip">${strip}</div><div class="g-ticks"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div><p class="g-when">「${esc(t.s)}」는 주로 <b>${g.band}</b>(${g.bandT})에 했어요</p></div>
+  <p class="g-praise">일주일 동안 <b>${durT(g.all)}</b>을 채웠어요.<br>꾸준히 쌓아 온 젤리예요. 정말 잘했어요!</p>
+  <button class="g-ok" data-gift-done="1">고마워요</button></div>`}
+function giftRender(){let el=document.getElementById('giftlay');if(!el){el=document.createElement('div');el.id='giftlay';document.getElementById('app').appendChild(el)}el.innerHTML=giftHtml();giftBtn()}
+function giftBtn(){const hd=document.querySelector('.apphd');if(!hd)return;let b=hd.querySelector('[data-gift-show]');const want=!J7.gift&&J7.giftLater&&giftDue();
+ if(want&&!b){const ref=hd.querySelector('[data-memos]')||hd.querySelector('.gear');if(ref)ref.insertAdjacentHTML('beforebegin','<button class="gear giftb" data-gift-show="1" aria-label="선물"><span class="gb-mini"></span></button>')}else if(!want&&b)b.remove()}
+function giftCheck(){if(J7.gift||!S.setup||J7.sheet)return;const n=giftDue();if(!n)return;J7.giftN=n;if(J7.giftLater){giftBtn();return}J7.gift='box';giftRender()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-gift-open],[data-gift-later],[data-gift-done],[data-gift-show]');if(!t)return;e.stopPropagation();e.preventDefault();
+ if(t.dataset.giftShow){J7.giftLater=false;J7.giftN=giftDue();if(J7.giftN){J7.gift='box';giftRender()}return}
+ if(t.dataset.giftLater){J7.gift=null;J7.giftLater=true;giftRender();return}
+ if(t.dataset.giftOpen){if(J7.giftOpening)return;J7.giftOpening=true;giftRender();try{navigator.vibrate&&navigator.vibrate([10,40,18])}catch(_){}setTimeout(()=>{J7.giftOpening=false;J7.gift='card';giftRender()},1100);return}
+ if(t.dataset.giftDone){S.gifts=S.gifts||{};S.gifts[J7.giftN||giftDue()]=1;save();J7.gift=null;J7.giftLater=false;giftRender();return}},true);
+setTimeout(giftCheck,1400);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(giftCheck,800)});
 
 </script>
 <script>
