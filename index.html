@@ -1137,6 +1137,10 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .j7.f::before{content:"";display:block;position:absolute;inset:3px 5px auto 5px;height:min(46%,34px);border-radius:11px 11px 60% 60%/11px 11px 100% 100%;background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.2) 45%,rgba(255,255,255,0));-webkit-mask:radial-gradient(130% 160% at 28% 0%,#000 30%,rgba(0,0,0,.35) 70%,transparent 100%);mask:radial-gradient(130% 160% at 28% 0%,#000 30%,rgba(0,0,0,.35) 70%,transparent 100%);filter:blur(1.1px);animation:none;box-shadow:none;pointer-events:none}
 #app .j7.f:not([data-md])::after{left:11px;right:auto;top:6px;width:min(26%,26px);max-width:none;height:5px;aspect-ratio:auto;border-radius:5px;background:rgba(255,255,255,.85);filter:blur(1.2px)}
 #app .j7.f.half:not([data-md])::after{left:8px;width:9px}
+/* interval button tint: 30분 orange, 1시간 between, 2시간 yellow */
+#app .tr-cta2 .tr-btn.tr-u30{--tacc:#F39A4B}
+#app .tr-cta2 .tr-btn.tr-u60{--tacc:#F5B553}
+#app .tr-cta2 .tr-btn.tr-u120{--tacc:#F7CF5C}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1533,7 +1537,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
   <div class="tr-hrs"><b>${hrs}</b><span>시간째</span>${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta2"><button class="tr-btn" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
+function onFoot(){return `<div class="tr-cta2"><button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
 
 function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=cellsOf(dd),dend=t.date===dk(new Date())?nowSlot()+1:48;const w=[];for(let i=0;i<dend;i++)w.push([i,dc[i]]);const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;
