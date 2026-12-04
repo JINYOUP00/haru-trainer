@@ -1308,6 +1308,11 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .mcols button{width:22px;height:30px;border:0;padding:0;border-radius:4px 4px 3px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 70%,#fff),var(--mc));box-shadow:0 1.5px 3px rgba(37,58,48,.25),0 0 0 .5px rgba(37,58,48,.15);cursor:pointer;transition:transform .15s}
 #app .mcols button.on{transform:translateY(-4px) rotate(-4deg);box-shadow:0 0 0 2px #253A30,0 3px 5px rgba(37,58,48,.3)}
 
+/* info sheet: tap the memo to edit just the memo */
+#app .selsheet.info button.infm{display:block;width:100%;text-align:left;border:0;font:inherit;font-size:15px;cursor:text;border-radius:10px;margin-top:10px;padding:2px}
+#app .selsheet.info button.infm:active{background:rgba(37,58,48,.06)}
+#app .selsheet.info .imed{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1582,7 +1587,7 @@ function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks
 document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7.sheet)return;let shut=false;
  if(J7.notif==='open'&&!inn('#notif')){if(J7.notifSrc==='hourly')J7.snooze=Date.now()+10*60*1000;J7.adding=null;closeNotif(false);shut=true}
  else if(J7.sel&&inn('.jar [data-b]')){}
- else if(J7.sel&&!inn('.selsheet')){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
+ else if(J7.sel&&!inn('.selsheet')){J7.imEdit=null;J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
  else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.making=false;shut=true;rerender()}
  if(shut){e.stopPropagation();e.preventDefault()}},true);
 const app=document.getElementById('app');
@@ -1630,12 +1635,15 @@ app.addEventListener('click',e=>{const T=e.target;
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=!J7.chg;J7.memoText=null;rerender();return}
  if(q('[data-memo]')){J7.memo=!J7.memo;J7.chg=false;J7.memoText=null;J7.memoCol=null;rerender();if(J7.memo){const i=document.getElementById('memoin');i&&i.focus({preventScroll:true})}return}
  if((b=q('[data-mood]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;const patch={f:c0&&c0.f===f?undefined:f};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}if(J7.memoCol)patch.mc=J7.memoCol;J7.memoCol=null;blockSet(vd,patch);J7.sel=null;J7.memo=false;J7.chg=false;J7.memoText=null;rerender();return}
+ if(q('[data-infm]')&&J7.sel&&J7.sel.info){J7.imEdit=J7.sel.i;J7.imText=null;J7.memoCol=null;rerender();const i=document.getElementById('imemo');if(i){i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}return}
+ if((b=q('[data-imcol]'))){J7.memoCol=b.dataset.imcol;rerender();return}
+ if(q('[data-imsave]')){saveIm();return}
  if((b=q('[data-mcol]'))){J7.memoCol=b.dataset.mcol;rerender();return}
  if(q('[data-memosave]')){saveMemo();return}
  if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.sel=null;J7.chg=false;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,inSleep(i)?0:null);J7.sel=null;rerender();return}
- if((b=q('.jar [data-b]'))){const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info)J7.sel={i,n,blk};else if(J7.sel&&J7.sel.info&&J7.sel.i===blk.i&&J7.sel.n===blk.n)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
+ if((b=q('.jar [data-b]'))){J7.imEdit=null;J7.imText=null;const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info)J7.sel={i,n,blk};else if(J7.sel&&J7.sel.info&&J7.sel.i===blk.i&&J7.sel.n===blk.n)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
  if((b=q('.jar [data-e]'))){J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
@@ -1646,10 +1654,10 @@ app.addEventListener('click',e=>{const T=e.target;
   if(b.dataset.c)fillAsk({c:b.dataset.c,s:b.dataset.s});return}
 });
 app.addEventListener('keydown',e=>{
- if(e.target.id==='memoin'&&e.key==='Enter'){e.preventDefault();saveMemo();return}
+ if(e.target.id==='memoin'&&e.key==='Enter'){e.preventDefault();saveMemo();return}if(e.target.id==='imemo'&&e.key==='Enter'){e.preventDefault();saveIm();return}
  if(e.target.id==='j7free'&&e.key==='Enter'){const t=e.target.value.trim();if(!t)return;fillAsk({c:'life',s:t});const i=document.getElementById('j7free');i&&i.focus()}
  if(e.target.matches('[data-nt="open"]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();J7.notif='open';J7.notifSrc='hourly';renderNotif()}});
-app.addEventListener('input',e=>{if(e.target.id==='mkname')J7.mkName=e.target.value;if(e.target.id==='addname')J7.addName=e.target.value;if(e.target.id==='memoin')J7.memoText=e.target.value;if(e.target.id==='edname')J7.edName=e.target.value;if(e.target.id==='edcolin'){J7.edCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.edCol);l.classList.add('on')}}if(e.target.id==='addcolin'){J7.addCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.addCol);l.classList.add('on')}document.querySelectorAll('.addsw .sw.on:not(.pick)').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.addc [data-addcat]').forEach(x=>x.style.setProperty('--jc',J7.addCol))}});
+app.addEventListener('input',e=>{if(e.target.id==='mkname')J7.mkName=e.target.value;if(e.target.id==='addname')J7.addName=e.target.value;if(e.target.id==='memoin')J7.memoText=e.target.value;if(e.target.id==='imemo')J7.imText=e.target.value;if(e.target.id==='edname')J7.edName=e.target.value;if(e.target.id==='edcolin'){J7.edCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.edCol);l.classList.add('on')}}if(e.target.id==='addcolin'){J7.addCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.addCol);l.classList.add('on')}document.querySelectorAll('.addsw .sw.on:not(.pick)').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.addc [data-addcat]').forEach(x=>x.style.setProperty('--jc',J7.addCol))}});
 app.addEventListener('change',e=>{if(e.target.id==='bed'||e.target.id==='wake'){S[e.target.id]=+e.target.value;save();rerender()}});
 
 J7.lastDk=dk(new Date());J7.lastSlot=nowSlot();
@@ -1670,8 +1678,11 @@ memoBtn();setTimeout(memoBtn,0);document.addEventListener("DOMContentLoaded",mem
 
 /* first tap: the whole jelly's info; tap it again to edit that part */
 function durT(n){const h=Math.floor(n/2),m=n%2?30:0;return h&&m?`${h}시간 ${m}분`:h?`${h}시간`:`${m}분`}
-function infoHtml(cs,e){const a=J7.sel.i,n=J7.sel.n;let m='',f=0;for(let k=a;k<a+n;k++){const o=cs[k];if(!o)continue;if(!m&&o.m)m=o.m;if(!f&&o.f)f=o.f}
- return `<div class="selsheet nt open info"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span></span><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="inf"><div class="infd"><b>${durT(n)}</b><span>${slotT(a)}–${slotT(a+n)}</span></div>${f?`<span class="inff">${moodBean(f)}</span>`:''}</div>${m?`<div class="infm">${esc(m)}</div>`:''}<div class="infh">젤리를 한 번 더 누르면 수정할 수 있어요</div></div>`}
+function saveIm(){if(!J7.sel)return;const vd=viewDate(),cs=cellsOf(vd),a=J7.sel.i,n=J7.sel.n;let m0='';for(let k=a;k<a+n;k++)if(cs[k]&&cs[k].m){m0=cs[k].m;break}
+ const t=(J7.imText!=null?J7.imText:m0).trim();for(let k=a;k<a+n;k++){const o=cs[k];if(o&&o.m===m0){const v=Object.assign({},o,{m:t||undefined});if(!t)delete v.mc;else if(J7.memoCol)v.mc=J7.memoCol;setCell(vd,k,v)}}
+ J7.imEdit=null;J7.imText=null;J7.memoCol=null;rerender()}
+function infoHtml(cs,e){const a=J7.sel.i,n=J7.sel.n;let m='',f=0,mc='';for(let k=a;k<a+n;k++){const o=cs[k];if(!o)continue;if(!m&&o.m){m=o.m;mc=o.mc||''}if(!f&&o.f)f=o.f}
+ return `<div class="selsheet nt open info"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span></span><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="inf"><div class="infd"><b>${durT(n)}</b><span>${slotT(a)}–${slotT(a+n)}</span></div>${f?`<span class="inff">${moodBean(f)}</span>`:''}</div>${m?(J7.imEdit===a?`<div class="imed"><div class="mcols">${MEMOC.map(x=>{const cur=J7.memoCol||mc||MEMOC[0];return `<button data-imcol="${x}" class="${cur===x?'on':''}" style="--mc:${x}" aria-label="메모 색"></button>`}).join('')}</div><div class="mline"><input id="imemo" maxlength="40" value="${esc(J7.imText!=null?J7.imText:m)}" enterkeyhint="done"><button data-imsave="1">저장</button></div></div>`:`<button class="infm" data-infm="1">${esc(m)}</button>`):''}${J7.imEdit===a?'':'<div class="infh">젤리를 한 번 더 누르면 수정할 수 있어요</div>'}</div>`}
 
 function runOf(cs,i){const o=cs[i];let a=i,b=i;if(o){while(a>0&&cs[a-1]&&cs[a-1].c===o.c&&cs[a-1].s===o.s)a--;while(b<47&&cs[b+1]&&cs[b+1].c===o.c&&cs[b+1].s===o.s)b++}return {i:a,n:b-a+1,info:true}}
 
