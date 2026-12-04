@@ -1293,6 +1293,15 @@ body.wig #app .ans>button[data-s]:nth-child(2n),body.wig #app .nchips>button[dat
 body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::after,body.wig #app button[data-chs]::after{content:'';position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:#FFFDF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10.5 3.5l2 2-6.5 6.5H4v-2z' fill='none' stroke='%23253A30' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 #app .btnsh .sgrp{margin-top:4px}
 
+/* memo index tabs: small paper tabs stuck on the top edge, one per memo */
+#app .j7.f[data-mc]{overflow:visible}
+#app .j7.f .mtabs{position:absolute;top:-7px;right:10px;display:flex;flex-direction:row-reverse;gap:4px;z-index:3;pointer-events:none}
+#app .j7.f.half .mtabs{right:6px}
+#app .j7.f .mtabs i{display:block;width:10px;height:17px;border-radius:2px 2px 1.5px 1.5px;background:linear-gradient(180deg,#FFFFFF 0%,#FBF6EC 100%);box-shadow:0 1.5px 2.5px rgba(37,58,48,.28),0 0 0 .5px rgba(37,58,48,.12)}
+#app .j7.f .mtabs i:nth-child(2){background:linear-gradient(180deg,#FFFDF5,#F7EFDD);transform:translateY(1px)}
+#app .j7.f .mtabs i:nth-child(3){transform:translateY(.5px)}
+#app .j7.f .mtabs i:nth-child(4){background:linear-gradient(180deg,#FFFDF5,#F7EFDD);transform:translateY(1.5px)}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1365,8 +1374,8 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    while(q+n<part.length&&same(it,part[q+n]))n++;
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
    if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0||(J7.sel&&J7.sel.info&&it.i<J7.sel.i+J7.sel.n&&it.i+n>J7.sel.i)?(J7.pop&&J7.sel.info?'sel jpop':'sel'):'';
-    let md='',mf=0;for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&x.m)md='1';if(x&&x.f&&!mf)mf=x.f}
-    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
+    let md=0,mf=0,lm='';for(let z=0;z<n;z++){const x=cs[it.i+z];const m=x&&x.m||'';if(m&&m!==lm)md++;lm=m;if(x&&x.f&&!mf)mf=x.f}
+    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?`data-mc="${Math.min(md,4)}"`:''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${md?`<span class="mtabs">${'<i></i>'.repeat(Math.min(md,4))}</span>`:''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
    else{const tg=J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
     row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}"></div>`}
    q+=n;k+=n}
