@@ -1312,6 +1312,8 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .selsheet.info button.infm{display:block;width:100%;text-align:left;border:0;font:inherit;font-size:15px;cursor:text;border-radius:10px;margin-top:10px;padding:2px}
 #app .selsheet.info button.infm:active{background:rgba(37,58,48,.06)}
 #app .selsheet.info .imed{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+/* the sheet's close button stays in reach while scrolling */
+#app .sheet>.shx{position:sticky;top:2px;float:none;align-self:flex-end;margin:-6px -4px -32px auto;flex:none;z-index:6;background:rgba(243,236,223,.95);box-shadow:0 2px 6px rgba(37,58,48,.12)}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1594,7 +1596,7 @@ const app=document.getElementById('app');
 app.addEventListener('click',e=>{const T=e.target;
  const q=s=>T.closest(s);let b;
  if(q('[data-memos]')){J7.sheet='memos';renderSheet();return}
- if(q('[data-set]')){J7.sheet=true;J7.wipe=false;renderSheet();return}
+ if(q('[data-set]')){J7.sheetFrom=null;J7.sheet=true;J7.wipe=false;renderSheet();return}
  // notification banner
  if((b=q('[data-addopen]'))){const c=b.dataset.addopen;J7.adding=J7.adding===c?null:c;J7.addName='';if(c==='n')renderNotif();else rerender();const i=document.getElementById('addname');i&&i.focus();return}
  if((b=q('[data-addcol]'))){J7.addCol=J7.addCol===b.dataset.addcol?null:b.dataset.addcol;if(J7.adding==='n')renderNotif();else rerender();return}
@@ -1729,6 +1731,11 @@ const applyTheme=()=>{app.classList.remove('thA','thB','thC');app.classList.add(
 const brand=app.querySelector('.apphd span');if(brand)brand.textContent='하루젤리';
 const untilT=i=>i>=48?'자정':`${i<24?'오전':'오후'} ${Math.floor(i/2)%12===0?12:Math.floor(i/2)%12}:${i%2?'30':'00'}`;
 function active(){const t=S.train;return !!(t&&!t.ended&&t.date===dk(new Date())&&nowSlot()<t.until)}
+// scroll only inside the sheet (scrollIntoView also moved the whole screen, hiding the sheet's top)
+function sheetTo(el){const s=el&&el.closest('.sheet');if(!s)return;const r=el.getBoundingClientRect(),rs=s.getBoundingClientRect();s.scrollTop+=r.top-rs.top-(rs.height-r.height)/2;const a=document.getElementById('app');if(a)a.scrollTop=0}
+// swipe left on a sheet = go back (closes it; back to the friends list if it came from there)
+(()=>{let x0=null,y0=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=(e.target.closest&&e.target.closest('#sheet .sheet')&&!e.target.closest('input,textarea,select'))?t.clientX:null;y0=t.clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(x0==null||!J7.sheet)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(dx<-70&&Math.abs(dy)<Math.abs(dx)*.6){const from=J7.sheetFrom;J7.sheetFrom=null;if(!S.setup){S.setup=true;save()}J7.sheet=false;renderSheet();rerender();if(from==='frp'&&typeof frOpen==='function')setTimeout(()=>frOpen(true),60)}},{passive:true})})();
 function view(){if(J7.view==='log')return 'log';if(active())return 'on';if(S.train)return 'summary';return 'start'}
 function windowCells(){const t=S.train;if(!t)return [];const d=new Date(t.date+'T00:00:00');const cs=cellsOf(d);const end=Math.min(t.until,t.date===dk(new Date())?nowSlot()+1:48);
  const out=[];for(let i=t.start;i<end;i++)out.push([i,cs[i]]);return out}
@@ -1848,7 +1855,7 @@ async function frAccept(){const to=S.frInvite;if(!to||!S.fr)return;const r=await
  if(r.ok){S.fr.list=r.friends;save();frToast(`${to}님과 친구가 됐어요`)}else if(r.error==='id'){}else frToast('초대한 친구를 찾지 못했어요')}
 (()=>{const q=new URLSearchParams(location.search),f=(q.get('f')||'').toLowerCase().trim();if(!f)return;q.delete('f');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));
  if(S.fr&&S.fr.id===f)return;S.frInvite=f;save();
- if(S.fr)setTimeout(frAccept,800);else setTimeout(()=>{J7.sheet=true;renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)el.scrollIntoView({block:'center'})},200)},900)})();
+ if(S.fr)setTimeout(frAccept,800);else setTimeout(()=>{J7.sheet=true;renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)sheetTo(el)},200)},900)})();
 setInterval(frSync,60e3);setTimeout(frSync,1500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)frSync()});
 function frSame(){const e=curEntry();if(!e)return [];const out=FR.list.filter(x=>x.st&&x.st.s===e.s);
@@ -1917,7 +1924,7 @@ function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr;let body;
 function frPanel(){let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}el.innerHTML=frPanelHtml()}
 function frOpen(v){J7.frOpen=v;frPanel();clearInterval(FR.live);if(v){frSync().then(frPanel);FR.live=setInterval(()=>frSync().then(frPanel),15e3)}}
 app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopPropagation();frOpen(false);return}
- if(e.target.closest('[data-frp-set]')){e.stopPropagation();frOpen(false);J7.sheet=true;renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)el.scrollIntoView({block:'center'})},200);return}},true);
+ if(e.target.closest('[data-frp-set]')){e.stopPropagation();frOpen(false);J7.sheet=true;J7.sheetFrom='frp';renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)sheetTo(el)},200);return}},true);
 (()=>{let x0=null,y0=0,t0=0,lft=0;const onDay=()=>{const pg=document.getElementById('j7pager');return view()==='on'&&!J7.sheet&&!J7.sel&&!J7.frOpen&&(!pg||pg.scrollLeft<4)};
  const start=(x,y,tg)=>{x0=null;if(!onDay()||!tg.closest||!tg.closest('#app')||tg.closest('.sheet,.selsheet,#notif,input,textarea,select'))return;x0=x;y0=y;t0=Date.now()};
  const end=(x,y)=>{if(x0==null)return;const dx=x-x0,dy=Math.abs(y-y0);x0=null;if(dx>70&&dy<dx*.6&&Date.now()-t0<900)frOpen(true)};
