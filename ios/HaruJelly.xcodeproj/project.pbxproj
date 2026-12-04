@@ -328,7 +328,7 @@
 				CODE_SIGN_ENTITLEMENTS = HaruJelly/HaruJelly.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -356,7 +356,7 @@
 				CODE_SIGN_ENTITLEMENTS = HaruJelly/HaruJelly.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -383,7 +383,7 @@
 				CODE_SIGN_ENTITLEMENTS = HaruJellyNotify/HaruJellyNotify.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HaruJellyNotify/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
@@ -408,7 +408,7 @@
 				CODE_SIGN_ENTITLEMENTS = HaruJellyNotify/HaruJellyNotify.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HaruJellyNotify/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
