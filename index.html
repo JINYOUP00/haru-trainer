@@ -1171,13 +1171,40 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 @keyframes jpop2{0%{scale:1.03 .86}45%{scale:.98 1.07}75%{scale:1.01 .98}100%{scale:1 1}}
 @media (prefers-reduced-motion:reduce){#app .jar .j7.squish{scale:1}#app .jar .j7.jpop{animation:none}}
 /* 업무: hop forward to the right (통통), trail of dots a little below the body's middle, 50% longer */
-#app .tr-run.m-work .bean,#app .tr-run.m-work .dots{animation:trFwd 2.88s linear infinite}
-#app .tr-run.m-work .shadow{animation:trSh .72s cubic-bezier(.3,0,.5,1) infinite,trFwd 2.88s linear infinite}
+/* treadmill: body stays put, leaning forward; the dots stream back behind it */
 #app .tr-run.m-work .bd{animation:trHopF .72s cubic-bezier(.3,0,.5,1) infinite}
 #app .tr-run.m-work .dots{right:58px;width:54px;bottom:19px}
 @keyframes trFwd{0%{translate:-34px 0;opacity:0}8%{opacity:1}88%{opacity:1}100%{translate:6px 0;opacity:0}}
-@keyframes trHopF{0%{transform:translateY(0) scale(1.16,.8)}14%{transform:translateY(-2px) scale(.9,1.12) rotate(3deg)}50%{transform:translateY(-15px) scale(.97,1.03) rotate(6deg)}86%{transform:translateY(-1px) scale(.94,1.08) rotate(2deg)}100%{transform:translateY(0) scale(1.16,.8)}}
+@keyframes trHopF{0%{transform:translate(0,0) scale(1.16,.8)}16%{transform:translate(-7px,0) scale(1.1,.86)}26%{transform:translate(-7px,-2px) scale(.9,1.12) rotate(3deg)}58%{transform:translate(-2px,-15px) scale(.97,1.03) rotate(6deg)}88%{transform:translate(0,-1px) scale(.94,1.08) rotate(2deg)}100%{transform:translate(0,0) scale(1.16,.8)}}
+#app .tr-run.m-work .shadow{animation:trSh .72s cubic-bezier(.3,0,.5,1) infinite,trBelt .72s cubic-bezier(.3,0,.5,1) infinite}
+@keyframes trBelt{0%{translate:0 0}16%,26%{translate:-7px 0}58%{translate:-2px 0}88%,100%{translate:0 0}}
 @media (prefers-reduced-motion:reduce){#app .tr-run.m-work .bean,#app .tr-run.m-work .dots,#app .tr-run.m-work .shadow{animation:none}}
+/* friends drawer */
+#frpanel:empty{display:none}
+#app .frp-bg{position:absolute;inset:0;background:rgba(37,58,48,.28);z-index:45;animation:fade .25s both}
+#app .frp{position:absolute;left:0;top:0;bottom:0;width:min(84%,360px);z-index:46;background:#FFFDF8;border-radius:0 28px 28px 0;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 18px;display:flex;flex-direction:column;gap:12px;overflow:auto;box-shadow:12px 0 30px -12px rgba(60,40,0,.35);animation:frpIn .32s cubic-bezier(.3,.7,.4,1) both;color:#253A30}
+@keyframes frpIn{from{transform:translateX(-100%)}to{transform:none}}
+#app .frp-hd{display:flex;align-items:center;justify-content:space-between}
+#app .frp-hd h3{margin:0;font-family:var(--disp);font-weight:400;font-size:24px}
+#app .frp-hd .nx{border:0;width:34px;height:34px;border-radius:50%;background:#EFE9DE;color:#253A30;display:grid;place-items:center;cursor:pointer}
+#app .frp-list{display:flex;flex-direction:column;gap:8px}
+#app .frp-row{display:flex;align-items:center;gap:12px;background:#F3ECDF;border-radius:18px;padding:10px 12px}
+#app .frp-bean{flex:none;width:42px;height:40px;position:relative;display:block}
+#app .frp-bean b{position:absolute;left:3px;right:3px;bottom:2px;height:30px;border-radius:15px 15px 12px 12px;background:radial-gradient(70% 60% at 35% 25%,rgba(255,255,255,.55),transparent 60%),var(--bean);box-shadow:inset 0 -4px 6px rgba(0,0,0,.12);display:flex;justify-content:center;gap:7px;padding-top:11px;box-sizing:border-box}
+#app .frp-bean i{width:4px;height:7px;border-radius:2px;background:#253A30;display:block}
+#app .frp-row.on .frp-bean b{animation:frpHop .72s cubic-bezier(.3,0,.5,1) infinite;transform-origin:50% 100%}
+#app .frp-row:not(.on) .frp-bean b{height:24px;border-radius:13px 13px 10px 10px;padding-top:9px}
+#app .frp-row:not(.on) .frp-bean i{height:2.5px;width:6px;border-radius:2px;margin-top:3px}
+@keyframes frpHop{0%,100%{transform:translateY(0) scale(1.1,.88)}50%{transform:translateY(-7px) scale(.95,1.05)}}
+#app .frp-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#app .frp-tx b{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#app .frp-tx span{font-size:13px;color:#7A6F5A}
+#app .frp-row:not(.on) .frp-tx b{color:#7A6F5A}
+#app .frp-cheer{flex:none;border:0;width:40px;height:40px;border-radius:14px;background:#fff;display:grid;place-items:center;cursor:pointer}
+#app .frp-cheer svg{width:20px;height:20px}
+#app .frp-empty{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:#7A6F5A;font-size:14px}
+#app .frp-empty .tr-btn{width:auto;padding:12px 22px;font-size:16px}
+@media (prefers-reduced-motion:reduce){#app .frp,#app .frp-row.on .frp-bean b{animation:none}}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1728,6 +1755,28 @@ if(NATIVE){const _r=render;render=function(){_r();nativeSchedule()};document.doc
 
 window.trainerPrefs=()=>S.train?{date:S.train.date,until:S.train.until}:null;
 render();
+/* friends drawer: swipe right on 하루 (or tap the edge) to see what each friend is doing now */
+function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr;let body;
+ if(!f||!f.id)body=`<div class="frp-empty"><p>아이디를 만들면 친구를 볼 수 있어요</p><button class="tr-btn" data-frp-set="1">아이디 만들기</button></div>`;
+ else{const L=(FR.list||[]).slice();if(S.frDemo)L.unshift({id:'젤리친구',st:{s:'업무',c:'work'},demo:1});
+  L.sort((a,b)=>(b.st?1:0)-(a.st?1:0));
+  body=L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 친구가 없어요</p><button class="tr-btn" data-frp-set="1">친구 추가하기</button></div>`}
+ return `<div class="frp-bg" data-frp-x="1"></div><aside class="frp" role="dialog" aria-label="친구"><div class="frp-hd"><h3>친구</h3><button class="nx" data-frp-x="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>${body}</aside>`}
+function frPanel(){let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}el.innerHTML=frPanelHtml()}
+function frOpen(v){J7.frOpen=v;frPanel();clearInterval(FR.live);if(v){frSync().then(frPanel);FR.live=setInterval(()=>frSync().then(frPanel),15e3)}}
+app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopPropagation();frOpen(false);return}
+ if(e.target.closest('[data-frp-set]')){e.stopPropagation();frOpen(false);J7.sheet=true;renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)el.scrollIntoView({block:'center'})},200);return}},true);
+(()=>{let x0=null,y0=0,t0=0,lft=0;const onDay=()=>{const pg=document.getElementById('j7pager');return view()==='on'&&!J7.sheet&&!J7.sel&&!J7.frOpen&&(!pg||pg.scrollLeft<4)};
+ const start=(x,y,tg)=>{x0=null;if(!onDay()||!tg.closest||!tg.closest('#app')||tg.closest('.sheet,.selsheet,#notif,input,textarea,select'))return;x0=x;y0=y;t0=Date.now()};
+ const end=(x,y)=>{if(x0==null)return;const dx=x-x0,dy=Math.abs(y-y0);x0=null;if(dx>70&&dy<dx*.6&&Date.now()-t0<900)frOpen(true)};
+ document.addEventListener('touchstart',e=>{const t=e.touches[0];start(t.clientX,t.clientY,e.target)},{passive:true});
+ document.addEventListener('touchend',e=>{const t=e.changedTouches[0];end(t.clientX,t.clientY)},{passive:true});
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')start(e.clientX,e.clientY,e.target)});
+ document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')end(e.clientX,e.clientY)});
+ /* close by swiping back to the left */
+ document.addEventListener('touchstart',e=>{if(J7.frOpen&&e.target.closest&&e.target.closest('.frp'))lft=e.touches[0].clientX},{passive:true});
+ document.addEventListener('touchend',e=>{if(J7.frOpen&&lft&&lft-e.changedTouches[0].clientX>70)frOpen(false);lft=0},{passive:true})})();
+
 })();
 
 /* how long the current activity has been going, from where its jelly run starts */
