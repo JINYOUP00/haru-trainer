@@ -57,13 +57,13 @@ struct Ask {
 
 /// Square jellies, two per row, filling the screen; the rest continue below.
 struct JellyGrid: View {
-    let ask: Ask
+    let tiles: [Tile]
     let onPick: (Tile) -> Void
 
     var body: some View {
         ScrollView {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
-                ForEach(ask.all) { tile in
+                ForEach(tiles) { tile in
                     Button { onPick(tile) } label: { JellyTile(tile: tile) }
                         .buttonStyle(Squish())
                 }
@@ -101,6 +101,48 @@ struct JellyTile: View {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(Color(hex: 0xF7CF5C), lineWidth: tile.same ? 2.5 : 0)
         )
+    }
+}
+
+/// The question with a big jelly of the current activity, and 네 / 아니요 right below.
+struct YesNo: View {
+    let cur: Tile
+    let title: String
+    let onYes: () -> Void
+    let onNo: () -> Void
+
+    var body: some View {
+        VStack(spacing: 8) {
+            ZStack {
+                Ellipse()
+                    .fill(RadialGradient(colors: [.white.opacity(0.45), .clear], center: UnitPoint(x: 0.35, y: 0.25), startRadius: 0, endRadius: 40))
+                    .background(Ellipse().fill(cur.color))
+                JellyFace(dark: cur.dark).frame(width: 24, height: 13).offset(y: -4)
+            }
+            .frame(width: 70, height: 58)
+            Text(title.isEmpty ? L10n.t("ask") : title)
+                .font(.system(size: 17, weight: .heavy, design: .rounded))
+                .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
+            HStack(spacing: 6) {
+                Button(action: onYes) {
+                    Text(L10n.t("yes"))
+                        .font(.system(size: 18, weight: .heavy, design: .rounded))
+                        .foregroundColor(cur.dark ? Color(hex: 0xF4F0E7) : Color(hex: 0x253A30))
+                        .frame(maxWidth: .infinity).padding(.vertical, 11)
+                        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(cur.color))
+                        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color(hex: 0xF7CF5C), lineWidth: 2))
+                }
+                .buttonStyle(Squish())
+                Button(action: onNo) {
+                    Text(L10n.t("no"))
+                        .font(.system(size: 18, weight: .heavy, design: .rounded))
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity).padding(.vertical, 11)
+                        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color(white: 0.17)))
+                }
+                .buttonStyle(Squish())
+            }
+        }
     }
 }
 

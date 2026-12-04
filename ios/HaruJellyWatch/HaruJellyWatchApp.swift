@@ -33,7 +33,7 @@ struct WatchHome: View {
                     Text(L10n.t("recorded")).font(.system(size: 16, weight: .bold, design: .rounded))
                 }
             } else if let ask {
-                JellyGrid(ask: ask) { tile in
+                JellyGrid(tiles: ask.all) { tile in
                     Phone.shared.send(tile, t: Date().timeIntervalSince1970 * 1000)
                     sent = true
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { sent = false }
