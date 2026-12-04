@@ -20,6 +20,10 @@ final class Notifier {
         var act: String?
         var cur: Btn?
         var buttons: [Btn]
+        /// Every button the person has, most used first (for the Apple Watch list).
+        var all: [Btn]?
+        /// Button name → "#RRGGBB", including colors the person picked.
+        var colors: [String: String]?
     }
 
     private let center = UNUserNotificationCenter.current()
@@ -54,6 +58,7 @@ final class Notifier {
                 content.sound = .default
                 content.categoryIdentifier = "ask"
                 content.threadIdentifier = "ask"
+                content.userInfo = watchInfo(plan)
                 let fire = day0.addingTimeInterval(TimeInterval(minute * 60))
                 let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, fire.timeIntervalSince(now)), repeats: false)
                 center.add(UNNotificationRequest(identifier: ids[n], content: content, trigger: trigger))
@@ -61,6 +66,16 @@ final class Notifier {
             }
             minute += step
         }
+    }
+
+    /// What the Apple Watch needs to draw its jelly buttons: the current activity and the rest, with colors.
+    private func watchInfo(_ plan: Plan) -> [String: Any] {
+        func row(_ b: Btn) -> [String] { [b.c, b.s, plan.colors?[b.s] ?? ""] }
+        var info: [String: Any] = [:]
+        if let cur = plan.cur { info["cur"] = row(cur) }
+        let list = (plan.all ?? plan.buttons).filter { $0 != plan.cur }
+        info["btns"] = list.prefix(16).map(row)
+        return info
     }
 
     func registerSavedCategory() { if let p = savedPlan() { registerCategory(p) } }
@@ -116,6 +131,13 @@ final class Notifier {
             p.buttons = Array(rest.prefix(6))
             apply(p)
         }
+    }
+
+    /// A jelly tapped on the Apple Watch notification: ["t": ms, "same": true] or ["t": ms, "c": …, "s": …].
+    func fromWatch(_ m: [String: Any]) {
+        let t = (m["t"] as? Double) ?? Date().timeIntervalSince1970 * 1000
+        if m["same"] as? Bool == true { keepSame(t: t) }
+        else if let c = m["c"] as? String, let s = m["s"] as? String { pick(Btn(c: c, s: s), t: t) }
     }
 
     func currentPlan() -> Plan? { savedPlan() }

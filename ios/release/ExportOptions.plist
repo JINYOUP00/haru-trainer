@@ -9,6 +9,7 @@
 <key>provisioningProfiles</key><dict>
 <key>io.github.jinyoup00.harujelly</key><string>HaruJelly AppStore</string>
 <key>io.github.jinyoup00.harujelly.notify</key><string>HaruJellyNotify AppStore</string>
+<key>io.github.jinyoup00.harujelly.watchkitapp</key><string>HaruJellyWatch AppStore</string>
 </dict>
 <key>uploadSymbols</key><true/>
 <key>manageAppVersionAndBuildNumber</key><false/>

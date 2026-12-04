@@ -20,6 +20,15 @@
 		B1B2C3D4E5F600000000000A /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001A /* InfoPlist.strings */; };
 		B1B2C3D4E5F600000000000B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B1B2C3D4E5F6000000000006 /* PrivacyInfo.xcprivacy */; };
 		B1B2C3D4E5F600000000000C /* HaruJellyNotify.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B1B2C3D4E5F6000000000005 /* HaruJellyNotify.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1B2C3D4E5F6000000000027 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000026 /* WatchLink.swift */; };
+		C1B2C3D4E5F6000000000011 /* HaruJellyWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F6000000000001 /* HaruJellyWatchApp.swift */; };
+		C1B2C3D4E5F6000000000012 /* NotificationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F6000000000002 /* NotificationController.swift */; };
+		C1B2C3D4E5F6000000000013 /* Jelly.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F6000000000003 /* Jelly.swift */; };
+		C1B2C3D4E5F6000000000014 /* Phone.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F6000000000004 /* Phone.swift */; };
+		C1B2C3D4E5F6000000000018 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000018 /* L10n.swift */; };
+		C1B2C3D4E5F6000000000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F6000000000005 /* Assets.xcassets */; };
+		C1B2C3D4E5F6000000000016 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F6000000000006 /* PrivacyInfo.xcprivacy */; };
+		C1B2C3D4E5F6000000000017 /* HaruJellyWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F6000000000007 /* HaruJellyWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,6 +38,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = B1B2C3D4E5F600000000000E;
 			remoteInfo = HaruJellyNotify;
+		};
+		C1B2C3D4E5F6000000000028 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F600000000000E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C1B2C3D4E5F6000000000024;
+			remoteInfo = HaruJellyWatch;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -42,6 +58,17 @@
 				B1B2C3D4E5F600000000000C /* HaruJellyNotify.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1B2C3D4E5F600000000002A /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				C1B2C3D4E5F6000000000017 /* HaruJellyWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -66,6 +93,14 @@
 		B1B2C3D4E5F6000000000004 /* HaruJelly.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HaruJelly.entitlements; sourceTree = "<group>"; };
 		B1B2C3D4E5F6000000000006 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B1B2C3D4E5F6000000000005 /* HaruJellyNotify.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HaruJellyNotify.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000026 /* WatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
+		C1B2C3D4E5F6000000000001 /* HaruJellyWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaruJellyWatchApp.swift; sourceTree = "<group>"; };
+		C1B2C3D4E5F6000000000002 /* NotificationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationController.swift; sourceTree = "<group>"; };
+		C1B2C3D4E5F6000000000003 /* Jelly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Jelly.swift; sourceTree = "<group>"; };
+		C1B2C3D4E5F6000000000004 /* Phone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phone.swift; sourceTree = "<group>"; };
+		C1B2C3D4E5F6000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C1B2C3D4E5F6000000000006 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C1B2C3D4E5F6000000000007 /* HaruJellyWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HaruJellyWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -83,6 +118,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C1B2C3D4E5F6000000000022 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -91,6 +133,7 @@
 			children = (
 				A1B2C3D4E5F600000000000B /* HaruJelly */,
 				B1B2C3D4E5F600000000000D /* HaruJellyNotify */,
+				C1B2C3D4E5F6000000000020 /* HaruJellyWatch */,
 				A1B2C3D4E5F600000000000C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -100,6 +143,7 @@
 			children = (
 				A1B2C3D4E5F6000000000005 /* HaruJelly.app */,
 				B1B2C3D4E5F6000000000005 /* HaruJellyNotify.appex */,
+				C1B2C3D4E5F6000000000007 /* HaruJellyWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -111,6 +155,7 @@
 				A1B2C3D4E5F6000000000002 /* Notifier.swift */,
 				A1B2C3D4E5F6000000000003 /* WebContainer.swift */,
 				A1B2C3D4E5F6000000000018 /* L10n.swift */,
+				A1B2C3D4E5F6000000000026 /* WatchLink.swift */,
 				A1B2C3D4E5F6000000000004 /* Assets.xcassets */,
 				A1B2C3D4E5F600000000001A /* InfoPlist.strings */,
 				A1B2C3D4E5F600000000001C /* PrivacyInfo.xcprivacy */,
@@ -128,6 +173,19 @@
 				B1B2C3D4E5F6000000000006 /* PrivacyInfo.xcprivacy */,
 			);
 			path = HaruJellyNotify;
+			sourceTree = "<group>";
+		};
+		C1B2C3D4E5F6000000000020 /* HaruJellyWatch */ = {
+			isa = PBXGroup;
+			children = (
+				C1B2C3D4E5F6000000000001 /* HaruJellyWatchApp.swift */,
+				C1B2C3D4E5F6000000000002 /* NotificationController.swift */,
+				C1B2C3D4E5F6000000000003 /* Jelly.swift */,
+				C1B2C3D4E5F6000000000004 /* Phone.swift */,
+				C1B2C3D4E5F6000000000005 /* Assets.xcassets */,
+				C1B2C3D4E5F6000000000006 /* PrivacyInfo.xcprivacy */,
+			);
+			path = HaruJellyWatch;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -157,11 +215,13 @@
 				A1B2C3D4E5F6000000000010 /* Frameworks */,
 				A1B2C3D4E5F6000000000011 /* Resources */,
 				B1B2C3D4E5F6000000000012 /* Embed Foundation Extensions */,
+				C1B2C3D4E5F600000000002A /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				B1B2C3D4E5F6000000000013 /* PBXTargetDependency */,
+				C1B2C3D4E5F6000000000029 /* PBXTargetDependency */,
 			);
 			name = HaruJelly;
 			productName = HaruJelly;
@@ -185,6 +245,23 @@
 			productReference = B1B2C3D4E5F6000000000005 /* HaruJellyNotify.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		C1B2C3D4E5F6000000000024 /* HaruJellyWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C1B2C3D4E5F6000000000025 /* Build configuration list for PBXNativeTarget "HaruJellyWatch" */;
+			buildPhases = (
+				C1B2C3D4E5F6000000000021 /* Sources */,
+				C1B2C3D4E5F6000000000022 /* Frameworks */,
+				C1B2C3D4E5F6000000000023 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HaruJellyWatch;
+			productName = HaruJellyWatch;
+			productReference = C1B2C3D4E5F6000000000007 /* HaruJellyWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -199,6 +276,9 @@
 						CreatedOnToolsVersion = 15.0;
 					};
 					B1B2C3D4E5F600000000000E = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					C1B2C3D4E5F6000000000024 = {
 						CreatedOnToolsVersion = 15.0;
 					};
 				};
@@ -223,6 +303,7 @@
 			targets = (
 				A1B2C3D4E5F600000000000D /* HaruJelly */,
 				B1B2C3D4E5F600000000000E /* HaruJellyNotify */,
+				C1B2C3D4E5F6000000000024 /* HaruJellyWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -247,6 +328,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C1B2C3D4E5F6000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1B2C3D4E5F6000000000015 /* Assets.xcassets in Resources */,
+				C1B2C3D4E5F6000000000016 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -258,6 +348,7 @@
 				A1B2C3D4E5F6000000000007 /* Notifier.swift in Sources */,
 				A1B2C3D4E5F6000000000008 /* WebContainer.swift in Sources */,
 				A1B2C3D4E5F6000000000019 /* L10n.swift in Sources */,
+				A1B2C3D4E5F6000000000027 /* WatchLink.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -271,6 +362,18 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C1B2C3D4E5F6000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1B2C3D4E5F6000000000011 /* HaruJellyWatchApp.swift in Sources */,
+				C1B2C3D4E5F6000000000012 /* NotificationController.swift in Sources */,
+				C1B2C3D4E5F6000000000013 /* Jelly.swift in Sources */,
+				C1B2C3D4E5F6000000000014 /* Phone.swift in Sources */,
+				C1B2C3D4E5F6000000000018 /* L10n.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -278,6 +381,11 @@
 			isa = PBXTargetDependency;
 			target = B1B2C3D4E5F600000000000E /* HaruJellyNotify */;
 			targetProxy = B1B2C3D4E5F6000000000014 /* PBXContainerItemProxy */;
+		};
+		C1B2C3D4E5F6000000000029 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C1B2C3D4E5F6000000000024 /* HaruJellyWatch */;
+			targetProxy = C1B2C3D4E5F6000000000028 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -327,7 +435,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = HaruJelly/HaruJelly.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
@@ -355,7 +463,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = HaruJelly/HaruJelly.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
@@ -382,7 +490,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = HaruJellyNotify/HaruJellyNotify.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HaruJellyNotify/Info.plist;
@@ -407,7 +515,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = HaruJellyNotify/HaruJellyNotify.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HaruJellyNotify/Info.plist;
@@ -424,6 +532,60 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C1B2C3D4E5F6000000000026 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = SUL56J78CZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = io.github.jinyoup00.harujelly;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.jinyoup00.harujelly.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Debug;
+		};
+		C1B2C3D4E5F6000000000027 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = SUL56J78CZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = io.github.jinyoup00.harujelly;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.jinyoup00.harujelly.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
 			};
 			name = Release;
 		};
@@ -453,6 +615,15 @@
 			buildConfigurations = (
 				B1B2C3D4E5F6000000000016 /* Debug */,
 				B1B2C3D4E5F6000000000017 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C1B2C3D4E5F6000000000025 /* Build configuration list for PBXNativeTarget "HaruJellyWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1B2C3D4E5F6000000000026 /* Debug */,
+				C1B2C3D4E5F6000000000027 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

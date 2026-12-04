@@ -5,7 +5,11 @@ import Foundation
 enum L10n {
     /// "ko", "en", "ja", "zh", "es" or "fr" — the first of the phone's languages that the app supports.
     static let lang: String = {
+        #if os(watchOS)
+        let l = (Locale.preferredLanguages.first ?? "ko").lowercased()
+        #else
         let l = (Bundle.main.preferredLocalizations.first ?? "ko").lowercased()
+        #endif
         let two = String(l.prefix(2))
         return ["ko", "en", "ja", "zh", "es", "fr"].contains(two) ? two : "en"
     }()
@@ -22,6 +26,11 @@ enum L10n {
         "skip":     ["이번 시간 건너뛰기", "Skip this one", "今回はスキップ", "这次跳过", "Saltar esta vez", "Passer cette fois"],
         "later":    ["10분 뒤에 다시", "Ask again in 10 min", "10分後にもう一度", "10分钟后再问", "En 10 min otra vez", "Dans 10 min"],
         "inApp":    ["앱에서", "In app", "アプリで", "在应用中", "En la app", "Dans l'app"],
+        "keep":     ["계속", "Still", "続ける", "继续", "Sigo", "Toujours"],
+        "yes":      ["네", "Yes", "はい", "是", "Sí", "Oui"],
+        "no":       ["아니요", "No", "いいえ", "不是", "No", "Non"],
+        "recorded": ["기록했어요", "Saved", "記録しました", "已记录", "Guardado", "Noté"],
+        "noJelly":  ["아이폰에서 하루를 켜면\n여기에 젤리가 나와요", "Start your day on iPhone\nand jellies show up here", "iPhoneで一日を始めると\nここにゼリーが出ます", "在iPhone上开始今天\n果冻就会出现在这里", "Empieza el día en el iPhone\ny aquí verás las gelatinas", "Lancez la journée sur l'iPhone\net les gelées apparaissent ici"],
         "filled":   ["젤리 채웠어요", "Jelly filled", "ゼリーを埋めました", "果冻已填好", "Gelatina lista", "Gelée ajoutée"],
     ]
 
