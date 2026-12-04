@@ -209,6 +209,11 @@
     '아이디를 지웠어요. 친구 목록도 함께 지워졌어요': ['Your ID was deleted, along with your friend list', 'IDを削除しました。友だちリストも削除されました', 'ID 已删除，好友列表也一并删除了', 'Tu ID se eliminó, junto con tu lista de amigos', 'Votre ID a été supprimé, ainsi que votre liste d’amis'],
     '지금은 지울 수 없어요. 잠시 뒤에 다시 해 주세요': ["Can't delete it right now. Try again in a bit", '今は削除できません。少ししてからもう一度どうぞ', '现在无法删除，请稍后再试', 'Ahora no se puede eliminar. Inténtalo más tarde', 'Suppression impossible pour le moment. Réessayez plus tard'],
     '복구 코드 복사': ['Copy recovery code', '復元コードをコピー', '复制恢复码', 'Copiar código', 'Copier le code'],
+    '광장': ['Plaza', '広場', '广场', 'Plaza', 'Place'],
+    '들어가서 하기': ['Go inside', '中に入る', '进屋去', 'Entrar', "Rentrer"],
+    '광장으로 나가기': ['Back to the plaza', '広場に出る', '回到广场', 'Salir a la plaza', 'Retour sur la place'],
+    '지금은 안에 들어와 있어요. 친구들 광장에는 내가 보이지 않아요.': ["You're inside now. Friends can't see you in the plaza.", '今は中にいます。友だちの広場にはあなたが見えません。', '你现在在屋里，朋友的广场上看不到你。', 'Estás dentro. Tus amigos no te ven en la plaza.', 'Vous êtes à l\'intérieur. Vos amis ne vous voient pas sur la place.'],
+    '켜 두면 광장에 나가지 않아서 친구에게 보이지 않아요': ["When on, you stay out of the plaza and friends can't see you", 'オンにすると広場に出ず、友だちに見えません', '开启后不去广场，朋友看不到你', 'Si está activado, no sales a la plaza y tus amigos no te ven', 'Activé, vous restez hors de la place et vos amis ne vous voient pas'],
     '예시 친구 보기': ['Show a sample friend', 'サンプルの友だちを見る', '查看示例好友', 'Ver amigo de ejemplo', "Voir un ami d'exemple"],
     '젤리친구는 업무 중일 때만 같이 뛰어요': ['The sample friend only hops while you work', 'サンプルの友だちは仕事中だけ一緒に跳ねます', '示例好友只在你工作时一起蹦跳', 'El amigo de ejemplo solo salta mientras trabajas', "L'ami d'exemple ne sautille que pendant le travail"]
   };
@@ -261,6 +266,7 @@
     [/^(?:(\d+)시간)? ?(?:(\d+)분)?$/, function (m) { if (!m[1] && !m[2]) return null; var h = m[1] || '', n = m[2] || ''; return [(h ? h + ' h' : '') + (h && n ? ' ' : '') + (n ? n + ' min' : ''), (h ? h + '時間' : '') + (n ? n + '分' : ''), (h ? h + '小时' : '') + (n ? n + '分钟' : ''), (h ? h + ' h' : '') + (h && n ? ' ' : '') + (n ? n + ' min' : ''), (h ? h + ' h' : '') + (h && n ? ' ' : '') + (n ? n + ' min' : '')][L]; }],
     [/^(\d+)일$/, function (m) { return [m[1] + (m[1] === '1' ? ' day' : ' days'), m[1] + '日', m[1] + '天', m[1] + (m[1] === '1' ? ' día' : ' días'), m[1] + (m[1] === '1' ? ' jour' : ' jours')][L]; }],
     [/^기록 안 됨 (.+)$/, function (m) { return ['Not logged', '未記録', '未记录', 'Sin registro', 'Non noté'][L] + ' ' + m[1]; }],
+    [/^(\d+)칸 한 번에 채우기$/, function (m) { return ['Fill ' + m[1] + ' at once', m[1] + 'マスまとめて埋める', '一次填满' + m[1] + '格', 'Llenar ' + m[1] + ' a la vez', 'Remplir ' + m[1] + ' d\'un coup'][L]; }],
     [/^(\d+)칸 남음$/, function (m) { return [m[1] + ' left', 'のこり' + m[1], '还剩' + m[1] + '格', 'quedan ' + m[1], 'encore ' + m[1]][L]; }],
     [/^빈칸 (\d+)개 채우기$/, function (m) { return ['Fill ' + m[1] + ' empty', '空き' + m[1] + '個をうめる', '填' + m[1] + '个空格', 'Llenar ' + m[1] + ' huecos', 'Remplir ' + m[1] + ' cases'][L]; }],
     [/^다음 질문은 (.+)$/, function (m) { return ['Next question at ', '次の質問は', '下次提问 ', 'Próxima pregunta: ', 'Prochaine question à '][L] + A(m[1]); }],
