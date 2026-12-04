@@ -1437,7 +1437,7 @@ const MOUTH=['','M9 17Q15 11.5 21 17','M10 16Q15 13.5 20 16','M10.5 15H19.5','M9
 function engrave(f){return `<svg class="jface" viewBox="0 0 30 22" aria-hidden="true"><circle cx="9" cy="7" r="2.3"/><circle cx="21" cy="7" r="2.3"/><path d="${MOUTH[f]}" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>`}
 function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFullYear(),T.getMonth()+o,1);return `<div class="molab">${f.getFullYear()!==T.getFullYear()?f.getFullYear()+'년 ':''}${f.getMonth()+1}월</div><div class="mowrap ${J7.mdir||''}">${scopeView('month',o).html}</div>`}
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
-document.addEventListener('pointerdown',e=>{if(J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const bi=+b.dataset.b;if(!J7.sel){squishRun(bi);return}if(!(J7.sel.info&&bi>=J7.sel.i&&bi<J7.sel.i+J7.sel.n))return;const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
+document.addEventListener('pointerdown',e=>{if(J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const bi=+b.dataset.b;if(!J7.sel){squishRun(bi);return}if(J7.sel.info&&!(bi>=J7.sel.i&&bi<J7.sel.i+J7.sel.n)){squishRun(bi);return}const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
  const p=document.createElement('i');p.className='presspart';p.style.left=(k/n*100)+'%';p.style.width=(100/n)+'%';b.appendChild(p);const off=()=>{p.remove();document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)};document.addEventListener('pointerup',()=>setTimeout(off,120));document.addEventListener('pointercancel',off)},true);
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
 function rerender(){J7.drop=new Set();render()}
@@ -1450,8 +1450,8 @@ function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks
 // tap outside an open card or panel closes it (and does nothing else)
 document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7.sheet)return;let shut=false;
  if(J7.notif==='open'&&!inn('#notif')){if(J7.notifSrc==='hourly')J7.snooze=Date.now()+10*60*1000;J7.adding=null;closeNotif(false);shut=true}
- else if(J7.sel&&J7.sel.info&&inn('.jar [data-b]')&&(x=>x>=J7.sel.i&&x<J7.sel.i+J7.sel.n)(+inn('.jar [data-b]').dataset.b)){}
- else if(J7.sel&&!inn('.selsheet')){const bk=J7.sel.info?null:J7.sel.blk;J7.sel=bk||null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
+ else if(J7.sel&&inn('.jar [data-b]')){}
+ else if(J7.sel&&!inn('.selsheet')){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
  else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.making=false;shut=true;rerender()}
  if(shut){e.stopPropagation();e.preventDefault()}},true);
 const app=document.getElementById('app');
@@ -1501,7 +1501,7 @@ app.addEventListener('click',e=>{const T=e.target;
  if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.sel=null;J7.chg=false;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,inSleep(i)?0:null);J7.sel=null;rerender();return}
- if((b=q('.jar [data-b]'))){const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&J7.sel.info&&J7.sel.i===blk.i&&J7.sel.n===blk.n)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
+ if((b=q('.jar [data-b]'))){const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info)J7.sel={i,n,blk};else if(J7.sel&&J7.sel.info&&J7.sel.i===blk.i&&J7.sel.n===blk.n)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
  if((b=q('.jar [data-e]'))){J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
