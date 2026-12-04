@@ -1263,6 +1263,27 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 #app .addsw .sw.on{box-shadow:0 0 0 2.5px #FFFDF8,0 0 0 4.5px #253A30}
 #app .addsw .pick{overflow:hidden}
 #app .addsw .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+/* edit buttons in settings */
+#app .edlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#app .edchip{border:0;font:inherit;font-size:13px;font-weight:700;color:#253A30;border-radius:12px;padding:7px 12px;background:linear-gradient(180deg,color-mix(in srgb,var(--jc) 70%,#fff),var(--jc));cursor:pointer}
+#app .edchip[style*="#3E4558"]{color:#F4F0E7}
+#app .edchip.on{box-shadow:0 0 0 2px #FFFDF8,0 0 0 4px #253A30}
+#app .edchip.add{background:#fff;color:#7A6F5A;box-shadow:inset 0 0 0 1.5px #E6DCC8}
+#app .edf{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.6)}
+#app .edf input#edname{font:inherit;font-size:15px;border:0;border-radius:12px;padding:10px 12px;background:#fff;color:#253A30;outline:none;box-shadow:inset 0 0 0 1.5px #E6DCC8}
+#app .edcat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#app .edcat button{border:0;font:inherit;font-size:13px;font-weight:700;color:#253A30;border-radius:12px;padding:8px 0;background:color-mix(in srgb,var(--jc) 35%,#fff);cursor:pointer}
+#app .edcat button.on{background:var(--jc);box-shadow:inset 0 0 0 2px #253A30}
+#app .edcat button.on[style*="#3E4558"]{color:#F4F0E7}
+#app .edact{display:flex;gap:8px;justify-content:flex-end}
+#app .edact button{border:0;font:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:9px 16px;cursor:pointer}
+#app .edact .ok{background:#F7CF5C;color:#253A30}
+#app .edact .del{background:#EFE7D7;color:#9A4A3E;margin-right:auto}
+#app .edreset{margin-top:10px;border:0;background:none;font:inherit;font-size:13px;color:#9A8F78;text-decoration:underline;cursor:pointer;padding:4px 2px;align-self:flex-start}
+#app div.edreset{display:flex;align-items:center;gap:8px;text-decoration:none;flex-wrap:wrap}
+#app div.edreset span{font-size:13px;color:#5E5442;flex:1}
+#app div.edreset button{border:0;font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:7px 12px;background:#EFE7D7;color:#253A30;cursor:pointer}
+#app div.edreset button[data-edreset="go"]{background:#253A30;color:#F4F0E7}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1385,7 +1406,8 @@ function scopeView(sc,off){let html='',title='',agg={};const T=today0();
   title=`${y}년`;html=`<div class="yr">${html}</div>`}
  return {html,title,agg}}
 
-function allButtons(){return ANS.concat(S.custom.map(x=>[x[0],x[1]]))}
+function baseList(){return S.btns||ANS}
+function allButtons(){return baseList().concat(S.custom.map(x=>[x[0],x[1]]))}
 function j7html(){
  const sc=J7.scope,vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),start=gridStart(cs,nowi),bl=blanks(cs,nowi,start);
  if(J7.target!=null&&!bl.includes(J7.target))J7.target=null;
@@ -1393,7 +1415,7 @@ function j7html(){
  let pi=tgt-1;while(pi>=0&&!cs[pi])pi--;const prev=pi>=0?cs[pi]:null;
  const chip=(c,s,mine)=>`<button data-c="${c}" data-s="${s}" class="${mine?'mine':''}" style="--jc:${colorOf(c,s)}">${s}</button>`;
  const ask=bl.length?`<div class="ask"><div class="q">${slotT(tgt)}–${slotT(tgt+1)}<span>칸 채우기</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}</div>
-  <div class="ans">${ANS.map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}</div>
+  <div class="ans">${baseList().map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}</div>
   <div class="row2"><button class="more" data-make="1">${J7.making?'✕':'＋ 직접'}</button></div>
   ${J7.making?`<div class="mk"><input id="j7free" placeholder="한 번만 쓰기 (Enter)" enterkeyhint="done"><div class="mkline"><input id="mkname" maxlength="6" placeholder="버튼으로 저장할 이름" value="${esc(J7.mkName)}"></div><div class="mkc">${CATS.map(k=>`<button data-cat="${k}" class="${J7.mkCat===k?'on':''}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div><div class="mkgo"><button data-mksave="1" class="save">버튼 만들기</button></div></div>`:''}</div>`:'';
  let SV=null,ranked;
@@ -1491,7 +1513,7 @@ function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHt
  <div class="srow"><label for="bed">잠드는 시간</label><select id="bed">${timeOpts(S.bed)}</select></div>
  <div class="srow"><label for="wake">일어나는 시간</label><select id="wake">${timeOpts(S.wake)}</select></div>
  <div class="srow"><label for="hourly">매시간 「지금 뭐 해요?」</label><button id="hourly" class="tog ${S.hourly?'on':''}" role="switch" aria-checked="${S.hourly}"><i></i></button></div>
- ${first?'':`<div class="sgrp"><div class="slab">내 버튼</div>${S.custom.length?`<div class="mylist">${S.custom.map(([c,s],i)=>`<span style="--jc:${colorOf(c,s)}">${esc(s)}<button data-delbtn="${i}" aria-label="${esc(s)} 지우기">×</button></span>`).join('')}</div>`:'<p class="sub">빈칸 채우기에서 ＋ 직접을 눌러 만들 수 있어요.</p>'}</div>
+ ${first?'':`${btnEditor()}
  <div class="sgrp srow2"><button class="ghost" data-testask="1">지금 질문 받아보기</button><button class="ghost warn" data-wipe="1">${J7.wipe?'한 번 더 누르면 모두 지워져요':'기록 모두 지우기'}</button></div>`}
  ${first?'<button class="pri" data-shdone="1">시작하기</button>':''}
  <p class="note">기록은 이 휴대폰에만 저장돼요.</p></div>`}
@@ -1571,6 +1593,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-shx]')||q('[data-shdone]')){if(!S.setup){S.setup=true;save()}J7.sheet=false;renderSheet();rerender();setTimeout(tick,600);return}
   if(q('#hourly')){S.hourly=!S.hourly;save();renderSheet();return}
   if((b=q('[data-delbtn]'))){S.custom.splice(+b.dataset.delbtn,1);save();renderSheet();rerender();return}
+  if(btnEdClick(q)){renderSheet();rerender();return}
   if(q('[data-testask]')){J7.sheet=false;renderSheet();rerender();showBanner();return}
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
@@ -1602,7 +1625,7 @@ app.addEventListener('keydown',e=>{
  if(e.target.id==='memoin'&&e.key==='Enter'){e.preventDefault();saveMemo();return}
  if(e.target.id==='j7free'&&e.key==='Enter'){const t=e.target.value.trim();if(!t)return;fillAsk({c:'life',s:t});const i=document.getElementById('j7free');i&&i.focus()}
  if(e.target.matches('[data-nt="open"]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();J7.notif='open';J7.notifSrc='hourly';renderNotif()}});
-app.addEventListener('input',e=>{if(e.target.id==='mkname')J7.mkName=e.target.value;if(e.target.id==='addname')J7.addName=e.target.value;if(e.target.id==='memoin')J7.memoText=e.target.value;if(e.target.id==='addcolin'){J7.addCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.addCol);l.classList.add('on')}document.querySelectorAll('.addsw .sw.on:not(.pick)').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.addc [data-addcat]').forEach(x=>x.style.setProperty('--jc',J7.addCol))}});
+app.addEventListener('input',e=>{if(e.target.id==='mkname')J7.mkName=e.target.value;if(e.target.id==='addname')J7.addName=e.target.value;if(e.target.id==='memoin')J7.memoText=e.target.value;if(e.target.id==='edname')J7.edName=e.target.value;if(e.target.id==='edcolin'){J7.edCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.edCol);l.classList.add('on')}}if(e.target.id==='addcolin'){J7.addCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.addCol);l.classList.add('on')}document.querySelectorAll('.addsw .sw.on:not(.pick)').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.addc [data-addcat]').forEach(x=>x.style.setProperty('--jc',J7.addCol))}});
 app.addEventListener('change',e=>{if(e.target.id==='bed'||e.target.id==='wake'){S[e.target.id]=+e.target.value;save();rerender()}});
 
 J7.lastDk=dk(new Date());J7.lastSlot=nowSlot();
@@ -1627,6 +1650,25 @@ function runOf(cs,i){const o=cs[i];let a=i,b=i;if(o){while(a>0&&cs[a-1]&&cs[a-1]
 
 /* first tap: the whole jelly squishes down as one, then pops back */
 function squishRun(i){const r=runOf(cellsOf(viewDate()),i);const els=[...document.querySelectorAll('.jar [data-b]')].filter(x=>{const b=+x.dataset.b;return b>=r.i&&b<r.i+r.n});els.forEach(x=>x.classList.add('squish'));const off=()=>{els.forEach(x=>x.classList.remove('squish'));document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',off)};const up=()=>setTimeout(off,90);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',off)}
+
+/* edit every button (built-in or added): name, color, group; delete; back to the original set */
+function btnEditor(){const L=allButtons(),k=J7.edBtn;const ed=(c,n,col)=>`<div class="edf"><input id="edname" maxlength="6" placeholder="활동 이름" value="${esc(J7.edName!=null?J7.edName:n)}" enterkeyhint="done"><div class="addsw">${SWATCH.map(x=>`<button class="sw${J7.edCol===x?' on':''}" data-edcol="${x}" style="--jc:${x}" aria-label="색 ${x}"></button>`).join('')}<label class="sw pick${J7.edCol&&!SWATCH.includes(J7.edCol)?' on':''}" style="--jc:${J7.edCol&&!SWATCH.includes(J7.edCol)?J7.edCol:'conic-gradient(#F08A7E,#F7CF5C,#B8C47E,#7CC3DA,#C9A7E8,#F08A7E)'}" aria-label="다른 색"><input type="color" id="edcolin" value="${J7.edCol||col}"></label></div><div class="edcat">${CATS.map(x=>`<button class="${(J7.edCat||c)===x?'on':''}" data-edcat="${x}" style="--jc:${JC[x]}">${C[x].n}</button>`).join('')}</div><div class="edact">${k>=0?`<button class="del" data-eddel="1">지우기</button>`:''}<button class="ok" data-edsave="1">${k>=0?'저장':'추가'}</button></div></div>`;
+ const chips=L.map(([c,n],i)=>`<button class="edchip${k===i?' on':''}" data-edbtn="${i}" style="--jc:${colorOf(c,n)}">${esc(n)}</button>`).join('')+`<button class="edchip add${k===-1?' on':''}" data-edbtn="-1">＋ 추가</button>`;
+ const cur=k>=0&&L[k]?ed(L[k][0],L[k][1],colorOf(L[k][0],L[k][1])):k===-1?ed('grow','','#8FA8E0'):'';
+ const reset=J7.edReset?`<div class="edreset ask2"><span>버튼을 처음 상태로 돌릴까요?</span><button data-edreset="go">돌리기</button><button data-edreset="no">취소</button></div>`:`<button class="edreset" data-edreset="ask">원래대로</button>`;
+ return `<div class="sgrp"><div class="slab">내 버튼</div><div class="edlist">${chips}</div>${cur}${reset}</div>`}
+function renameAct(o,n,c){Object.values(S.days||{}).forEach(r=>{Object.values(r||{}).forEach(x=>{if(x&&typeof x==='object'&&x.s===o){x.s=n;x.c=c}})});if(S.ccol&&S.ccol[o]&&o!==n){S.ccol[n]=S.ccol[o];delete S.ccol[o]}}
+function btnEdClick(q){let b;
+ if((b=q('[data-edbtn]'))){const k=+b.dataset.edbtn;J7.edBtn=J7.edBtn===k?null:k;J7.edName=null;J7.edCol=null;J7.edCat=null;J7.edReset=false;return true}
+ if((b=q('[data-edcol]'))){J7.edCol=J7.edCol===b.dataset.edcol?null:b.dataset.edcol;return true}
+ if((b=q('[data-edcat]'))){J7.edCat=b.dataset.edcat;return true}
+ if((b=q('[data-edreset]'))){const v=b.dataset.edreset;if(v==='ask')J7.edReset=true;else{if(v==='go'){delete S.btns;S.custom=[];S.ccol={};save()}J7.edReset=false;J7.edBtn=null}return true}
+ if(q('[data-eddel]')){const k=J7.edBtn,nb=baseList().length;if(k<nb){S.btns=baseList().slice();S.btns.splice(k,1)}else S.custom.splice(k-nb,1);J7.edBtn=null;save();return true}
+ if(q('[data-edsave]')){const k=J7.edBtn,L=allButtons(),nb=baseList().length;const old=k>=0?L[k]:null;const n=((J7.edName!=null?J7.edName:old?old[1]:'')||'').trim();if(!n){const i=document.getElementById('edname');i&&i.focus();return false}
+  const c=J7.edCat||(old?old[0]:'grow');if(L.some(([,x],i)=>x===n&&i!==k)){const i=document.getElementById('edname');if(i){i.value='';i.placeholder='이미 있는 이름이에요'}return false}
+  if(old){if(k<nb){S.btns=baseList().slice();S.btns[k]=[c,n]}else S.custom[k-nb]=[c,n];if(old[1]!==n||old[0]!==c)renameAct(old[1],n,c)}else S.custom.push([c,n]);
+  if(J7.edCol){S.ccol=S.ccol||{};S.ccol[n]=J7.edCol}J7.edBtn=null;J7.edName=null;J7.edCol=null;J7.edCat=null;save();return true}
+ return false}
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
