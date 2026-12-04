@@ -1398,6 +1398,8 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 @keyframes jpop3{0%{scale:1.03 .86}45%{scale:1.04 1.12}75%{scale:1.07 1.03}100%{scale:1.06}}
 #giftlay .gstep-card .shx{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:rgba(37,58,48,.08);color:#253A30;cursor:pointer;padding:0}
 #giftlay .g-row{grid-template-columns:52px 1fr 64px}#giftlay .g-t{text-align:right}
+#app .frp .frp-add{display:block;width:100%;margin-top:4px;padding:16px;border:1.5px dashed #D9CDB4;border-radius:22px;background:none;font:inherit;font-size:15px;font-weight:600;color:#7A6F5A;cursor:pointer}
+#app .frp .frp-add:active{background:rgba(37,58,48,.05)}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2025,7 +2027,7 @@ function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr;let body;
  if(!f||!f.id)body=`<div class="frp-empty"><p>아이디를 만들면 친구를 볼 수 있어요</p><button class="tr-btn" data-frp-set="1">아이디 만들기</button></div>`;
  else{const L=(FR.list||[]).slice();if(S.frDemo)L.unshift({id:'젤리친구',st:{s:'업무',c:'work'},demo:1});
   L.sort((a,b)=>(b.st?1:0)-(a.st?1:0));
-  body=L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 친구가 없어요</p><button class="tr-btn" data-frp-set="1">친구 추가하기</button></div>`}
+  body=L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}<button class="frp-add" data-frp-set="1">＋ 친구 추가하기</button></div>`:`<div class="frp-empty"><p>아직 친구가 없어요</p><button class="tr-btn" data-frp-set="1">친구 추가하기</button></div>`}
  return `<div class="frp-bg" data-frp-x="1"></div><aside class="frp" role="dialog" aria-label="친구"><div class="frp-hd"><h3>광장</h3>${f&&f.id?`<button class="frp-hide${S.frHide?' on':''}" data-frp-hide="1">${S.frHide?'광장으로 나가기':'들어가서 하기'}</button>`:''}<button class="nx" data-frp-x="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>${S.frHide&&f&&f.id?'<p class="frp-in">지금은 안에 들어와 있어요. 친구들 광장에는 내가 보이지 않아요.</p>':''}${body}</aside>`}
 function frPanel(){let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}
  // refreshing an open panel must not replay the slide-in (it looked like a bounce every 15s)
