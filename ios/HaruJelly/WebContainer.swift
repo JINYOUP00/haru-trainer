@@ -18,6 +18,10 @@ struct WebContainer: UIViewRepresentable {
         web.backgroundColor = UIColor(red: 0.984, green: 0.969, blue: 0.937, alpha: 1)
         web.scrollView.bounces = false
         web.scrollView.contentInsetAdjustmentBehavior = .never
+        // the app screen never zooms (pinch or double tap)
+        web.scrollView.minimumZoomScale = 1
+        web.scrollView.maximumZoomScale = 1
+        web.scrollView.pinchGestureRecognizer?.isEnabled = false
         web.navigationDelegate = context.coordinator
         context.coordinator.web = web
         web.load(URLRequest(url: WebContainer.url, cachePolicy: .reloadRevalidatingCacheData))
