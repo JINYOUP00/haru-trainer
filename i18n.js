@@ -214,6 +214,8 @@
     '광장으로 나가기': ['Back to the plaza', '広場に出る', '回到广场', 'Salir a la plaza', 'Retour sur la place'],
     '지금은 안에 들어와 있어요. 친구들 광장에는 내가 보이지 않아요.': ["You're inside now. Friends can't see you in the plaza.", '今は中にいます。友だちの広場にはあなたが見えません。', '你现在在屋里，朋友的广场上看不到你。', 'Estás dentro. Tus amigos no te ven en la plaza.', 'Vous êtes à l\'intérieur. Vos amis ne vous voient pas sur la place.'],
     '켜 두면 광장에 나가지 않아서 친구에게 보이지 않아요': ["When on, you stay out of the plaza and friends can't see you", 'オンにすると広場に出ず、友だちに見えません', '开启后不去广场，朋友看不到你', 'Si está activado, no sales a la plaza y tus amigos no te ven', 'Activé, vous restez hors de la place et vos amis ne vous voient pas'],
+    '조용히 알림 보내기': ['Quiet notifications', '静かに通知', '静音通知', 'Avisos silenciosos', 'Notifications discrètes'],
+    '소리와 진동 없이 알림만 살짝 와요': ['They arrive softly, with no sound or vibration', '音もバイブもなく、そっと届きます', '没有声音和振动，轻轻地送达', 'Llegan sin sonido ni vibración', 'Elles arrivent sans son ni vibration'],
     '예시 친구 보기': ['Show a sample friend', 'サンプルの友だちを見る', '查看示例好友', 'Ver amigo de ejemplo', "Voir un ami d'exemple"],
     '젤리친구는 업무 중일 때만 같이 뛰어요': ['The sample friend only hops while you work', 'サンプルの友だちは仕事中だけ一緒に跳ねます', '示例好友只在你工作时一起蹦跳', 'El amigo de ejemplo solo salta mientras trabajas', "L'ami d'exemple ne sautille que pendant le travail"]
   };

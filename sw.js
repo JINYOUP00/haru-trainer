@@ -27,7 +27,7 @@ self.addEventListener('push', e => {
     const d = new Date(), day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
     const cont = v && v.act && v.day === day && Date.now() - v.t < 6 * 3600e3;
     return self.registration.showNotification(cont ? NT.still(actName(v.act), v.act) : NT.ask, {
-      body: cont ? NT.bodyCont : NT.bodyAsk, tag: 'ask', renotify: true, icon: 'icon-192.png', badge: 'badge-96.png',
+      body: cont ? NT.bodyCont : NT.bodyAsk, tag: 'ask', renotify: true, silent: !!(v && v.quiet), icon: 'icon-192.png', badge: 'badge-96.png',
       actions: cont ? [{ action: 'same', title: NT.same }, { action: 'open', title: NT.other }] : [{ action: 'open', title: NT.answer }],
     }).then(() => self.clients.matchAll({ type: 'window' })).then(list => {
       // app already on screen: open the question sheet at the same time as the banner

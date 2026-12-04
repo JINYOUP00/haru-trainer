@@ -1846,7 +1846,7 @@ tick=function(){const was=J7.lastView,v=view();
 J7.lastView=view();
 
 const sync=()=>{try{window.pushSync&&window.pushSync()}catch(e){}};
-app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme],[data-every],[data-train-cycle]');if(!b)return;e.stopPropagation();
+app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme],[data-every],[data-quiet],[data-train-cycle]');if(!b)return;e.stopPropagation();
  if(b.dataset.trainOn){const sel=document.getElementById('trainUntil');const u=sel?+sel.value:48;S.lastUntil=u;
   S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};J7.scope='day';J7.spage=0;J7.off=0;save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
   setTimeout(()=>{J7.notifSrc='manual';J7.notif='open';renderNotif()},700);return}
@@ -1857,6 +1857,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data
  if(b.dataset.trainBack){J7.view=null;J7.lastView=view();render();return}
  if(b.dataset.trainCycle){S.every=({30:60,60:120,120:30})[S.every||60];save();sync();render();return}
  if(b.dataset.every){S.every=+b.dataset.every;save();sync();renderSheet();render();return}
+ if(b.dataset.quiet){S.quiet=!S.quiet;save();sync();renderSheet();try{window.haruWriteLast&&window.haruWriteLast()}catch(_){}return}
  if(b.dataset.theme){S.theme=b.dataset.theme;save();applyTheme();renderSheet();return}
 },true);
 app.addEventListener('change',e=>{if(e.target.id==='trainUntil'){S.lastUntil=+e.target.value;save()}});
@@ -1864,9 +1865,9 @@ app.addEventListener('change',e=>{if(e.target.id==='trainUntil'){S.lastUntil=+e.
 // theme picker in settings
 const baseSheet=sheetHtml;
 sheetHtml=function(){const h=baseSheet();if(!h)return h;
- const ev=S.every||60;const row0=`<div class="srow"><span>묻는 간격</span><div class="thpick evpick">${[[30,'30분'],[60,'1시간'],[120,'2시간']].map(([m,l])=>`<button data-every="${m}" class="${ev===m?'on':''}" aria-pressed="${ev===m}">${l}</button>`).join('')}</div></div>`;
+ const ev=S.every||60;const rowQ=`<div class="srow"><span>조용히 알림 보내기 <small style="display:block;font-size:11px;opacity:.7">소리와 진동 없이 알림만 살짝 와요</small></span><button class="tog ${S.quiet?'on':''}" role="switch" aria-checked="${S.quiet?'true':'false'}" aria-label="조용히 알림 보내기" data-quiet="1"><i></i></button></div>`;const row0=`<div class="srow"><span>묻는 간격</span><div class="thpick evpick">${[[30,'30분'],[60,'1시간'],[120,'2시간']].map(([m,l])=>`<button data-every="${m}" class="${ev===m?'on':''}" aria-pressed="${ev===m}">${l}</button>`).join('')}</div></div>`;
  const row=`<div class="srow"><span>디자인</span><div class="thpick">${[['A','밤'],['B','크림'],['C','노랑']].map(([k,l])=>`<button data-theme="${k}" class="sw${k} ${S.theme===k?'on':''}" aria-pressed="${S.theme===k}">${l}</button>`).join('')}</div></div>`;
- return h.replace('<div class="srow"><label for="bed">',row+'<div class="srow"><label for="bed">').replace('매시간 「지금 뭐 해요?」','「지금 뭐 해요?」 묻기').replace(/(<div class="srow"><label for="hourly">[\s\S]*?<\/button><\/div>)/,'$1'+row0)};
+ return h.replace('<div class="srow"><label for="bed">',row+'<div class="srow"><label for="bed">').replace('매시간 「지금 뭐 해요?」','「지금 뭐 해요?」 묻기').replace(/(<div class="srow"><label for="hourly">[\s\S]*?<\/button><\/div>)/,'$1'+row0+rowQ)};
 // notification card brand
 const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>하루젤리</b>')};
 // ---- 친구: 같은 걸 하는 친구가 옆에서 같이 뜀, 응원하기 ----
@@ -1929,7 +1930,7 @@ function natTop(cur,n){const cnt={};const t=today0();for(let k=0;k<14;k++){const
  allButtons().forEach(([c,s])=>{const key=c+'|'+s;cnt[key]=(cnt[key]||0)+.01});
  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k])=>{const[c,s]=k.split('|');return{c,s}}).filter(x=>!(cur&&x.c===cur.c&&x.s===cur.s)).slice(0,n||6)}
 function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active();const e=on?curEntry():null;
- const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,
+ const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,quiet:!!S.quiet,
   act:e?actName(e.s):null,cur:e?{c:e.c,s:e.s}:null,buttons:natTop(e),all:natTop(null,16),colors:Object.fromEntries(allButtons().map(([c,x])=>[x,colorOf(c,x)]))};
  const j=JSON.stringify(msg);if(j===natLast)return;natLast=j;try{window.webkit.messageHandlers.haru.postMessage(msg)}catch(_){}}
 window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;let n=0;
@@ -2034,9 +2035,9 @@ app.addEventListener('click',e=>{if(!e.target.closest('#notif [data-nsame],#noti
  getSub().then(sub=>{if(!sub)return;const d=new Date();post('/api/answered',{endpoint:sub.endpoint,date:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),slot:Math.floor((d.getHours()*60+d.getMinutes())/30)}).catch(()=>{})}).catch(()=>{})},true);
 // remember the latest activity so the push can ask 「아직 OO 중이에요?」
 function writeLast(){try{const cs=cellsOf(today0());let k=nowSlot();while(k>=0&&(!cs[k]||cs[k].a))k--;const e=k>=0?cs[k]:null;const d=today0();
- const v=e?{act:actName(e.s),day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),t:Date.now()}:{};
+ const v=e?{act:actName(e.s),day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),t:Date.now()}:{};v.quiet=!!S.quiet;
  if('caches' in window)caches.open('ta-state').then(c=>c.put('last',new Response(JSON.stringify(v),{headers:{'content-type':'application/json'}}))).catch(()=>{})}catch(_){}}
-app.addEventListener('click',()=>setTimeout(writeLast,400));document.addEventListener('click',e=>{if(e.target.closest('#notif'))setTimeout(writeLast,400)});writeLast();
+app.addEventListener('click',()=>setTimeout(writeLast,400));document.addEventListener('click',e=>{if(e.target.closest('#notif'))setTimeout(writeLast,400)});writeLast();window.haruWriteLast=writeLast;
 refresh();
 })();
 ;['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));

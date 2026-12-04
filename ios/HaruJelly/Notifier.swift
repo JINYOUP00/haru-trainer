@@ -24,6 +24,8 @@ final class Notifier {
         var all: [Btn]?
         /// Button name → "#RRGGBB", including colors the person picked.
         var colors: [String: String]?
+        /// 「조용히 알림 보내기」: no sound or vibration.
+        var quiet: Bool?
     }
 
     private let center = UNUserNotificationCenter.current()
@@ -55,7 +57,7 @@ final class Notifier {
                 let content = UNMutableNotificationContent()
                 content.title = title
                 content.body = body
-                content.sound = .default
+                content.sound = plan.quiet == true ? nil : .default
                 content.categoryIdentifier = "ask"
                 content.threadIdentifier = "ask"
                 content.userInfo = watchInfo(plan)
