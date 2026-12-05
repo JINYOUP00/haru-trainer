@@ -1528,6 +1528,13 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .frp-poke svg{width:26px;height:26px}
 #app .frp-cheer svg{width:26px;height:26px;filter:drop-shadow(0 2px 2px rgba(200,90,80,.3))}
 
+/* 점검 수정 */
+#sheet .sheet.still,#sheet .shbg.still{animation:none}
+#app .sheet::before{content:"";position:sticky;top:0;display:block;flex:none;height:58px;margin:-20px -20px -50px;z-index:5;background:transparent;pointer-events:none;transition:background .15s,box-shadow .15s}
+#app .sheet.sc::before{background:inherit;box-shadow:0 6px 10px -8px rgba(37,58,48,.25)}
+#app .sheet .slp{margin:-4px 4px 2px;font-size:12px}
+html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-top:14px}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1636,15 +1643,17 @@ function sjar(m,full,label,cls,at){at=at||'';
  return `<div class="sj ${cls||''}" ${at}><div class="sjb"><div class="sjf" style="height:${h}%">${seg}</div></div>${label?`<span class="sjl">${label}</span>`:''}</div>`}
 function scopeView(sc,off){let html='',title='',agg={};const T=today0();
  if(sc==='week'){const mon=new Date(T);mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+off*7);
-  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const m=mixOf(d);if(m)addMix(agg,m);const dd=Math.round((d-T)/864e5);html+=sjar(m,m?sumMix(m):24,WD7[i],d.getTime()===T.getTime()?'today':'',dd<=0?`data-day="${dd}" role="button"`:'')}
+  const W=[];for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const m=mixOf(d);if(m)addMix(agg,m);W.push([d,m])}const wmx=Math.max(1,...W.map(([,m])=>m?sumMix(m):0));
+  W.forEach(([d,m],i)=>{const dd=Math.round((d-T)/864e5);html+=sjar(m,wmx,WD7[i],d.getTime()===T.getTime()?'today':'',dd<=0?`data-day="${dd}" role="button"`:'')});
   const sun=new Date(mon);sun.setDate(mon.getDate()+6);title=`${mon.getMonth()+1}월 ${mon.getDate()}일 – ${sun.getMonth()===mon.getMonth()?'':sun.getMonth()+1+'월 '}${sun.getDate()}일`;
   html=`<div class="wk">${html}</div>`}
  else if(sc==='month'){const f=new Date(T.getFullYear(),T.getMonth()+off,1),days=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();const wk=[];let cur=null;
   for(let i=1;i<=days;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);if(!cur||d.getDay()===1){cur={m:{},n:0,now:false};wk.push(cur)}if(d.getTime()===T.getTime())cur.now=true;const m=mixOf(d);if(m){addMix(cur.m,m);addMix(agg,m);cur.n++}}
-  html=`<div class="wk u5" style="--n:${wk.length}">${wk.map((w,k)=>sjar(w.n?w.m:null,w.n?sumMix(w.m):1,`${k+1}주`,w.now?'today':'')).join('')}</div>`;title=`${f.getFullYear()}년 ${f.getMonth()+1}월`}
- else{const y=T.getFullYear()+off;for(let mo=0;mo<12;mo++){const dn=new Date(y,mo+1,0).getDate();const m={};let n=0;
+  const mmx=Math.max(1,...wk.map(w=>w.n?sumMix(w.m):0));html=`<div class="wk u5" style="--n:${wk.length}">${wk.map((w,k)=>sjar(w.n?w.m:null,mmx,`${k+1}주`,w.now?'today':'')).join('')}</div>`;title=`${f.getFullYear()}년 ${f.getMonth()+1}월`}
+ else{const y=T.getFullYear()+off,YM=[];for(let mo=0;mo<12;mo++){const dn=new Date(y,mo+1,0).getDate();const m={};let n=0;
    for(let i=1;i<=dn;i++){const x=mixOf(new Date(y,mo,i));if(x){addMix(m,x);n++}}
-   if(n)addMix(agg,m);html+=sjar(n?m:null,n?sumMix(m):1,`${mo+1}`,(y===T.getFullYear()&&mo===T.getMonth())?'today':'')}
+   if(n)addMix(agg,m);YM.push([n?m:null,mo])}
+  const ymx=Math.max(1,...YM.map(([m])=>m?sumMix(m):0));html=YM.map(([m,mo])=>sjar(m,ymx,`${mo+1}`,(y===T.getFullYear()&&mo===T.getMonth())?'today':'')).join('');
   title=`${y}년`;html=`<div class="wk u12">${html}</div>`}
  return {html,title,agg}}
 
@@ -1751,15 +1760,16 @@ const timeOpts=sel=>{let o='';for(let i=0;i<48;i++)o+=`<option value="${i}" ${i=
 function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHtml();if(J7.sheet==='plus')return plusHtml();if(J7.sheet==='gp')return gpHtml();if(J7.sheet==='gpin')return gpInHtml();if(J7.sheet==='btn')return `<div class="shbg" data-shx="1"></div><div class="sheet btnsh" role="dialog" aria-label="버튼 고치기"><button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h3>버튼 고치기</h3>${btnEditor()}</div>`;const first=!S.setup;
  return `<div class="shbg" data-shx="1"></div><div class="sheet" role="dialog" aria-label="설정">${first?'':`<button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`}
  <h3>${first?'잠자는 시간을 알려주세요':'설정'}</h3>
- <p class="sub">이 시간에는 묻지 않고, 젤리 벽에서도 비워 둬요.</p>
+ ${first?'<p class="sub">이 시간에는 묻지 않고, 젤리 벽에서도 비워 둬요.</p>':''}
  <div class="srow"><label for="bed">잠드는 시간</label><select id="bed">${timeOpts(S.bed)}</select></div>
  <div class="srow"><label for="wake">일어나는 시간</label><select id="wake">${timeOpts(S.wake)}</select></div>
+ ${first?'':'<p class="sub slp">이 시간에는 묻지 않고, 젤리 벽에서도 비워 둬요.</p>'}
  <div class="srow"><label for="hourly">매시간 「지금 뭐 해요?」</label><button id="hourly" class="tog ${S.hourly?'on':''}" role="switch" aria-checked="${S.hourly}"><i></i></button></div>
  ${first?'':`${plusRow()}${btnEditor()}
  ${backupHtml()}<div class="sgrp srow2"><button class="ghost" data-testask="1">지금 질문 받아보기</button><button class="ghost warn" data-wipe="1">${J7.wipe?'한 번 더 누르면 모두 지워져요':'기록 모두 지우기'}</button></div>`}
  ${first?'<button class="pri" data-shdone="1">시작하기</button>':''}
  <p class="note">기록은 이 휴대폰에만 저장돼요.</p></div>`}
-function renderSheet(){document.getElementById('sheet').innerHTML=sheetHtml()}
+function renderSheet(){const h=document.getElementById('sheet'),o=h.querySelector('.sheet'),k=String(J7.sheet),same=!!(o&&J7._shk===k),top=o?o.scrollTop:0;h.innerHTML=sheetHtml();J7._shk=J7.sheet?k:null;const n=h.querySelector('.sheet');if(n&&same){n.classList.add('still');n.scrollTop=top;const bg=h.querySelector('.shbg');bg&&bg.classList.add('still')}}
 
 function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;
  const mj=pg.querySelector('.jar.month');if(mj){let y0=null,x0=0;mj.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});mj.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.3){J7.mj=Date.now();monGo(dy<0?1:-1)}});mj.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX)||Math.abs(e.deltaY)<20)return;e.preventDefault();if(Date.now()-(J7._mw||0)<500)return;J7._mw=Date.now();monGo(e.deltaY>0?1:-1)},{passive:false})}
@@ -1862,7 +1872,7 @@ app.addEventListener('click',e=>{const T=e.target;
  if(q('[data-imsave]')){saveIm();return}
  if((b=q('[data-mcol]'))){J7.memoCol=b.dataset.mcol;rerender();return}
  if(q('[data-memosave]')){saveMemo();return}
- if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.sel=null;J7.chg=false;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
+ if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.chg=false;J7.memo=true;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,inSleep(i)?0:null);J7.sel=null;rerender();return}
  if((b=q('.jar [data-b]'))){J7.imEdit=null;J7.imText=null;const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info)J7.sel={i,n,blk};else if(J7.sel&&J7.sel.info)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
@@ -2054,9 +2064,9 @@ function gpInHtml(){const g=GP.in||{};const head=`<div class="shbg" data-shx="1"
  if(g.state==='none')return head+`<h3>선물을 찾지 못했어요</h3><p class="sub pl-c">링크가 맞는지 보낸 친구에게 확인해 주세요</p></div>`;
  if(g.state==='used')return head+`<h3>이미 받은 선물이에요</h3><p class="sub pl-c">선물 코드는 한 번만 쓸 수 있어요</p></div>`;
  if(g.state==='got')return head+`<h3>선물을 받았어요!</h3><p class="sub pl-c">${plDate(S.gpass.until)}까지 하루젤리를 쓸 수 있어요</p><button class="pl-cta" data-shdone="1">젤리 쌓으러 가기</button></div>`;
- return head+`<h3>${g.from?esc(g.from)+'님이 ':''}1년 이용권을<br>선물했어요</h3>${g.msg?`<p class="gp-msg">“${esc(g.msg)}”</p>`:''}<p class="sub pl-c">받은 날부터 1년 동안 하루젤리를 쓸 수 있어요</p>${plNative()?'':`<div class="gp-code">${g.code.slice(0,4)}-${g.code.slice(4)}</div><p class="sub pl-c">하루젤리 앱을 열고 설정 › 하루젤리 이용권 › 「선물 코드가 있어요」에 이 코드를 넣어 주세요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 하루젤리 받기</a></div>`}<button class="pl-cta" data-gpget="1" ${g.state==='busy'?'disabled':''}>${g.state==='busy'?'잠시만요…':'선물 받기'}</button>${g.state==='fail'?'<p class="pl-msg">받지 못했어요. 잠시 뒤에 다시 해 주세요</p>':''}</div>`}
+ const per=g.days&&g.days<300?'1달':'1년';return head+`<h3>${g.from?esc(g.from)+'님이 ':''}${per} 이용권을<br>선물했어요</h3>${g.msg?`<p class="gp-msg">“${esc(g.msg)}”</p>`:''}<p class="sub pl-c">받은 날부터 ${per} 동안 하루젤리를 쓸 수 있어요</p>${plNative()?'':`<div class="gp-code">${g.code.slice(0,4)}-${g.code.slice(4)}</div><p class="sub pl-c">하루젤리 앱을 열고 설정 › 하루젤리 이용권 › 「선물 코드가 있어요」에 이 코드를 넣어 주세요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 하루젤리 받기</a></div>`}<button class="pl-cta" data-gpget="1" ${g.state==='busy'?'disabled':''}>${g.state==='busy'?'잠시만요…':'선물 받기'}</button>${g.state==='fail'?'<p class="pl-msg">받지 못했어요. 잠시 뒤에 다시 해 주세요</p>':''}</div>`}
 window.gpOpen=()=>{if(J7.frOpen&&window.frOpenX){frOpenX(false);J7.sheetFrom='frp'}GP.step='form';J7.sheet='gp';renderSheet()};
-async function gpPeek(c){GP.in={code:c,state:'load'};J7.sheet='gpin';renderSheet();const r=await gpApi('peek',{code:c});GP.in=r.ok?{code:c,from:r.from,msg:r.msg,state:r.used?'used':''}:{code:c,state:'none'};renderSheet()}
+async function gpPeek(c){GP.in={code:c,state:'load'};J7.sheet='gpin';renderSheet();const r=await gpApi('peek',{code:c});GP.in=r.ok?{code:c,from:r.from,msg:r.msg,days:r.days||365,state:r.used?'used':''}:{code:c,state:'none'};renderSheet()}
 (()=>{const q=new URLSearchParams(location.search),c=(q.get('gift')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)return;q.delete('gift');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));setTimeout(()=>gpPeek(c),700)})();
 document.addEventListener('input',e=>{if(e.target.id==='gpto')GP.to=e.target.value;if(e.target.id==='gpmsg')GP.msg=e.target.value});
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-gpbuy],[data-gpshare],[data-gpretry],[data-gpget],[data-gpopen],[data-gpcodeopen],[data-gpcode]');if(!t)return;e.stopPropagation();
@@ -2070,6 +2080,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-gpbu
   try{await navigator.clipboard.writeText(text+' '+url);t.textContent='링크를 복사했어요'}catch(_){}return}
  if(t.dataset.gpget){const g=GP.in;g.state='busy';renderSheet();const r=await gpApi('redeem',{code:g.code,dev:gpDev()});
   if(r.ok){S.gpass={until:r.until,from:r.from||'',code:g.code};save();g.state='got'}else g.state=r.error==='used'?'used':'fail';renderSheet();try{render()}catch(_){}}},true);
+
+// 키보드가 올라와도 광장 제목·닫기가 보이게: 보이는 화면 높이에 맞춤
+(()=>{const vv=window.visualViewport;if(!vv)return;const f=()=>{const r=document.documentElement,kb=vv.height<window.innerHeight-80;r.classList.toggle('kb',kb);if(kb){r.style.setProperty('--vvh',vv.height+'px');r.style.setProperty('--vvt',vv.offsetTop+'px')}};vv.addEventListener('resize',f);vv.addEventListener('scroll',f)})();
+// 설정처럼 긴 창은 내리면 닫기 버튼 뒤에 띠가 생겨 아래 줄과 겹치지 않음
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('sheet'))t.classList.toggle('sc',t.scrollTop>8)},true);
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){

@@ -406,6 +406,8 @@
     [/^「(.+)」는 아직 광장에 없어요$/, function (m) { return ['"' + m[1] + '" isn\'t in the Plaza yet', '「' + m[1] + '」はまだ広場にいません', '「' + m[1] + '」还不在广场上', '«' + m[1] + '» aún no está en la plaza', '« ' + m[1] + ' » n\'est pas encore sur la place'][L]; }],
     [/^(.+)님을 툭 찔러봤어요$/, function (m) { return ['You poked ' + m[1], m[1] + 'さんをつつきました', '你戳了' + m[1] + '一下', 'Tocaste a ' + m[1], 'Vous avez poussé ' + m[1]][L]; }],
     [/^(.+)님이 툭 찔러봤어요$/, function (m) { return [m[1] + ' poked you', m[1] + 'さんがつつきました', m[1] + '戳了你一下', m[1] + ' te tocó', m[1] + ' vous a poussé'][L]; }],
+    [/^받은 날부터 1달 동안 하루젤리를 쓸 수 있어요$/, function () { return ['Use HaruJelly for a month from today', '受け取った日から1か月使えます', '从领取当天起可用一个月', 'Usa HaruJelly un mes desde hoy', "Profitez de HaruJelly un mois dès aujourd'hui"][L]; }],
+    [/^(.+)님이 1달 이용권을$/, function (m) { return [m[1] + ' gave you a 1-month Pass', m[1] + 'さんが1か月利用券を', m[1] + '送你1个月会员', m[1] + ' te regaló un Pase de 1 mes', m[1] + ' vous offre un Pass 1 mois'][L]; }],
     [/^(.+)님이 1년 이용권을$/, function (m) { return [m[1] + ' gave you a 1-year Pass', m[1] + 'さんが1年利用券を', m[1] + '送你1年会员', m[1] + ' te regaló un Pase de 1 año', m[1] + ' vous offre un Pass 1 an'][L]; }],
     [/^(.+)님에게 링크를 보내면 바로 받을 수 있어요$/, function (m) { return ['Send ' + m[1] + ' the link to redeem it right away', m[1] + 'さんにリンクを送ればすぐ受け取れます', '把链接发给' + m[1] + '即可马上领取', 'Envía el enlace a ' + m[1] + ' para canjearlo', 'Envoyez le lien à ' + m[1]][L]; }],
     [/^(\S+) 결제하고 선물하기$/, function (m) { return ['Pay ' + m[1] + ' and gift', m[1] + 'を払ってプレゼント', '支付' + m[1] + '并赠送', 'Pagar ' + m[1] + ' y regalar', 'Payer ' + m[1] + ' et offrir'][L]; }],
