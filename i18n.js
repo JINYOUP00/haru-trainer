@@ -222,6 +222,7 @@
     '많이 한 순서': ['Most to least', '多い順', '从多到少', 'De más a menos', 'Du plus au moins'],
     '하루 중 언제': ['When in the day', '一日のいつ', '一天中的什么时候', '¿Cuándo en el día?', 'À quel moment de la journée'],
     '고마워요': ['Thank you', 'ありがとう', '谢谢', 'Gracias', 'Merci'],
+    '젤리를 한 번 더 누르면 30분씩 고칠 수 있어요': ['Tap a jelly again to edit 30 minutes at a time', 'もう一度ゼリーを押すと30分ずつ直せます', '再点一次果冻，可按30分钟修改', 'Toca otra vez para editar de 30 en 30 min', 'Touchez à nouveau pour modifier par 30 min'],
     '예시 친구 보기': ['Show a sample friend', 'サンプルの友だちを見る', '查看示例好友', 'Ver amigo de ejemplo', "Voir un ami d'exemple"],
     '젤리친구는 업무 중일 때만 같이 뛰어요': ['The sample friend only hops while you work', 'サンプルの友だちは仕事中だけ一緒に跳ねます', '示例好友只在你工作时一起蹦跳', 'El amigo de ejemplo solo salta mientras trabajas', "L'ami d'exemple ne sautille que pendant le travail"]
   };
