@@ -223,6 +223,14 @@
     '하루 중 언제': ['When in the day', '一日のいつ', '一天中的什么时候', '¿Cuándo en el día?', 'À quel moment de la journée'],
     '고마워요': ['Thank you', 'ありがとう', '谢谢', 'Gracias', 'Merci'],
     '젤리를 한 번 더 누르면 30분씩 고칠 수 있어요': ['Tap a jelly again to edit 30 minutes at a time', 'もう一度ゼリーを押すと30分ずつ直せます', '再点一次果冻，可按30分钟修改', 'Toca otra vez para editar de 30 en 30 min', 'Touchez à nouveau pour modifier par 30 min'],
+    '광장 아이디': ['Plaza ID', '広場ID', '广场ID', 'ID de la plaza', 'ID de la place'],
+    '기록 백업': ['Backup', '記録のバックアップ', '记录备份', 'Copia de seguridad', 'Sauvegarde'],
+    '백업 파일 만들기': ['Save backup file', 'バックアップを作る', '创建备份文件', 'Crear copia', 'Créer une sauvegarde'],
+    '백업 불러오기': ['Restore backup', 'バックアップを読み込む', '导入备份', 'Restaurar copia', 'Restaurer'],
+    '바꾸기': ['Replace', '置き換える', '替换', 'Reemplazar', 'Remplacer'],
+    '백업을 불러왔어요': ['Backup restored', 'バックアップを読み込みました', '已导入备份', 'Copia restaurada', 'Sauvegarde restaurée'],
+    '하루젤리 백업 파일이 아니에요': ["This isn't a HaruJelly backup file", 'ハルゼリーのバックアップではありません', '这不是하루젤리备份文件', 'No es una copia de HaruJelly', "Ce n'est pas une sauvegarde HaruJelly"],
+    '휴대폰을 바꾸거나 앱을 지워도 기록을 지킬 수 있게, 가끔 백업 파일을 만들어 두세요.': ['Make a backup file now and then, so your records are safe if you change phones or delete the app.', '機種変更やアプリ削除に備えて、ときどきバックアップを作っておきましょう。', '为了换手机或删除应用后记录不丢失，请不时创建备份文件。', 'Crea una copia de vez en cuando para no perder tus registros si cambias de móvil.', 'Faites une sauvegarde de temps en temps pour garder vos données si vous changez de téléphone.'],
     '예시 친구 보기': ['Show a sample friend', 'サンプルの友だちを見る', '查看示例好友', 'Ver amigo de ejemplo', "Voir un ami d'exemple"],
     '젤리친구는 업무 중일 때만 같이 뛰어요': ['The sample friend only hops while you work', 'サンプルの友だちは仕事中だけ一緒に跳ねます', '示例好友只在你工作时一起蹦跳', 'El amigo de ejemplo solo salta mientras trabajas', "L'ami d'exemple ne sautille que pendant le travail"]
   };

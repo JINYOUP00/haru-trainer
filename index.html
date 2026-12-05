@@ -1401,6 +1401,14 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .jar .j7.f.idim{background:color-mix(in srgb,var(--jc) 22%,rgba(255,255,255,.35))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--jc) 45%,transparent),inset 0 -6px 10px -6px color-mix(in srgb,var(--jc) 40%,transparent)!important;filter:none;transition:background .25s,box-shadow .25s}
 #app .jar .j7.f.idim .mb2,#app .jar .j7.f.idim .mtabs{opacity:.45}
 
+/* 기록 백업 */
+#app .bkgrp .srow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#app .bkgrp .bkin{display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center}
+#app .bkgrp .bkask{margin-top:8px;padding:12px;border-radius:16px;background:#FFF4D6}
+#app .bkgrp .bkask p{margin:0 0 10px;font-size:14px;color:#253A30}
+#app .bkgrp .bkyes{border:0;border-radius:14px;padding:12px;font:inherit;font-weight:700;background:#F7CF5C;color:#253A30;cursor:pointer}
+#app .bkgrp .bkmsg{margin-top:6px;color:#4E7A5A}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1630,7 +1638,7 @@ function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHt
  <div class="srow"><label for="wake">일어나는 시간</label><select id="wake">${timeOpts(S.wake)}</select></div>
  <div class="srow"><label for="hourly">매시간 「지금 뭐 해요?」</label><button id="hourly" class="tog ${S.hourly?'on':''}" role="switch" aria-checked="${S.hourly}"><i></i></button></div>
  ${first?'':`${btnEditor()}
- <div class="sgrp srow2"><button class="ghost" data-testask="1">지금 질문 받아보기</button><button class="ghost warn" data-wipe="1">${J7.wipe?'한 번 더 누르면 모두 지워져요':'기록 모두 지우기'}</button></div>`}
+ ${backupHtml()}<div class="sgrp srow2"><button class="ghost" data-testask="1">지금 질문 받아보기</button><button class="ghost warn" data-wipe="1">${J7.wipe?'한 번 더 누르면 모두 지워져요':'기록 모두 지우기'}</button></div>`}
  ${first?'<button class="pri" data-shdone="1">시작하기</button>':''}
  <p class="note">기록은 이 휴대폰에만 저장돼요.</p></div>`}
 function renderSheet(){document.getElementById('sheet').innerHTML=sheetHtml()}
@@ -1828,6 +1836,25 @@ function btnEdClick(q){let b;
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar .j7.gray'))e.preventDefault()},true);
 })();
 
+// ---- 기록 백업: save everything to a file, and bring it back on a new phone ----
+function backupHtml(){const r=J7.bk;return `<div class="sgrp bkgrp"><div class="slab">기록 백업</div>
+ <p class="sub">휴대폰을 바꾸거나 앱을 지워도 기록을 지킬 수 있게, 가끔 백업 파일을 만들어 두세요.${S.lastBackup?` 마지막 백업 ${(d=>`${d.getMonth()+1}월 ${d.getDate()}일`)(new Date(S.lastBackup))}`:''}</p>
+ <div class="srow2"><button class="ghost bkout" data-bkout="1">백업 파일 만들기</button><label class="ghost bkin">백업 불러오기<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label></div>
+ ${r&&r.ask?`<div class="bkask"><p>${r.days}일 치 기록이 든 백업이에요. 지금 기록을 이 백업으로 바꿀까요?</p><div class="srow2"><button data-bkgo="1" class="bkyes">바꾸기</button><button data-bkno="1" class="ghost">취소</button></div></div>`:''}
+ ${r&&r.msg?`<p class="sub bkmsg">${esc(r.msg)}</p>`:''}</div>`}
+function bkName(){const d=new Date();return `harujelly-backup-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`}
+async function bkOut(){const data=JSON.stringify({app:'harujelly',v:1,t:Date.now(),state:S});const name=bkName();
+ const file=new File([data],name,{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});S.lastBackup=Date.now();save();J7.bk={msg:'백업 파일을 만들었어요. 파일 앱이나 iCloud Drive에 보관해 두세요'};renderSheet();return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const u=URL.createObjectURL(file);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.lastBackup=Date.now();save();J7.bk={msg:'백업 파일을 저장했어요 ('+name+')'}}catch(_){J7.bk={msg:'백업 파일을 만들지 못했어요'}}renderSheet()}
+document.addEventListener('change',e=>{if(e.target.id!=='bkfile')return;const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const o=JSON.parse(rd.result);const st=o&&o.app==='harujelly'&&o.state;if(!st||typeof st.days!=='object')throw 0;
+  const days=Object.keys(st.days).filter(k=>Object.keys(st.days[k]||{}).length).length;J7.bk={ask:1,days,st}}catch(_){J7.bk={msg:'하루젤리 백업 파일이 아니에요'}}renderSheet()};rd.readAsText(f)},true);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bkout],[data-bkgo],[data-bkno]');if(!t)return;e.stopPropagation();
+ if(t.dataset.bkout){bkOut();return}
+ if(t.dataset.bkno){J7.bk=null;renderSheet();return}
+ if(t.dataset.bkgo&&J7.bk&&J7.bk.st){const st=J7.bk.st;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,st);S.setup=true;save();J7.bk={msg:'백업을 불러왔어요'};renderSheet();rerender();try{typeof sync==='function'&&sync()}catch(_){}}},true);
+
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
 if(S.theme==null)S.theme='B';
@@ -1997,7 +2024,7 @@ const baseSheet2=sheetHtml;
 sheetHtml=function(){const h=baseSheet2();if(!h||!S.setup||J7.sheet!==true)return h;const f=S.fr;
  const body=!f?`${S.frInvite?`<p class="frme"><b>${esc(S.frInvite)}</b>님이 초대했어요. 아이디를 만들면 바로 친구가 돼요.</p>`:''}<div class="frrow"><input id="frid" maxlength="12" placeholder="내 아이디 정하기" autocomplete="off"><button data-frmake="1">만들기</button></div><details class="frmore"><summary>쓰던 아이디가 있어요</summary><div class="frrow"><input id="frcodein" placeholder="복구 코드" autocomplete="off"><button data-frrestore="1">불러오기</button></div></details>`
   :`<p class="frme">내 아이디 <b>${esc(f.id)}</b></p><button class="frinv" data-frinvite="1">친구 초대하기</button><div class="frrow"><input id="fradd" maxlength="12" placeholder="친구 아이디" autocomplete="off"><button data-fradd="1">친구 추가</button></div>${(f.list||[]).length?`<div class="mylist">${f.list.map(x=>`<span style="--jc:#F7CF5C">${esc(x)}<button data-frdel="${esc(x)}" aria-label="${esc(x)} 친구 끊기">×</button></span>`).join('')}</div>`:''}`;
- const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p>${f?`<button class="ghost frcodebtn" data-frcode="1">복구 코드 복사</button>`+(J7.frWipe?`<div class="frwipe"><p>정말 지울까요? 친구 목록과 응원 기록도 함께 지워지고 되돌릴 수 없어요.</p><div class="frrow"><button data-frwipe="yes" class="frwipeyes">지우기</button><button data-frwipe="no" class="ghost">취소</button></div></div>`:`<button class="ghost frwipebtn" data-frwipe="ask">내 아이디 지우기</button>`):''}${f?`<div class="srow"><span>들어가서 하기 <small style="display:block;font-size:11px;opacity:.7">켜 두면 광장에 나가지 않아서 친구에게 보이지 않아요</small></span><button class="tog ${S.frHide?'on':''}" role="switch" aria-checked="${S.frHide?'true':'false'}" aria-label="들어가서 하기" data-frhide="1"><i></i></button></div>`:''}<div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
+ const sec=`<div class="sgrp frgrp"><div class="slab">광장 아이디</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p>${f?`<button class="ghost frcodebtn" data-frcode="1">복구 코드 복사</button>`+(J7.frWipe?`<div class="frwipe"><p>정말 지울까요? 친구 목록과 응원 기록도 함께 지워지고 되돌릴 수 없어요.</p><div class="frrow"><button data-frwipe="yes" class="frwipeyes">지우기</button><button data-frwipe="no" class="ghost">취소</button></div></div>`:`<button class="ghost frwipebtn" data-frwipe="ask">내 아이디 지우기</button>`):''}${f?`<div class="srow"><span>들어가서 하기 <small style="display:block;font-size:11px;opacity:.7">켜 두면 광장에 나가지 않아서 친구에게 보이지 않아요</small></span><button class="tog ${S.frHide?'on':''}" role="switch" aria-checked="${S.frHide?'true':'false'}" aria-label="들어가서 하기" data-frhide="1"><i></i></button></div>`:''}<div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
  return h.replace('<div class="sgrp"><div class="slab">내 버튼</div>',sec+'<div class="sgrp"><div class="slab">내 버튼</div>')};
 
 // ---- iPhone app bridge: the native shell schedules local notifications with action buttons (also on Apple Watch) ----
