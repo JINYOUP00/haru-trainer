@@ -1942,7 +1942,7 @@ const plPost=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assig
 const plId=k=>'io.github.jinyoup00.harujelly.plus.'+k;
 window.isPlus=()=>!!(S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now()));
 window.haruStore={on(m){if(!m)return;
- if(m.event==='products'){PL.products=m.ok?(m.list||[]):[];if(PL.products.length&&!S.trial0){S.trial0=Date.now();save()}}
+ if(m.event==='products'){PL.products=m.ok?(m.list||[]):[];}
  else if(m.event==='status'){S.plus={on:!!m.plus,until:m.until||0,trial:!!m.trial,product:m.product||''};save()}
  else if(m.event==='buy'){PL.busy=false;if(m.ok&&/plus\./.test(m.id)){PL.msg='done';if(window.nativeSchedule)try{render()}catch(_){}}else if(m.ok&&/gift\./.test(m.id)){if(window.giftBought)giftBought(m)}else PL.msg=m.error==='cancel'?'':m.error==='pending'?'pending':'fail'}
  if(J7.sheet)renderSheet();else rerender()}};
@@ -1952,30 +1952,29 @@ function plReady(){return (PL.products&&PL.products.length&&plProd('yearly')&&pl
 function plPrice(k){const p=plProd(k);return p?p.price:(k==='yearly'?'₩19,000':'₩1,900')}
 function plTrial(){const p=plProd(PL.plan);return p?(p.trialOk!==false&&p.trialDays?p.trialDays:0):0}
 function plDate(ms){const d=new Date(ms);return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`}
-const TRIAL=7;function plLeft(){if(!S.trial0)return TRIAL;return Math.max(0,TRIAL-Math.floor((Date.now()-S.trial0)/864e5))}
-window.plLocked=()=>!!(plNative()&&S.trial0&&!isPlus()&&plLeft()<=0);
+window.plLocked=()=>!!(plNative()&&PL.products&&PL.products.length&&!isPlus());
 document.addEventListener('click',e=>{if(!plLocked())return;const t=e.target.closest('.ans button,.nchips button,[data-s],[data-ns],[data-mood],[data-mksave],[data-edsave],[data-train-on],[data-nsame],[data-nc]');if(!t||t.closest('.plsh,.btnsh'))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();PL.msg='';J7.notif=false;J7.sheet='plus';try{renderNotif()}catch(_){}renderSheet()},true);
 function plusRow(){if(!plReady()&&!isPlus())return '';const on=isPlus();
- return `<button class="sgrp plrow" data-plusopen="1"><span class="pl-jelly"><b><i></i><i></i></b></span><span class="pl-tx"><b>하루젤리 이용권</b><span>${on?'사용 중'+(S.plus.until?` · ${plDate(S.plus.until)}까지`:''):plLeft()>0?`무료 체험 ${plLeft()}일 남았어요`:'무료 체험이 끝났어요'}</span></span><span class="pl-go">›</span></button>`}
+ return `<button class="sgrp plrow" data-plusopen="1"><span class="pl-jelly"><b><i></i><i></i></b></span><span class="pl-tx"><b>하루젤리 이용권</b><span>${on?(S.plus.trial?'무료 체험 중':'사용 중')+(S.plus.until?` · ${plDate(S.plus.until)}까지`:''):plTrial()?`${plTrial()}일 무료 체험`:'이용권으로 계속 기록해요'}</span></span><span class="pl-go">›</span></button>`}
 const X16='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function plusHtml(){const on=isPlus(),tr=plTrial(),yp=plPrice('yearly'),mp=plPrice('monthly'),plan=PL.plan,price=plan==='yearly'?yp:mp,per=plan==='yearly'?'1년':'1달';
  const feats=[['젤리로 하루 기록','정해 둔 시간마다 살짝 물어보고, 하루를 젤리로 쌓아요'],['주 · 달 · 년 모아 보기','쌓인 젤리와 그래프로 내 시간을 돌아봐요'],['광장과 7일째 선물','친구와 함께하고, 한 주 리포트를 선물로 받아요'],['광고 없이','처음부터 끝까지 광고가 없어요']];
  const head=`<div class="shbg" data-shx="1"></div><div class="sheet plsh" role="dialog" aria-label="하루젤리 이용권"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button>
  <div class="pl-hero"><span class="pl-jelly big"><b><i></i><i></i></b></span><span class="pl-spark s1"></span><span class="pl-spark s2"></span><span class="pl-spark s3"></span></div><h3>하루젤리 이용권</h3>`;
- if(on)return head+`<p class="sub pl-c">이용권을 쓰고 있어요${S.plus.until?`<br>${plDate(S.plus.until)}까지`:''}</p>
+ if(on)return head+`<p class="sub pl-c">${S.plus.trial?'무료 체험 중이에요':'이용권을 쓰고 있어요'}${S.plus.until?`<br>${plDate(S.plus.until)}${S.plus.trial?'에 첫 결제가 돼요':'까지'}`:''}</p>
   <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
   <button class="ghost pl-wide" data-plusmanage="1">구독 관리 · 해지</button></div>`;
  if(!plNative()&&!S.plusPreview)return head+`<p class="sub pl-c">이용권은 아이폰 앱에서 시작할 수 있어요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 열기</a></div>`;
- return head+`<p class="sub pl-c">${plLocked()?'무료 체험이 끝났어요.<br>이용권으로 계속 기록할 수 있어요.<br>지난 기록은 언제든 볼 수 있어요':plLeft()<TRIAL?`무료 체험이 ${plLeft()}일 남았어요`:`처음 ${TRIAL}일은 무료로 써 보세요`}</p>
+ return head+`<p class="sub pl-c">${tr?`처음 ${tr}일은 무료예요.<br>체험 중에 해지하면 결제되지 않아요`:'이용권으로 계속 기록할 수 있어요.<br>지난 기록은 언제든 볼 수 있어요'}</p>
  <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
  <div class="pl-plans" role="radiogroup">
   <button class="pl-plan ${plan==='yearly'?'on':''}" data-plan="yearly" role="radio" aria-checked="${plan==='yearly'}"><span class="pl-badge">2달치 아껴요</span><b>1년</b><strong>${yp}</strong><small>한 달에 약 1,583원</small></button>
   <button class="pl-plan ${plan==='monthly'?'on':''}" data-plan="monthly" role="radio" aria-checked="${plan==='monthly'}"><b>1달</b><strong>${mp}</strong><small>매달 결제</small></button>
  </div>
- <button class="pl-cta" data-plusbuy="1" ${PL.busy?'disabled':''}>${PL.busy?'잠시만요…':tr?`${tr}일 무료로 시작하기`:'이용권 시작하기'}</button>
+ <button class="pl-cta" data-plusbuy="1" ${PL.busy?'disabled':''}>${PL.busy?'잠시만요…':tr?`${tr}일 무료 체험 시작`:'이용권 시작하기'}</button>
  ${PL.msg==='done'?'<p class="pl-msg ok">이용권이 시작됐어요!</p>':PL.msg==='pending'?'<p class="pl-msg">결제 승인을 기다리고 있어요</p>':PL.msg==='fail'?'<p class="pl-msg">결제를 마치지 못했어요. 잠시 뒤에 다시 해 주세요</p>':''}
- <p class="pl-fine">${tr?`${tr}일 무료 체험이 끝나면 ${per}마다 ${price}이 자동으로 결제돼요. `:`${per}마다 ${price}이 자동으로 결제돼요. `}다음 결제 24시간 전까지 해지하지 않으면 구독이 이어져요. 해지는 아이폰 설정 › 내 이름 › 구독에서 언제든 할 수 있어요.</p>
+ <p class="pl-fine">${tr?`${tr}일 무료 체험이 끝나면 ${per}마다 ${price}이 자동으로 결제돼요. `:`${per}마다 ${price}이 자동으로 결제돼요. `}체험이나 구독이 끝나기 24시간 전까지 해지하지 않으면 자동으로 이어져요. 해지는 아이폰 설정 › 내 이름 › 구독에서 언제든 할 수 있어요.</p>
  <div class="pl-links"><button data-plusrestore="1">구매 복원</button><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">이용약관</a><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a></div></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-plusopen],[data-plan],[data-plusbuy],[data-plusrestore],[data-plusmanage]');if(!t)return;e.stopPropagation();
  if(t.dataset.plusopen){PL.msg='';J7.sheet='plus';if(plNative())plPost({op:'products'});renderSheet();return}
