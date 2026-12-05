@@ -1956,14 +1956,14 @@ function plusRow(){if(!plReady()&&!isPlus())return '';const on=isPlus();
  return `<button class="sgrp plrow" data-plusopen="1"><span class="pl-jelly"><b><i></i><i></i></b></span><span class="pl-tx"><b>하루젤리 플러스</b><span>${on?(S.plus.trial?'무료 체험 중':'사용 중')+(S.plus.until?` · ${plDate(S.plus.until)}까지`:''):'7일 무료로 써 보기'}</span></span><span class="pl-go">›</span></button>`}
 const X16='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function plusHtml(){const on=isPlus(),tr=plTrial(),yp=plPrice('yearly'),mp=plPrice('monthly'),plan=PL.plan,price=plan==='yearly'?yp:mp,per=plan==='yearly'?'1년':'1달';
- const feats=[['패턴 분석','언제 가장 집중이 잘 되는지, 시간이 어디로 새는지 알려줘요'],['맞춤 코칭','내 기록에 맞춘 작은 다음 걸음을 제안해요'],['더 깊은 주간 선물','7일째 선물 리포트를 더 자세히 받아요']];
+ const feats=[['젤리로 하루 기록','정해 둔 시간마다 살짝 물어보고, 하루를 젤리로 쌓아요'],['주 · 달 · 년 모아 보기','쌓인 젤리와 그래프로 내 시간을 돌아봐요'],['광장과 7일째 선물','친구와 함께하고, 한 주 리포트를 선물로 받아요'],['광고 없이','처음부터 끝까지 광고가 없어요']];
  const head=`<div class="shbg" data-shx="1"></div><div class="sheet plsh" role="dialog" aria-label="하루젤리 플러스"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button>
  <div class="pl-hero"><span class="pl-jelly big"><b><i></i><i></i></b></span><span class="pl-spark s1"></span><span class="pl-spark s2"></span><span class="pl-spark s3"></span></div><h3>하루젤리 플러스</h3>`;
  if(on)return head+`<p class="sub pl-c">${S.plus.trial?'무료 체험 중이에요':'플러스를 쓰고 있어요'}${S.plus.until?`<br>${plDate(S.plus.until)}까지${S.plus.trial?' 무료예요':''}`:''}</p>
   <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
   <button class="ghost pl-wide" data-plusmanage="1">구독 관리 · 해지</button></div>`;
  if(!plNative()&&!S.plusPreview)return head+`<p class="sub pl-c">플러스는 아이폰 앱에서 시작할 수 있어요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 열기</a></div>`;
- return head+`<p class="sub pl-c">${tr?`처음 ${tr}일은 무료예요`:'내 하루를 더 깊게 들여다봐요'}</p>
+ return head+`<p class="sub pl-c">${tr?`처음 ${tr}일은 무료로 써 보세요`:'하루젤리를 계속 써 보세요'}</p>
  <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
  <div class="pl-plans" role="radiogroup">
   <button class="pl-plan ${plan==='yearly'?'on':''}" data-plan="yearly" role="radio" aria-checked="${plan==='yearly'}"><span class="pl-badge">2달 무료</span><b>1년</b><strong>${yp}</strong><small>한 달에 약 1,583원</small></button>
