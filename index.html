@@ -1540,6 +1540,10 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #app .frp-poke:active{transform:scale(.94);background:#FFF4D6}
 #app .sheet .gp-enter .ghost{width:100%}
 #app .gpsh .frp-in{margin:10px 0 4px}
+#app .sheet .gp-top{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,#FFE0D6,#FFF1C2);font:inherit;font-size:15px;color:#253A30;cursor:pointer;text-align:left}
+#app .sheet .gp-top b{flex:1}
+#app .gp-ico{width:22px;height:20px;border-radius:9px 9px 7px 7px;background:radial-gradient(70% 60% at 35% 25%,rgba(255,255,255,.6),transparent 60%),linear-gradient(160deg,#FFB8A6,#F08A7E);position:relative}
+#app .gp-ico:before{content:'';position:absolute;left:50%;top:-5px;width:14px;height:7px;transform:translateX(-50%);background:radial-gradient(circle at 25% 50%,#F7CF5C 0 3px,transparent 3.5px),radial-gradient(circle at 75% 50%,#F7CF5C 0 3px,transparent 3.5px)}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1766,6 +1770,7 @@ const timeOpts=sel=>{let o='';for(let i=0;i<48;i++)o+=`<option value="${i}" ${i=
 function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHtml();if(J7.sheet==='plus')return plusHtml();if(J7.sheet==='gp')return gpHtml();if(J7.sheet==='gpin')return gpInHtml();if(J7.sheet==='btn')return `<div class="shbg" data-shx="1"></div><div class="sheet btnsh" role="dialog" aria-label="버튼 고치기"><button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h3>버튼 고치기</h3>${btnEditor()}</div>`;const first=!S.setup;
  return `<div class="shbg" data-shx="1"></div><div class="sheet" role="dialog" aria-label="설정">${first?'':`<button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`}
  <h3>${first?'잠자는 시간을 알려주세요':'설정'}</h3>
+ ${!first&&plNative()&&!isPlus()?'<button class="gp-top" data-gpin="1"><span class="gp-ico"></span><b>선물 코드 입력</b><span class="pl-go">›</span></button>':''}
  ${first?'<p class="sub">이 시간에는 묻지 않고, 젤리 벽에서도 비워 둬요.</p>':''}
  <div class="srow"><label for="bed">잠드는 시간</label><select id="bed">${timeOpts(S.bed)}</select></div>
  <div class="srow"><label for="wake">일어나는 시간</label><select id="wake">${timeOpts(S.wake)}</select></div>
@@ -2016,7 +2021,7 @@ window.plLocked=()=>!!(plNative()&&PL.products&&PL.products.length&&!isPlus());
 document.addEventListener('click',e=>{if(!plLocked())return;const t=e.target.closest('.ans button,.nchips button,[data-s],[data-ns],[data-mood],[data-mksave],[data-edsave],[data-train-on],[data-nsame],[data-nc]');if(!t||t.closest('.plsh,.btnsh'))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();PL.msg='';J7.notif=false;J7.sheet='plus';try{renderNotif()}catch(_){}renderSheet()},true);
 function plInfo(){const a=S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now())?S.plus:null;return a||(S.gpass&&S.gpass.until>Date.now()?{on:true,until:S.gpass.until,gift:1}:{})}
-function plusRow(){if(!plReady()&&!isPlus())return plNative()?'<div class="sgrp gp-enter"><button class="ghost" data-gpin="1">선물 코드 입력</button></div>':'';const on=isPlus();
+function plusRow(){if(!plReady()&&!isPlus())return '';const on=isPlus();
  return `<button class="sgrp plrow" data-plusopen="1"><span class="pl-jelly"><b><i></i><i></i></b></span><span class="pl-tx"><b>하루젤리 이용권</b><span>${on?(plInfo().trial?'무료 체험 중':'사용 중')+(plInfo().until?` · ${plDate(plInfo().until)}까지`:''):plTrial()?`${plTrial()}일 무료 체험`:'이용권으로 계속 기록해요'}</span></span><span class="pl-go">›</span></button>`}
 const X16='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function plusHtml(){const on=isPlus(),tr=plTrial(),yp=plPrice('yearly'),mp=plPrice('monthly'),plan=PL.plan,price=plan==='yearly'?yp:mp,per=plan==='yearly'?'1년':'1달';
@@ -2066,18 +2071,20 @@ function gpHtml(){const head=`<div class="shbg" data-shx="1"></div><div class="s
  ${GP.step==='fail'?'<p class="pl-msg">결제를 마치지 못했어요. 잠시 뒤에 다시 해 주세요</p>':''}
  <p class="pl-fine">결제하면 선물 코드가 생겨요. 친구가 코드를 받은 날부터 1년 동안 하루젤리를 쓸 수 있어요.</p></div>`}
 function gpInHtml(){const g=GP.in||{};const head=`<div class="shbg" data-shx="1"></div><div class="sheet plsh gpsh" role="dialog" aria-label="선물 받기"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button><div class="pl-hero">${GJ}<span class="pl-spark s1"></span><span class="pl-spark s2"></span><span class="pl-spark s3"></span></div>`;
- if(g.state==='input')return head+`<h3>선물 코드 입력</h3><p class="sub pl-c">받은 선물 코드 8자리를 넣어 주세요</p><div class="frp-in"><input id="gpcode" maxlength="9" placeholder="선물 코드 8자리" autocapitalize="characters"><button data-gpcode="1">받기</button></div>${g.err?'<p class="pl-msg">코드 8자리를 확인해 주세요</p>':''}</div>`;
+ if(g.state==='input')return head+`<h3>선물 코드 입력</h3><p class="sub pl-c">받은 선물 코드 8자리를 넣어 주세요</p><div class="frp-in"><input id="gpcode" maxlength="9" placeholder="선물 코드 8자리" autocapitalize="characters"><button data-gpcode="1">받기</button></div>${navigator.clipboard&&navigator.clipboard.readText?'<div class="gp-redeem"><button data-gppaste="1">복사한 코드 붙여넣기</button></div>':''}${g.err?'<p class="pl-msg">코드 8자리를 확인해 주세요</p>':''}</div>`;
  if(g.state==='load')return head+`<h3>선물을 열고 있어요</h3></div>`;
  if(g.state==='none')return head+`<h3>선물을 찾지 못했어요</h3><p class="sub pl-c">링크가 맞는지 보낸 친구에게 확인해 주세요</p></div>`;
  if(g.state==='used')return head+`<h3>이미 받은 선물이에요</h3><p class="sub pl-c">선물 코드는 한 번만 쓸 수 있어요</p></div>`;
  if(g.state==='got')return head+`<h3>선물을 받았어요!</h3><p class="sub pl-c">${plDate(S.gpass.until)}까지 하루젤리를 쓸 수 있어요</p><button class="pl-cta" data-shdone="1">젤리 쌓으러 가기</button></div>`;
- const per=g.days&&g.days<300?'1달':'1년';return head+`<h3>${g.from?esc(g.from)+'님이 ':''}${per} 이용권을<br>선물했어요</h3>${g.msg?`<p class="gp-msg">“${esc(g.msg)}”</p>`:''}<p class="sub pl-c">받은 날부터 ${per} 동안 하루젤리를 쓸 수 있어요</p>${plNative()?'':`<div class="gp-code">${g.code.slice(0,4)}-${g.code.slice(4)}</div><p class="sub pl-c">하루젤리 앱을 열고 설정 › 하루젤리 이용권 › 「선물 코드가 있어요」에 이 코드를 넣어 주세요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 하루젤리 받기</a></div>`}<button class="pl-cta" data-gpget="1" ${g.state==='busy'?'disabled':''}>${g.state==='busy'?'잠시만요…':'선물 받기'}</button>${g.state==='fail'?'<p class="pl-msg">받지 못했어요. 잠시 뒤에 다시 해 주세요</p>':''}</div>`}
+ const per=g.days&&g.days<300?'1달':'1년';return head+`<h3>${g.from?esc(g.from)+'님이 ':''}${per} 이용권을<br>선물했어요</h3>${g.msg?`<p class="gp-msg">“${esc(g.msg)}”</p>`:''}<p class="sub pl-c">받은 날부터 ${per} 동안 하루젤리를 쓸 수 있어요</p>${plNative()?'':`<div class="gp-code">${g.code.slice(0,4)}-${g.code.slice(4)}</div><button class="ghost pl-wide" data-gpcopy="${g.code}">코드 복사하기</button><p class="sub pl-c">하루젤리 앱의 설정 맨 위 「선물 코드 입력」에 붙여 넣어 주세요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 하루젤리 받기</a></div>`}<button class="pl-cta" data-gpget="1" ${g.state==='busy'?'disabled':''}>${g.state==='busy'?'잠시만요…':'선물 받기'}</button>${g.state==='fail'?'<p class="pl-msg">받지 못했어요. 잠시 뒤에 다시 해 주세요</p>':''}</div>`}
 window.gpOpen=()=>{if(J7.frOpen&&window.frOpenX){frOpenX(false);J7.sheetFrom='frp'}GP.step='form';J7.sheet='gp';renderSheet()};
 async function gpPeek(c){GP.in={code:c,state:'load'};J7.sheet='gpin';renderSheet();const r=await gpApi('peek',{code:c});GP.in=r.ok?{code:c,from:r.from,msg:r.msg,days:r.days||365,state:r.used?'used':''}:{code:c,state:'none'};renderSheet()}
 (()=>{const q=new URLSearchParams(location.search),c=(q.get('gift')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)return;q.delete('gift');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));setTimeout(()=>gpPeek(c),700)})();
 document.addEventListener('input',e=>{if(e.target.id==='gpto')GP.to=e.target.value;if(e.target.id==='gpmsg')GP.msg=e.target.value});
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-gpbuy],[data-gpshare],[data-gpretry],[data-gpget],[data-gpopen],[data-gpcodeopen],[data-gpcode],[data-gpin]');if(!t)return;e.stopPropagation();
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-gpbuy],[data-gpshare],[data-gpretry],[data-gpget],[data-gpopen],[data-gpcodeopen],[data-gpcode],[data-gpin],[data-gpcopy],[data-gppaste]');if(!t)return;e.stopPropagation();
  if(t.dataset.gpopen){gpOpen();return}
+ if(t.dataset.gpcopy){try{await navigator.clipboard.writeText(t.dataset.gpcopy);t.textContent='복사했어요'}catch(_){}return}
+ if(t.dataset.gppaste){try{const v=(await navigator.clipboard.readText()||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const i=document.getElementById('gpcode');if(i&&v){i.value=v.slice(0,8);if(v.length>=8){GP.codeOpen=false;gpPeek(v.slice(0,8))}}}catch(_){}return}
  if(t.dataset.gpin){GP.in={state:'input'};J7.sheet='gpin';renderSheet();setTimeout(()=>{const i=document.getElementById('gpcode');i&&i.focus()},80);return}
  if(t.dataset.gpcodeopen){GP.codeOpen=true;renderSheet();setTimeout(()=>{const i=document.getElementById('gpcode');i&&i.focus()},50);return}
  if(t.dataset.gpcode){const v=(document.getElementById('gpcode')||{}).value||'';const c=v.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length===8){GP.codeOpen=false;gpPeek(c)}else if(GP.in&&GP.in.state==='input'){GP.in.err=1;renderSheet()}return}
