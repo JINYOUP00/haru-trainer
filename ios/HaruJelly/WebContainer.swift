@@ -24,6 +24,8 @@ struct WebContainer: UIViewRepresentable {
         web.scrollView.pinchGestureRecognizer?.isEnabled = false
         web.navigationDelegate = context.coordinator
         context.coordinator.web = web
+        let bridge = context.coordinator
+        Task { @MainActor in Store.shared.send = { [weak bridge] msg in bridge?.toStore(msg) } }
         web.load(URLRequest(url: WebContainer.url, cachePolicy: .reloadRevalidatingCacheData))
         return web
     }
@@ -48,14 +50,24 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         switch type {
         case "ready":
             flush()
+            Task { @MainActor in Store.shared.handle(["op": "status"]) }
             if Notifier.shared.pendingOpen { openAsk() }
         case "schedule":
             guard let data = try? JSONSerialization.data(withJSONObject: body),
                   let plan = try? JSONDecoder().decode(Notifier.Plan.self, from: data) else { return }
             Notifier.shared.apply(plan)
+        case "store":
+            Task { @MainActor in Store.shared.handle(body) }
         default:
             break
         }
+    }
+
+    /// Store answers (prices, purchase result, 플러스 status) go to window.haruStore.on(...)
+    func toStore(_ msg: [String: Any]) {
+        guard let web = web, let data = try? JSONSerialization.data(withJSONObject: msg),
+              let json = String(data: data, encoding: .utf8) else { return }
+        web.evaluateJavaScript("window.haruStore && window.haruStore.on(\(json))", completionHandler: nil)
     }
 
     /// Hand answers picked on the notification (or the Watch) to the web app.
