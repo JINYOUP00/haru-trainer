@@ -2,9 +2,9 @@ import Foundation
 import StoreKit
 import UIKit
 
-/// 하루젤리 플러스: monthly / yearly subscription (7-day free trial set in App Store Connect)
+/// 하루젤리 이용권: monthly / yearly subscription (the app itself gives 7 free days first)
 /// and a one-year gift pass (non-renewing, bought for a friend).
-/// The web screen asks for prices, buys, restores, and gets told who has 플러스.
+/// The web screen asks for prices, buys, restores, and gets told whether 이용권 is active.
 @MainActor
 final class Store {
     static let shared = Store()
@@ -94,7 +94,7 @@ final class Store {
         }
     }
 
-    /// Tells the web screen whether 플러스 is on, until when, and whether it is still the free trial.
+    /// Tells the web screen whether 이용권 is on, until when, and whether it is still the free trial.
     func pushStatus() async {
         var best: Transaction?
         for await result in Transaction.currentEntitlements {

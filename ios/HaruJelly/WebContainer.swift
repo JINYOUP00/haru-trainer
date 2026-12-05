@@ -63,7 +63,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         }
     }
 
-    /// Store answers (prices, purchase result, 플러스 status) go to window.haruStore.on(...)
+    /// Store answers (prices, purchase result, 이용권 status) go to window.haruStore.on(...)
     func toStore(_ msg: [String: Any]) {
         guard let web = web, let data = try? JSONSerialization.data(withJSONObject: msg),
               let json = String(data: data, encoding: .utf8) else { return }

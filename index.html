@@ -1682,7 +1682,7 @@ function pieHtml(list){const tot=list.reduce((a,x)=>a+x[2],0);let acc=0;const W=
 <feMerge><feMergeNode in="shc"/><feMergeNode in="lit"/></feMerge></filter></defs>`;
  return `<div class="pie7"><div class="pied"><svg viewBox="0 0 100 100" aria-hidden="true">${defs}${sl}</svg></div><div class="pkeys">${list.map(([c,lab,h])=>`<span><i style="--jc:${colorOf(c,lab)}"></i>${esc(lab)}<b>${Math.round(h*2)/2}</b></span>`).join('')}</div></div>`}
 function chipCols(){const c=Math.ceil((allButtons().length+1)/2),v=Math.min(c,5);return `grid-template-columns:repeat(${c},calc((100% - ${(v-1)*6}px)/${v}))`}
-function notifHtml(){const st=J7.notif;if(!st)return '';
+function notifHtml(){if(window.plLocked&&plLocked())return '';const st=J7.notif;if(!st)return '';
  const head=`<div class="nh"><i class="ai"></i><b>하루젤리</b><span>지금</span>${st==='open'?`<button class="nx" data-nt="close" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`:''}</div>`;
  if(st==='banner')return `<div class="nt" data-nt="open" role="button" tabindex="0">${head}<div class="nb"><b>지금 뭐 해요?</b><span>눌러서 바로 답하기</span></div></div>`;
  if(st==='open'){const r=askRange();const prev=prevEntry(r);const act=prev?actName(prev.s):'';
@@ -1935,42 +1935,46 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(t.dataset.bkno){J7.bk=null;renderSheet();return}
  if(t.dataset.bkgo&&J7.bk&&J7.bk.st){const st=J7.bk.st;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,st);S.setup=true;save();J7.bk={msg:'백업을 불러왔어요'};renderSheet();rerender();try{typeof sync==='function'&&sync()}catch(_){}}},true);
 
-// ---- 하루젤리 플러스: 7일 무료 후 월 1,900원 / 연 19,000원 (아이폰 앱의 애플 결제) ----
+// ---- 하루젤리 이용권: 앱에서 7일 무료, 그 뒤 월 1,900원 / 연 19,000원 (아이폰 앱의 애플 결제) ----
 const PL={products:null,plan:'yearly',busy:false,msg:''};
 const plNative=()=>{try{return !!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haru)}catch(_){return false}};
 const plPost=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign({type:'store'},o))}catch(_){}};
 const plId=k=>'io.github.jinyoup00.harujelly.plus.'+k;
 window.isPlus=()=>!!(S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now()));
 window.haruStore={on(m){if(!m)return;
- if(m.event==='products'){PL.products=m.ok?(m.list||[]):[];}
+ if(m.event==='products'){PL.products=m.ok?(m.list||[]):[];if(PL.products.length&&!S.trial0){S.trial0=Date.now();save()}}
  else if(m.event==='status'){S.plus={on:!!m.plus,until:m.until||0,trial:!!m.trial,product:m.product||''};save()}
- else if(m.event==='buy'){PL.busy=false;if(m.ok&&/plus\./.test(m.id))PL.msg='done';else if(m.ok&&/gift\./.test(m.id)){if(window.giftBought)giftBought(m)}else PL.msg=m.error==='cancel'?'':m.error==='pending'?'pending':'fail'}
+ else if(m.event==='buy'){PL.busy=false;if(m.ok&&/plus\./.test(m.id)){PL.msg='done';if(window.nativeSchedule)try{render()}catch(_){}}else if(m.ok&&/gift\./.test(m.id)){if(window.giftBought)giftBought(m)}else PL.msg=m.error==='cancel'?'':m.error==='pending'?'pending':'fail'}
  if(J7.sheet)renderSheet();else rerender()}};
 if(plNative())setTimeout(()=>plPost({op:'products'}),600);
 function plProd(k){return (PL.products||[]).find(x=>x.id===plId(k))}
 function plReady(){return (PL.products&&PL.products.length&&plProd('yearly')&&plProd('monthly'))||S.plusPreview}
 function plPrice(k){const p=plProd(k);return p?p.price:(k==='yearly'?'₩19,000':'₩1,900')}
-function plTrial(){const p=plProd(PL.plan);return p?(p.trialOk!==false&&p.trialDays?p.trialDays:0):7}
+function plTrial(){const p=plProd(PL.plan);return p?(p.trialOk!==false&&p.trialDays?p.trialDays:0):0}
 function plDate(ms){const d=new Date(ms);return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`}
+const TRIAL=7;function plLeft(){if(!S.trial0)return TRIAL;return Math.max(0,TRIAL-Math.floor((Date.now()-S.trial0)/864e5))}
+window.plLocked=()=>!!(plNative()&&S.trial0&&!isPlus()&&plLeft()<=0);
+document.addEventListener('click',e=>{if(!plLocked())return;const t=e.target.closest('.ans button,.nchips button,[data-s],[data-ns],[data-mood],[data-mksave],[data-edsave],[data-train-on],[data-nsame],[data-nc]');if(!t||t.closest('.plsh,.btnsh'))return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();PL.msg='';J7.notif=false;J7.sheet='plus';try{renderNotif()}catch(_){}renderSheet()},true);
 function plusRow(){if(!plReady()&&!isPlus())return '';const on=isPlus();
- return `<button class="sgrp plrow" data-plusopen="1"><span class="pl-jelly"><b><i></i><i></i></b></span><span class="pl-tx"><b>하루젤리 플러스</b><span>${on?(S.plus.trial?'무료 체험 중':'사용 중')+(S.plus.until?` · ${plDate(S.plus.until)}까지`:''):'7일 무료로 써 보기'}</span></span><span class="pl-go">›</span></button>`}
+ return `<button class="sgrp plrow" data-plusopen="1"><span class="pl-jelly"><b><i></i><i></i></b></span><span class="pl-tx"><b>하루젤리 이용권</b><span>${on?'사용 중'+(S.plus.until?` · ${plDate(S.plus.until)}까지`:''):plLeft()>0?`무료 체험 ${plLeft()}일 남았어요`:'무료 체험이 끝났어요'}</span></span><span class="pl-go">›</span></button>`}
 const X16='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function plusHtml(){const on=isPlus(),tr=plTrial(),yp=plPrice('yearly'),mp=plPrice('monthly'),plan=PL.plan,price=plan==='yearly'?yp:mp,per=plan==='yearly'?'1년':'1달';
  const feats=[['젤리로 하루 기록','정해 둔 시간마다 살짝 물어보고, 하루를 젤리로 쌓아요'],['주 · 달 · 년 모아 보기','쌓인 젤리와 그래프로 내 시간을 돌아봐요'],['광장과 7일째 선물','친구와 함께하고, 한 주 리포트를 선물로 받아요'],['광고 없이','처음부터 끝까지 광고가 없어요']];
- const head=`<div class="shbg" data-shx="1"></div><div class="sheet plsh" role="dialog" aria-label="하루젤리 플러스"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button>
- <div class="pl-hero"><span class="pl-jelly big"><b><i></i><i></i></b></span><span class="pl-spark s1"></span><span class="pl-spark s2"></span><span class="pl-spark s3"></span></div><h3>하루젤리 플러스</h3>`;
- if(on)return head+`<p class="sub pl-c">${S.plus.trial?'무료 체험 중이에요':'플러스를 쓰고 있어요'}${S.plus.until?`<br>${plDate(S.plus.until)}까지${S.plus.trial?' 무료예요':''}`:''}</p>
+ const head=`<div class="shbg" data-shx="1"></div><div class="sheet plsh" role="dialog" aria-label="하루젤리 이용권"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button>
+ <div class="pl-hero"><span class="pl-jelly big"><b><i></i><i></i></b></span><span class="pl-spark s1"></span><span class="pl-spark s2"></span><span class="pl-spark s3"></span></div><h3>하루젤리 이용권</h3>`;
+ if(on)return head+`<p class="sub pl-c">이용권을 쓰고 있어요${S.plus.until?`<br>${plDate(S.plus.until)}까지`:''}</p>
   <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
   <button class="ghost pl-wide" data-plusmanage="1">구독 관리 · 해지</button></div>`;
- if(!plNative()&&!S.plusPreview)return head+`<p class="sub pl-c">플러스는 아이폰 앱에서 시작할 수 있어요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 열기</a></div>`;
- return head+`<p class="sub pl-c">${tr?`처음 ${tr}일은 무료로 써 보세요`:'하루젤리를 계속 써 보세요'}</p>
+ if(!plNative()&&!S.plusPreview)return head+`<p class="sub pl-c">이용권은 아이폰 앱에서 시작할 수 있어요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 열기</a></div>`;
+ return head+`<p class="sub pl-c">${plLocked()?'무료 체험이 끝났어요.<br>이용권으로 계속 기록할 수 있어요.<br>지난 기록은 언제든 볼 수 있어요':plLeft()<TRIAL?`무료 체험이 ${plLeft()}일 남았어요`:`처음 ${TRIAL}일은 무료로 써 보세요`}</p>
  <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
  <div class="pl-plans" role="radiogroup">
-  <button class="pl-plan ${plan==='yearly'?'on':''}" data-plan="yearly" role="radio" aria-checked="${plan==='yearly'}"><span class="pl-badge">2달 무료</span><b>1년</b><strong>${yp}</strong><small>한 달에 약 1,583원</small></button>
+  <button class="pl-plan ${plan==='yearly'?'on':''}" data-plan="yearly" role="radio" aria-checked="${plan==='yearly'}"><span class="pl-badge">2달치 아껴요</span><b>1년</b><strong>${yp}</strong><small>한 달에 약 1,583원</small></button>
   <button class="pl-plan ${plan==='monthly'?'on':''}" data-plan="monthly" role="radio" aria-checked="${plan==='monthly'}"><b>1달</b><strong>${mp}</strong><small>매달 결제</small></button>
  </div>
- <button class="pl-cta" data-plusbuy="1" ${PL.busy?'disabled':''}>${PL.busy?'잠시만요…':tr?`${tr}일 무료로 시작하기`:`${price}로 시작하기`}</button>
- ${PL.msg==='done'?'<p class="pl-msg ok">플러스가 열렸어요!</p>':PL.msg==='pending'?'<p class="pl-msg">결제 승인을 기다리고 있어요</p>':PL.msg==='fail'?'<p class="pl-msg">결제를 마치지 못했어요. 잠시 뒤에 다시 해 주세요</p>':''}
+ <button class="pl-cta" data-plusbuy="1" ${PL.busy?'disabled':''}>${PL.busy?'잠시만요…':tr?`${tr}일 무료로 시작하기`:'이용권 시작하기'}</button>
+ ${PL.msg==='done'?'<p class="pl-msg ok">이용권이 시작됐어요!</p>':PL.msg==='pending'?'<p class="pl-msg">결제 승인을 기다리고 있어요</p>':PL.msg==='fail'?'<p class="pl-msg">결제를 마치지 못했어요. 잠시 뒤에 다시 해 주세요</p>':''}
  <p class="pl-fine">${tr?`${tr}일 무료 체험이 끝나면 ${per}마다 ${price}이 자동으로 결제돼요. `:`${per}마다 ${price}이 자동으로 결제돼요. `}다음 결제 24시간 전까지 해지하지 않으면 구독이 이어져요. 해지는 아이폰 설정 › 내 이름 › 구독에서 언제든 할 수 있어요.</p>
  <div class="pl-links"><button data-plusrestore="1">구매 복원</button><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">이용약관</a><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a></div></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-plusopen],[data-plan],[data-plusbuy],[data-plusrestore],[data-plusmanage]');if(!t)return;e.stopPropagation();
@@ -2164,11 +2168,11 @@ let natLast='';
 function natTop(cur,n){const cnt={};const t=today0();for(let k=0;k<14;k++){const d=new Date(t);d.setDate(d.getDate()-k);cellsOf(d).forEach(e=>{if(!e||e.a)return;const key=e.c+'|'+e.s;cnt[key]=(cnt[key]||0)+1})}
  allButtons().forEach(([c,s])=>{const key=c+'|'+s;cnt[key]=(cnt[key]||0)+.01});
  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k])=>{const[c,s]=k.split('|');return{c,s}}).filter(x=>!(cur&&x.c===cur.c&&x.s===cur.s)).slice(0,n||6)}
-function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active();const e=on?curEntry():null;
+function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active()&&!(window.plLocked&&plLocked());const e=on?curEntry():null;
  const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,quiet:!!S.quiet,
   act:e?actName(e.s):null,cur:e?{c:e.c,s:e.s}:null,buttons:natTop(e),all:natTop(null,16),colors:Object.fromEntries(allButtons().map(([c,x])=>[x,colorOf(c,x)]))};
  const j=JSON.stringify(msg);if(j===natLast)return;natLast=j;try{window.webkit.messageHandlers.haru.postMessage(msg)}catch(_){}}
-window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;let n=0;
+window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;if(window.plLocked&&plLocked())return 0;let n=0;
  list.forEach(a=>{const d=new Date(+a.t||Date.now()),day=new Date(d);day.setHours(0,0,0,0);const slot=d.getHours()*2+(d.getMinutes()>=30?1:0);const cs=cellsOf(day);
   let v=a.c&&a.s?{c:a.c,s:a.s}:null;
   if(a.same){let k=slot-1;while(k>=0&&(!cs[k]||cs[k].a))k--;if(k<0&&cs[slot]&&!cs[slot].a)k=slot;if(k<0)return;v={c:cs[k].c,s:cs[k].s}}
