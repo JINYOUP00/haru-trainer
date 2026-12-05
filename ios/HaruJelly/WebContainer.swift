@@ -12,6 +12,10 @@ struct WebContainer: UIViewRepresentable {
         config.userContentController.add(context.coordinator, name: "haru")
         // tell the web screen which language the app runs in (i18n.js reads it)
         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_LANG='\(L10n.lang)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        // TestFlight (and Xcode) builds only: lets the web show the paid/free test switch in settings
+        if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
+            config.userContentController.addUserScript(WKUserScript(source: "window.HARU_TF=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         config.websiteDataStore = .default()
         let web = WKWebView(frame: .zero, configuration: config)
         web.isOpaque = false
@@ -58,6 +62,9 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             Notifier.shared.apply(plan)
         case "store":
             Task { @MainActor in Store.shared.handle(body) }
+        case "asked":
+            // answered inside the app: clear that question from the notification list
+            Notifier.shared.clearDelivered()
         default:
             break
         }
