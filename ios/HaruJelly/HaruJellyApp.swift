@@ -23,14 +23,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return true
     }
 
-    // Show the question as a banner even while the app is open.
+    // While the app is open, the question shows only inside the app (no banner on top of it,
+    // so answering there doesn't leave a second banner behind).
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        // and open the question sheet in the app at the same moment
         Notifier.shared.pendingOpen = true
         DispatchQueue.main.async { NotificationCenter.default.post(name: Notifier.openAsk, object: nil) }
-        completionHandler([.banner, .list, .sound])
+        completionHandler([])
     }
 
     // A tap on 「네, 계속」, an activity, or the notification itself (also from Apple Watch).

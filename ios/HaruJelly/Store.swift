@@ -3,7 +3,7 @@ import StoreKit
 import UIKit
 
 /// 하루젤리 이용권: monthly / yearly subscription (the app itself gives 7 free days first)
-/// and a one-year gift pass (non-renewing, bought for a friend).
+/// and one-month / one-year gift passes (non-renewing, bought for a friend).
 /// The web screen asks for prices, buys, restores, and gets told whether 이용권 is active.
 @MainActor
 final class Store {
@@ -11,7 +11,8 @@ final class Store {
     static let monthly = "io.github.jinyoup00.harujelly.plus.monthly"
     static let yearly = "io.github.jinyoup00.harujelly.plus.yearly"
     static let giftYear = "io.github.jinyoup00.harujelly.gift.year"
-    static let all = [monthly, yearly, giftYear]
+    static let giftMonth = "io.github.jinyoup00.harujelly.gift.month"
+    static let all = [monthly, yearly, giftYear, giftMonth]
 
     /// Sends a JSON message to the web screen (set by Bridge).
     var send: (([String: Any]) -> Void)?

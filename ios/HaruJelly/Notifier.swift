@@ -35,11 +35,15 @@ final class Notifier {
     private let ids = (0..<64).map { "ask-\($0)" }
     var pendingOpen = false
 
+    func clearDelivered() { center.removeDeliveredNotifications(withIdentifiers: ids) }
+
     // MARK: plan from the web app
     func apply(_ plan: Plan) {
         if let data = try? JSONEncoder().encode(plan) { defaults.set(data, forKey: "plan") }
         registerCategory(plan)
         center.removePendingNotificationRequests(withIdentifiers: ids)
+        // a question already answered in the app shouldn't stay in the notification list
+        center.removeDeliveredNotifications(withIdentifiers: ids)
         guard plan.on, plan.ask, let until = plan.until else { return }
         center.requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
 
