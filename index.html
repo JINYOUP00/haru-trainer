@@ -1512,6 +1512,13 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .gpsh h3{text-align:center}
 #app .gp-redeem{text-align:center;margin:4px 0 2px}#app .gp-redeem>button{font:inherit;font-size:13px;color:#C86E5A;font-weight:700;background:none;border:0;padding:6px;cursor:pointer}#app .gp-redeem .frp-in{margin:4px 0}
 
+/* 띠용: 기둥과 막대가 말랑하게 튀어 올라옴 */
+@keyframes boing{0%{transform:scale(1.12,0)}42%{transform:scale(.88,1.14)}60%{transform:scale(1.07,.9)}75%{transform:scale(.97,1.04)}88%{transform:scale(1.01,.985)}100%{transform:none}}
+.v7 .jar.boing .sj .sjb{transform-origin:50% 100%;animation:boing .85s cubic-bezier(.3,.7,.4,1) both}
+.v7 .jar.boing .bar7{transform-origin:50% 100%;animation:boing .85s cubic-bezier(.3,.7,.4,1) both}
+.v7 .jar.boing .sj:nth-child(1) .sjb{animation-delay:0.000s}.v7 .jar.boing .sj:nth-child(2) .sjb{animation-delay:0.045s}.v7 .jar.boing .sj:nth-child(3) .sjb{animation-delay:0.090s}.v7 .jar.boing .sj:nth-child(4) .sjb{animation-delay:0.135s}.v7 .jar.boing .sj:nth-child(5) .sjb{animation-delay:0.180s}.v7 .jar.boing .sj:nth-child(6) .sjb{animation-delay:0.225s}.v7 .jar.boing .sj:nth-child(7) .sjb{animation-delay:0.270s}.v7 .jar.boing .sj:nth-child(8) .sjb{animation-delay:0.315s}.v7 .jar.boing .sj:nth-child(9) .sjb{animation-delay:0.360s}.v7 .jar.boing .sj:nth-child(10) .sjb{animation-delay:0.405s}.v7 .jar.boing .sj:nth-child(11) .sjb{animation-delay:0.450s}.v7 .jar.boing .sj:nth-child(12) .sjb{animation-delay:0.495s}.v7 .jar.boing .sj:nth-child(13) .sjb{animation-delay:0.540s}
+@media (prefers-reduced-motion:reduce){.v7 .jar.boing .sj .sjb,.v7 .jar.boing .bar7{animation:none!important}}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1773,7 +1780,9 @@ function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFul
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
 document.addEventListener('pointerdown',e=>{if(J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const bi=+b.dataset.b;if(!J7.sel){squishRun(bi);return}const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
  const p=document.createElement('i');p.className='presspart';p.style.left=(k/n*100)+'%';p.style.width=(100/n)+'%';b.appendChild(p);const off=()=>{p.remove();document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)};document.addEventListener('pointerup',()=>setTimeout(off,120));document.addEventListener('pointercancel',off)},true);
-function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
+function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind();boingCheck()}
+// 주·달·년: 그 화면에 처음 들어올 때(또는 그래프로 바꿀 때) 기둥이 띠용 하고 튀어 올라옴
+function boingCheck(){const ks=['week','month','year'],pe=document.getElementById('j7pager'),pg=pe&&pe.clientWidth?Math.round(pe.scrollLeft/pe.clientWidth):J7.page;if(!J7.swipe||pg<2||pg>4){J7.boing='';return}const k=ks[pg-2];const key=pg+':'+((J7.pgr||{})[k]?'g':'s')+':'+(J7.moff||0);if(J7.boing===key)return;J7.boing=key;const j=document.querySelector('#j7pager .jar.'+k);if(j){j.classList.remove('boing');void j.offsetWidth;j.classList.add('boing')}}
 function rerender(){J7.drop=new Set();render()}
 
 function saveMemo(){if(!J7.sel)return;const vd=viewDate();const t=(J7.memoText!=null?J7.memoText:((cellsOf(vd)[J7.sel.i]||{}).m||blockMemo(cellsOf(vd),J7.sel.i))).trim();blockSet(vd,{m:t||undefined,mc:t?(J7.memoCol||blockMemoCol(cellsOf(vd),J7.sel.i)||undefined):undefined});J7.memo=false;J7.memoText=null;J7.memoCol=null;rerender()}
