@@ -1519,6 +1519,15 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 .v7 .jar.boing .sj:nth-child(1) .sjb{animation-delay:0.000s}.v7 .jar.boing .sj:nth-child(2) .sjb{animation-delay:0.045s}.v7 .jar.boing .sj:nth-child(3) .sjb{animation-delay:0.090s}.v7 .jar.boing .sj:nth-child(4) .sjb{animation-delay:0.135s}.v7 .jar.boing .sj:nth-child(5) .sjb{animation-delay:0.180s}.v7 .jar.boing .sj:nth-child(6) .sjb{animation-delay:0.225s}.v7 .jar.boing .sj:nth-child(7) .sjb{animation-delay:0.270s}.v7 .jar.boing .sj:nth-child(8) .sjb{animation-delay:0.315s}.v7 .jar.boing .sj:nth-child(9) .sjb{animation-delay:0.360s}.v7 .jar.boing .sj:nth-child(10) .sjb{animation-delay:0.405s}.v7 .jar.boing .sj:nth-child(11) .sjb{animation-delay:0.450s}.v7 .jar.boing .sj:nth-child(12) .sjb{animation-delay:0.495s}.v7 .jar.boing .sj:nth-child(13) .sjb{animation-delay:0.540s}
 @media (prefers-reduced-motion:reduce){.v7 .jar.boing .sj .sjb,.v7 .jar.boing .bar7{animation:none!important}}
 
+/* 찔러보기: 손가락으로 톡톡 */
+#app .frp-spoon{left:34px;top:2px;width:36px;height:36px;z-index:2;transform-origin:70% 30%}
+#app .frp-row.poking .frp-spoon{animation:fingerPoke .9s ease-out}
+@keyframes fingerPoke{0%{opacity:0;transform:translate(18px,-10px)}18%{opacity:1;transform:translate(8px,-4px)}30%{transform:translate(-3px,3px) scale(.95)}42%{transform:translate(7px,-3px)}56%{transform:translate(-3px,3px) scale(.95)}70%{transform:translate(7px,-3px)}88%{opacity:1}100%{opacity:0;transform:translate(18px,-10px)}}
+#app .frp-row.poking .frp-bean b{animation:beanPoke .9s ease-out}
+@keyframes beanPoke{0%,26%{transform:none}32%{transform:scale(1.1,.86) translate(-2px,2px)}44%{transform:scale(.96,1.05)}58%{transform:scale(1.1,.86) translate(-2px,2px)}72%{transform:scale(.97,1.04)}86%{transform:scale(1.02,.98)}100%{transform:none}}
+#app .frp-poke svg{width:26px;height:26px}
+#app .frp-cheer svg{width:26px;height:26px;filter:drop-shadow(0 2px 2px rgba(200,90,80,.3))}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -2095,8 +2104,8 @@ function startHtml(){const now=nowSlot();let u=S.lastUntil!=null?S.lastUntil:(S.
  </div>`}
 
 const FACE='<i class="eye"></i><i class="eye"></i><i class="mouth"></i>';
-const SPOON='<svg viewBox="0 0 24 24"><ellipse cx="8.2" cy="8.2" rx="5" ry="6.4" transform="rotate(-45 8.2 8.2)" fill="#A7AFBA"/><ellipse cx="7.4" cy="7.4" rx="2.6" ry="3.6" transform="rotate(-45 7.4 7.4)" fill="#DCE0E6"/><path d="M11.6 12.3l9.2 9.2a1.5 1.5 0 0 0 2.1-2.1l-9.2-9.2z" fill="#959EAA"/></svg>';
-const HEART='<svg viewBox="0 0 12 12"><path d="M6 11C2 8 .5 6 .5 3.8 .5 2 1.9.8 3.4.8 4.6.8 5.5 1.5 6 2.4 6.5 1.5 7.4.8 8.6.8c1.5 0 2.9 1.2 2.9 3C11.5 6 10 8 6 11z" fill="#F08A7E"/></svg>';
+const SPOON='<svg viewBox="0 0 24 24"><g transform="rotate(28 15 15)"><rect x="1.6" y="10.6" width="13" height="5" rx="2.5" fill="#E9A981"/><rect x="1.6" y="10.2" width="13" height="4.6" rx="2.3" fill="#FFD3AE"/><rect x="2.3" y="10.8" width="3" height="2.2" rx="1.1" fill="#FFF0E2"/><rect x="10.5" y="9.5" width="12" height="11" rx="5" fill="#E9A981"/><rect x="10.5" y="9" width="12" height="10.4" rx="4.8" fill="#FFD3AE"/><path d="M14 14.6h5.8M14.6 17h4.6" stroke="#E9A981" stroke-width=".9" stroke-linecap="round"/><ellipse cx="14" cy="11.4" rx="2.6" ry="1.3" fill="#fff" opacity=".55"/></g></svg>';const FINGER_D='<svg viewBox="0 0 24 24"><g transform="rotate(-28 15 15)"><rect x="1.6" y="10.6" width="13" height="5" rx="2.5" fill="#E9A981"/><rect x="1.6" y="10.2" width="13" height="4.6" rx="2.3" fill="#FFD3AE"/><rect x="2.3" y="10.8" width="3" height="2.2" rx="1.1" fill="#FFF0E2"/><rect x="10.5" y="9.5" width="12" height="11" rx="5" fill="#E9A981"/><rect x="10.5" y="9" width="12" height="10.4" rx="4.8" fill="#FFD3AE"/><path d="M14 14.6h5.8M14.6 17h4.6" stroke="#E9A981" stroke-width=".9" stroke-linecap="round"/><ellipse cx="14" cy="11.4" rx="2.6" ry="1.3" fill="#fff" opacity=".55"/></g></svg>';
+const HEART='<svg viewBox="0 0 12 12"><path d="M6 11.3C2 8.3.5 6.3.5 4.1.5 2.3 1.9 1.1 3.4 1.1c1.2 0 2.1.7 2.6 1.6.5-.9 1.4-1.6 2.6-1.6 1.5 0 2.9 1.2 2.9 3 0 2.2-1.5 4.2-5.5 7.2z" fill="#D9695E"/><path d="M6 10.8C2 7.8.5 5.8.5 3.6.5 1.8 1.9.6 3.4.6c1.2 0 2.1.7 2.6 1.6.5-.9 1.4-1.6 2.6-1.6 1.5 0 2.9 1.2 2.9 3 0 2.2-1.5 4.2-5.5 7.2z" fill="#F28B7F"/><path d="M6 10.8C3.6 9 2.2 7.6 1.5 6.2c1.6 1.4 3 1.9 4.5 1.9s2.9-.5 4.5-1.9C9.8 7.6 8.4 9 6 10.8z" fill="#E2766B" opacity=".7"/><ellipse cx="3.3" cy="2.9" rx="1.5" ry=".95" transform="rotate(-30 3.3 2.9)" fill="#fff" opacity=".75"/><circle cx="5" cy="2.5" r=".35" fill="#fff" opacity=".7"/></svg>';
 function workHours(){const cs=cellsOf(today0()),n=nowSlot();let k=-1;for(const i of [n,n-1])if(i>=0&&cs[i]&&!cs[i].a){k=i;break}
  if(k<0||cs[k].c!=='work')return 0;let a=k;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c==='work')a--;return (k-a+1)/2}
 function beanHtml(cat,col,hrs,act){const m=['fun','rel','health','grow','life'].includes(cat)?cat:'work';
@@ -2285,7 +2294,7 @@ function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr,v=J7.frpView||'';let
   const L=(FR.list||[]).slice();if(S.frDemo)L.unshift({id:'젤리친구',st:{s:'업무',c:'work'},demo:1});
   L.sort((a,b)=>(b.st?1:0)-(a.st?1:0));
   body=`<div class="frp-me">${bean('#F7CF5C')}<div class="frp-tx"><span>내 아이디</span><b>${esc(f.id)}</b></div></div>${S.frHide?'<p class="frp-in-note">지금은 안에 들어와 있어요. 친구들 광장에는 내가 보이지 않아요.</p>':''}${msg}
-   ${L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div><i class="frp-spoon">${SPOON}</i><button class="frp-poke" data-poke="${esc(x.id)}" aria-label="${esc(x.id)} 찔러보기">${SPOON}</button>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 광장에 친구가 없어요.<br>아이디로 찾거나 초대를 보내 보세요</p></div>`}`;
+   ${L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div><i class="frp-spoon">${FINGER_D}</i><button class="frp-poke" data-poke="${esc(x.id)}" aria-label="${esc(x.id)} 찔러보기">${SPOON}</button>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 광장에 친구가 없어요.<br>아이디로 찾거나 초대를 보내 보세요</p></div>`}`;
   foot=`<div class="frp-btns"><button data-frp-findopen="1">친구 찾기</button><button class="pri" data-frp-invite="1">초대하기</button></div>${window.giftCan&&giftCan()?'<button class="frp-gift" data-gpopen="1">1년 이용권 선물하기</button>':''}`;
  }
  const title=v==='find'&&f&&f.id?'친구 찾기':'광장';
