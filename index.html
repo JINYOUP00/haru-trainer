@@ -1754,7 +1754,7 @@ function renderSheet(){document.getElementById('sheet').innerHTML=sheetHtml()}
 
 function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;
  const mj=pg.querySelector('.jar.month');if(mj){let y0=null,x0=0;mj.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});mj.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.3){J7.mj=Date.now();monGo(dy<0?1:-1)}});mj.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX)||Math.abs(e.deltaY)<20)return;e.preventDefault();if(Date.now()-(J7._mw||0)<500)return;J7._mw=Date.now();monGo(e.deltaY>0?1:-1)},{passive:false})}
- pg.onscroll=()=>{liveDots(pg);clearTimeout(pg._t);pg._t=setTimeout(()=>{const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;if(n!==1){J7.rday=0;J7.pie=false}J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.moff=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}},90)}}
+ pg.onscroll=()=>{J7.scrollT=Date.now();liveDots(pg);clearTimeout(pg._t);pg._t=setTimeout(()=>{J7.scrollT=0;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;if(n!==1){J7.rday=0;J7.pie=false}J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.moff=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}},90)}}
 // move the page dots and legend % the moment the swipe crosses halfway, before the page re-renders
 function liveDots(pg){if(!J7.swipe)return;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n===pg._ln)return;pg._ln=n;const LB=['하루','채운 시간','주','달','년'],SCS=['day','rank','week','month','year'];
  document.querySelectorAll('.sdots button').forEach((b,k)=>{b.classList.toggle('on',k===n);b.innerHTML=`<i></i>${k===n?`<b>${LB[k]}</b>`:''}`});
@@ -1780,7 +1780,11 @@ function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFul
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
 document.addEventListener('pointerdown',e=>{if(J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const bi=+b.dataset.b;if(!J7.sel){squishRun(bi);return}const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
  const p=document.createElement('i');p.className='presspart';p.style.left=(k/n*100)+'%';p.style.width=(100/n)+'%';b.appendChild(p);const off=()=>{p.remove();document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)};document.addEventListener('pointerup',()=>setTimeout(off,120));document.addEventListener('pointercancel',off)},true);
-function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind();boingCheck()}
+function render(){const opg=document.getElementById('j7pager');
+ // while the pages are still sliding, wait: re-drawing mid-swipe used to throw you back to 하루
+ if(opg&&J7.swipe&&Date.now()-(J7.scrollT||0)<250){clearTimeout(J7._rt);J7._rt=setTimeout(render,260);return}
+ if(opg&&J7.swipe&&opg.clientWidth){const n=Math.round(opg.scrollLeft/opg.clientWidth);if(n>=0&&n<=4&&n!==J7.spage&&J7.view!=='log'){J7.spage=n;J7.page=n}}
+ const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind();boingCheck()}
 // 주·달·년: 그 화면에 처음 들어올 때(또는 그래프로 바꿀 때) 기둥이 띠용 하고 튀어 올라옴
 function boingCheck(){const ks=['week','month','year'],pe=document.getElementById('j7pager'),pg=pe&&pe.clientWidth?Math.round(pe.scrollLeft/pe.clientWidth):J7.page;if(!J7.swipe||pg<2||pg>4){J7.boing='';return}const k=ks[pg-2];const key=pg+':'+((J7.pgr||{})[k]?'g':'s')+':'+(J7.moff||0);if(J7.boing===key)return;J7.boing=key;const j=document.querySelector('#j7pager .jar.'+k);if(j){j.classList.remove('boing');void j.offsetWidth;j.classList.add('boing')}}
 function rerender(){J7.drop=new Set();render()}
