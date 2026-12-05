@@ -1561,6 +1561,10 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #app .gp-opt:disabled{opacity:.55;cursor:default}
 #app .gp-once{margin:4px 0 6px}
 
+#giftlay .g-row{grid-template-columns:minmax(52px,auto) 1fr 64px}#giftlay .g-nm{max-width:110px}
+/* 밤 테마: 업무 남색이 어두운 배경에 묻히지 않게 한 톤 밝게 */
+#app.thA [style*="--jc:#3E4558"]{--jc:#6E7A9E!important}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1842,7 +1846,7 @@ function boingCheck(){const pe=document.getElementById('j7pager'),pg=pe&&pe.clie
 function boingScroll(pe){const w=pe.clientWidth;if(!w||!J7.swipe)return;const f=pe.scrollLeft/w,n=Math.round(f);if(Math.abs(f-n)>.42)return;if(n<2){J7.boing='';return}if(n<=4)boingGo(n)}
 function rerender(){J7.drop=new Set();render()}
 
-function saveMemo(){if(!J7.sel)return;const vd=viewDate();const t=(J7.memoText!=null?J7.memoText:((cellsOf(vd)[J7.sel.i]||{}).m||blockMemo(cellsOf(vd),J7.sel.i))).trim();blockSet(vd,{m:t||undefined,mc:t?(J7.memoCol||blockMemoCol(cellsOf(vd),J7.sel.i)||undefined):undefined});J7.memo=false;J7.memoText=null;J7.memoCol=null;rerender()}
+function saveMemo(){memoWrite();const a=document.activeElement;if(a&&a.blur)a.blur();rerender()}
 function rangeHtml(i0,n){const R=J7.range;if(!R||!R.length)return '';let h='',z=0;while(z<n){if(R.includes(i0+z)){let w=1;while(z+w<n&&R.includes(i0+z+w))w++;h+=`<i class="rsel" style="left:${z/n*100}%;width:${w/n*100}%"></i>`;z+=w}else z++}return h}
 function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi));if(!bl.length)return;
  if(J7.range&&J7.range.length){const R=J7.range.filter(i=>bl.includes(i));J7.range=null;if(R.length){R.forEach(i=>setCell(vd,i,{c:v.c,s:v.s}));J7.drop=new Set(R);const nx=bl.find(i=>i>R[R.length-1]&&!R.includes(i));J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif();return}}
@@ -1899,13 +1903,12 @@ app.addEventListener('click',e=>{const T=e.target;
  if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));J7.page=0;J7.sel=null;J7.target=null;rerender();return}
  if(J7.swipe&&(b=q('.pager.swipe .jar.week,.pager.swipe .jar.month,.pager.swipe .jar.year'))&&(b.classList.contains('graph')||b.classList.contains('year')||!q('[data-day],[data-mon]')||(b.classList.contains('week')&&!q('.sjf,.sjl')))){const k=['week','month','year'].find(x=>b.classList.contains(x));if(!(J7.mj&&Date.now()-J7.mj<400)){J7.pgr=J7.pgr||{};const gv=!J7.pgr[k];J7.pgr={week:gv,month:gv,year:gv};rerender()}return}
  if((b=q('.jar [data-day],.jar [data-mon]'))){const isDay=b.dataset.day!=null,off=+(isDay?b.dataset.day:b.dataset.mon);
-  if(J7.swipe&&isDay){J7.rday=off;J7.pie=false;J7.anim2=true;render();J7.anim2=false;const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:pg.clientWidth,behavior:'smooth'});return}
   J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
  if((b=q('[data-swp]'))){const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:+b.dataset.swp*pg.clientWidth,behavior:'smooth'});return}
  if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.range=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=!J7.chg;J7.memoText=null;rerender();return}
  if(q('[data-memo]')){J7.memo=!J7.memo;J7.chg=false;J7.memoText=null;J7.memoCol=null;rerender();if(J7.memo){const i=document.getElementById('memoin');i&&i.focus({preventScroll:true})}return}
- if((b=q('[data-mood]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;const patch={f:c0&&c0.f===f?undefined:f};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}if(J7.memoCol)patch.mc=J7.memoCol;J7.memoCol=null;blockSet(vd,patch);J7.sel=null;J7.memo=false;J7.chg=false;J7.memoText=null;rerender();return}
+ if((b=q('[data-mood]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;const patch={f:c0&&c0.f===f?undefined:f};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}if(J7.memoCol)patch.mc=J7.memoCol;J7.memoCol=null;blockSet(vd,patch);J7.memo=true;J7.chg=false;J7.memoText=null;rerender();try{window.pushSync&&window.pushSync()}catch(_){}return}
  if(q('[data-infm]')&&J7.sel&&J7.sel.info){J7.imEdit=J7.sel.i;J7.imText=null;J7.memoCol=null;rerender();const i=document.getElementById('imemo');if(i){i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}return}
  if((b=q('[data-imcol]'))){J7.memoCol=b.dataset.imcol;rerender();return}
  if(q('[data-imsave]')){saveIm();return}
@@ -2137,6 +2140,9 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.cla
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tf]');if(!t||!window.HARU_TF)return;e.preventDefault();e.stopPropagation();
  try{t.dataset.tf?localStorage.setItem('haru-tf',t.dataset.tf):localStorage.removeItem('haru-tf')}catch(_){}
  J7.sel=null;try{render()}catch(_){}renderSheet()},true);
+
+// iOS keeps the page pushed up after the keyboard closes, leaving the top card cut off: settle it back
+document.addEventListener('focusout',e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName||''))return;setTimeout(()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(window.scrollY||document.documentElement.scrollTop)window.scrollTo(0,0)},120)},true);
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
@@ -2437,8 +2443,8 @@ function giftHtml(){const st=J7.gift;if(!st)return '';
   <p class="gift-k">${g.from} – ${g.to} · ${g.days.length}일</p>
   <div class="g-hero"><span class="g-jelly" style="--jc:${col}"><i class="g-eyes"><b></b><b></b></i><i class="g-smile"></i></span><div class="g-ht"><span>이번 주에 가장 많이 한 건</span><h2>${esc(t.s)}</h2><em>${durT(t.n)}</em></div></div>
   <div class="g-sec"><h4>많이 한 순서</h4>${bars}</div>
-  <div class="g-sec"><h4>하루 중 언제</h4><div class="g-strip">${strip}</div><div class="g-ticks"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div><p class="g-when">「${esc(t.s)}」는 주로 <b>${g.band}</b>(${g.bandT})에 했어요</p></div>
-  <p class="g-praise">일주일 동안 <b>${durT(g.all)}</b>을 채웠어요.<br>꾸준히 쌓아 온 젤리예요. 정말 잘했어요!</p>
+  <div class="g-sec"><h4>하루 중 언제</h4><div class="g-strip">${strip}</div><div class="g-ticks"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div><p class="g-when">「${esc(t.s)}」는 주로 ${g.band}(${g.bandT})에 했어요</p></div>
+  <p class="g-praise"><b>일주일 동안 ${durT(g.all)}을 채웠어요.</b><br>꾸준히 쌓아 온 젤리예요. 정말 잘했어요!</p>
   <button class="g-ok" data-gift-done="1">고마워요</button></div>`}
 function giftRender(){let el=document.getElementById('giftlay');if(!el){el=document.createElement('div');el.id='giftlay';document.getElementById('app').appendChild(el)}el.innerHTML=giftHtml();giftBtn()}
 function giftBtn(){const hd=document.querySelector('.apphd');if(!hd)return;let b=hd.querySelector('[data-gift-show]');const want=!J7.gift&&J7.giftLater&&giftDue();
