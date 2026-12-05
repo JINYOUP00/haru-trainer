@@ -1535,6 +1535,10 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .sheet .slp{margin:-4px 4px 2px;font-size:12px}
 html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-top:14px}
 
+/* 찔러보기: 글자 버튼 */
+#app .frp-poke{width:auto;height:32px;padding:0 12px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px #E6DCC8;font:inherit;font-size:13px;font-weight:700;color:#5F6B62;white-space:nowrap}
+#app .frp-poke:active{transform:scale(.94);background:#FFF4D6}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -2211,11 +2215,11 @@ const FR={list:[],busy:false,t:0};
 const frApi=(p,o)=>fetch((window.API_BASE||'')+'/api/f/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}).then(r=>r.json().then(j=>({ok:r.ok,status:r.status,...j}))).catch(()=>({ok:false,error:'net'}));
 const frKey=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
 function frToast(msg,ic){let el=document.getElementById('frtoast');if(!el){el=document.createElement('div');el.id='frtoast';document.body.appendChild(el)}
- el.innerHTML=`<i class="frheart">${ic||HEART}</i><span>${esc(msg)}</span>`;el.className='show';clearTimeout(el._t);el._t=setTimeout(()=>{el.className=''},3200)}
+ el.innerHTML=`${ic===''?'':`<i class="frheart">${ic||HEART}</i>`}<span>${esc(msg)}</span>`;el.className='show';clearTimeout(el._t);el._t=setTimeout(()=>{el.className=''},3200)}
 async function frSync(){const f=S.fr;if(!f||!f.id||FR.busy)return;FR.busy=true;
  const e=active()?curEntry():null;const r=await frApi('sync',{id:f.id,key:f.key,st:e&&!S.frHide?{s:e.s,c:e.c,since:S.train&&S.train.startMs}:null,inside:!!S.frHide});FR.busy=false;
  if(r.ok){const before=JSON.stringify(FR.list);FR.list=r.friends||[];f.list=FR.list.map(x=>x.id);save();
-  (r.cheers||[]).slice(-3).forEach((c,k)=>setTimeout(()=>c.k==='poke'?frToast(`${c.from}님이 툭 찔러봤어요`,SPOON):frToast(`${c.from}님이 응원했어요!`),k*1400));
+  (r.cheers||[]).slice(-3).forEach((c,k)=>setTimeout(()=>c.k==='poke'?frToast(`${c.from}님이 툭 찔러봤어요`,''):frToast(`${c.from}님이 응원했어요!`),k*1400));
   if(before!==JSON.stringify(FR.list)&&view()==='on'&&!J7.notif&&!J7.sheet)render()}}
 async function frAccept(){const to=S.frInvite;if(!to||!S.fr)return;const r=await frApi('add',{id:S.fr.id,key:S.fr.key,friend:to});S.frInvite=null;save();
  if(r.ok){S.fr.list=r.friends;save();frToast(`${to}님과 친구가 됐어요`)}else if(r.error==='id'){}else frToast('초대한 친구를 찾지 못했어요')}
@@ -2232,8 +2236,8 @@ window.friendBeans=friendBeans;
 document.addEventListener('click',async e=>{const pk=e.target.closest('[data-poke]');if(!pk)return;e.stopPropagation();const to=pk.dataset.poke,row=pk.closest('.frp-row');
  if(row){row.classList.remove('poking');void row.offsetWidth;row.classList.add('poking');setTimeout(()=>row.classList.remove('poking'),900)}
  if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
- if(to==='젤리친구'||!S.fr){frToast(`${to}님을 툭 찔러봤어요`,SPOON);return}
- const r=await frApi('cheer',{id:S.fr.id,key:S.fr.key,to,k:'poke'});frToast(r.ok?`${to}님을 툭 찔러봤어요`:'못 보냈어요. 잠시 뒤에 다시 해 주세요',SPOON)},true);
+ if(to==='젤리친구'||!S.fr){frToast(`${to}님을 툭 찔러봤어요`,'');return}
+ const r=await frApi('cheer',{id:S.fr.id,key:S.fr.key,to,k:'poke'});frToast(r.ok?`${to}님을 툭 찔러봤어요`:'못 보냈어요. 잠시 뒤에 다시 해 주세요','')},true);
 app.addEventListener('click',async e=>{
  const ch=e.target.closest('[data-cheer]');if(ch){e.stopPropagation();const to=ch.dataset.cheer;J7.frSel=null;render();
   if(to==='젤리친구'){frToast('젤리친구에게 응원을 보냈어요');return}
@@ -2309,7 +2313,7 @@ function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr,v=J7.frpView||'';let
   const L=(FR.list||[]).slice();if(S.frDemo)L.unshift({id:'젤리친구',st:{s:'업무',c:'work'},demo:1});
   L.sort((a,b)=>(b.st?1:0)-(a.st?1:0));
   body=`<div class="frp-me">${bean('#F7CF5C')}<div class="frp-tx"><span>내 아이디</span><b>${esc(f.id)}</b></div></div>${S.frHide?'<p class="frp-in-note">지금은 안에 들어와 있어요. 친구들 광장에는 내가 보이지 않아요.</p>':''}${msg}
-   ${L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div><i class="frp-spoon">${FINGER_D}</i><button class="frp-poke" data-poke="${esc(x.id)}" aria-label="${esc(x.id)} 찔러보기">${SPOON}</button>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 광장에 친구가 없어요.<br>아이디로 찾거나 초대를 보내 보세요</p></div>`}`;
+   ${L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div><button class="frp-poke" data-poke="${esc(x.id)}" aria-label="${esc(x.id)} 찔러보기">찔러보기</button>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 광장에 친구가 없어요.<br>아이디로 찾거나 초대를 보내 보세요</p></div>`}`;
   foot=`<div class="frp-btns"><button data-frp-findopen="1">친구 찾기</button><button class="pri" data-frp-invite="1">초대하기</button></div>${window.giftCan&&giftCan()?'<button class="frp-gift" data-gpopen="1">1년 이용권 선물하기</button>':''}`;
  }
  const title=v==='find'&&f&&f.id?'친구 찾기':'광장';
