@@ -560,8 +560,8 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 
 /* ---- 하루 트레이너 screens + three themes (A 밤 / B 크림 / C 노랑) ---- */
 #app{--tbg:#FBF7EF;--tfg:#253A30;--tmut:#7A6F5A;--tsurf:#F3ECDF;--tsfg:#253A30;--tsmut:#7A6F5A;--tline:#E6DCC8;--tacc:#F7CF5C;--tonacc:#253A30;--tdone:#253A30;--tonDone:#F4F0E7;--tdisp:"Jua","Noto Sans KR",sans-serif;--tpast:#EEE6D7;--tnow:#E3D9C6;--tnote:rgba(247,207,92,.3)}
-#app.thA{--tbg:#14201B;--tfg:#F4F0E7;--tmut:#93A396;--tsurf:#1E2C25;--tsfg:#F4F0E7;--tsmut:#93A396;--tline:#2B3B33;--tacc:#F7CF5C;--tonacc:#14201B;--tdone:#F4F0E7;--tonDone:#14201B;--tdisp:"Black Han Sans","Noto Sans KR",sans-serif;--tpast:rgba(255,255,255,.12);--tnow:rgba(247,207,92,.3);--tnote:rgba(247,207,92,.12)}
-#app.thC{--tbg:#F7CF5C;--tfg:#17201B;--tmut:#6A5414;--tsurf:#17201B;--tsfg:#F7F1E3;--tsmut:#A9B1A3;--tline:#2C362F;--tacc:#17201B;--tonacc:#F7CF5C;--tdone:#17201B;--tonDone:#F7CF5C;--tdisp:"Black Han Sans","Noto Sans KR",sans-serif;--tpast:rgba(255,255,255,.13);--tnow:rgba(247,207,92,.55);--tnote:rgba(255,255,255,.45)}
+#app.thA{--tbg:#14201B;--tfg:#F4F0E7;--tmut:#93A396;--tsurf:#1E2C25;--tsfg:#F4F0E7;--tsmut:#93A396;--tline:#2B3B33;--tacc:#F7CF5C;--tonacc:#14201B;--tdone:#F4F0E7;--tonDone:#14201B;--tpast:rgba(255,255,255,.12);--tnow:rgba(247,207,92,.3);--tnote:rgba(247,207,92,.12)}
+#app.thC{--tbg:#F7CF5C;--tfg:#17201B;--tmut:#6A5414;--tsurf:#17201B;--tsfg:#F7F1E3;--tsmut:#A9B1A3;--tline:#2C362F;--tacc:#17201B;--tonacc:#F7CF5C;--tdone:#17201B;--tonDone:#F7CF5C;--tpast:rgba(255,255,255,.13);--tnow:rgba(247,207,92,.55);--tnote:rgba(255,255,255,.45)}
 #app.v7{background:var(--tbg);color:var(--tfg);transition:background .3s}
 #app .apphd span{color:var(--tmut)}#app .gear{background:var(--tsurf);color:var(--tsfg)}
 #app .jar{background:var(--tsurf)}
@@ -587,13 +587,10 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 .tr-head{display:flex;flex-direction:column;gap:10px;padding:10px 6px 0}
 .tr-eyebrow{font-size:13px;font-weight:500;color:var(--tmut)}
 .tr-h1{margin:0;font-family:var(--tdisp);font-weight:400;font-size:44px;line-height:1.16;letter-spacing:-.5px;color:var(--tfg)}
-.thC .tr-h1{font-size:58px;line-height:1.08}
 .tr-sub{margin:0;font-size:15px;line-height:1.55;color:var(--tmut)}
 .tr-big{align-self:center;margin:auto 0;width:min(56vw,220px);aspect-ratio:1;border:0;border-radius:30%;cursor:pointer;font-family:var(--tdisp);font-size:46px;color:var(--tonacc);
  background:radial-gradient(circle at 26% 20%,rgba(255,255,255,.85) 0 5%,transparent 6%),linear-gradient(180deg,color-mix(in srgb,var(--tacc) 62%,#fff),var(--tacc));
  box-shadow:inset 0 -14px 22px -10px color-mix(in srgb,var(--tacc) 55%,#000),inset 0 3px 2px rgba(255,255,255,.5),0 22px 30px -18px color-mix(in srgb,var(--tacc) 70%,#000);animation:breathe 3.2s ease-in-out infinite}
-.thA .tr-big{box-shadow:inset 0 -14px 22px -10px color-mix(in srgb,var(--tacc) 55%,#000),inset 0 3px 2px rgba(255,255,255,.5),0 0 60px rgba(247,207,92,.45)}
-.thC .tr-big{width:100%;aspect-ratio:auto;height:150px;border-radius:44px}
 .tr-big:active{animation:wob .5s ease-out}
 @keyframes breathe{50%{transform:scale(1.03,.97)}}
 .tr-card{display:flex;align-items:center;justify-content:space-between;background:var(--tsurf);color:var(--tsfg);border-radius:22px;padding:14px 18px;font-size:15px}
@@ -611,7 +608,6 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 .tr-pill i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:breathe 1.6s infinite}
 .tr-hrs{display:flex;align-items:baseline;gap:6px;font-family:var(--tdisp);color:var(--tfg)}
 .tr-hrs b{font-weight:400;font-size:52px;line-height:1}.tr-hrs span{font-size:22px}
-.thC .tr-hrs b{font-size:84px}
 .tr-cta{display:flex;flex-direction:column;align-items:center;gap:6px}
 .tr-btn{width:100%;font-family:var(--tdisp);font-size:20px;border:0;border-radius:20px;padding:15px;cursor:pointer;color:var(--tonacc);
  background:linear-gradient(180deg,color-mix(in srgb,var(--tacc) 62%,#fff),var(--tacc));box-shadow:inset 0 -6px 10px -4px color-mix(in srgb,var(--tacc) 55%,#000),inset 0 2px 1px rgba(255,255,255,.5)}
@@ -636,7 +632,6 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 /* review fixes */
 .tr-big{background:radial-gradient(circle at 27% 21%,rgba(255,255,255,.75) 0 2.5%,rgba(255,255,255,0) 7%),linear-gradient(180deg,color-mix(in srgb,var(--tacc) 62%,#fff),var(--tacc))}
 #app .rank{justify-content:center}#app .rank .bc{max-width:64px}
-.thC .tr-sum .tr-h1{font-size:46px}
 /* change a logged block */
 #app .selbar button.on{background:var(--tacc);color:var(--tonacc)}
 #app .ask.chg{margin-top:-4px}
@@ -858,7 +853,7 @@ html,body{margin:0}
 #notif .nh{position:relative}
 #notif .nx,.sheet .shx{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:rgba(37,58,48,.08);color:#253A30;cursor:pointer;padding:0}
 #notif .nx{margin-left:auto}#notif .nh span{margin-left:auto}#notif .nh .nx{margin-left:8px}
-.sheet{position:relative}.sheet .shx{position:absolute;top:14px;right:16px}
+.sheet .shx{position:absolute;top:14px;right:16px}
 #notif .nfoot:empty{display:none}
 /* snug jelly wall */
 .v7{--G:3px}
@@ -1200,7 +1195,7 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 #app .frp-tx b{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 #app .frp-tx span{font-size:13px;color:#7A6F5A}
 #app .frp-row:not(.on) .frp-tx b{color:#7A6F5A}
-#app .frp-cheer{flex:none;border:0;width:40px;height:40px;border-radius:14px;background:#fff;display:grid;place-items:center;cursor:pointer}
+#app .frp-cheer{flex:none;border:0;width:36px;height:40px;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
 #app .frp-cheer svg{width:20px;height:20px}
 #app .frp-empty{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:#7A6F5A;font-size:14px}
 #app .frp-empty .tr-btn{width:auto;padding:12px 22px;font-size:16px}
@@ -1293,6 +1288,207 @@ body.wig #app .ans>button[data-s]:nth-child(2n),body.wig #app .nchips>button[dat
 body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::after,body.wig #app button[data-chs]::after{content:'';position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:#FFFDF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10.5 3.5l2 2-6.5 6.5H4v-2z' fill='none' stroke='%23253A30' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 #app .btnsh .sgrp{margin-top:4px}
 
+/* memo index tabs: small paper tabs stuck on the top edge, one per memo */
+#app .j7.f[data-mc]{overflow:visible}
+#app .j7.f .mtabs{position:absolute;top:-7px;right:10px;display:flex;flex-direction:row-reverse;gap:4px;z-index:3;pointer-events:none}
+#app .j7.f.half .mtabs{right:6px}
+#app .j7.f .mtabs i{display:block;width:10px;height:17px;border-radius:2px 2px 1.5px 1.5px;background:linear-gradient(180deg,#FFFFFF 0%,#FBF6EC 100%);box-shadow:0 1.5px 2.5px rgba(37,58,48,.28),0 0 0 .5px rgba(37,58,48,.12)}
+#app .j7.f .mtabs i:nth-child(2){background:linear-gradient(180deg,#FFFDF5,#F7EFDD);transform:translateY(1px)}
+#app .j7.f .mtabs i:nth-child(3){transform:translateY(.5px)}
+#app .j7.f .mtabs i:nth-child(4){background:linear-gradient(180deg,#FFFDF5,#F7EFDD);transform:translateY(1.5px)}
+
+/* memo tabs: each a little crooked, in the color picked */
+#app .j7.f .mtabs i,#app .j7.f .mtabs i:nth-child(n){background:linear-gradient(180deg,color-mix(in srgb,var(--mc,#fff) 70%,#fff),var(--mc,#fff));transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rt,0deg));transform-origin:50% 100%}
+#app .mcols{display:flex;gap:10px;padding:0 4px}
+#app .mcols button{width:22px;height:30px;border:0;padding:0;border-radius:4px 4px 3px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 70%,#fff),var(--mc));box-shadow:0 1.5px 3px rgba(37,58,48,.25),0 0 0 .5px rgba(37,58,48,.15);cursor:pointer;transition:transform .15s}
+#app .mcols button.on{transform:translateY(-4px) rotate(-4deg);box-shadow:0 0 0 2px #253A30,0 3px 5px rgba(37,58,48,.3)}
+
+/* info sheet: tap the memo to edit just the memo */
+#app .selsheet.info button.infm{display:block;width:100%;text-align:left;border:0;font:inherit;font-size:15px;cursor:text;border-radius:10px;margin-top:10px;padding:2px}
+#app .selsheet.info button.infm:active{background:rgba(37,58,48,.06)}
+#app .selsheet.info .imed{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+/* the sheet's close button stays in reach while scrolling */
+#app .sheet>.shx{position:sticky;top:2px;float:none;align-self:flex-end;margin:-6px -4px -32px auto;flex:none;z-index:6;background:rgba(243,236,223,.95);box-shadow:0 2px 6px rgba(37,58,48,.12)}
+
+/* drag-select empty jellies */
+#app .jar .j7.gray{touch-action:none}
+#app .j7.gray .rsel{position:absolute;top:0;bottom:0;border-radius:inherit;background:rgba(247,207,92,.55);box-shadow:inset 0 0 0 2.5px #F7CF5C;pointer-events:none;z-index:2}
+
+/* 살짝 숨기: friends only see 「쉬는 중」 */
+#app .frp-hd .frp-hide{margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;background:rgba(37,58,48,.07);color:#5F6B62;cursor:pointer}
+#app .frp-hd .frp-hide.on{background:#253A30;color:#F4F0E7}
+/* ---- 7일째 선물 ---- */
+#giftlay .gift-bg{position:fixed;inset:0;background:rgba(37,58,48,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:80;animation:gFade .35s ease}
+#giftlay .gift{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow-y:auto;box-sizing:border-box;z-index:81;background:#FFFDF8;border-radius:30px;padding:26px 22px 22px;color:#253A30;box-shadow:0 24px 60px -20px rgba(37,58,48,.5);animation:gIn .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes gFade{from{opacity:0}}
+@keyframes gIn{from{opacity:0;transform:translate(-50%,-44%) scale(.92)}}
+#giftlay .gift-k{margin:0;font-size:13px;color:#9A8F78;text-align:center}
+#giftlay .gift h2{margin:6px 0 0;font-family:var(--disp,Jua),system-ui;font-weight:400;font-size:24px;line-height:1.3;text-align:center}
+#giftlay .gift-hint{margin:6px 0 0;text-align:center;font-size:14px;color:#7A6F5A}
+#giftlay .gift-later{display:block;margin:12px auto 0;border:0;background:none;font:inherit;font-size:13px;color:#9A8F78;text-decoration:underline;cursor:pointer}
+/* the jelly gift box */
+#giftlay .gbox{position:relative;display:block;width:150px;height:150px;margin:18px auto 4px;border:0;background:none;padding:0;cursor:pointer;animation:gBob 1.6s ease-in-out infinite}
+@keyframes gBob{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-8px) scale(.98,1.02)}60%{transform:translateY(0) scale(1.05,.95)}}
+#giftlay .gb-body{position:absolute;left:18px;right:18px;bottom:6px;height:92px;border-radius:24px 24px 28px 28px;background:radial-gradient(70% 50% at 32% 20%,rgba(255,255,255,.6),transparent 60%),linear-gradient(180deg,#FBDD7E,#F2C24A);box-shadow:inset 0 -8px 12px -4px rgba(150,100,10,.28),0 10px 18px -8px rgba(150,100,10,.45)}
+#giftlay .gb-body::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:20px;transform:translateX(-50%);background:linear-gradient(180deg,#F08A7E,#DE6F64);box-shadow:inset 0 -6px 8px -4px rgba(0,0,0,.15)}
+#giftlay .gb-face{position:absolute;left:50%;top:48px;transform:translateX(-50%);display:flex;gap:44px;z-index:1}
+#giftlay .gb-face b{width:8px;height:11px;border-radius:5px;background:#253A30;display:block}
+#giftlay .gb-lid{position:absolute;left:10px;right:10px;top:34px;height:30px;border-radius:14px;background:radial-gradient(60% 70% at 30% 20%,rgba(255,255,255,.65),transparent 60%),linear-gradient(180deg,#FCE08C,#F4C852);box-shadow:inset 0 -5px 8px -4px rgba(150,100,10,.3),0 4px 8px -4px rgba(150,100,10,.4);z-index:2;transform-origin:20% 100%}
+#giftlay .gb-lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);background:linear-gradient(180deg,#F4998E,#E2756A)}
+#giftlay .gb-bow{position:absolute;top:-22px;width:34px;height:26px;border-radius:50% 50% 45% 45%;background:radial-gradient(60% 50% at 35% 30%,rgba(255,255,255,.55),transparent 60%),#F08A7E;box-shadow:inset 0 -4px 6px -3px rgba(0,0,0,.18)}
+#giftlay .gb-bow.l{left:calc(50% - 36px);transform:rotate(-24deg)}
+#giftlay .gb-bow.r{left:calc(50% + 2px);transform:rotate(24deg)}
+#giftlay .gb-knot{position:absolute;left:50%;top:-10px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#E2756A}
+#giftlay .gbox.open{animation:gShake .35s ease-in-out 2}
+@keyframes gShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) scale(1.03)}75%{transform:rotate(5deg) scale(1.03)}}
+#giftlay .gbox.open .gb-lid{animation:gLid .6s .55s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes gLid{to{transform:translate(-14px,-70px) rotate(-28deg);opacity:0}}
+#giftlay .gb-pop{position:absolute;left:50%;top:60px;width:0;height:0;z-index:3}
+#giftlay .gb-pop i{position:absolute;width:12px;height:12px;border-radius:4px;opacity:0;background:var(--pc)}
+#giftlay .gbox.open .gb-pop i{animation:gPop .8s .6s cubic-bezier(.15,.8,.35,1) forwards}
+@keyframes gPop{0%{opacity:1;transform:translate(0,0) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
+#giftlay .gb-pop .p0{--pc:#7CC3DA;--x:-80px;--y:-70px;--r:40deg}#giftlay .gb-pop .p1{--pc:#B8C47E;--x:70px;--y:-90px;--r:-30deg}
+#giftlay .gb-pop .p2{--pc:#F39A4B;--x:-40px;--y:-110px;--r:80deg;border-radius:50%}#giftlay .gb-pop .p3{--pc:#C9A7E8;--x:96px;--y:-40px;--r:20deg}
+#giftlay .gb-pop .p4{--pc:#F08A7E;--x:-100px;--y:-20px;--r:-60deg;border-radius:50%}#giftlay .gb-pop .p5{--pc:#3E4558;--x:24px;--y:-120px;--r:50deg}
+#giftlay .gb-pop .p6{--pc:#F7CF5C;--x:-66px;--y:-120px;--r:-20deg}#giftlay .gb-pop .p7{--pc:#7FB59A;--x:56px;--y:-128px;--r:70deg;border-radius:50%}
+#giftlay .gb-pop .p8{--pc:#8FA8E0;--x:110px;--y:-96px;--r:-45deg}#giftlay .gb-pop .p9{--pc:#F4A47F;--x:-118px;--y:-86px;--r:15deg}
+#giftlay .gb-pop .p10{--pc:#CDB9A0;--x:0;--y:-140px;--r:90deg}#giftlay .gb-pop .p11{--pc:#E8A0BF;--x:-24px;--y:-80px;--r:-80deg;border-radius:50%}
+#giftlay .gb-pop .p12{--pc:#7CC3DA;--x:34px;--y:-70px;--r:30deg}#giftlay .gb-pop .p13{--pc:#F7CF5C;--x:84px;--y:-130px;--r:-10deg;border-radius:50%}
+/* the report card */
+#giftlay .gstep-card .shx{position:absolute;top:16px;right:16px}
+#giftlay .g-hero{display:flex;align-items:center;gap:16px;margin:16px 0 6px;padding:16px;border-radius:24px;background:color-mix(in srgb,var(--hc,#F7CF5C) 10%,#FFF8EA)}
+#giftlay .g-jelly{position:relative;flex:none;width:84px;height:74px;border-radius:44% 44% 38% 38%/56% 56% 44% 44%;background:radial-gradient(65% 50% at 34% 24%,rgba(255,255,255,.6),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--jc) 75%,#fff),var(--jc));box-shadow:inset 0 -8px 12px -5px rgba(0,0,0,.2),0 10px 16px -10px rgba(0,0,0,.4);animation:gJig 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes gJig{0%,100%{transform:scale(1,1)}10%{transform:scale(1.07,.92)}20%{transform:scale(.96,1.05)}30%{transform:scale(1,1)}}
+#giftlay .g-eyes{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:flex;gap:18px}
+#giftlay .g-eyes b{width:7px;height:10px;border-radius:4px;background:#253A30;display:block}
+#giftlay .g-smile{position:absolute;left:50%;top:42px;width:14px;height:7px;margin-left:-7px;border:2.5px solid #253A30;border-top:0;border-radius:0 0 10px 10px}
+#giftlay .g-ht span{font-size:13px;color:#7A6F5A}
+#giftlay .g-ht h2{text-align:left;margin:2px 0 0;font-size:30px}
+#giftlay .g-ht em{font-style:normal;font-size:15px;font-weight:700;color:#5F6B62}
+#giftlay .g-sec{margin-top:18px}
+#giftlay .g-sec h4{margin:0 0 10px;font-size:13px;font-weight:600;color:#9A8F78}
+#giftlay .g-row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;margin:7px 0}
+#giftlay .g-nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#giftlay .g-bar{height:22px;border-radius:9px;background:rgba(37,58,48,.05);overflow:hidden}
+#giftlay .g-bar i{display:block;height:100%;width:var(--w);border-radius:9px;background:radial-gradient(60% 60% at 30% 20%,rgba(255,255,255,.5),transparent 60%),var(--jc);box-shadow:inset 0 -4px 6px -3px rgba(0,0,0,.18);transform-origin:left;animation:gGrow .7s var(--d) cubic-bezier(.2,1.2,.4,1) both}
+@keyframes gGrow{from{transform:scaleX(0)}}
+#giftlay .g-t{font-size:13px;color:#7A6F5A;white-space:nowrap}
+#giftlay .g-strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}
+#giftlay .g-strip i{height:30px;border-radius:5px;background:var(--jc)}
+#giftlay .g-strip i.e{background:rgba(37,58,48,.06)}
+#giftlay .g-ticks{display:flex;justify-content:space-between;margin-top:4px;font-size:11px;color:#B0A58E}
+#giftlay .g-when{margin:10px 0 0;font-size:14px}
+#giftlay .g-praise{margin:20px 0 0;text-align:center;font-size:15px;line-height:1.6;color:#5F6B62}
+#giftlay .g-ok{display:block;width:100%;margin-top:16px;border:0;border-radius:18px;padding:14px;font:inherit;font-size:16px;font-weight:700;background:#F7CF5C;color:#253A30;box-shadow:inset 0 -4px 0 rgba(150,100,10,.18);cursor:pointer}
+/* header gift button (opened later) */
+#app .apphd .giftb{margin-left:auto;margin-right:8px;position:relative}
+#app .apphd .giftb+.memob{margin-left:0}
+#app .apphd .gb-mini{display:block;width:20px;height:16px;margin:4px auto 0;border-radius:5px;background:linear-gradient(90deg,transparent 8px,#F08A7E 8px,#F08A7E 12px,transparent 12px),#F7CF5C;box-shadow:0 -5px 0 -2px #F2C24A;animation:gBob 1.6s ease-in-out infinite}
+#frpanel.still .frp,#frpanel.still .frp-bg{animation:none!important}
+
+/* info view: the chosen jelly stays a little bigger while its info is shown */
+#app .jar .j7.f.isel{scale:1.06;z-index:3;transform-origin:50% 60%;filter:drop-shadow(0 6px 8px rgba(37,58,48,.22));transition:scale .25s cubic-bezier(.3,1.4,.5,1)}
+#app .jar .j7.f.isel.jpop{transform-origin:50% 100%;animation:jpop3 .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes jpop3{0%{scale:1.03 .86}45%{scale:1.04 1.12}75%{scale:1.07 1.03}100%{scale:1.06}}
+#giftlay .gstep-card .shx{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:rgba(37,58,48,.08);color:#253A30;cursor:pointer;padding:0}
+#giftlay .g-row{grid-template-columns:52px 1fr 64px}#giftlay .g-t{text-align:right}
+#app .frp .frp-add{display:block;width:100%;margin-top:4px;padding:16px;border:1.5px dashed #D9CDB4;border-radius:22px;background:none;font:inherit;font-size:15px;font-weight:600;color:#7A6F5A;cursor:pointer}
+#app .frp .frp-add:active{background:rgba(37,58,48,.05)}
+#app .tr-cta2 .tr-btn.tr-u30,#app .tr-cta2 .tr-btn.tr-u60,#app .tr-cta2 .tr-btn.tr-u120{--tonacc:#253A30;color:#253A30}
+
+/* info view: the other jellies turn into clear jelly (still tappable to edit 30 min) */
+#app .jar .j7.f.idim{background:color-mix(in srgb,var(--jc) 22%,rgba(255,255,255,.35))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--jc) 45%,transparent),inset 0 -6px 10px -6px color-mix(in srgb,var(--jc) 40%,transparent)!important;filter:none;transition:background .25s,box-shadow .25s}
+#app .jar .j7.f.idim .mb2,#app .jar .j7.f.idim .mtabs{opacity:.45}
+
+/* 기록 백업 */
+#app .bkgrp .srow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#app .bkgrp .bkin{display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center}
+#app .bkgrp .bkask{margin-top:8px;padding:12px;border-radius:16px;background:#FFF4D6}
+#app .bkgrp .bkask p{margin:0 0 10px;font-size:14px;color:#253A30}
+#app .bkgrp .bkyes{border:0;border-radius:14px;padding:12px;font:inherit;font-weight:700;background:#F7CF5C;color:#253A30;cursor:pointer}
+#app .bkgrp .bkmsg{margin-top:6px;color:#4E7A5A}
+
+/* ---- 광장 흐름: 아이디 → 친구 찾기 → 추가, buttons at the bottom ---- */
+#app .frp{display:flex;flex-direction:column}
+#app .frp .frp-body{flex:1;display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:0}
+#app .frp .frp-ft{flex:none;padding-top:8px}
+#app .frp-hd{gap:8px}#app .frp-hd h3{flex:1}
+#app .frp-plaza{position:relative;height:120px;border-radius:22px;background:linear-gradient(180deg,#FFF6DD,#F6EAD0);overflow:hidden;flex:none}
+#app .frp-plaza:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30px;height:60px;border-radius:50%;background:#EADCBF}
+#app .frp-plaza i{position:absolute;bottom:18px;width:44px;height:36px;border-radius:46% 46% 40% 40%/58% 58% 42% 42%;background:radial-gradient(60% 50% at 34% 26%,rgba(255,255,255,.6),transparent 60%),var(--c);z-index:1;animation:frpHop 1.6s ease-in-out infinite;transform-origin:50% 100%}
+#app .frp-plaza i:nth-child(2){animation-delay:-.4s}#app .frp-plaza i:nth-child(3){animation-delay:-.8s}#app .frp-plaza i:nth-child(4){animation-delay:-1.2s}
+#app .frp-plaza i:before{content:"";position:absolute;left:13px;top:14px;width:4px;height:6px;border-radius:2px;background:#253A30;box-shadow:13px 0 0 #253A30}
+#app .frp-plaza i.d:before{background:#F4F0E7;box-shadow:13px 0 0 #F4F0E7}
+#app .frp-t{margin:4px 0 0;font-family:var(--disp,Jua);font-weight:400;font-size:20px;line-height:1.35;text-align:center;color:#253A30}
+#app .frp-s{margin:-4px 0 0;font-size:13px;color:#7A6F5A;text-align:center;line-height:1.5}
+#app .frp-in{display:flex;gap:6px}
+#app .frp-in input{flex:1;min-width:0;font:inherit;font-size:15px;border:0;border-radius:14px;padding:11px 12px;background:#fff;color:#253A30;outline:none;box-shadow:inset 0 0 0 1.5px #E6DCC8}
+#app .frp-in input:focus{box-shadow:inset 0 0 0 2px #F7CF5C}
+#app .frp-in button,#app .frp-res button{flex:none;border:0;border-radius:14px;padding:0 16px;font:inherit;font-size:14px;font-weight:700;background:#F7CF5C;color:#253A30;cursor:pointer}
+#app .frp-res button{padding:10px 14px}
+#app .frp-ok{margin:-4px 0 0 4px;font-size:12.5px;color:#4E7A5A}#app .frp-no{margin:-4px 0 0 4px;font-size:12.5px;color:#B5584B}
+#app .frp-msg{margin:0;font-size:13px;color:#4E7A5A}
+#app .frp-link{border:0;background:none;font:inherit;font-size:13px;color:#9A8F78;text-decoration:underline;cursor:pointer;display:block;margin:0 auto}
+#app .frp-me{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:#F3ECDF}
+#app .frp-me .frp-tx span{font-size:12px;color:#7A6F5A}#app .frp-me .frp-tx b{font-size:17px}
+#app .frp-me .frp-tx{display:flex;flex-direction:column-reverse}
+#app .frp-res{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:#fff;box-shadow:0 6px 16px -10px rgba(37,58,48,.35),inset 0 0 0 1.5px #F1E6CC}
+#app .frp-res .frp-tx{flex:1}
+#app .frp-none{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:20px;background:#FBF7EF}
+#app .frp-none b{font-weight:500;font-size:14px;color:#253A30}#app .frp-none span{font-size:12px;color:#7A6F5A}
+#app .frp-in-note{margin:0;padding:10px 12px;border-radius:14px;background:rgba(37,58,48,.06);font-size:13px;color:#5F6B62;line-height:1.5}
+#app .frp-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#app .frp-btns button,#app .frp-foot{border:0;border-radius:18px;padding:15px;font:inherit;font-size:15px;font-weight:700;background:#F3ECDF;color:#253A30;cursor:pointer}
+#app .frp-btns button.pri,#app .frp-foot{background:#F7CF5C}
+#app .frp-foot{width:100%}
+
+/* 찔러보기: 스푼으로 툭 */
+#app .frp-row{position:relative}
+#app .frp-poke{flex:none;border:0;width:36px;height:40px;background:none;display:grid;place-items:center;cursor:pointer;padding:0;margin-left:auto}
+#app .frp-poke svg{width:24px;height:24px}
+#app .frp-cheer svg{width:24px;height:24px;filter:drop-shadow(0 1px 1px rgba(200,90,80,.25))}
+#app .frp-cheer:active svg{transform:scale(1.25)}
+#app .frp-spoon{position:absolute;left:30px;top:-2px;width:26px;height:26px;opacity:0;pointer-events:none;transform-origin:85% 85%}
+#app .frp-spoon svg{width:100%;height:100%}
+#app .frp-row.poking .frp-spoon{animation:spoonTap .8s ease-out}
+#app .frp-row.poking .frp-bean b{animation:beanBoing .8s ease-out}
+@keyframes spoonTap{0%{opacity:0;transform:translate(14px,-12px) rotate(-30deg)}25%{opacity:1;transform:translate(6px,-6px) rotate(-20deg)}42%{transform:translate(-2px,2px) rotate(8deg)}60%{transform:translate(6px,-6px) rotate(-18deg)}85%{opacity:1}100%{opacity:0;transform:translate(14px,-12px) rotate(-30deg)}}
+@keyframes beanBoing{0%,38%{transform:none}46%{transform:scale(1.12,.84) translateY(2px)}60%{transform:scale(.94,1.08)}74%{transform:scale(1.03,.97)}100%{transform:none}}
+
+/* 하루젤리 플러스 */
+#app .sheet .plrow{width:100%;display:flex!important;flex-direction:row!important;margin:0 0 12px;align-items:center;gap:12px;border:0;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#FFF1C2,#FFE0D6);font:inherit;text-align:left;cursor:pointer;color:#253A30}
+#app .pl-jelly{flex:none;width:38px;height:34px;position:relative;display:block}
+#app .pl-jelly b{position:absolute;inset:4px 2px 0;border-radius:15px 15px 12px 12px;background:radial-gradient(70% 60% at 35% 25%,rgba(255,255,255,.6),transparent 60%),linear-gradient(160deg,#FFD866,#F7A86A);box-shadow:inset 0 -4px 6px rgba(0,0,0,.1);display:flex;justify-content:center;gap:7px;padding-top:10px;box-sizing:border-box}
+#app .pl-jelly i{width:4px;height:6px;border-radius:2px;background:#253A30;display:block}
+#app .pl-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#app .pl-tx b{font-size:16px}#app .pl-tx span{font-size:13px;color:#7A6E58}
+#app .pl-go{font-size:22px;color:#B3A68C}
+#app .plsh h3{text-align:center;margin-top:4px}
+#app .pl-c{text-align:center}
+#app .pl-hero{position:relative;height:96px;display:grid;place-items:center;margin-top:6px}
+#app .pl-jelly.big{width:92px;height:80px;animation:plBob 2.4s ease-in-out infinite}
+#app .pl-jelly.big b{border-radius:38px 38px 30px 30px;gap:16px;padding-top:26px;inset:8px 4px 0}
+#app .pl-jelly.big i{width:8px;height:12px;border-radius:4px}
+#app .pl-spark{position:absolute;width:10px;height:10px;background:#F7CF5C;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:plTw 1.8s ease-in-out infinite}
+#app .pl-spark.s1{left:calc(50% - 70px);top:14px}#app .pl-spark.s2{left:calc(50% + 58px);top:30px;width:14px;height:14px;animation-delay:.6s}#app .pl-spark.s3{left:calc(50% + 40px);top:2px;width:8px;height:8px;animation-delay:1.1s;background:#F4A48F}
+@keyframes plBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-6px) scale(.97,1.03)}}
+@keyframes plTw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+#app .pl-feat{list-style:none;margin:14px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+#app .pl-feat li{display:flex;flex-direction:column;gap:2px;padding:11px 14px 11px 38px;border-radius:16px;background:#F3ECDF;position:relative}
+#app .pl-feat li:before{content:'';position:absolute;left:14px;top:15px;width:14px;height:12px;border-radius:6px 6px 5px 5px;background:linear-gradient(160deg,#FFD866,#F7A86A)}
+#app .pl-feat b{font-size:15px;color:#253A30}#app .pl-feat span{font-size:13px;color:#7A6E58;line-height:1.45}
+#app .pl-plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+#app .pl-plan{position:relative;border:0;border-radius:18px;padding:16px 10px 12px;background:#fff;box-shadow:inset 0 0 0 1.5px #E6DCC8;font:inherit;color:#253A30;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+#app .pl-plan.on{box-shadow:inset 0 0 0 2.5px #F7B84A;background:#FFFBEF}
+#app .pl-plan b{font-size:14px;color:#7A6E58}#app .pl-plan strong{font-size:20px}#app .pl-plan small{font-size:12px;color:#9A8F78}
+#app .pl-badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;background:#F4A48F;color:#fff}
+#app .pl-cta{display:block;width:100%;box-sizing:border-box;border:0;border-radius:18px;padding:16px;font:inherit;font-size:17px;font-weight:800;text-align:center;text-decoration:none;background:linear-gradient(180deg,#FFD866,#F7B84A);color:#253A30;box-shadow:0 4px 0 #E0A23A;cursor:pointer;margin-top:4px}
+#app .pl-cta:disabled{opacity:.6}
+#app .pl-wide{width:100%;margin-top:4px}
+#app .pl-msg{text-align:center;font-size:14px;color:#7A6E58;margin:10px 0 0}#app .pl-msg.ok{color:#3E7A55;font-weight:700}
+#app .pl-fine{font-size:11.5px;line-height:1.55;color:#9A8F78;margin:12px 2px 6px}
+#app .pl-links{display:flex;justify-content:center;gap:16px;padding-bottom:6px}
+#app .pl-links a,#app .pl-links button{font:inherit;font-size:12px;color:#7A6E58;text-decoration:underline;background:none;border:0;padding:4px;cursor:pointer}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1364,11 +1560,11 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
    let n=1;const same=(a,b)=>b&&!b.now&&b.i===a.i+n&&(a.e?b.e&&b.e.c===a.e.c&&b.e.s===a.e.s:!b.e);
    while(q+n<part.length&&same(it,part[q+n]))n++;
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
-   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0||(J7.sel&&J7.sel.info&&it.i<J7.sel.i+J7.sel.n&&it.i+n>J7.sel.i)?(J7.pop&&J7.sel.info?'sel jpop':'sel'):'';
-    let md='',mf=0;for(let z=0;z<n;z++){const x=cs[it.i+z];if(x&&x.m)md='1';if(x&&x.f&&!mf)mf=x.f}
-    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?'data-md="1"':''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
-   else{const tg=J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
-    row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}"></div>`}
+   if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0||(J7.sel&&J7.sel.info&&it.i<J7.sel.i+J7.sel.n&&it.i+n>J7.sel.i)?(J7.sel.info?(J7.pop?'sel isel jpop':'sel isel'):'sel'):(J7.sel&&J7.sel.info?'idim':'');
+    let md=0,mf=0,lm='',tabs='';for(let z=0;z<n;z++){const x=cs[it.i+z];const m=x&&x.m||'';if(m&&m!==lm&&md<4){md++;const h=hashN(m+'|'+(it.i+z)),h2=hashN(m+'#'+md);tabs+=`<i style="--mc:${x.mc||'#FFFFFF'};--rt:${((h-.5)*9).toFixed(1)}deg;--dy:${((h2-.5)*3).toFixed(1)}px;--dx:${((h-.5)*2.5).toFixed(1)}px"></i>`}lm=m;if(x&&x.f&&!mf)mf=x.f}
+    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?`data-mc="${Math.min(md,4)}"`:''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${md?`<span class="mtabs">${tabs}</span>`:''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
+   else{const tg=!(J7.range&&J7.range.length)&&J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
+    row+=`<div class="j7 f gray ${tg} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" data-gn="${n}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}">${rangeHtml(it.i,n)}</div>`}
    q+=n;k+=n}
   for(;k<SPR;k++)row+=`<div class="j7 fut" style="grid-column:${k+1}"></div>`;
   rowsArr.push(`<div class="jgrid">${row}</div>`)}
@@ -1422,7 +1618,7 @@ function j7html(){
  const tgt=J7.target!=null?J7.target:bl[0];
  let pi=tgt-1;while(pi>=0&&!cs[pi])pi--;const prev=pi>=0?cs[pi]:null;
  const chip=(c,s,mine)=>`<button data-c="${c}" data-s="${s}" class="${mine?'mine':''}" style="--jc:${colorOf(c,s)}">${s}</button>`;
- const ask=bl.length?`<div class="ask"><div class="q">${slotT(tgt)}–${slotT(tgt+1)}<span>칸 채우기</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}</div>
+ const ask=bl.length?`<div class="ask"><div class="q">${J7.range&&J7.range.length?`${slotT(J7.range[0])}–${slotT(J7.range[J7.range.length-1]+1)}<span>${J7.range.length}칸 한 번에 채우기</span>`:`${slotT(tgt)}–${slotT(tgt+1)}<span>칸 채우기</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}`}</div>
   <div class="ans">${baseList().map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}</div>
   <div class="row2"><button class="more" data-make="1">${J7.making?'✕':'＋ 직접'}</button></div>
   ${J7.making?`<div class="mk"><input id="j7free" placeholder="한 번만 쓰기 (Enter)" enterkeyhint="done"><div class="mkline"><input id="mkname" maxlength="6" placeholder="버튼으로 저장할 이름" value="${esc(J7.mkName)}"></div><div class="mkc">${CATS.map(k=>`<button data-cat="${k}" class="${J7.mkCat===k?'on':''}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div><div class="mkgo"><button data-mksave="1" class="save">버튼 만들기</button></div></div>`:''}</div>`:'';
@@ -1437,7 +1633,7 @@ function j7html(){
  const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
  const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
- if(sc==='day'&&J7.sel&&J7.sel.info){const e=cs[J7.sel.i];if(e)selbar=infoHtml(cs,e);else J7.sel=null}else if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selsheet nt open"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span>${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||blockMemo(cs,J7.sel.i)))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:'')+'</div>';else J7.sel=null}
+ if(sc==='day'&&J7.sel&&J7.sel.info){const e=cs[J7.sel.i];if(e)selbar=infoHtml(cs,e);else J7.sel=null}else if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selsheet nt open"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span>${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}</div><div class="mcols">${MEMOC.map(x=>{const cur=J7.memoCol||blockMemoCol(cs,J7.sel.i)||MEMOC[0];return `<button data-mcol="${x}" class="${cur===x?'on':''}" style="--mc:${x}" aria-label="메모 색"></button>`}).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||blockMemo(cs,J7.sel.i)))}" enterkeyhint="done"><button data-memosave="1">저장</button></div></div>`:'')+'</div>';else J7.sel=null}
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','채운 시간','주','달','년'],ix=J7.spage||0;J7.page=ix;
   const tc=cellsOf(today0()),rdD=new Date(today0());rdD.setDate(rdD.getDate()+(J7.rday||0));const rc=J7.rday?cellsOf(rdD):tc,tt={};rc.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});
   const tall=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]),tr=tall.slice(0,6),tm=tr.length?tr[0][2]:1;
@@ -1486,7 +1682,7 @@ function pieHtml(list){const tot=list.reduce((a,x)=>a+x[2],0);let acc=0;const W=
 <feMerge><feMergeNode in="shc"/><feMergeNode in="lit"/></feMerge></filter></defs>`;
  return `<div class="pie7"><div class="pied"><svg viewBox="0 0 100 100" aria-hidden="true">${defs}${sl}</svg></div><div class="pkeys">${list.map(([c,lab,h])=>`<span><i style="--jc:${colorOf(c,lab)}"></i>${esc(lab)}<b>${Math.round(h*2)/2}</b></span>`).join('')}</div></div>`}
 function chipCols(){const c=Math.ceil((allButtons().length+1)/2),v=Math.min(c,5);return `grid-template-columns:repeat(${c},calc((100% - ${(v-1)*6}px)/${v}))`}
-function notifHtml(){const st=J7.notif;if(!st)return '';
+function notifHtml(){if(window.plLocked&&plLocked())return '';const st=J7.notif;if(!st)return '';
  const head=`<div class="nh"><i class="ai"></i><b>하루젤리</b><span>지금</span>${st==='open'?`<button class="nx" data-nt="close" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`:''}</div>`;
  if(st==='banner')return `<div class="nt" data-nt="open" role="button" tabindex="0">${head}<div class="nb"><b>지금 뭐 해요?</b><span>눌러서 바로 답하기</span></div></div>`;
  if(st==='open'){const r=askRange();const prev=prevEntry(r);const act=prev?actName(prev.s):'';
@@ -1514,15 +1710,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&J7.notif!
 
 // ---- settings sheet ----
 const timeOpts=sel=>{let o='';for(let i=0;i<48;i++)o+=`<option value="${i}" ${i===sel?'selected':''}>${i<24?'오전':'오후'} ${pad(Math.floor(i/2)%12===0?12:Math.floor(i/2)%12)}:${i%2?'30':'00'}</option>`;return o};
-function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHtml();if(J7.sheet==='btn')return `<div class="shbg" data-shx="1"></div><div class="sheet btnsh" role="dialog" aria-label="버튼 고치기"><button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h3>버튼 고치기</h3>${btnEditor()}</div>`;const first=!S.setup;
+function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHtml();if(J7.sheet==='plus')return plusHtml();if(J7.sheet==='btn')return `<div class="shbg" data-shx="1"></div><div class="sheet btnsh" role="dialog" aria-label="버튼 고치기"><button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h3>버튼 고치기</h3>${btnEditor()}</div>`;const first=!S.setup;
  return `<div class="shbg" data-shx="1"></div><div class="sheet" role="dialog" aria-label="설정">${first?'':`<button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`}
  <h3>${first?'잠자는 시간을 알려주세요':'설정'}</h3>
  <p class="sub">이 시간에는 묻지 않고, 젤리 벽에서도 비워 둬요.</p>
  <div class="srow"><label for="bed">잠드는 시간</label><select id="bed">${timeOpts(S.bed)}</select></div>
  <div class="srow"><label for="wake">일어나는 시간</label><select id="wake">${timeOpts(S.wake)}</select></div>
  <div class="srow"><label for="hourly">매시간 「지금 뭐 해요?」</label><button id="hourly" class="tog ${S.hourly?'on':''}" role="switch" aria-checked="${S.hourly}"><i></i></button></div>
- ${first?'':`${btnEditor()}
- <div class="sgrp srow2"><button class="ghost" data-testask="1">지금 질문 받아보기</button><button class="ghost warn" data-wipe="1">${J7.wipe?'한 번 더 누르면 모두 지워져요':'기록 모두 지우기'}</button></div>`}
+ ${first?'':`${plusRow()}${btnEditor()}
+ ${backupHtml()}<div class="sgrp srow2"><button class="ghost" data-testask="1">지금 질문 받아보기</button><button class="ghost warn" data-wipe="1">${J7.wipe?'한 번 더 누르면 모두 지워져요':'기록 모두 지우기'}</button></div>`}
  ${first?'<button class="pri" data-shdone="1">시작하기</button>':''}
  <p class="note">기록은 이 휴대폰에만 저장돼요.</p></div>`}
 function renderSheet(){document.getElementById('sheet').innerHTML=sheetHtml()}
@@ -1553,28 +1749,30 @@ const MOUTH=['','M9 17Q15 11.5 21 17','M10 16Q15 13.5 20 16','M10.5 15H19.5','M9
 function engrave(f){return `<svg class="jface" viewBox="0 0 30 22" aria-hidden="true"><circle cx="9" cy="7" r="2.3"/><circle cx="21" cy="7" r="2.3"/><path d="${MOUTH[f]}" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>`}
 function monPage(){const o=J7.moff||0;const T=today0();const f=new Date(T.getFullYear(),T.getMonth()+o,1);return `<div class="molab">${f.getFullYear()!==T.getFullYear()?f.getFullYear()+'년 ':''}${f.getMonth()+1}월</div><div class="mowrap ${J7.mdir||''}">${scopeView('month',o).html}</div>`}
 function monGo(d){const n=Math.min(0,(J7.moff||0)+d);if(n===(J7.moff||0))return;J7.moff=n;J7.mdir=d>0?'slup':'sldn';render();J7.mdir=''}
-document.addEventListener('pointerdown',e=>{if(J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const bi=+b.dataset.b;if(!J7.sel){squishRun(bi);return}if(J7.sel.info&&!(bi>=J7.sel.i&&bi<J7.sel.i+J7.sel.n)){squishRun(bi);return}const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
+document.addEventListener('pointerdown',e=>{if(J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar [data-b]');if(!b)return;const bi=+b.dataset.b;if(!J7.sel){squishRun(bi);return}const r0=b.getBoundingClientRect(),n=+b.dataset.n,k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r0.left)/r0.width*n)));
  const p=document.createElement('i');p.className='presspart';p.style.left=(k/n*100)+'%';p.style.width=(100/n)+'%';b.appendChild(p);const off=()=>{p.remove();document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)};document.addEventListener('pointerup',()=>setTimeout(off,120));document.addEventListener('pointercancel',off)},true);
 function render(){const el=document.getElementById('v7in');el.innerHTML=j7html();J7.first=false;j7bind()}
 function rerender(){J7.drop=new Set();render()}
 
-function saveMemo(){if(!J7.sel)return;const vd=viewDate();const t=(J7.memoText!=null?J7.memoText:((cellsOf(vd)[J7.sel.i]||{}).m||blockMemo(cellsOf(vd),J7.sel.i))).trim();blockSet(vd,{m:t||undefined});J7.memo=false;J7.memoText=null;rerender()}
+function saveMemo(){if(!J7.sel)return;const vd=viewDate();const t=(J7.memoText!=null?J7.memoText:((cellsOf(vd)[J7.sel.i]||{}).m||blockMemo(cellsOf(vd),J7.sel.i))).trim();blockSet(vd,{m:t||undefined,mc:t?(J7.memoCol||blockMemoCol(cellsOf(vd),J7.sel.i)||undefined):undefined});J7.memo=false;J7.memoText=null;J7.memoCol=null;rerender()}
+function rangeHtml(i0,n){const R=J7.range;if(!R||!R.length)return '';let h='',z=0;while(z<n){if(R.includes(i0+z)){let w=1;while(z+w<n&&R.includes(i0+z+w))w++;h+=`<i class="rsel" style="left:${z/n*100}%;width:${w/n*100}%"></i>`;z+=w}else z++}return h}
 function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi));if(!bl.length)return;
+ if(J7.range&&J7.range.length){const R=J7.range.filter(i=>bl.includes(i));J7.range=null;if(R.length){R.forEach(i=>setCell(vd,i,{c:v.c,s:v.s}));J7.drop=new Set(R);const nx=bl.find(i=>i>R[R.length-1]&&!R.includes(i));J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif();return}}
  const t=J7.target!=null&&bl.includes(J7.target)?J7.target:bl[0];setCell(vd,t,{c:v.c,s:v.s});J7.drop=new Set([t]);
  const nx=bl.find(i=>i>t);J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif()}
 
 // tap outside an open card or panel closes it (and does nothing else)
-document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7.sheet)return;let shut=false;
+document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7.sheet)return;if(J7.dragged&&Date.now()-J7.dragged<500){e.stopPropagation();e.preventDefault();return}let shut=false;
  if(J7.notif==='open'&&!inn('#notif')){if(J7.notifSrc==='hourly')J7.snooze=Date.now()+10*60*1000;J7.adding=null;closeNotif(false);shut=true}
  else if(J7.sel&&inn('.jar [data-b]')){}
- else if(J7.sel&&!inn('.selsheet')){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
- else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.making=false;shut=true;rerender()}
+ else if(J7.sel&&!inn('.selsheet')){J7.imEdit=null;J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
+ else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.range=null;J7.making=false;shut=true;rerender()}
  if(shut){e.stopPropagation();e.preventDefault()}},true);
 const app=document.getElementById('app');
 app.addEventListener('click',e=>{const T=e.target;
  const q=s=>T.closest(s);let b;
  if(q('[data-memos]')){J7.sheet='memos';renderSheet();return}
- if(q('[data-set]')){J7.sheet=true;J7.wipe=false;renderSheet();return}
+ if(q('[data-set]')){J7.sheetFrom=null;J7.sheet=true;J7.wipe=false;renderSheet();return}
  // notification banner
  if((b=q('[data-addopen]'))){const c=b.dataset.addopen;J7.adding=J7.adding===c?null:c;J7.addName='';if(c==='n')renderNotif();else rerender();const i=document.getElementById('addname');i&&i.focus();return}
  if((b=q('[data-addcol]'))){J7.addCol=J7.addCol===b.dataset.addcol?null:b.dataset.addcol;if(J7.adding==='n')renderNotif();else rerender();return}
@@ -1611,16 +1809,20 @@ app.addEventListener('click',e=>{const T=e.target;
   if(J7.swipe&&isDay){J7.rday=off;J7.pie=false;J7.anim2=true;render();J7.anim2=false;const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:pg.clientWidth,behavior:'smooth'});return}
   J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
  if((b=q('[data-swp]'))){const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:+b.dataset.swp*pg.clientWidth,behavior:'smooth'});return}
- if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.sel=null;rerender();return}
+ if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.range=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=!J7.chg;J7.memoText=null;rerender();return}
- if(q('[data-memo]')){J7.memo=!J7.memo;J7.chg=false;J7.memoText=null;rerender();if(J7.memo){const i=document.getElementById('memoin');i&&i.focus({preventScroll:true})}return}
- if((b=q('[data-mood]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;const patch={f:c0&&c0.f===f?undefined:f};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}blockSet(vd,patch);J7.sel=null;J7.memo=false;J7.chg=false;J7.memoText=null;rerender();return}
+ if(q('[data-memo]')){J7.memo=!J7.memo;J7.chg=false;J7.memoText=null;J7.memoCol=null;rerender();if(J7.memo){const i=document.getElementById('memoin');i&&i.focus({preventScroll:true})}return}
+ if((b=q('[data-mood]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;const patch={f:c0&&c0.f===f?undefined:f};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}if(J7.memoCol)patch.mc=J7.memoCol;J7.memoCol=null;blockSet(vd,patch);J7.sel=null;J7.memo=false;J7.chg=false;J7.memoText=null;rerender();return}
+ if(q('[data-infm]')&&J7.sel&&J7.sel.info){J7.imEdit=J7.sel.i;J7.imText=null;J7.memoCol=null;rerender();const i=document.getElementById('imemo');if(i){i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}return}
+ if((b=q('[data-imcol]'))){J7.memoCol=b.dataset.imcol;rerender();return}
+ if(q('[data-imsave]')){saveIm();return}
+ if((b=q('[data-mcol]'))){J7.memoCol=b.dataset.mcol;rerender();return}
  if(q('[data-memosave]')){saveMemo();return}
  if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.sel=null;J7.chg=false;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){const vd=viewDate();for(let i=J7.sel.i;i<J7.sel.i+J7.sel.n;i++)setCell(vd,i,inSleep(i)?0:null);J7.sel=null;rerender();return}
- if((b=q('.jar [data-b]'))){const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info)J7.sel={i,n,blk};else if(J7.sel&&J7.sel.info&&J7.sel.i===blk.i&&J7.sel.n===blk.n)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
- if((b=q('.jar [data-e]'))){J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
+ if((b=q('.jar [data-b]'))){J7.imEdit=null;J7.imText=null;const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info)J7.sel={i,n,blk};else if(J7.sel&&J7.sel.info)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
+ if((b=q('.jar [data-e]'))){J7.range=null;J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
   if(b.dataset.cat){J7.mkCat=b.dataset.cat;rerender();return}
@@ -1630,10 +1832,10 @@ app.addEventListener('click',e=>{const T=e.target;
   if(b.dataset.c)fillAsk({c:b.dataset.c,s:b.dataset.s});return}
 });
 app.addEventListener('keydown',e=>{
- if(e.target.id==='memoin'&&e.key==='Enter'){e.preventDefault();saveMemo();return}
+ if(e.target.id==='memoin'&&e.key==='Enter'){e.preventDefault();saveMemo();return}if(e.target.id==='imemo'&&e.key==='Enter'){e.preventDefault();saveIm();return}
  if(e.target.id==='j7free'&&e.key==='Enter'){const t=e.target.value.trim();if(!t)return;fillAsk({c:'life',s:t});const i=document.getElementById('j7free');i&&i.focus()}
  if(e.target.matches('[data-nt="open"]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();J7.notif='open';J7.notifSrc='hourly';renderNotif()}});
-app.addEventListener('input',e=>{if(e.target.id==='mkname')J7.mkName=e.target.value;if(e.target.id==='addname')J7.addName=e.target.value;if(e.target.id==='memoin')J7.memoText=e.target.value;if(e.target.id==='edname')J7.edName=e.target.value;if(e.target.id==='edcolin'){J7.edCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.edCol);l.classList.add('on')}}if(e.target.id==='addcolin'){J7.addCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.addCol);l.classList.add('on')}document.querySelectorAll('.addsw .sw.on:not(.pick)').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.addc [data-addcat]').forEach(x=>x.style.setProperty('--jc',J7.addCol))}});
+app.addEventListener('input',e=>{if(e.target.id==='mkname')J7.mkName=e.target.value;if(e.target.id==='addname')J7.addName=e.target.value;if(e.target.id==='memoin')J7.memoText=e.target.value;if(e.target.id==='imemo')J7.imText=e.target.value;if(e.target.id==='edname')J7.edName=e.target.value;if(e.target.id==='edcolin'){J7.edCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.edCol);l.classList.add('on')}}if(e.target.id==='addcolin'){J7.addCol=e.target.value;const l=e.target.closest('.pick');if(l){l.style.setProperty('--jc',J7.addCol);l.classList.add('on')}document.querySelectorAll('.addsw .sw.on:not(.pick)').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.addc [data-addcat]').forEach(x=>x.style.setProperty('--jc',J7.addCol))}});
 app.addEventListener('change',e=>{if(e.target.id==='bed'||e.target.id==='wake'){S[e.target.id]=+e.target.value;save();rerender()}});
 
 J7.lastDk=dk(new Date());J7.lastSlot=nowSlot();
@@ -1642,6 +1844,9 @@ if(!S.setup){J7.sheet=true;renderSheet()}
 setInterval(()=>tick(),15000);setTimeout(()=>tick(),1500);
 
 /* memos: the memo of the whole same-activity block, and a sheet that gathers every memo */
+const MEMOC=['#FFFFFF','#FFE58F','#FFC4BA','#C9EBD5','#C7E2F5','#E2D3F5'];
+function blockMemoCol(cs,i){const o=cs[i];if(!o)return '';if(o.m)return o.mc||'';let a=i,b=i;while(a>0&&cs[a-1]&&cs[a-1].c===o.c&&cs[a-1].s===o.s)a--;while(b<47&&cs[b+1]&&cs[b+1].c===o.c&&cs[b+1].s===o.s)b++;for(let k=a;k<=b;k++)if(cs[k]&&cs[k].m)return cs[k].mc||'';return ''}
+function hashN(str){let h=2166136261;for(let k=0;k<str.length;k++){h^=str.charCodeAt(k);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
 function blockMemo(cs,i){const o=cs[i];if(!o)return '';let a=i,b=i;while(a>0&&cs[a-1]&&cs[a-1].c===o.c&&cs[a-1].s===o.s)a--;while(b<47&&cs[b+1]&&cs[b+1].c===o.c&&cs[b+1].s===o.s)b++;for(let k=a;k<=b;k++)if(cs[k]&&cs[k].m)return cs[k].m;return ''}
 function memoList(){const out=[];Object.keys(S.days||{}).sort().reverse().forEach(k=>{const r=S.days[k]||{};const items=[];let i=0;while(i<48){const o=r[i];if(!o){i++;continue}let j=i;while(j+1<48&&r[j+1]&&r[j+1].c===o.c&&r[j+1].s===o.s)j++;const ms=[],fs=[];for(let x=i;x<=j;x++){const m=r[x]&&r[x].m;if(m&&!ms.includes(m))ms.push(m);if(r[x]&&r[x].f&&!fs.length)fs.push(r[x].f)}ms.forEach(m=>items.push({c:o.c,s:o.s,a:i,b:j+1,m,f:fs[0]}));i=j+1}if(items.length)out.push({k,items:items.reverse()})});return out}
 function memosHtml(){const L=memoList();const dl=k=>{const [y,m,d]=k.split('-').map(Number);return `${m}월 ${d}일`};
@@ -1651,8 +1856,11 @@ memoBtn();setTimeout(memoBtn,0);document.addEventListener("DOMContentLoaded",mem
 
 /* first tap: the whole jelly's info; tap it again to edit that part */
 function durT(n){const h=Math.floor(n/2),m=n%2?30:0;return h&&m?`${h}시간 ${m}분`:h?`${h}시간`:`${m}분`}
-function infoHtml(cs,e){const a=J7.sel.i,n=J7.sel.n;let m='',f=0;for(let k=a;k<a+n;k++){const o=cs[k];if(!o)continue;if(!m&&o.m)m=o.m;if(!f&&o.f)f=o.f}
- return `<div class="selsheet nt open info"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span></span><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="inf"><div class="infd"><b>${durT(n)}</b><span>${slotT(a)}–${slotT(a+n)}</span></div>${f?`<span class="inff">${moodBean(f)}</span>`:''}</div>${m?`<div class="infm">${esc(m)}</div>`:''}<div class="infh">젤리를 한 번 더 누르면 수정할 수 있어요</div></div>`}
+function saveIm(){if(!J7.sel)return;const vd=viewDate(),cs=cellsOf(vd),a=J7.sel.i,n=J7.sel.n;let m0='';for(let k=a;k<a+n;k++)if(cs[k]&&cs[k].m){m0=cs[k].m;break}
+ const t=(J7.imText!=null?J7.imText:m0).trim();for(let k=a;k<a+n;k++){const o=cs[k];if(o&&o.m===m0){const v=Object.assign({},o,{m:t||undefined});if(!t)delete v.mc;else if(J7.memoCol)v.mc=J7.memoCol;setCell(vd,k,v)}}
+ J7.imEdit=null;J7.imText=null;J7.memoCol=null;rerender()}
+function infoHtml(cs,e){const a=J7.sel.i,n=J7.sel.n;let m='',f=0,mc='';for(let k=a;k<a+n;k++){const o=cs[k];if(!o)continue;if(!m&&o.m){m=o.m;mc=o.mc||''}if(!f&&o.f)f=o.f}
+ return `<div class="selsheet nt open info"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span></span><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="inf"><div class="infd"><b>${durT(n)}</b><span>${slotT(a)}–${slotT(a+n)}</span></div>${f?`<span class="inff">${moodBean(f)}</span>`:''}</div>${m?(J7.imEdit===a?`<div class="imed"><div class="mcols">${MEMOC.map(x=>{const cur=J7.memoCol||mc||MEMOC[0];return `<button data-imcol="${x}" class="${cur===x?'on':''}" style="--mc:${x}" aria-label="메모 색"></button>`}).join('')}</div><div class="mline"><input id="imemo" maxlength="40" value="${esc(J7.imText!=null?J7.imText:m)}" enterkeyhint="done"><button data-imsave="1">저장</button></div></div>`:`<button class="infm" data-infm="1">${esc(m)}</button>`):''}${J7.imEdit===a?'':'<div class="infh">젤리를 한 번 더 누르면 30분씩 고칠 수 있어요</div>'}</div>`}
 
 function runOf(cs,i){const o=cs[i];let a=i,b=i;if(o){while(a>0&&cs[a-1]&&cs[a-1].c===o.c&&cs[a-1].s===o.s)a--;while(b<47&&cs[b+1]&&cs[b+1].c===o.c&&cs[b+1].s===o.s)b++}return {i:a,n:b-a+1,info:true}}
 
@@ -1690,6 +1898,91 @@ function btnEdClick(q){let b;
   if(b){const n=b.dataset.s||b.dataset.ns||b.dataset.chs,k=allButtons().findIndex(([,x])=>x===n);if(k<0)return;J7.edBtn=k;J7.edName=null;J7.edCol=null;J7.edCat=null;J7.edReset=false;J7.sheet='btn';renderSheet()}},true);
 })();
 
+// drag across empty (gray) jellies to pick several empty slots, then one answer fills them all.
+// Press a moment first (a quick swipe still opens the friends list).
+(function(){let a=null,armed=false,moved=false,pid=null,T=null,x0=0,y0=0;
+ const slotAt=(x,y)=>{const el=document.elementFromPoint(x,y);const g=el&&el.closest&&el.closest('.jar .j7.gray[data-e]');if(!g)return null;const r=g.getBoundingClientRect(),n=+g.dataset.gn||1;return +g.dataset.e+Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n)))};
+ const paint=()=>document.querySelectorAll('.jar .j7.gray[data-e]').forEach(g=>{g.querySelectorAll('.rsel').forEach(x=>x.remove());g.classList.remove('tgt');g.insertAdjacentHTML('beforeend',rangeHtml(+g.dataset.e,+g.dataset.gn||1))});
+ const setR=(lo,hi)=>{const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi)),R=[];for(let k=Math.min(lo,hi);k<=Math.max(lo,hi);k++)if(bl.includes(k))R.push(k);if(J7.range&&R.join()===J7.range.join())return;J7.range=R;paint()};
+ const stop=()=>{clearTimeout(T);a=null;armed=false;moved=false;J7.dragging=false};
+ document.addEventListener('pointerdown',e=>{stop();if(J7.sheet||J7.notif==='open')return;const s=slotAt(e.clientX,e.clientY);if(s==null)return;a=s;pid=e.pointerId;x0=e.clientX;y0=e.clientY;
+  T=setTimeout(()=>{if(a==null)return;armed=true;J7.dragging=true;setR(a,a);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},220)},true);
+ document.addEventListener('pointermove',e=>{if(a==null||e.pointerId!==pid)return;
+  if(!armed){if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop();return}
+  const s=slotAt(e.clientX,e.clientY);if(s==null)return;if(s!==a)moved=true;setR(a,s)},true);
+ document.addEventListener('pointerup',e=>{if(a==null)return;const was=armed;stop();if(!was)return;J7.dragged=Date.now();const R=J7.range||[];
+  if(!R.length)J7.range=null;else{J7.target=R[0];J7.askOpen=true;J7.sel=null;J7.making=false}rerender()},true);
+ document.addEventListener('pointercancel',()=>{if(armed){J7.range=null;paint()}stop()},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar .j7.gray'))e.preventDefault()},true);
+})();
+
+// ---- 기록 백업: save everything to a file, and bring it back on a new phone ----
+function backupHtml(){const r=J7.bk;return `<div class="sgrp bkgrp"><div class="slab">기록 백업</div>
+ <p class="sub">휴대폰을 바꾸거나 앱을 지워도 기록을 지킬 수 있게, 가끔 백업 파일을 만들어 두세요.${S.lastBackup?` 마지막 백업 ${(d=>`${d.getMonth()+1}월 ${d.getDate()}일`)(new Date(S.lastBackup))}`:''}</p>
+ <div class="srow2"><button class="ghost bkout" data-bkout="1">백업 파일 만들기</button><label class="ghost bkin">백업 불러오기<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label></div>
+ ${r&&r.ask?`<div class="bkask"><p>${r.days}일 치 기록이 든 백업이에요. 지금 기록을 이 백업으로 바꿀까요?</p><div class="srow2"><button data-bkgo="1" class="bkyes">바꾸기</button><button data-bkno="1" class="ghost">취소</button></div></div>`:''}
+ ${r&&r.msg?`<p class="sub bkmsg">${esc(r.msg)}</p>`:''}</div>`}
+function bkName(){const d=new Date();return `harujelly-backup-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`}
+async function bkOut(){const data=JSON.stringify({app:'harujelly',v:1,t:Date.now(),state:S});const name=bkName();
+ const file=new File([data],name,{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});S.lastBackup=Date.now();save();J7.bk={msg:'백업 파일을 만들었어요. 파일 앱이나 iCloud Drive에 보관해 두세요'};renderSheet();return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const u=URL.createObjectURL(file);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.lastBackup=Date.now();save();J7.bk={msg:'백업 파일을 저장했어요 ('+name+')'}}catch(_){J7.bk={msg:'백업 파일을 만들지 못했어요'}}renderSheet()}
+document.addEventListener('change',e=>{if(e.target.id!=='bkfile')return;const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const o=JSON.parse(rd.result);const st=o&&o.app==='harujelly'&&o.state;if(!st||typeof st.days!=='object')throw 0;
+  const days=Object.keys(st.days).filter(k=>Object.keys(st.days[k]||{}).length).length;J7.bk={ask:1,days,st}}catch(_){J7.bk={msg:'하루젤리 백업 파일이 아니에요'}}renderSheet()};rd.readAsText(f)},true);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bkout],[data-bkgo],[data-bkno]');if(!t)return;e.stopPropagation();
+ if(t.dataset.bkout){bkOut();return}
+ if(t.dataset.bkno){J7.bk=null;renderSheet();return}
+ if(t.dataset.bkgo&&J7.bk&&J7.bk.st){const st=J7.bk.st;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,st);S.setup=true;save();J7.bk={msg:'백업을 불러왔어요'};renderSheet();rerender();try{typeof sync==='function'&&sync()}catch(_){}}},true);
+
+// ---- 하루젤리 이용권: 앱에서 7일 무료, 그 뒤 월 1,900원 / 연 19,000원 (아이폰 앱의 애플 결제) ----
+const PL={products:null,plan:'yearly',busy:false,msg:''};
+const plNative=()=>{try{return !!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haru)}catch(_){return false}};
+const plPost=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign({type:'store'},o))}catch(_){}};
+const plId=k=>'io.github.jinyoup00.harujelly.plus.'+k;
+window.isPlus=()=>!!(S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now()));
+window.haruStore={on(m){if(!m)return;
+ if(m.event==='products'){PL.products=m.ok?(m.list||[]):[];}
+ else if(m.event==='status'){S.plus={on:!!m.plus,until:m.until||0,trial:!!m.trial,product:m.product||''};save()}
+ else if(m.event==='buy'){PL.busy=false;if(m.ok&&/plus\./.test(m.id)){PL.msg='done';if(window.nativeSchedule)try{render()}catch(_){}}else if(m.ok&&/gift\./.test(m.id)){if(window.giftBought)giftBought(m)}else PL.msg=m.error==='cancel'?'':m.error==='pending'?'pending':'fail'}
+ if(J7.sheet)renderSheet();else rerender()}};
+if(plNative())setTimeout(()=>plPost({op:'products'}),600);
+function plProd(k){return (PL.products||[]).find(x=>x.id===plId(k))}
+function plReady(){return (PL.products&&PL.products.length&&plProd('yearly')&&plProd('monthly'))||S.plusPreview}
+function plPrice(k){const p=plProd(k);return p?p.price:(k==='yearly'?'₩19,000':'₩1,900')}
+function plTrial(){const p=plProd(PL.plan);return p?(p.trialOk!==false&&p.trialDays?p.trialDays:0):0}
+function plDate(ms){const d=new Date(ms);return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`}
+window.plLocked=()=>!!(plNative()&&PL.products&&PL.products.length&&!isPlus());
+document.addEventListener('click',e=>{if(!plLocked())return;const t=e.target.closest('.ans button,.nchips button,[data-s],[data-ns],[data-mood],[data-mksave],[data-edsave],[data-train-on],[data-nsame],[data-nc]');if(!t||t.closest('.plsh,.btnsh'))return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();PL.msg='';J7.notif=false;J7.sheet='plus';try{renderNotif()}catch(_){}renderSheet()},true);
+function plusRow(){if(!plReady()&&!isPlus())return '';const on=isPlus();
+ return `<button class="sgrp plrow" data-plusopen="1"><span class="pl-jelly"><b><i></i><i></i></b></span><span class="pl-tx"><b>하루젤리 이용권</b><span>${on?(S.plus.trial?'무료 체험 중':'사용 중')+(S.plus.until?` · ${plDate(S.plus.until)}까지`:''):plTrial()?`${plTrial()}일 무료 체험`:'이용권으로 계속 기록해요'}</span></span><span class="pl-go">›</span></button>`}
+const X16='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+function plusHtml(){const on=isPlus(),tr=plTrial(),yp=plPrice('yearly'),mp=plPrice('monthly'),plan=PL.plan,price=plan==='yearly'?yp:mp,per=plan==='yearly'?'1년':'1달';
+ const feats=[['젤리로 하루 기록','정해 둔 시간마다 살짝 물어보고, 하루를 젤리로 쌓아요'],['주 · 달 · 년 모아 보기','쌓인 젤리와 그래프로 내 시간을 돌아봐요'],['광장과 7일째 선물','친구와 함께하고, 한 주 리포트를 선물로 받아요'],['광고 없이','처음부터 끝까지 광고가 없어요']];
+ const head=`<div class="shbg" data-shx="1"></div><div class="sheet plsh" role="dialog" aria-label="하루젤리 이용권"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button>
+ <div class="pl-hero"><span class="pl-jelly big"><b><i></i><i></i></b></span><span class="pl-spark s1"></span><span class="pl-spark s2"></span><span class="pl-spark s3"></span></div><h3>하루젤리 이용권</h3>`;
+ if(on)return head+`<p class="sub pl-c">${S.plus.trial?'무료 체험 중이에요':'이용권을 쓰고 있어요'}${S.plus.until?`<br>${plDate(S.plus.until)}${S.plus.trial?'에 첫 결제가 돼요':'까지'}`:''}</p>
+  <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
+  <button class="ghost pl-wide" data-plusmanage="1">구독 관리 · 해지</button></div>`;
+ if(!plNative()&&!S.plusPreview)return head+`<p class="sub pl-c">이용권은 아이폰 앱에서 시작할 수 있어요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 열기</a></div>`;
+ return head+`<p class="sub pl-c">${tr?`처음 ${tr}일은 무료예요.<br>체험 중에 해지하면 결제되지 않아요`:'이용권으로 계속 기록할 수 있어요.<br>지난 기록은 언제든 볼 수 있어요'}</p>
+ <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
+ <div class="pl-plans" role="radiogroup">
+  <button class="pl-plan ${plan==='yearly'?'on':''}" data-plan="yearly" role="radio" aria-checked="${plan==='yearly'}"><span class="pl-badge">2달치 아껴요</span><b>1년</b><strong>${yp}</strong><small>한 달에 약 1,583원</small></button>
+  <button class="pl-plan ${plan==='monthly'?'on':''}" data-plan="monthly" role="radio" aria-checked="${plan==='monthly'}"><b>1달</b><strong>${mp}</strong><small>매달 결제</small></button>
+ </div>
+ <button class="pl-cta" data-plusbuy="1" ${PL.busy?'disabled':''}>${PL.busy?'잠시만요…':tr?`${tr}일 무료 체험 시작`:'이용권 시작하기'}</button>
+ ${PL.msg==='done'?'<p class="pl-msg ok">이용권이 시작됐어요!</p>':PL.msg==='pending'?'<p class="pl-msg">결제 승인을 기다리고 있어요</p>':PL.msg==='fail'?'<p class="pl-msg">결제를 마치지 못했어요. 잠시 뒤에 다시 해 주세요</p>':''}
+ <p class="pl-fine">${tr?`${tr}일 무료 체험이 끝나면 ${per}마다 ${price}이 자동으로 결제돼요. `:`${per}마다 ${price}이 자동으로 결제돼요. `}체험이나 구독이 끝나기 24시간 전까지 해지하지 않으면 자동으로 이어져요. 해지는 아이폰 설정 › 내 이름 › 구독에서 언제든 할 수 있어요.</p>
+ <div class="pl-links"><button data-plusrestore="1">구매 복원</button><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">이용약관</a><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a></div></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-plusopen],[data-plan],[data-plusbuy],[data-plusrestore],[data-plusmanage]');if(!t)return;e.stopPropagation();
+ if(t.dataset.plusopen){PL.msg='';J7.sheet='plus';if(plNative())plPost({op:'products'});renderSheet();return}
+ if(t.dataset.plan){PL.plan=t.dataset.plan;PL.msg='';renderSheet();return}
+ if(t.dataset.plusbuy){if(PL.busy)return;PL.busy=true;PL.msg='';renderSheet();if(plNative())plPost({op:'buy',id:plId(PL.plan)});else setTimeout(()=>{PL.busy=false;PL.msg='fail';renderSheet()},600);return}
+ if(t.dataset.plusrestore){plPost({op:'restore'});return}
+ if(t.dataset.plusmanage){plPost({op:'manage'});return}},true);
+
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
 if(S.theme==null)S.theme='B';
@@ -1699,6 +1992,11 @@ const applyTheme=()=>{app.classList.remove('thA','thB','thC');app.classList.add(
 const brand=app.querySelector('.apphd span');if(brand)brand.textContent='하루젤리';
 const untilT=i=>i>=48?'자정':`${i<24?'오전':'오후'} ${Math.floor(i/2)%12===0?12:Math.floor(i/2)%12}:${i%2?'30':'00'}`;
 function active(){const t=S.train;return !!(t&&!t.ended&&t.date===dk(new Date())&&nowSlot()<t.until)}
+// scroll only inside the sheet (scrollIntoView also moved the whole screen, hiding the sheet's top)
+function sheetTo(el){const s=el&&el.closest('.sheet');if(!s)return;const r=el.getBoundingClientRect(),rs=s.getBoundingClientRect();s.scrollTop+=r.top-rs.top-(rs.height-r.height)/2;const a=document.getElementById('app');if(a)a.scrollTop=0}
+// swipe left on a sheet = go back (closes it; back to the friends list if it came from there)
+(()=>{let x0=null,y0=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=(e.target.closest&&e.target.closest('#sheet .sheet')&&!e.target.closest('input,textarea,select'))?t.clientX:null;y0=t.clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(x0==null||!J7.sheet)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(dx<-70&&Math.abs(dy)<Math.abs(dx)*.6){const from=J7.sheetFrom;J7.sheetFrom=null;if(!S.setup){S.setup=true;save()}J7.sheet=false;renderSheet();rerender();if(from==='frp'&&typeof frOpen==='function')setTimeout(()=>frOpen(true),60)}},{passive:true})})();
 function view(){if(J7.view==='log')return 'log';if(active())return 'on';if(S.train)return 'summary';return 'start'}
 function windowCells(){const t=S.train;if(!t)return [];const d=new Date(t.date+'T00:00:00');const cs=cellsOf(d);const end=Math.min(t.until,t.date===dk(new Date())?nowSlot()+1:48);
  const out=[];for(let i=t.start;i<end;i++)out.push([i,cs[i]]);return out}
@@ -1718,6 +2016,7 @@ function startHtml(){const now=nowSlot();let u=S.lastUntil!=null?S.lastUntil:(S.
  </div>`}
 
 const FACE='<i class="eye"></i><i class="eye"></i><i class="mouth"></i>';
+const SPOON='<svg viewBox="0 0 24 24"><ellipse cx="8.2" cy="8.2" rx="5" ry="6.4" transform="rotate(-45 8.2 8.2)" fill="#A7AFBA"/><ellipse cx="7.4" cy="7.4" rx="2.6" ry="3.6" transform="rotate(-45 7.4 7.4)" fill="#DCE0E6"/><path d="M11.6 12.3l9.2 9.2a1.5 1.5 0 0 0 2.1-2.1l-9.2-9.2z" fill="#959EAA"/></svg>';
 const HEART='<svg viewBox="0 0 12 12"><path d="M6 11C2 8 .5 6 .5 3.8 .5 2 1.9.8 3.4.8 4.6.8 5.5 1.5 6 2.4 6.5 1.5 7.4.8 8.6.8c1.5 0 2.9 1.2 2.9 3C11.5 6 10 8 6 11z" fill="#F08A7E"/></svg>';
 function workHours(){const cs=cellsOf(today0()),n=nowSlot();let k=-1;for(const i of [n,n-1])if(i>=0&&cs[i]&&!cs[i].a){k=i;break}
  if(k<0||cs[k].c!=='work')return 0;let a=k;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c==='work')a--;return (k-a+1)/2}
@@ -1780,7 +2079,7 @@ tick=function(){const was=J7.lastView,v=view();
 J7.lastView=view();
 
 const sync=()=>{try{window.pushSync&&window.pushSync()}catch(e){}};
-app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme],[data-every],[data-train-cycle]');if(!b)return;e.stopPropagation();
+app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme],[data-every],[data-quiet],[data-train-cycle]');if(!b)return;e.stopPropagation();
  if(b.dataset.trainOn){const sel=document.getElementById('trainUntil');const u=sel?+sel.value:48;S.lastUntil=u;
   S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};J7.scope='day';J7.spage=0;J7.off=0;save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
   setTimeout(()=>{J7.notifSrc='manual';J7.notif='open';renderNotif()},700);return}
@@ -1791,6 +2090,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data
  if(b.dataset.trainBack){J7.view=null;J7.lastView=view();render();return}
  if(b.dataset.trainCycle){S.every=({30:60,60:120,120:30})[S.every||60];save();sync();render();return}
  if(b.dataset.every){S.every=+b.dataset.every;save();sync();renderSheet();render();return}
+ if(b.dataset.quiet){S.quiet=!S.quiet;save();sync();renderSheet();try{window.haruWriteLast&&window.haruWriteLast()}catch(_){}return}
  if(b.dataset.theme){S.theme=b.dataset.theme;save();applyTheme();renderSheet();return}
 },true);
 app.addEventListener('change',e=>{if(e.target.id==='trainUntil'){S.lastUntil=+e.target.value;save()}});
@@ -1798,27 +2098,27 @@ app.addEventListener('change',e=>{if(e.target.id==='trainUntil'){S.lastUntil=+e.
 // theme picker in settings
 const baseSheet=sheetHtml;
 sheetHtml=function(){const h=baseSheet();if(!h)return h;
- const ev=S.every||60;const row0=`<div class="srow"><span>묻는 간격</span><div class="thpick evpick">${[[30,'30분'],[60,'1시간'],[120,'2시간']].map(([m,l])=>`<button data-every="${m}" class="${ev===m?'on':''}" aria-pressed="${ev===m}">${l}</button>`).join('')}</div></div>`;
+ const ev=S.every||60;const rowQ=`<div class="srow"><span>조용히 알림 보내기 <small style="display:block;font-size:11px;opacity:.7">소리와 진동 없이 알림만 살짝 와요</small></span><button class="tog ${S.quiet?'on':''}" role="switch" aria-checked="${S.quiet?'true':'false'}" aria-label="조용히 알림 보내기" data-quiet="1"><i></i></button></div>`;const row0=`<div class="srow"><span>묻는 간격</span><div class="thpick evpick">${[[30,'30분'],[60,'1시간'],[120,'2시간']].map(([m,l])=>`<button data-every="${m}" class="${ev===m?'on':''}" aria-pressed="${ev===m}">${l}</button>`).join('')}</div></div>`;
  const row=`<div class="srow"><span>디자인</span><div class="thpick">${[['A','밤'],['B','크림'],['C','노랑']].map(([k,l])=>`<button data-theme="${k}" class="sw${k} ${S.theme===k?'on':''}" aria-pressed="${S.theme===k}">${l}</button>`).join('')}</div></div>`;
- return h.replace('<div class="srow"><label for="bed">',row+'<div class="srow"><label for="bed">').replace('매시간 「지금 뭐 해요?」','「지금 뭐 해요?」 묻기').replace(/(<div class="srow"><label for="hourly">[\s\S]*?<\/button><\/div>)/,'$1'+row0)};
+ return h.replace('<div class="srow"><label for="bed">',row+'<div class="srow"><label for="bed">').replace('매시간 「지금 뭐 해요?」','「지금 뭐 해요?」 묻기').replace(/(<div class="srow"><label for="hourly">[\s\S]*?<\/button><\/div>)/,'$1'+row0+rowQ)};
 // notification card brand
 const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>하루젤리</b>')};
 // ---- 친구: 같은 걸 하는 친구가 옆에서 같이 뜀, 응원하기 ----
 const FR={list:[],busy:false,t:0};
 const frApi=(p,o)=>fetch((window.API_BASE||'')+'/api/f/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}).then(r=>r.json().then(j=>({ok:r.ok,status:r.status,...j}))).catch(()=>({ok:false,error:'net'}));
 const frKey=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
-function frToast(msg){let el=document.getElementById('frtoast');if(!el){el=document.createElement('div');el.id='frtoast';document.body.appendChild(el)}
- el.innerHTML=`<i class="frheart">${HEART}</i><span>${esc(msg)}</span>`;el.className='show';clearTimeout(el._t);el._t=setTimeout(()=>{el.className=''},3200)}
+function frToast(msg,ic){let el=document.getElementById('frtoast');if(!el){el=document.createElement('div');el.id='frtoast';document.body.appendChild(el)}
+ el.innerHTML=`<i class="frheart">${ic||HEART}</i><span>${esc(msg)}</span>`;el.className='show';clearTimeout(el._t);el._t=setTimeout(()=>{el.className=''},3200)}
 async function frSync(){const f=S.fr;if(!f||!f.id||FR.busy)return;FR.busy=true;
- const e=active()?curEntry():null;const r=await frApi('sync',{id:f.id,key:f.key,st:e?{s:e.s,c:e.c,since:S.train&&S.train.startMs}:null});FR.busy=false;
+ const e=active()?curEntry():null;const r=await frApi('sync',{id:f.id,key:f.key,st:e&&!S.frHide?{s:e.s,c:e.c,since:S.train&&S.train.startMs}:null,inside:!!S.frHide});FR.busy=false;
  if(r.ok){const before=JSON.stringify(FR.list);FR.list=r.friends||[];f.list=FR.list.map(x=>x.id);save();
-  (r.cheers||[]).slice(-3).forEach((c,k)=>setTimeout(()=>frToast(`${c.from}님이 응원했어요!`),k*1400));
+  (r.cheers||[]).slice(-3).forEach((c,k)=>setTimeout(()=>c.k==='poke'?frToast(`${c.from}님이 툭 찔러봤어요`,SPOON):frToast(`${c.from}님이 응원했어요!`),k*1400));
   if(before!==JSON.stringify(FR.list)&&view()==='on'&&!J7.notif&&!J7.sheet)render()}}
 async function frAccept(){const to=S.frInvite;if(!to||!S.fr)return;const r=await frApi('add',{id:S.fr.id,key:S.fr.key,friend:to});S.frInvite=null;save();
  if(r.ok){S.fr.list=r.friends;save();frToast(`${to}님과 친구가 됐어요`)}else if(r.error==='id'){}else frToast('초대한 친구를 찾지 못했어요')}
 (()=>{const q=new URLSearchParams(location.search),f=(q.get('f')||'').toLowerCase().trim();if(!f)return;q.delete('f');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));
  if(S.fr&&S.fr.id===f)return;S.frInvite=f;save();
- if(S.fr)setTimeout(frAccept,800);else setTimeout(()=>{J7.sheet=true;renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)el.scrollIntoView({block:'center'})},200)},900)})();
+ if(S.fr)setTimeout(frAccept,800);else setTimeout(()=>frOpen(true),900)})();
 setInterval(frSync,60e3);setTimeout(frSync,1500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)frSync()});
 function frSame(){const e=curEntry();if(!e)return [];const out=FR.list.filter(x=>x.st&&x.st.s===e.s);
@@ -1826,13 +2126,18 @@ function frSame(){const e=curEntry();if(!e)return [];const out=FR.list.filter(x=
 function friendBeans(){const fs=frSame();if(!fs.length)return '';
  return fs.map((x,k)=>`<button class="frb" data-fr="${esc(x.id)}" style="right:${62+k*44}px;--bean:${colorOf(x.st.c,x.st.s)};${colorOf(x.st.c,x.st.s)==='#3E4558'?'--ink:#F4F0E7;':''}animation-delay:${-.18*(k+1)}s" aria-label="${esc(x.id)} 응원하기"><span class="shadow"></span><b class="bd" style="animation-delay:${-.18*(k+1)}s"><i class="eye"></i><i class="eye"></i></b><small>${esc(x.id)}</small>${J7.frSel===x.id?`<span class="frcheer" data-cheer="${esc(x.id)}">응원하기</span>`:''}</button>`).join('')}
 window.friendBeans=friendBeans;
+document.addEventListener('click',async e=>{const pk=e.target.closest('[data-poke]');if(!pk)return;e.stopPropagation();const to=pk.dataset.poke,row=pk.closest('.frp-row');
+ if(row){row.classList.remove('poking');void row.offsetWidth;row.classList.add('poking');setTimeout(()=>row.classList.remove('poking'),900)}
+ if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
+ if(to==='젤리친구'||!S.fr){frToast(`${to}님을 툭 찔러봤어요`,SPOON);return}
+ const r=await frApi('cheer',{id:S.fr.id,key:S.fr.key,to,k:'poke'});frToast(r.ok?`${to}님을 툭 찔러봤어요`:'못 보냈어요. 잠시 뒤에 다시 해 주세요',SPOON)},true);
 app.addEventListener('click',async e=>{
  const ch=e.target.closest('[data-cheer]');if(ch){e.stopPropagation();const to=ch.dataset.cheer;J7.frSel=null;render();
   if(to==='젤리친구'){frToast('젤리친구에게 응원을 보냈어요');return}
   const r=await frApi('cheer',{id:S.fr.id,key:S.fr.key,to});frToast(r.ok?`${to}님에게 응원을 보냈어요`:'응원을 못 보냈어요. 잠시 뒤에 다시 해 주세요');return}
  const fb=e.target.closest('[data-fr]');if(fb){e.stopPropagation();J7.frSel=J7.frSel===fb.dataset.fr?null:fb.dataset.fr;render();return}
  if(J7.frSel&&!e.target.closest('.frb')){J7.frSel=null;render()}
- const b=e.target.closest('[data-frmake],[data-fradd],[data-frdel],[data-frdemo],[data-frinvite],[data-frcode],[data-frrestore],[data-frwipe]');if(!b)return;e.stopPropagation();
+ const b=e.target.closest('[data-frmake],[data-fradd],[data-frdel],[data-frdemo],[data-frhide],[data-frinvite],[data-frcode],[data-frrestore],[data-frwipe]');if(!b)return;e.stopPropagation();
  if(b.dataset.frwipe){const v=b.dataset.frwipe;if(v==='ask'){J7.frWipe=true;J7.frMsg='';renderSheet();return}if(v==='no'){J7.frWipe=false;renderSheet();return}
   const r=await frApi('delete',{id:S.fr.id,key:S.fr.key});if(r.ok){delete S.fr;FR.list=[];J7.frWipe=false;J7.frShowCode=false;J7.frMsg='아이디를 지웠어요. 친구 목록도 함께 지워졌어요';save();render()}else{J7.frMsg='지금은 지울 수 없어요. 잠시 뒤에 다시 해 주세요'}renderSheet();return}
  if(b.dataset.frinvite){const url=location.origin+location.pathname+'?f='+encodeURIComponent(S.fr.id);const text=`하루젤리에서 같이 해요! 같은 걸 하고 있으면 내 젤리 옆에서 같이 뛰어요. 내 아이디: ${S.fr.id}`;
@@ -1842,6 +2147,7 @@ app.addEventListener('click',async e=>{
  if(b.dataset.frrestore){const v=(document.getElementById('frcodein').value||'').trim();const m=v.match(/^([a-z0-9_가-힣]{2,12})\.([0-9a-f]{16,})$/);if(!m){J7.frMsg='복구 코드 모양이 달라요';renderSheet();return}
   const r=await frApi('sync',{id:m[1],key:m[2],st:null});if(r.ok){S.fr={id:m[1],key:m[2],list:(r.friends||[]).map(x=>x.id)};FR.list=r.friends||[];save();J7.frMsg=`${m[1]} 아이디를 불러왔어요`}else J7.frMsg='코드가 맞지 않아요';renderSheet();return}
  if(b.dataset.frdemo){S.frDemo=!S.frDemo;save();renderSheet();return}
+ if(b.dataset.frhide){S.frHide=!S.frHide;save();renderSheet();frSync();return}
  if(b.dataset.frmake){const v=(document.getElementById('frid').value||'').trim().toLowerCase();if(!/^[a-z0-9_가-힣]{2,12}$/.test(v)){J7.frMsg='아이디는 2~12자, 한글·영문 소문자·숫자·_만 돼요';renderSheet();return}
   const key=frKey();const r=await frApi('register',{id:v,key});if(r.ok){S.fr={id:v,key,list:[]};save();J7.frMsg='';if(S.frInvite){await frAccept()}frSync()}else J7.frMsg=r.error==='taken'?'이미 있는 아이디예요':'지금은 만들 수 없어요. 잠시 뒤에 다시 해 주세요';renderSheet();return}
  if(b.dataset.fradd){const v=(document.getElementById('fradd').value||'').trim().toLowerCase();if(!v)return;const r=await frApi('add',{id:S.fr.id,key:S.fr.key,friend:v});
@@ -1852,7 +2158,7 @@ const baseSheet2=sheetHtml;
 sheetHtml=function(){const h=baseSheet2();if(!h||!S.setup||J7.sheet!==true)return h;const f=S.fr;
  const body=!f?`${S.frInvite?`<p class="frme"><b>${esc(S.frInvite)}</b>님이 초대했어요. 아이디를 만들면 바로 친구가 돼요.</p>`:''}<div class="frrow"><input id="frid" maxlength="12" placeholder="내 아이디 정하기" autocomplete="off"><button data-frmake="1">만들기</button></div><details class="frmore"><summary>쓰던 아이디가 있어요</summary><div class="frrow"><input id="frcodein" placeholder="복구 코드" autocomplete="off"><button data-frrestore="1">불러오기</button></div></details>`
   :`<p class="frme">내 아이디 <b>${esc(f.id)}</b></p><button class="frinv" data-frinvite="1">친구 초대하기</button><div class="frrow"><input id="fradd" maxlength="12" placeholder="친구 아이디" autocomplete="off"><button data-fradd="1">친구 추가</button></div>${(f.list||[]).length?`<div class="mylist">${f.list.map(x=>`<span style="--jc:#F7CF5C">${esc(x)}<button data-frdel="${esc(x)}" aria-label="${esc(x)} 친구 끊기">×</button></span>`).join('')}</div>`:''}`;
- const sec=`<div class="sgrp frgrp"><div class="slab">친구</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p>${f?`<button class="ghost frcodebtn" data-frcode="1">복구 코드 복사</button>`+(J7.frWipe?`<div class="frwipe"><p>정말 지울까요? 친구 목록과 응원 기록도 함께 지워지고 되돌릴 수 없어요.</p><div class="frrow"><button data-frwipe="yes" class="frwipeyes">지우기</button><button data-frwipe="no" class="ghost">취소</button></div></div>`:`<button class="ghost frwipebtn" data-frwipe="ask">내 아이디 지우기</button>`):''}<div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
+ const sec=`<div class="sgrp frgrp"><div class="slab">광장 아이디</div>${body}${J7.frMsg?`<p class="sub">${esc(J7.frMsg)}</p>`:''}<p class="sub">나와 같은 걸 하고 있는 친구는 콩 옆에서 같이 뛰어요.</p>${f?`<button class="ghost frcodebtn" data-frcode="1">복구 코드 복사</button>`+(J7.frWipe?`<div class="frwipe"><p>정말 지울까요? 친구 목록과 응원 기록도 함께 지워지고 되돌릴 수 없어요.</p><div class="frrow"><button data-frwipe="yes" class="frwipeyes">지우기</button><button data-frwipe="no" class="ghost">취소</button></div></div>`:`<button class="ghost frwipebtn" data-frwipe="ask">내 아이디 지우기</button>`):''}${f?`<div class="srow"><span>들어가서 하기 <small style="display:block;font-size:11px;opacity:.7">켜 두면 광장에 나가지 않아서 친구에게 보이지 않아요</small></span><button class="tog ${S.frHide?'on':''}" role="switch" aria-checked="${S.frHide?'true':'false'}" aria-label="들어가서 하기" data-frhide="1"><i></i></button></div>`:''}<div class="srow"><span>예시 친구 보기 <small style="display:block;font-size:11px;opacity:.7">젤리친구는 업무 중일 때만 같이 뛰어요</small></span><button class="tog ${S.frDemo?'on':''}" role="switch" aria-checked="${!!S.frDemo}" data-frdemo="1"><i></i></button></div></div>`;
  return h.replace('<div class="sgrp"><div class="slab">내 버튼</div>',sec+'<div class="sgrp"><div class="slab">내 버튼</div>')};
 
 // ---- iPhone app bridge: the native shell schedules local notifications with action buttons (also on Apple Watch) ----
@@ -1861,11 +2167,11 @@ let natLast='';
 function natTop(cur,n){const cnt={};const t=today0();for(let k=0;k<14;k++){const d=new Date(t);d.setDate(d.getDate()-k);cellsOf(d).forEach(e=>{if(!e||e.a)return;const key=e.c+'|'+e.s;cnt[key]=(cnt[key]||0)+1})}
  allButtons().forEach(([c,s])=>{const key=c+'|'+s;cnt[key]=(cnt[key]||0)+.01});
  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k])=>{const[c,s]=k.split('|');return{c,s}}).filter(x=>!(cur&&x.c===cur.c&&x.s===cur.s)).slice(0,n||6)}
-function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active();const e=on?curEntry():null;
- const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,
+function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active()&&!(window.plLocked&&plLocked());const e=on?curEntry():null;
+ const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,quiet:!!S.quiet,
   act:e?actName(e.s):null,cur:e?{c:e.c,s:e.s}:null,buttons:natTop(e),all:natTop(null,16),colors:Object.fromEntries(allButtons().map(([c,x])=>[x,colorOf(c,x)]))};
  const j=JSON.stringify(msg);if(j===natLast)return;natLast=j;try{window.webkit.messageHandlers.haru.postMessage(msg)}catch(_){}}
-window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;let n=0;
+window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;if(window.plLocked&&plLocked())return 0;let n=0;
  list.forEach(a=>{const d=new Date(+a.t||Date.now()),day=new Date(d);day.setHours(0,0,0,0);const slot=d.getHours()*2+(d.getMinutes()>=30?1:0);const cs=cellsOf(day);
   let v=a.c&&a.s?{c:a.c,s:a.s}:null;
   if(a.same){let k=slot-1;while(k>=0&&(!cs[k]||cs[k].a))k--;if(k<0&&cs[slot]&&!cs[slot].a)k=slot;if(k<0)return;v={c:cs[k].c,s:cs[k].s}}
@@ -1878,19 +2184,69 @@ if(NATIVE){const _r=render;render=function(){_r();nativeSchedule()};document.doc
 window.trainerPrefs=()=>S.train?{date:S.train.date,until:S.train.until}:null;
 render();
 /* friends drawer: swipe right on 하루 (or tap the edge) to see what each friend is doing now */
-function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr;let body;
- if(!f||!f.id)body=`<div class="frp-empty"><p>아이디를 만들면 친구를 볼 수 있어요</p><button class="tr-btn" data-frp-set="1">아이디 만들기</button></div>`;
- else{const L=(FR.list||[]).slice();if(S.frDemo)L.unshift({id:'젤리친구',st:{s:'업무',c:'work'},demo:1});
+function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr,v=J7.frpView||'';let body,foot='';
+ const X=`<button class="nx" data-frp-x="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+ const BK=`<button class="nx" data-frp-back="1" aria-label="뒤로"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+ const bean=(c,dim)=>`<span class="frp-bean" style="--bean:${c}"><b><i></i><i></i></b></span>`;
+ const msg=J7.frpMsg?`<p class="frp-msg">${esc(J7.frpMsg)}</p>`:'';
+ if(!f||!f.id){
+  const ck=J7.frpCheck;const hint=ck==='ok'?'<p class="frp-ok">✓ 쓸 수 있는 아이디예요</p>':ck==='taken'?'<p class="frp-no">이미 누가 쓰고 있어요</p>':ck==='bad'?'<p class="frp-no">2~12자, 한글·영문 소문자·숫자·_만 돼요</p>':'';
+  body=`<div class="frp-plaza" aria-hidden="true"><i style="--c:#7CC3DA;left:8%"></i><i class="d" style="--c:#3E4558;left:30%;bottom:26px"></i><i style="--c:#B8C47E;left:54%"></i><i style="--c:#F4A47F;left:76%;bottom:22px"></i></div>
+   <h4 class="frp-t">친구들이 지금 뭐 하는지<br>광장에서 볼 수 있어요</h4><p class="frp-s">${S.frInvite?`<b>${esc(S.frInvite)}</b>님이 초대했어요. 아이디만 정하면 바로 친구가 돼요`:'광장에서 쓸 내 아이디를 먼저 정해요'}</p>
+   <div class="frp-in"><input id="frpid" maxlength="12" placeholder="내 아이디" autocomplete="off" autocapitalize="off" value="${esc(J7.frpId||'')}"><button data-frp-make="1">정하기</button></div>${hint}${msg}
+   ${J7.frpRestore?`<div class="frp-in" style="margin-top:6px"><input id="frpcode" placeholder="복구 코드 붙여넣기" autocomplete="off" autocapitalize="off"><button data-frp-restore="1">불러오기</button></div>`:''}`;
+  foot=`<button class="frp-link" data-frp-old="1">${J7.frpRestore?'닫기':'예전에 쓰던 아이디가 있어요'}</button>`;
+ }else if(v==='find'){
+  const r=J7.frpFound;
+  body=`<div class="frp-in"><input id="frpq" maxlength="12" placeholder="친구 아이디" autocomplete="off" autocapitalize="off" value="${esc(J7.frpQ||'')}" enterkeyhint="search"><button data-frp-find="1">찾기</button></div>
+   ${r&&r.ok?`<div class="frp-res">${bean('#B8C47E')}<div class="frp-tx"><b>${esc(r.id)}</b><span>${r.friend?'이미 친구예요':'광장에 있어요'}</span></div>${r.friend?'':`<button data-frp-add="${esc(r.id)}">친구 추가</button>`}</div>`:''}
+   ${r&&!r.ok?`<div class="frp-none"><b>「${esc(r.id)}」는 아직 광장에 없어요</b><span>아이디를 다시 확인하거나 초대를 보내 보세요</span></div>`:''}${msg}`;
+  foot=`<button class="frp-foot" data-frp-invite="1">초대 보내기</button>`;
+ }else{
+  const L=(FR.list||[]).slice();if(S.frDemo)L.unshift({id:'젤리친구',st:{s:'업무',c:'work'},demo:1});
   L.sort((a,b)=>(b.st?1:0)-(a.st?1:0));
-  body=L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 친구가 없어요</p><button class="tr-btn" data-frp-set="1">친구 추가하기</button></div>`}
- return `<div class="frp-bg" data-frp-x="1"></div><aside class="frp" role="dialog" aria-label="친구"><div class="frp-hd"><h3>친구</h3><button class="nx" data-frp-x="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>${body}</aside>`}
-function frPanel(){let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}el.innerHTML=frPanelHtml()}
+  body=`<div class="frp-me">${bean('#F7CF5C')}<div class="frp-tx"><span>내 아이디</span><b>${esc(f.id)}</b></div></div>${S.frHide?'<p class="frp-in-note">지금은 안에 들어와 있어요. 친구들 광장에는 내가 보이지 않아요.</p>':''}${msg}
+   ${L.length?`<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4';return `<div class="frp-row${on?' on':''}"><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><b>${esc(x.id)}</b><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div><i class="frp-spoon">${SPOON}</i><button class="frp-poke" data-poke="${esc(x.id)}" aria-label="${esc(x.id)} 찔러보기">${SPOON}</button>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(x.id)} 응원하기">${HEART}</button>`:''}</div>`}).join('')}</div>`:`<div class="frp-empty"><p>아직 광장에 친구가 없어요.<br>아이디로 찾거나 초대를 보내 보세요</p></div>`}`;
+  foot=`<div class="frp-btns"><button data-frp-findopen="1">친구 찾기</button><button class="pri" data-frp-invite="1">초대하기</button></div>`;
+ }
+ const title=v==='find'&&f&&f.id?'친구 찾기':'광장';
+ const left=v==='find'&&f&&f.id?BK:'';
+ const hide=f&&f.id&&v!=='find'?`<button class="frp-hide${S.frHide?' on':''}" data-frp-hide="1">${S.frHide?'광장으로 나가기':'들어가서 하기'}</button>`:'';
+ return `<div class="frp-bg" data-frp-x="1"></div><aside class="frp" role="dialog" aria-label="${title}"><div class="frp-hd">${left}<h3>${title}</h3>${hide}${X}</div><div class="frp-body">${body}</div><div class="frp-ft">${foot}</div></aside>`}
+async function frpInvite(){const f=S.fr;if(!f)return;const url=location.origin+location.pathname+'?f='+encodeURIComponent(f.id);const text=`하루젤리 광장에서 같이 해요! 내 아이디는 ${f.id}예요. 같은 걸 하고 있으면 내 젤리 옆에서 같이 뛰어요.`;
+ const real=/^https?:/.test(location.protocol)&&!/app\.test/.test(location.host)?url:'https://jinyoup00.github.io/haru-trainer/?f='+encodeURIComponent(f.id);
+ try{if(navigator.share){await navigator.share({title:'하루젤리',text,url:real});return}}catch(_){return}
+ try{await navigator.clipboard.writeText(text+'\n'+real);J7.frpMsg='초대 링크를 복사했어요. 카톡이나 문자에 붙여넣어 보내 주세요'}catch(_){J7.frpMsg='초대 링크: '+real}frPanel()}
+let frpT=null;
+document.addEventListener('input',e=>{if(e.target.id==='frpid'){J7.frpId=e.target.value;const v=e.target.value.trim().toLowerCase();clearTimeout(frpT);
+  const set=c=>{if(J7.frpCheck===c)return;J7.frpCheck=c;const el=document.querySelector('.frp-body');const ok=el&&el.querySelector('.frp-ok,.frp-no');if(ok)ok.remove();const ip=el&&el.querySelector('.frp-in');if(ip&&c)ip.insertAdjacentHTML('afterend',c==='ok'?'<p class="frp-ok">✓ 쓸 수 있는 아이디예요</p>':c==='taken'?'<p class="frp-no">이미 누가 쓰고 있어요</p>':'<p class="frp-no">2~12자, 한글·영문 소문자·숫자·_만 돼요</p>')};
+  if(!v){set(null);return}if(!/^[a-z0-9_가-힣]{2,12}$/.test(v)){set('bad');return}
+  frpT=setTimeout(async()=>{const r=await frApi('check',{q:v});if((J7.frpId||'').trim().toLowerCase()!==v)return;if(r&&r.error==='net')return set(null);set(r.exists?'taken':'ok')},350)}
+ if(e.target.id==='frpq')J7.frpQ=e.target.value},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='frpid'||id==='frpq'){e.preventDefault();const b=document.querySelector(id==='frpid'?'[data-frp-make]':'[data-frp-find]');b&&b.click()}},true);
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-frp-make],[data-frp-old],[data-frp-restore],[data-frp-findopen],[data-frp-back],[data-frp-find],[data-frp-add],[data-frp-invite]');if(!t)return;e.stopPropagation();e.preventDefault();J7.frpMsg='';
+ if(t.dataset.frpInvite){frpInvite();return}
+ if(t.dataset.frpFindopen){J7.frpView='find';J7.frpFound=null;J7.frpQ='';frPanel();setTimeout(()=>{const i=document.getElementById('frpq');i&&i.focus()},60);return}
+ if(t.dataset.frpBack){J7.frpView='';frPanel();return}
+ if(t.dataset.frpOld){J7.frpRestore=!J7.frpRestore;frPanel();return}
+ if(t.dataset.frpMake){const v=(J7.frpId||'').trim().toLowerCase();if(!/^[a-z0-9_가-힣]{2,12}$/.test(v)){J7.frpCheck='bad';frPanel();return}
+  const key=frKey();const r=await frApi('register',{id:v,key});if(r.ok){S.fr={id:v,key,list:[]};save();J7.frpCheck=null;J7.frpId='';if(S.frInvite)await frAccept();await frSync();frPanel();render()}else{J7.frpMsg=r.error==='taken'?'이미 누가 쓰고 있어요. 다른 아이디로 해 주세요':'지금은 만들 수 없어요. 잠시 뒤에 다시 해 주세요';frPanel()}return}
+ if(t.dataset.frpRestore){const v=((document.getElementById('frpcode')||{}).value||'').trim();const m=v.match(/^([a-z0-9_가-힣]{2,12})\.([0-9a-f]{16,})$/);if(!m){J7.frpMsg='복구 코드 모양이 달라요';frPanel();return}
+  const r=await frApi('sync',{id:m[1],key:m[2],st:null});if(r.ok){S.fr={id:m[1],key:m[2],list:(r.friends||[]).map(x=>x.id)};FR.list=r.friends||[];save();J7.frpRestore=false;frToast(`${m[1]} 아이디를 불러왔어요`)}else J7.frpMsg='코드가 맞지 않아요';frPanel();return}
+ if(t.dataset.frpFind){const q=(J7.frpQ||'').trim().toLowerCase();if(!q)return;if(q===S.fr.id){J7.frpMsg='내 아이디예요';frPanel();return}
+  const r=await frApi('check',{q});J7.frpFound=r.exists?{ok:1,id:q,friend:(S.fr.list||[]).includes(q)}:{ok:0,id:q};frPanel();return}
+ if(t.dataset.frpAdd){const v=t.dataset.frpAdd;const r=await frApi('add',{id:S.fr.id,key:S.fr.key,friend:v});
+  if(r.ok){S.fr.list=r.friends;save();J7.frpView='';J7.frpFound=null;await frSync();frPanel();frToast(`${v}님과 친구가 됐어요!`)}else{J7.frpMsg='친구 추가가 안 됐어요. 잠시 뒤에 다시 해 주세요';frPanel()}return}},true);
+function frPanel(){let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}
+ // refreshing an open panel must not replay the slide-in (it looked like a bounce every 15s)
+ const old=el.querySelector('.frp'),top=old?old.scrollTop:0;el.classList.toggle('still',!!old);el.innerHTML=frPanelHtml();const nw=el.querySelector('.frp');if(nw&&top)nw.scrollTop=top}
 function frOpen(v){J7.frOpen=v;frPanel();clearInterval(FR.live);if(v){frSync().then(frPanel);FR.live=setInterval(()=>frSync().then(frPanel),15e3)}}
 app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopPropagation();frOpen(false);return}
- if(e.target.closest('[data-frp-set]')){e.stopPropagation();frOpen(false);J7.sheet=true;renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)el.scrollIntoView({block:'center'})},200);return}},true);
+ if(e.target.closest('[data-frp-hide]')){e.stopPropagation();S.frHide=!S.frHide;save();frPanel();frSync();return}
+ if(e.target.closest('[data-frp-set]')){e.stopPropagation();frOpen(false);J7.sheet=true;J7.sheetFrom='frp';renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)sheetTo(el)},200);return}},true);
 (()=>{let x0=null,y0=0,t0=0,lft=0;const onDay=()=>{const pg=document.getElementById('j7pager');return view()==='on'&&!J7.sheet&&!J7.sel&&!J7.frOpen&&(!pg||pg.scrollLeft<4)};
  const start=(x,y,tg)=>{x0=null;if(!onDay()||!tg.closest||!tg.closest('#app')||tg.closest('.sheet,.selsheet,#notif,input,textarea,select'))return;x0=x;y0=y;t0=Date.now()};
- const end=(x,y)=>{if(x0==null)return;const dx=x-x0,dy=Math.abs(y-y0);x0=null;if(dx>70&&dy<dx*.6&&Date.now()-t0<900)frOpen(true)};
+ const end=(x,y)=>{if(x0==null)return;if(J7.dragged&&Date.now()-J7.dragged<400){x0=null;return}const dx=x-x0,dy=Math.abs(y-y0);x0=null;if(dx>70&&dy<dx*.6&&Date.now()-t0<900)frOpen(true)};
  document.addEventListener('touchstart',e=>{const t=e.touches[0];start(t.clientX,t.clientY,e.target)},{passive:true});
  document.addEventListener('touchend',e=>{const t=e.changedTouches[0];end(t.clientX,t.clientY)},{passive:true});
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')start(e.clientX,e.clientY,e.target)});
@@ -1904,6 +2260,41 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopProp
 /* how long the current activity has been going, from where its jelly run starts */
 function curRunHtml(hrs){const t=S.train,cs=cellsOf(today0()),now=nowSlot();let i=now;while(i>=(t?t.start:0)&&!(cs[i]&&!cs[i].a))i--;if(i<(t?t.start:0)||!cs[i])return `<b>${hrs}</b><span>시간째</span>`;const e=cs[i];let a=i;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c===e.c&&cs[a-1].s===e.s)a--;
  const st=today0().getTime()+a*1800000;const min=Math.max(0,Math.floor((Date.now()-st)/60000));if(min<60)return `<b>${Math.max(1,min)}</b><span>분째</span>`;const h=Math.floor(min/60),m=min%60>=30?30:0;return `<b>${h}</b><span>시간${m?' 30분':''}째</span>`}
+
+// ---- 7일째 선물: every 7 logged days, a gift box opens into a jelly report of the week ----
+function giftDays(){return Object.keys(S.days||{}).filter(k=>Object.values(S.days[k]||{}).some(x=>x&&typeof x==='object'&&!x.a&&x.s)).sort()}
+function giftDue(){const n=Math.floor(giftDays().length/7)*7;if(n<7)return 0;S.gifts=S.gifts||{};return S.gifts[n]?0:n}
+function giftData(){const days=giftDays().slice(-7),tot={},hour=Array.from({length:24},()=>({})),band={};let all=0;
+ days.forEach(k=>{const rec=S.days[k]||{};for(let i=0;i<48;i++){const x=rec[i];if(!x||typeof x!=='object'||x.a||!x.s)continue;const key=x.c+'|'+x.s;tot[key]=(tot[key]||0)+1;all++;const h=Math.floor(i/2);hour[h][key]=(hour[h][key]||0)+1;(band[key]=band[key]||[0,0,0,0])[Math.floor(h/6)]++}});
+ const rank=Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const[c,s]=k.split('|');return{k,c,s,n}});
+ const strip=hour.map(o=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];if(!e)return null;const[c,s]=e[0].split('|');return{c,s,n:Object.values(o).reduce((a,b)=>a+b,0)}});
+ const mx=Math.max(1,...strip.map(x=>x?x.n:0));const top=rank[0];const bi=top?band[top.k].indexOf(Math.max(...band[top.k])):0;
+ const f=k=>{const[y,m,d]=k.split('-').map(Number);return `${m}월 ${d}일`};
+ return {days,from:days.length?f(days[0]):'',to:days.length?f(days[days.length-1]):'',rank,strip,mx,top,band:['새벽','아침','오후','저녁'][bi],bandT:['0–6시','6–12시','12–18시','18–24시'][bi],all}}
+function giftHtml(){const st=J7.gift;if(!st)return '';
+ if(st==='box')return `<div class="gift-bg"></div><div class="gift gstep-box" role="dialog" aria-label="선물"><p class="gift-k">${J7.giftN}일째 선물</p><h2>일주일 동안 쌓인 젤리가<br>선물로 왔어요</h2>
+  <button class="gbox${J7.giftOpening?' open':''}" data-gift-open="1" aria-label="선물 열기"><span class="gb-lid"><i class="gb-bow l"></i><i class="gb-bow r"></i><i class="gb-knot"></i></span><span class="gb-body"><i class="gb-face"><b></b><b></b></i></span><span class="gb-pop">${Array.from({length:14},(_,k)=>`<i class="p${k}"></i>`).join('')}</span></button>
+  <p class="gift-hint">젤리 상자를 톡 눌러 보세요</p><button class="gift-later" data-gift-later="1">나중에 볼게요</button></div>`;
+ const g=giftData();const t=g.top;if(!t)return '';const col=colorOf(t.c,t.s),top=g.rank[0].n;
+ const bars=g.rank.slice(0,4).map((r,k)=>`<div class="g-row" style="--jc:${colorOf(r.c,r.s)};--w:${Math.max(14,r.n/top*100)}%;--d:${.15+k*.08}s"><span class="g-nm">${esc(r.s)}</span><span class="g-bar"><i></i></span><span class="g-t">${durT(r.n)}</span></div>`).join('');
+ const strip=g.strip.map((x,h)=>`<i style="${x?`--jc:${colorOf(x.c,x.s)};opacity:${(.35+.65*x.n/g.mx).toFixed(2)}`:''}" class="${x?'':'e'}"></i>`).join('');
+ return `<div class="gift-bg"></div><div class="gift gstep-card" role="dialog" aria-label="일주일 선물"><button class="shx" data-gift-done="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <p class="gift-k">${g.from} – ${g.to} · ${g.days.length}일</p>
+  <div class="g-hero"><span class="g-jelly" style="--jc:${col}"><i class="g-eyes"><b></b><b></b></i><i class="g-smile"></i></span><div class="g-ht"><span>이번 주에 가장 많이 한 건</span><h2>${esc(t.s)}</h2><em>${durT(t.n)}</em></div></div>
+  <div class="g-sec"><h4>많이 한 순서</h4>${bars}</div>
+  <div class="g-sec"><h4>하루 중 언제</h4><div class="g-strip">${strip}</div><div class="g-ticks"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div><p class="g-when">「${esc(t.s)}」는 주로 <b>${g.band}</b>(${g.bandT})에 했어요</p></div>
+  <p class="g-praise">일주일 동안 <b>${durT(g.all)}</b>을 채웠어요.<br>꾸준히 쌓아 온 젤리예요. 정말 잘했어요!</p>
+  <button class="g-ok" data-gift-done="1">고마워요</button></div>`}
+function giftRender(){let el=document.getElementById('giftlay');if(!el){el=document.createElement('div');el.id='giftlay';document.getElementById('app').appendChild(el)}el.innerHTML=giftHtml();giftBtn()}
+function giftBtn(){const hd=document.querySelector('.apphd');if(!hd)return;let b=hd.querySelector('[data-gift-show]');const want=!J7.gift&&J7.giftLater&&giftDue();
+ if(want&&!b){const ref=hd.querySelector('[data-memos]')||hd.querySelector('.gear');if(ref)ref.insertAdjacentHTML('beforebegin','<button class="gear giftb" data-gift-show="1" aria-label="선물"><span class="gb-mini"></span></button>')}else if(!want&&b)b.remove()}
+function giftCheck(){if(J7.gift||!S.setup||J7.sheet)return;const n=giftDue();if(!n)return;J7.giftN=n;if(J7.giftLater){giftBtn();return}J7.gift='box';giftRender()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-gift-open],[data-gift-later],[data-gift-done],[data-gift-show]');if(!t)return;e.stopPropagation();e.preventDefault();
+ if(t.dataset.giftShow){J7.giftLater=false;J7.giftN=giftDue();if(J7.giftN){J7.gift='box';giftRender()}return}
+ if(t.dataset.giftLater){J7.gift=null;J7.giftLater=true;giftRender();return}
+ if(t.dataset.giftOpen){if(J7.giftOpening)return;J7.giftOpening=true;giftRender();try{navigator.vibrate&&navigator.vibrate([10,40,18])}catch(_){}setTimeout(()=>{J7.giftOpening=false;J7.gift='card';giftRender()},1100);return}
+ if(t.dataset.giftDone){S.gifts=S.gifts||{};S.gifts[J7.giftN||giftDue()]=1;save();J7.gift=null;J7.giftLater=false;giftRender();return}},true);
+setTimeout(giftCheck,1400);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(giftCheck,800)});
 
 </script>
 <script>
@@ -1966,9 +2357,9 @@ app.addEventListener('click',e=>{if(!e.target.closest('#notif [data-nsame],#noti
  getSub().then(sub=>{if(!sub)return;const d=new Date();post('/api/answered',{endpoint:sub.endpoint,date:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),slot:Math.floor((d.getHours()*60+d.getMinutes())/30)}).catch(()=>{})}).catch(()=>{})},true);
 // remember the latest activity so the push can ask 「아직 OO 중이에요?」
 function writeLast(){try{const cs=cellsOf(today0());let k=nowSlot();while(k>=0&&(!cs[k]||cs[k].a))k--;const e=k>=0?cs[k]:null;const d=today0();
- const v=e?{act:actName(e.s),day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),t:Date.now()}:{};
+ const v=e?{act:actName(e.s),day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),t:Date.now()}:{};v.quiet=!!S.quiet;
  if('caches' in window)caches.open('ta-state').then(c=>c.put('last',new Response(JSON.stringify(v),{headers:{'content-type':'application/json'}}))).catch(()=>{})}catch(_){}}
-app.addEventListener('click',()=>setTimeout(writeLast,400));document.addEventListener('click',e=>{if(e.target.closest('#notif'))setTimeout(writeLast,400)});writeLast();
+app.addEventListener('click',()=>setTimeout(writeLast,400));document.addEventListener('click',e=>{if(e.target.closest('#notif'))setTimeout(writeLast,400)});writeLast();window.haruWriteLast=writeLast;
 refresh();
 })();
 ;['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
