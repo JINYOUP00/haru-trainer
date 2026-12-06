@@ -1622,6 +1622,11 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #app .tr-cam svg{width:24px;height:24px}
 #app .tr-cam:active{transform:translateY(3px) scale(.96);box-shadow:inset 0 -3px 6px rgba(0,0,0,.3),0 1px 0 #17261F}
 #app.thA .tr-cam{background:radial-gradient(120% 90% at 30% 18%,#FFF3B8,#F7CF5C 55%,#E9B43C);color:#14201B;box-shadow:inset 0 -5px 8px rgba(176,120,20,.35),inset 0 3px 4px rgba(255,255,255,.7),0 4px 0 #B88A22}
+/* 카메라 버튼: 「오늘은 그만」과 같은 모양(납작한 둥근 사각, 아래 안쪽 그림자), 색은 진초록 그대로 */
+#app .tr-cam{width:64px;height:52px;min-height:52px;border-radius:20px;background:#253A30;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:transform .12s}
+#app .tr-cam::after{display:none}
+#app .tr-cam:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+#app.thA .tr-cam{background:#F7CF5C;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
 
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1636,7 +1641,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 11:44';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 11:49';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -2247,6 +2252,11 @@ async function certMake(file){const W=1080,H=1920;let img;try{img=await createIm
   c.shadowBlur=14;c.shadowOffsetY=3;c.fillStyle='#fff';c.font='700 60px Jua,"Noto Sans KR",sans-serif';c.fillText(String(r.h>=10?Math.round(r.h):Math.round(r.h*2)/2),x+bw/2,y-22);
   c.font='700 40px Jua,"Noto Sans KR",sans-serif';const lab=String(T(r.s)||r.s||'');c.fillText(lab.length>6?lab.slice(0,6)+'…':lab,x+bw/2,base+62)});
  if(!rows.length){c.shadowBlur=14;c.fillStyle='#fff';c.font='700 48px Jua,"Noto Sans KR",sans-serif';c.fillText(T('아직 채운 젤리가 없어요'),W/2,base-40)}
+ // 오른쪽 위 「하루젤리」 로고: 노란 젤리 + 글자
+ {c.textAlign='right';c.font='400 56px Jua,"Noto Sans KR",sans-serif';const name=String(T('하루젤리')||'하루젤리'),tw=c.measureText(name).width,rx=W-64,ty=132,js=50,jx=rx-tw-18-js,jy=ty-44;
+  c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=16;c.shadowOffsetY=4;certRR(jx,jy,js,js,16,c);const yg=c.createLinearGradient(0,jy,0,jy+js);yg.addColorStop(0,'#FFE58A');yg.addColorStop(1,'#E9B43C');c.fillStyle=yg;c.fill();
+  c.shadowBlur=0;c.shadowOffsetY=0;c.fillStyle='rgba(255,255,255,.75)';certRR(jx+9,jy+6,js*.38,8,4,c);c.fill();c.fillStyle='#253A30';c.fillRect(jx+16,jy+22,5,9);c.fillRect(jx+js-21,jy+22,5,9);
+  c.shadowBlur=14;c.shadowOffsetY=3;c.fillStyle='#fff';c.fillText(name,rx,ty);c.shadowBlur=0;c.textAlign='center'}
  cv.toBlob(b=>{if(!b)return;CERT.blob=b;CERT.url&&URL.revokeObjectURL(CERT.url);CERT.url=URL.createObjectURL(b);CERT.data=cv.toDataURL('image/jpeg',.9);J7.sheet='cert';renderSheet()},'image/jpeg',.9)}
 const CERT={};
 function certHtml(){return `<div class="shbg" data-shx="1"></div><div class="sheet certsh" role="dialog" aria-label="인증하기"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button><h3>인증 사진</h3><img class="certimg" src="${CERT.url}" alt=""><div class="srow2 certbtns"><button class="ghost" data-certre="1">다시 찍기</button><button class="pl-cta" data-certshare="1">공유하기</button></div><p class="sub pl-c">인스타그램 스토리에 올리거나 사진에 저장할 수 있어요</p></div>`}
