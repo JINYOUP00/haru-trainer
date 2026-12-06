@@ -1587,6 +1587,22 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 /* iOS: 움직이는 젤리 그림이 스크롤되는 창 위쪽 밖으로 삐져나오지 않게 창 모양대로 자르기 */
 #app .sheet{clip-path:inset(0 round 28px 28px 0 0);-webkit-clip-path:inset(0 round 28px 28px 0 0)}
 
+/* 인증하기 */
+#app .rankjar .certbtn{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 18px 10px 14px;background:#253A30;color:#FFF8E8;font:inherit;font-size:15px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer;z-index:3;white-space:nowrap}
+#app .rankjar .certbtn:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+#app.thA .rankjar .certbtn{background:#F7CF5C;color:#14201B}
+#app .pg2 .rankjar{padding-bottom:64px}
+#app .certsh{align-items:stretch}
+#app .certsh h3{text-align:center;margin:2px 0 0}
+#app .certimg{display:block;width:auto;max-width:100%;max-height:56vh;aspect-ratio:9/16;object-fit:cover;margin:0 auto;border-radius:20px;box-shadow:0 10px 24px -12px rgba(37,58,48,.45)}
+#app .certbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+#app .certbtns .ghost{border:0;border-radius:18px;padding:14px;font:inherit;font-weight:700;background:#F3ECDF;color:#253A30;cursor:pointer}
+#app .certbtns .pl-cta{margin:0}
+/* 「돌아가기」: 말랑한 노란 젤리 */
+#app .tr-back.tr-back2{position:relative;overflow:hidden;padding:11px 20px 11px 14px;color:#4A3A10;background:radial-gradient(120% 90% at 30% 18%,#FFF3B8 0%,#FFE07A 32%,#F7CF5C 62%,#E9B43C 100%);box-shadow:inset 0 -5px 8px rgba(176,120,20,.35),inset 0 3px 4px rgba(255,255,255,.7),0 6px 12px -4px rgba(190,140,30,.55),0 2px 0 rgba(176,120,20,.35);border:0;text-shadow:0 1px 0 rgba(255,255,255,.5);transition:transform .12s}
+#app .tr-back.tr-back2::after{content:"";position:absolute;left:12px;top:5px;width:34%;height:9px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+#app .tr-back.tr-back2:active{transform:scale(.95,.9) translateY(1px);box-shadow:inset 0 -3px 6px rgba(176,120,20,.35),inset 0 2px 3px rgba(255,255,255,.6),0 2px 6px -3px rgba(190,140,30,.5)}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1600,7 +1616,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 11:10';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 11:31';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -1738,7 +1754,7 @@ function j7html(){
   const tall=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]),tr=tall.slice(0,6),tm=tr.length?tr[0][2]:1;
   const rlab=`<div class="molab">${rdD.getMonth()+1}월 ${rdD.getDate()}일</div>`;
   const tbars=barsOf([rc],0,'아직 채운 젤리가 없어요');
-  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div></div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''} ${bClass(k,SCS.indexOf(k),ix)}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
+  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div>${certCan()?`<button class="certbtn" data-cert="1">${CAM_SVG}<span>인증하기</span></button>`:''}</div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''} ${bClass(k,SCS.indexOf(k),ix)}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
   return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${(pc=>CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}${pc?`<b class="kpct">${pc[k]}%</b>`:''}</span>`).join(''))(legendPct(ix))}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
@@ -1809,7 +1825,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&J7.notif!
 
 // ---- settings sheet ----
 const timeOpts=sel=>{let o='';for(let i=0;i<48;i++)o+=`<option value="${i}" ${i===sel?'selected':''}>${i<24?'오전':'오후'} ${pad(Math.floor(i/2)%12===0?12:Math.floor(i/2)%12)}:${i%2?'30':'00'}</option>`;return o};
-function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHtml();if(J7.sheet==='plus')return plusHtml();if(J7.sheet==='gp')return gpHtml();if(J7.sheet==='gpin')return gpInHtml();if(J7.sheet==='btn')return `<div class="shbg" data-shx="1"></div><div class="sheet btnsh" role="dialog" aria-label="버튼 고치기"><button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h3>버튼 고치기</h3>${btnEditor()}</div>`;const first=!S.setup;
+function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHtml();if(J7.sheet==='plus')return plusHtml();if(J7.sheet==='gp')return gpHtml();if(J7.sheet==='gpin')return gpInHtml();if(J7.sheet==='cert')return certHtml();if(J7.sheet==='btn')return `<div class="shbg" data-shx="1"></div><div class="sheet btnsh" role="dialog" aria-label="버튼 고치기"><button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h3>버튼 고치기</h3>${btnEditor()}</div>`;const first=!S.setup;
  return `<div class="shbg" data-shx="1"></div><div class="sheet" role="dialog" aria-label="설정">${first?'':`<button class="shx" data-shdone="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`}
  <h3>${first?'잠자는 시간을 알려주세요':'설정'}</h3>
  ${!first&&window.HARU_TF?`<div class="sgrp tfrow"><span>테스트용 · 이용권</span><div class="seg">${[['','실제 상태'],['plus','유료로 보기'],['free','무료로 보기']].map(([k,t])=>`<button data-tf="${k}" class="${tfMode()===k?'on':''}">${t}</button>`).join('')}</div></div>`:''}${!first&&plNative()&&!isPlus()?'<button class="gp-top" data-gpin="1"><span class="gp-ico"></span><b>선물 코드 입력</b><span class="pl-go">›</span></button>':''}
@@ -2183,6 +2199,39 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 // 설정 맨 아래 버전 정보: 앱(설치한 앱, 앱스토어 업데이트) + 화면(자주 바뀌는 웹 화면)
 function verHtml(){const a=window.HARU_APPVER,w=window.WEBVER;return `<div class="verline">${a?`<p><span>앱 버전</span><b>${esc(a)}</b></p>`:''}<p><span>화면 업데이트</span><b>${esc(w||'개발 중')}</b></p></div>`}
+
+// ---- 인스타 인증: 사진 위에 「채운 시간」 젤리 막대를 얹어 9:16 이미지로 ----
+const CAM_SVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-1.8c.3-.4.7-.7 1.2-.7h2.6c.5 0 .9.3 1.2.7L15.8 6h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
+// the iOS app needs a build with camera permission (it injects HARU_CAM); the web always can
+function certCan(){return !plNative()||!!window.HARU_CAM}
+function certRows(){const d=new Date(today0());d.setDate(d.getDate()+(J7.rday||0));const tt={};let tot=0;cellsOf(d).forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5;tot+=.5});
+ const all=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return{c,s:sub,h}}).sort((a,b)=>b.h-a.h);return all.filter((x,i)=>i<6&&(i===0||x.h/tot>=.04))}
+function certPick(){let i=document.getElementById('certin');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='certin';i.style.display='none';document.body.appendChild(i);
+  i.addEventListener('change',()=>{const f=i.files&&i.files[0];i.value='';if(f)certMake(f)})}
+ if(plNative())i.setAttribute('capture','environment');else i.removeAttribute('capture');i.click()}
+function certShade(hex,amt){if(!/^#[0-9a-f]{6}$/i.test(hex||''))return hex||'#999';const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(amt<0?v*(1+amt):v+(255-v)*amt)));return `rgb(${f(r)},${f(g)},${f(b)})`}
+function certRR(x,y,w,h,r,c){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function certMake(file){const W=1080,H=1920;let img;try{img=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(_){img=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=URL.createObjectURL(file)})}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const iw=img.width,ih=img.height,sc=Math.max(W/iw,H/ih);c.drawImage(img,(W-iw*sc)/2,(H-ih*sc)/2,iw*sc,ih*sc);
+ const g=c.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.28)');c.fillStyle=g;c.fillRect(0,H*.55,W,H*.45);
+ const rows=certRows();try{await document.fonts.load('700 52px Jua')}catch(_){}
+ const T=window.haruT||(x=>x),n=Math.max(rows.length,1),pad=64,gap=24,bw=Math.min(150,(W-pad*2-gap*(n-1))/n),totalW=n*bw+(n-1)*gap,x0=(W-totalW)/2,base=H-150,maxH=560,mx=rows.length?rows[0].h:1;
+ c.textAlign='center';c.shadowColor='rgba(0,0,0,.35)';
+ rows.forEach((r,k)=>{const x=x0+k*(bw+gap),h=Math.max(bw*.62,r.h/mx*maxH),y=base-h;c.fillStyle=colorOf(r.c,r.s)||'#999';const col=c.fillStyle;
+  c.shadowBlur=24;c.shadowOffsetY=8;certRR(x,y,bw,h,bw*.42,c);const lg=c.createLinearGradient(0,y,0,base);lg.addColorStop(0,certShade(col,.28));lg.addColorStop(.45,col);lg.addColorStop(1,certShade(col,-.12));c.fillStyle=lg;c.fill();
+  c.shadowBlur=0;c.shadowOffsetY=0;const hl=c.createRadialGradient(x+bw*.34,y+bw*.26,0,x+bw*.34,y+bw*.26,bw*.5);hl.addColorStop(0,'rgba(255,255,255,.85)');hl.addColorStop(.18,'rgba(255,255,255,.35)');hl.addColorStop(1,'rgba(255,255,255,0)');c.save();certRR(x,y,bw,h,bw*.42,c);c.clip();c.fillStyle=hl;c.fillRect(x,y,bw,Math.min(h,bw));c.restore();
+  c.shadowBlur=14;c.shadowOffsetY=3;c.fillStyle='#fff';c.font='700 60px Jua,"Noto Sans KR",sans-serif';c.fillText(String(r.h>=10?Math.round(r.h):Math.round(r.h*2)/2),x+bw/2,y-22);
+  c.font='700 40px Jua,"Noto Sans KR",sans-serif';const lab=String(T(r.s)||r.s||'');c.fillText(lab.length>6?lab.slice(0,6)+'…':lab,x+bw/2,base+62)});
+ if(!rows.length){c.shadowBlur=14;c.fillStyle='#fff';c.font='700 48px Jua,"Noto Sans KR",sans-serif';c.fillText(T('아직 채운 젤리가 없어요'),W/2,base-40)}
+ cv.toBlob(b=>{if(!b)return;CERT.blob=b;CERT.url&&URL.revokeObjectURL(CERT.url);CERT.url=URL.createObjectURL(b);CERT.data=cv.toDataURL('image/jpeg',.9);J7.sheet='cert';renderSheet()},'image/jpeg',.9)}
+const CERT={};
+function certHtml(){return `<div class="shbg" data-shx="1"></div><div class="sheet certsh" role="dialog" aria-label="인증하기"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button><h3>인증 사진</h3><img class="certimg" src="${CERT.url}" alt=""><div class="srow2 certbtns"><button class="ghost" data-certre="1">다시 찍기</button><button class="pl-cta" data-certshare="1">공유하기</button></div><p class="sub pl-c">인스타그램 스토리에 올리거나 사진에 저장할 수 있어요</p></div>`}
+async function certShare(){if(plNative()&&window.HARU_CAM){try{window.webkit.messageHandlers.haru.postMessage({type:'shareImage',data:CERT.data.split(',')[1]})}catch(_){}return}
+ const f=new File([CERT.blob],'harujelly.jpg',{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=CERT.url;a.download='harujelly.jpg';document.body.appendChild(a);a.click();a.remove()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cert],[data-certre],[data-certshare]');if(!t)return;e.stopPropagation();e.preventDefault();
+ if(t.dataset.certshare){certShare();return}if(t.dataset.certre){J7.sheet=false;renderSheet()}certPick()},true);
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){

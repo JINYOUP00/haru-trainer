@@ -18,6 +18,8 @@ struct WebContainer: UIViewRepresentable {
         let build = info?["CFBundleVersion"] as? String ?? ""
         let appVer = build.isEmpty ? short : short + " (" + build + ")"
         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_APPVER='\(appVer)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        // this build has camera permission + image sharing: the web shows 「인증하기」
+        config.userContentController.addUserScript(WKUserScript(source: "window.HARU_CAM=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         // TestFlight (and Xcode) builds only: lets the web show the paid/free test switch in settings
         if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
             config.userContentController.addUserScript(WKUserScript(source: "window.HARU_TF=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -68,12 +70,25 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             Notifier.shared.apply(plan)
         case "store":
             Task { @MainActor in Store.shared.handle(body) }
+        case "shareImage":
+            // 인증 사진: share sheet (Instagram, save to Photos, ...)
+            if let b64 = body["data"] as? String, let data = Data(base64Encoded: b64), let img = UIImage(data: data) {
+                DispatchQueue.main.async { self.share(img) }
+            }
         case "asked":
             // answered inside the app: clear that question from the notification list
             Notifier.shared.clearDelivered()
         default:
             break
         }
+    }
+
+    func share(_ img: UIImage) {
+        guard let web = web, var top = web.window?.rootViewController else { return }
+        while let p = top.presentedViewController { top = p }
+        let vc = UIActivityViewController(activityItems: [img], applicationActivities: nil)
+        vc.popoverPresentationController?.sourceView = web
+        top.present(vc, animated: true)
     }
 
     /// Store answers (prices, purchase result, 이용권 status) go to window.haruStore.on(...)

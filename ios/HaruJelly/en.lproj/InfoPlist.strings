@@ -1,3 +1,5 @@
 /* App name under the icon on the Home Screen */
 "CFBundleDisplayName" = "Haru Jelly";
 "CFBundleName" = "Haru Jelly";
+"NSCameraUsageDescription" = "Haru Jelly uses the camera to take a photo for your jelly check-in.";
+"NSPhotoLibraryAddUsageDescription" = "Haru Jelly saves your check-in photo to your library.";
