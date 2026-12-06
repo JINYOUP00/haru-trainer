@@ -2313,7 +2313,8 @@ async function certMake(file){const W=1080,H=1920;let img;try{img=await createIm
   c.shadowBlur=24;c.shadowOffsetY=8;certRR(x,y,bw,h,bw*.42,c);const lg=c.createLinearGradient(0,y,0,base);lg.addColorStop(0,certShade(col,.28));lg.addColorStop(.45,col);lg.addColorStop(1,certShade(col,-.12));c.fillStyle=lg;c.fill();
   c.shadowBlur=0;c.shadowOffsetY=0;const hl=c.createRadialGradient(x+bw*.34,y+bw*.26,0,x+bw*.34,y+bw*.26,bw*.5);hl.addColorStop(0,'rgba(255,255,255,.85)');hl.addColorStop(.18,'rgba(255,255,255,.35)');hl.addColorStop(1,'rgba(255,255,255,0)');c.save();certRR(x,y,bw,h,bw*.42,c);c.clip();c.fillStyle=hl;c.fillRect(x,y,bw,Math.min(h,bw));c.restore();
   c.shadowBlur=14;c.shadowOffsetY=3;c.fillStyle='#fff';c.font='700 60px Jua,"Noto Sans KR",sans-serif';c.fillText(String(r.h>=10?Math.round(r.h):Math.round(r.h*2)/2),x+bw/2,y-22);
-  c.font='700 40px Jua,"Noto Sans KR",sans-serif';const lab=String(T(r.s)||r.s||'');c.fillText(lab.length>6?lab.slice(0,6)+'…':lab,x+bw/2,base+62)});
+  // the name shrinks to fit under its bar (English/Spanish/French names are longer); only a name that is still too wide at the smallest size is cut
+  let lab=String(T(r.s)||r.s||''),fs=40;const maxW=bw+gap-10,setF=()=>{c.font=`700 ${fs}px Jua,"Noto Sans KR",sans-serif`};setF();while(fs>22&&c.measureText(lab).width>maxW){fs-=2;setF()}while(lab.length>2&&c.measureText(lab).width>maxW)lab=lab.slice(0,-2)+'…';c.fillText(lab,x+bw/2,base+62)});
  if(!rows.length){c.shadowBlur=14;c.fillStyle='#fff';c.font='700 48px Jua,"Noto Sans KR",sans-serif';c.fillText(T('아직 채운 젤리가 없어요'),W/2,base-40)}
  // 오른쪽 위 「하루젤리」 로고: 노란 젤리 + 글자
  {c.textAlign='right';c.font='400 56px Jua,"Noto Sans KR",sans-serif';const name=String(T('하루젤리')||'하루젤리'),tw=c.measureText(name).width,rx=W-64,ty=132,js=50,jx=rx-tw-18-js,jy=ty-44;
