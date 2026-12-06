@@ -1,0 +1,11 @@
+{
+  "name": "haru-jelly-touch-checks",
+  "private": true,
+  "description": "하루젤리 배포 전 손가락 동작 자동 점검",
+  "scripts": {
+    "test": "playwright test -c ."
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
