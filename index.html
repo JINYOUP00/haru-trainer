@@ -1628,6 +1628,13 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #app .tr-cam:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
 #app.thA .tr-cam{background:#F7CF5C;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
 
+/* 빈젤리 채우기 창 = 젤리 수정 창과 같은 모양 */
+#app .selsheet .nh .ai.aiempty{background:rgba(255,255,255,.35)!important;box-shadow:inset 0 0 0 1.5px rgba(150,140,120,.45)!important}
+/* 빈 젤리: 흰색 대신 투명 젤리 */
+#app .jar .j7.f.gray{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1.5px rgba(160,148,125,.32),inset 0 -6px 10px -8px rgba(160,148,125,.35)!important;opacity:1}
+#app .jar .j7.f.gray::before,#app .jar .j7.f.gray::after{opacity:.5}
+#app.thA .jar .j7.f.gray{background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)!important}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1641,7 +1648,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 12:02';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 18:06';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -1758,10 +1765,8 @@ function j7html(){
  const tgt=J7.target!=null?J7.target:bl[0];
  let pi=tgt-1;while(pi>=0&&!cs[pi])pi--;const prev=pi>=0?cs[pi]:null;
  const chip=(c,s,mine)=>`<button data-c="${c}" data-s="${s}" class="${mine?'mine':''}" style="--jc:${colorOf(c,s)}">${s}</button>`;
- const ask=bl.length?`<div class="ask"><div class="q">${J7.range&&J7.range.length?`${slotT(J7.range[0])}–${slotT(J7.range[J7.range.length-1]+1)}<span>${J7.range.length}칸 한 번에 채우기</span>`:`${slotT(tgt)}–${slotT(tgt+1)}<span>칸 채우기</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}`}</div>
-  <div class="ans">${baseList().map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}</div>
-  <div class="row2"><button class="more" data-make="1">${J7.making?'✕':'＋ 직접'}</button></div>
-  ${J7.making?`<div class="mk"><input id="j7free" placeholder="한 번만 쓰기 (Enter)" enterkeyhint="done"><div class="mkline"><input id="mkname" maxlength="6" placeholder="버튼으로 저장할 이름" value="${esc(J7.mkName)}"></div><div class="mkc">${CATS.map(k=>`<button data-cat="${k}" class="${J7.mkCat===k?'on':''}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div><div class="mkgo"><button data-mksave="1" class="save">버튼 만들기</button></div></div>`:''}</div>`:'';
+ const askT=J7.range&&J7.range.length?`${slotT(J7.range[0])}–${slotT(J7.range[J7.range.length-1]+1)} · ${J7.range.length}칸`:`${slotT(tgt)}–${slotT(tgt+1)}`;
+ const ask=bl.length?`<div class="selsheet nt open fillsheet"><div class="nh"><i class="ai aiempty"></i><b>빈젤리</b><span>${askT}</span><button class="nx" data-askopen="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="ask chg fill"><div class="ans" style="${chipCols()}">${baseList().map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}<button data-addopen="fill" class="addbtn">${J7.adding==='fill'?'✕':'＋ 추가'}</button></div>${addForm('fill')}</div></div>`:'';
  let SV=null,ranked;
  if(sc==='day'){const tot={};cs.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tot[k]=(tot[k]||0)+.5});ranked=Object.entries(tot).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]})}
  else{SV=scopeView(sc,J7.off);ranked=CATS.map(c=>[c,C[c].n,SV.agg[c]||0]).filter(x=>x[2]>0)}
@@ -1939,7 +1944,7 @@ document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7
  if(J7.notif==='open'&&!inn('#notif')){if(J7.notifSrc==='hourly')J7.snooze=Date.now()+10*60*1000;J7.adding=null;closeNotif(false);shut=true}
  else if(J7.sel&&inn('.jar [data-b]')){}
  else if(J7.sel&&!inn('.selsheet')){J7.imEdit=null;J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
- else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.range=null;J7.making=false;shut=true;rerender()}
+ else if(J7.askOpen&&!inn('.ask,.fillsheet,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.range=null;J7.making=false;shut=true;rerender()}
  if(shut){e.stopPropagation();e.preventDefault()}},true);
 const app=document.getElementById('app');
 app.addEventListener('click',e=>{const T=e.target;
@@ -1952,6 +1957,7 @@ app.addEventListener('click',e=>{const T=e.target;
  if((b=q('[data-addcat]'))){const n=(J7.addName||'').trim();if(!n){const i=document.getElementById('addname');i&&i.focus();return}
   const cat=b.dataset.addcat,ctx=b.dataset.addctx;if(!allButtons().some(([c,x])=>x===n))S.custom.push([cat,n]);if(J7.addCol){S.ccol=S.ccol||{};S.ccol[n]=J7.addCol}save();J7.adding=null;J7.addName='';J7.addCol=null;
   const v={c:cat,s:n};
+  if(ctx==='fill'){fillAsk(v);return}
   if(ctx==='chg'){const vd=viewDate();blockSet(vd,v);J7.sel=null;J7.chg=false;rerender();return}
   const r=askRange();r.forEach(i=>setCell(today0(),i,v));J7.lastAns=v.s;J7.notif='done';S.asked[hourKey()]=1;save();document.title=BASE_TITLE;try{window.webkit&&window.webkit.messageHandlers.haru.postMessage({type:'asked'})}catch(_){}
   if(J7.scope==='day'&&J7.off===0){J7.drop=new Set(r);render()}renderNotif();

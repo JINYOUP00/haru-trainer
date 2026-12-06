@@ -269,6 +269,7 @@
     "인스타그램 스토리에 올리거나 사진에 저장할 수 있어요": ["Post it to your Instagram Story or save it to Photos", "インスタのストーリーに投稿したり、写真に保存できます", "可以发到 Instagram 快拍或保存到相册", "Súbela a tu historia de Instagram o guárdala en Fotos", "Publiez-la en story Instagram ou enregistrez-la dans Photos"],
     "막대그래프로 보기": ["Bar chart", "棒グラフで見る", "看柱状图", "Ver barras", "Voir en barres"],
     "블럭으로 보기": ["Block view", "ブロックで見る", "看方块", "Ver bloques", "Voir en blocs"],
+    "빈젤리": ["Empty jelly", "空きゼリー", "空果冻", "Gelatina vacía", "Gelée vide"],
     "친구들이 지금 뭐 하는지": ["What your friends are doing now", "友だちがいま何をしているか", "朋友们现在在做什么", "Lo que hacen tus amigos ahora", "Ce que font vos amis en ce moment"],
     "광장에서 볼 수 있어요": ["shows up in the Plaza", "広場で見られます", "都能在广场看到", "aparece en la plaza", "apparaît sur la place"],
     "광장에서 쓸 내 아이디를 먼저 정해요": ["First, pick your Plaza ID", "まず広場で使うIDを決めましょう", "先定一个广场ID", "Primero elige tu ID de la plaza", "D'abord, choisissez votre ID"],
@@ -471,6 +472,7 @@
     [/^(.+ – .+) · (\d+)일$/, function (m) { return T(m[1]) + ' · ' + T(m[2] + '일'); }],
     [/^(\S+) · (\d+:\d\d–\d+:\d\d)$/, function (m) { return A(m[1]) + ' · ' + m[2]; }],
     [/^(.+) 기록을 지웠어요$/, function (m) { var d = T(m[1]); return ['Deleted ' + d, d + 'の記録を消しました', '已删除' + d + '的记录', 'Borradas ' + d, d + ' effacées'][L]; }],
+    [/^(\d+:\d\d–\d+:\d\d) · (\d+)칸$/, function (m) { return m[1] + ' · ' + [m[2] + ' slots', m[2] + 'マス', m[2] + '格', m[2] + ' huecos', m[2] + ' cases'][L]; }],
     // jelly tooltip: "업무 9:00–9:30"
     [/^(\S+) (\d+:\d\d–\d+:\d\d)$/, function (m) { return A(m[1]) + ' ' + m[2]; }]
   ];
