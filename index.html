@@ -1311,7 +1311,8 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .sheet>.shx{position:sticky;top:2px;float:none;align-self:flex-end;margin:-6px -4px -32px auto;flex:none;z-index:6;background:rgba(243,236,223,.95);box-shadow:0 2px 6px rgba(37,58,48,.12)}
 
 /* drag-select empty jellies */
-#app .jar .j7.gray{touch-action:none}
+/* no touch-action:none here: it stopped 하루→채운 시간 swipes that began on an empty jelly; the drag blocks scrolling only once armed */
+#app .jar .j7.gray{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #app .j7.gray .rsel{position:absolute;top:0;bottom:0;border-radius:inherit;background:rgba(247,207,92,.55);box-shadow:inset 0 0 0 2.5px #F7CF5C;pointer-events:none;z-index:2}
 
 /* 살짝 숨기: friends only see 「쉬는 중」 */
@@ -1879,7 +1880,8 @@ function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.s
  // a freshly drawn pager can get its position reset by iOS right after we set it; that must not count as the person swiping back to 하루
  J7.progT=Date.now();requestAnimationFrame(()=>{if(!J7.touching&&J7.swipe&&pg.clientWidth&&Math.abs(pg.scrollLeft-J7.page*pg.clientWidth)>2)pg.scrollLeft=J7.page*pg.clientWidth});
  pg.addEventListener('touchstart',()=>{J7.touching=true;J7.userT=Date.now()},{passive:true});
- const tEnd=()=>{J7.touching=false;J7.userT=Date.now()};pg.addEventListener('touchend',tEnd,{passive:true});pg.addEventListener('touchcancel',tEnd,{passive:true});
+ const tEnd=()=>{J7.touching=false;J7.userT=Date.now();clearTimeout(pg._t);pg._t=setTimeout(pg._commit,160)};// if the page already settled while the finger was still down, no more scroll events come: commit now or the swipe is lost on the next redraw
+pg.addEventListener('touchend',tEnd,{passive:true});pg.addEventListener('touchcancel',tEnd,{passive:true});
  pg.addEventListener('wheel',()=>{J7.userT=Date.now()},{passive:true});pg.addEventListener('pointerdown',()=>{J7.userT=Date.now()},{passive:true});
  const mj=pg.querySelector('.jar.month');if(mj){let y0=null,x0=0;mj.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});mj.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.3){J7.mj=Date.now();monGo(dy<0?1:-1)}});mj.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX)||Math.abs(e.deltaY)<20)return;e.preventDefault();if(Date.now()-(J7._mw||0)<500)return;J7._mw=Date.now();monGo(e.deltaY>0?1:-1)},{passive:false})}
  pg.onscroll=()=>{J7.scrollT=Date.now();liveDots(pg);boingScroll(pg);clearTimeout(pg._t);pg._t=setTimeout(pg._commit,140)};
@@ -2092,6 +2094,7 @@ function btnEdClick(q){let b;
  document.addEventListener('pointerup',e=>{if(a==null)return;const was=armed;stop();if(!was)return;J7.dragged=Date.now();const R=J7.range||[];
   if(!R.length)J7.range=null;else{J7.target=R[0];J7.askOpen=true;J7.sel=null;J7.making=false}rerender()},true);
  document.addEventListener('pointercancel',()=>{if(armed){J7.range=null;paint()}stop()},true);
+ document.addEventListener('touchmove',e=>{if(armed&&e.cancelable)e.preventDefault()},{passive:false});
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar .j7.gray'))e.preventDefault()},true);
 })();
 
