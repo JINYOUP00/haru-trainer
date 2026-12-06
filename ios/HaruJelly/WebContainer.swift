@@ -22,6 +22,7 @@ struct WebContainer: UIViewRepresentable {
         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_CAM=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         // this build plays 집중 소리 itself, so it keeps going with the screen locked
         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_NOISE=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        config.userContentController.addUserScript(WKUserScript(source: "window.HARU_HAPTIC=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         // TestFlight (and Xcode) builds only: lets the web show the paid/free test switch in settings
         if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
             config.userContentController.addUserScript(WKUserScript(source: "window.HARU_TF=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
