@@ -1,0 +1,66 @@
+# 하루젤리 배포 전 자동 점검.
+# main 에 올라온 내용을 휴대폰 화면 크기에서 손가락 동작(탭, 길게 누르기, 스와이프, 시트 열고 닫기)으로 점검하고,
+# 모두 통과했을 때만 gh-pages (실제 앱이 나가는 곳) 로 내보냅니다. 하나라도 이상하면 실제 앱은 그대로 둡니다.
+name: 손가락 동작 점검
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: touch-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 점검
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        working-directory: tests/touch
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: 손가락 동작 점검
+        working-directory: tests/touch
+        run: npx playwright test -c .
+      - name: 실패한 화면 저장
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: touch-check-screens
+          path: tests/touch/test-results
+          retention-days: 14
+
+  deploy:
+    name: 실제 앱으로 내보내기
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gh-pages 를 main 과 같게 (통과했을 때만)
+        run: |
+          git fetch origin gh-pages
+          if git merge-base --is-ancestor origin/gh-pages "$GITHUB_SHA"; then
+            git push origin "$GITHUB_SHA:refs/heads/gh-pages"
+          elif git merge-base --is-ancestor "$GITHUB_SHA" origin/gh-pages; then
+            echo "gh-pages 가 이미 이 내용을 담고 있어요."
+          else
+            echo "::error::gh-pages 와 main 이 갈라져 있어 자동으로 내보낼 수 없어요."
+            exit 1
+          fi
