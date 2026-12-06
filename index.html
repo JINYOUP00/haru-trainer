@@ -1641,7 +1641,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 11:49';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 12:02';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -1791,7 +1791,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','
 
 // ---- hourly question: "지금 뭐 해요?" once an hour, never during sleep ----
 const per=()=>Math.max(1,Math.round((S.every||60)/30));
-const hourKey=()=>{const d=new Date(),k=per();return k===2?dk(d)+'@'+d.getHours():dk(d)+'@p'+k+'-'+Math.floor(nowSlot()/k)};
+const hourKey=()=>hourKeyAt(new Date()),hourKeyAt=d=>{const k=per(),sl=d.getHours()*2+(d.getMinutes()>=30?1:0);return k===2?dk(d)+'@'+d.getHours():dk(d)+'@p'+k+'-'+Math.floor(sl/k)};
 function nextAskText(){const k=per(),n=nowSlot();let x=(Math.floor(n/k)+1)*k;for(let j=0;j<48;j++,x+=k){const sl=x%48;if(!inSleep(sl))return `다음 질문은 ${Math.floor(sl/2)}:${sl%2?'30':'00'}`}return ''}
 function askRange(){const t=today0(),cs=cellsOf(t),n=nowSlot();const o=[n];for(let j=1;j<per();j++){const i=n-j;if(i<0||cs[i]||inSleep(i))break;o.unshift(i)}return o.filter(i=>!cs[i])}
 function addForm(ctx){return J7.adding===ctx?`<div class="addf"><input id="addname" maxlength="6" placeholder="활동 이름 (예: 공부)" value="${esc(J7.addName||'')}" enterkeyhint="done"><div class="addsw">${SWATCH.map(x=>`<button class="sw${J7.addCol===x?' on':''}" data-addcol="${x}" style="--jc:${x}" aria-label="색 ${x}"></button>`).join('')}<label class="sw pick${J7.addCol&&!SWATCH.includes(J7.addCol)?' on':''}" style="--jc:${J7.addCol&&!SWATCH.includes(J7.addCol)?J7.addCol:'conic-gradient(#F08A7E,#F7CF5C,#B8C47E,#7CC3DA,#C9A7E8,#F08A7E)'}" aria-label="다른 색"><input type="color" id="addcolin" value="${J7.addCol||'#8FB8E8'}"></label></div><span>어디에 넣을까요?</span><div class="addc">${CATS.map(k=>`<button data-addcat="${k}" data-addctx="${ctx}" style="--jc:${J7.addCol||JC[k]}">${C[k].n}</button>`).join('')}</div></div>`:''}
@@ -1845,8 +1845,10 @@ function tick(){const d=new Date(),k=dk(d),s=nowSlot();
  if(!S.hourly||!S.setup||J7.notif||J7.sheet)return;
  if(inSleep(s))return;if(S.asked[hourKey()])return;if(J7.snooze&&Date.now()<J7.snooze)return;
  if(cellsOf(today0())[s]){S.asked[hourKey()]=1;save();return}
+ // in the iOS app, answers picked on the watch/notification arrive a few seconds after opening: wait for them first
+ if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haru&&(performance.now()<4000||Date.now()-(J7.visT||0)<4000))return;
  showBanner()}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&J7.notif!=='banner')document.title=BASE_TITLE;if(!document.hidden)tick()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)J7.visT=Date.now();if(!document.hidden&&J7.notif!=='banner')document.title=BASE_TITLE;if(!document.hidden)tick()});
 
 // ---- settings sheet ----
 const timeOpts=sel=>{let o='';for(let i=0;i<48;i++)o+=`<option value="${i}" ${i===sel?'selected':''}>${i<24?'오전':'오후'} ${pad(Math.floor(i/2)%12===0?12:Math.floor(i/2)%12)}:${i%2?'30':'00'}</option>`;return o};
@@ -2473,8 +2475,10 @@ window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;if
   let v=a.c&&a.s?{c:a.c,s:a.s}:null;
   if(a.same){let k=slot-1;while(k>=0&&(!cs[k]||cs[k].a))k--;if(k<0&&cs[slot]&&!cs[slot].a)k=slot;if(k<0)return;v={c:cs[k].c,s:cs[k].s}}
   if(!v)return;const p=Math.round((S.every||60)/30);setCell(day,slot,v);n++;
-  for(let j=1;j<p;j++){const i=slot-j;if(i<0||cs[i]||inSleep(i))break;setCell(day,i,v)}});
- if(n){save();J7.drop=new Set();render()}return n}};
+  for(let j=1;j<p;j++){const i=slot-j;if(i<0||cs[i]||inSleep(i))break;setCell(day,i,v)}
+  // the question is answered: don't ask again for it, and fill up to now if the answer came a bit late
+  S.asked[hourKeyAt(d)]=1;const now=new Date();if(dk(day)===dk(now)&&now-d<3*3600e3){const ns=nowSlot(),c2=cellsOf(day);for(let i=slot+1;i<=ns;i++){if(c2[i]||inSleep(i))continue;setCell(day,i,v)}S.asked[hourKey()]=1}});
+ if(n){save();J7.drop=new Set();if(J7.notif==='open'){J7.notif=null;J7.adding=null;document.title=BASE_TITLE;renderNotif()}try{window.webkit.messageHandlers.haru.postMessage({type:'asked'})}catch(_){}render()}return n}};
 document.addEventListener('haru-ask',()=>{if(S.asked[hourKey()]||cellsOf(today0())[nowSlot()]){try{window.webkit.messageHandlers.haru.postMessage({type:'asked'})}catch(_){}return}if(J7.notif==='open')return;J7.notifSrc='hourly';J7.notif='open';renderNotif()});
 if(NATIVE){const _r=render;render=function(){_r();nativeSchedule()};document.documentElement.classList.add('native');try{window.webkit.messageHandlers.haru.postMessage({type:'ready'})}catch(_){}}
 
