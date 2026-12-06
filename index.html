@@ -1603,6 +1603,13 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #app .tr-back.tr-back2::after{content:"";position:absolute;left:12px;top:5px;width:34%;height:9px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
 #app .tr-back.tr-back2:active{transform:scale(.95,.9) translateY(1px);box-shadow:inset 0 -3px 6px rgba(176,120,20,.35),inset 0 2px 3px rgba(255,255,255,.6),0 2px 6px -3px rgba(190,140,30,.5)}
 
+/* 기록 보기 하루: 날짜만 넘기는 스와이프 */
+#app .pager.lockx{overflow-x:hidden;touch-action:pan-y;scroll-snap-type:none}
+#app .pager.sl-l .pg{animation:dsl .32s cubic-bezier(.3,.7,.4,1) both}#app .pager.sl-r .pg{animation:dsr .32s cubic-bezier(.3,.7,.4,1) both}
+@keyframes dsl{from{transform:translateX(40px);opacity:.2}to{transform:none;opacity:1}}@keyframes dsr{from{transform:translateX(-40px);opacity:.2}to{transform:none;opacity:1}}
+#app .fillbtn.logbar{background:#253A30;color:#FFF8E8}
+#app.thA .fillbtn.logbar{background:#F7CF5C;color:#14201B}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1616,7 +1623,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 11:31';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 11:33';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -1746,7 +1753,7 @@ function j7html(){
  const pg=J7.page;
  const title=sc==='day'?`${vd.getMonth()+1}월 ${vd.getDate()}일 ${WDK[vd.getDay()]}${J7.off===0?'<small>오늘</small>':''}`:SV.title;
  const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
- const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
+ const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${J7.view==='log'&&sc==='day'?`<button class="fillbtn logbar" data-logbar="1">${pg?'젤리로 보기':'막대그래프로 보기'}</button>`:sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
  if(sc==='day'&&J7.sel&&J7.sel.info){const e=cs[J7.sel.i];if(e)selbar=infoHtml(cs,e);else J7.sel=null}else if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selsheet nt open"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span>${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button class="ndel" data-clear="1" aria-label="지우기"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c.05.7.6 1.3 1.3 1.3h3.2c.7 0 1.25-.6 1.3-1.3l.6-8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}</div><div class="mcols">${MEMOC.map(x=>{const cur=J7.memoCol||blockMemoCol(cs,J7.sel.i)||MEMOC[0];return `<button data-mcol="${x}" class="${cur===x?'on':''}" style="--mc:${x}" aria-label="메모 색"></button>`}).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||blockMemo(cs,J7.sel.i)))}" enterkeyhint="done"></div></div>`:'')+'</div>';else J7.sel=null}
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','채운 시간','주','달','년'],ix=J7.spage||0;J7.page=ix;
@@ -1758,7 +1765,7 @@ function j7html(){
   return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${(pc=>CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}${pc?`<b class="kpct">${pc[k]}%</b>`:''}</span>`).join(''))(legendPct(ix))}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
- <div class="pager" id="j7pager">
+ <div class="pager ${J7.view==='log'&&sc==='day'?'lockx':''} ${J7.dslide||''}" id="j7pager">
   <div class="pg"><div class="jar ${sc}">${sc==='day'?`<div class="molab daylab">${viewDate().getMonth()+1}월 ${viewDate().getDate()}일</div>`+(J7.off<0&&!cs.some(e=>e&&!e.a)?'<div class="none7 dayempty">이날은 기록이 없어요</div>':sqRows(cs,nowi,start)):SV.html}</div></div>
   <div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar"><div class="rank">${bars}</div></div></div></div>
  ${pg?'':`<div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div>`}<div class="dots"><i class="${pg?'':'on'}"></i><i class="${pg?'on':''}"></i></div>`}
@@ -1840,7 +1847,10 @@ function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHt
  <p class="note">기록은 이 휴대폰에만 저장돼요.</p>${verHtml()}<p class="note" hidden></p></div>`}
 function renderSheet(){const h=document.getElementById('sheet'),o=h.querySelector('.sheet'),k=String(J7.sheet),same=!!(o&&J7._shk===k),top=o?o.scrollTop:0;h.innerHTML=sheetHtml();J7._shk=J7.sheet?k:null;const n=h.querySelector('.sheet');if(n&&same){n.classList.add('still');n.scrollTop=top;const bg=h.querySelector('.shbg');bg&&bg.classList.add('still')}}
 
-function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;
+function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;J7.dslide='';
+ // 기록 보기의 하루: 옆으로 밀면 화면 모양(젤리/막대)은 그대로, 날짜만 앞뒤로
+ if(pg.classList.contains('lockx')){let sx=null,sy=0;pg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  pg.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx)*.8)return;logDay(dx<0?1:-1)},{passive:true})}
  // a freshly drawn pager can get its position reset by iOS right after we set it; that must not count as the person swiping back to 하루
  J7.progT=Date.now();requestAnimationFrame(()=>{if(!J7.touching&&J7.swipe&&pg.clientWidth&&Math.abs(pg.scrollLeft-J7.page*pg.clientWidth)>2)pg.scrollLeft=J7.page*pg.clientWidth});
  pg.addEventListener('touchstart',()=>{J7.touching=true;J7.userT=Date.now()},{passive:true});
@@ -1946,7 +1956,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-testask]')){J7.sheet=false;renderSheet();rerender();showBanner();return}
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
- if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));J7.page=0;J7.sel=null;J7.target=null;rerender();return}
+ if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));if(!(J7.view==='log'&&J7.scope==='day'))J7.page=0;else J7.dslide=+b.dataset.off>0?'sl-l':'sl-r';J7.sel=null;J7.target=null;rerender();return}
  if(J7.swipe&&(b=q('.pager.swipe .jar.week,.pager.swipe .jar.month,.pager.swipe .jar.year'))&&(b.classList.contains('graph')||b.classList.contains('year')||!q('[data-day],[data-mon]')||(b.classList.contains('week')&&!q('.sjf,.sjl')))){const k=['week','month','year'].find(x=>b.classList.contains(x));if(!(J7.mj&&Date.now()-J7.mj<400)){J7.pgr=J7.pgr||{};const gv=!J7.pgr[k];J7.pgr={week:gv,month:gv,year:gv};rerender()}return}
  if((b=q('.jar [data-day],.jar [data-mon]'))){const isDay=b.dataset.day!=null,off=+(isDay?b.dataset.day:b.dataset.mon);
   J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
@@ -2232,6 +2242,9 @@ async function certShare(){if(plNative()&&window.HARU_CAM){try{window.webkit.mes
  const a=document.createElement('a');a.href=CERT.url;a.download='harujelly.jpg';document.body.appendChild(a);a.click();a.remove()}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cert],[data-certre],[data-certshare]');if(!t)return;e.stopPropagation();e.preventDefault();
  if(t.dataset.certshare){certShare();return}if(t.dataset.certre){J7.sheet=false;renderSheet()}certPick()},true);
+
+function logDay(d){const n=Math.min(0,J7.off+d);if(n===J7.off)return;J7.off=n;J7.sel=null;J7.askOpen=false;J7.dslide=d>0?'sl-l':'sl-r';J7.anim2=J7.page===1;J7.drop=new Set();render();J7.anim2=false}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-logbar]');if(!t)return;e.stopPropagation();e.preventDefault();J7.page=J7.page?0:1;J7.sel=null;J7.anim2=J7.page===1;render();J7.anim2=false},true);
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){

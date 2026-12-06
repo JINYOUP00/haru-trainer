@@ -267,6 +267,8 @@
     "다시 찍기": ["Retake", "撮り直す", "重拍", "Repetir", "Reprendre"],
     "공유하기": ["Share", "シェア", "分享", "Compartir", "Partager"],
     "인스타그램 스토리에 올리거나 사진에 저장할 수 있어요": ["Post it to your Instagram Story or save it to Photos", "インスタのストーリーに投稿したり、写真に保存できます", "可以发到 Instagram 快拍或保存到相册", "Súbela a tu historia de Instagram o guárdala en Fotos", "Publiez-la en story Instagram ou enregistrez-la dans Photos"],
+    "막대그래프로 보기": ["Bar chart", "棒グラフで見る", "看柱状图", "Ver barras", "Voir en barres"],
+    "젤리로 보기": ["Jelly view", "ゼリーで見る", "看果冻", "Ver gelatinas", "Voir en gelées"],
     "친구들이 지금 뭐 하는지": ["What your friends are doing now", "友だちがいま何をしているか", "朋友们现在在做什么", "Lo que hacen tus amigos ahora", "Ce que font vos amis en ce moment"],
     "광장에서 볼 수 있어요": ["shows up in the Plaza", "広場で見られます", "都能在广场看到", "aparece en la plaza", "apparaît sur la place"],
     "광장에서 쓸 내 아이디를 먼저 정해요": ["First, pick your Plaza ID", "まず広場で使うIDを決めましょう", "先定一个广场ID", "Primero elige tu ID de la plaza", "D'abord, choisissez votre ID"],
