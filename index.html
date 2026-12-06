@@ -2650,11 +2650,12 @@ setTimeout(giftCheck,1400);document.addEventListener('visibilitychange',()=>{if(
 </script>
 <script>
 // ---- 마음 리셋 (focus at the start of work): leftmost footer button plays a sound while a jelly sits still and meditates,
-// with the time counting down. Two kinds: 1 min soft 852 Hz tone, or 5 min 40 Hz pulse ("두두두두").
+// with the time counting down. 1 min soft 852 Hz tone / 5 min 40 Hz pulse ("두두두두") / 10 min 12 Hz alpha beat.
 // Tap = start / stop. Long-press = pick 1 min / 5 min + volume.
 // In the iOS app (build with HARU_NOISE) the app plays it, so it keeps going with the screen locked.
 (function(){
-const MODES={m1:{secs:60,kind:'tone'},m5:{secs:300,kind:'gamma'}},COL='#7FC3D9',FG='#14303A',KEY='haru-noise';
+// fade = seconds over which the sound slowly gets quieter and disappears at the end
+const MODES={m1:{secs:60,kind:'tone',fade:3,hz:'852Hz'},m5:{secs:300,kind:'gamma',fade:30,hz:'40Hz'},m10:{secs:600,kind:'alpha',fade:120,hz:'12Hz'}},COL='#7FC3D9',FG='#14303A',KEY='haru-noise';
 let SECS=60;
 let P={vol:.5,tip:0};let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
 Object.assign(P,st);if(st.v!==4){P.v=4;P.vol=.4}if(!MODES[P.mode])P.mode='m1';SECS=MODES[P.mode].secs;
@@ -2665,15 +2666,20 @@ const post=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign(
 
 // --- web engine: 852 Hz = a pure sine; 40 Hz = a 400 Hz tone pulsing 40 times a second (phone speakers can't play 40 Hz itself) ---
 let ctx=null,gain=null,srcN=null,pulseBuf=null;
-const level=()=>Math.pow(P.vol,1.5)*(MODES[P.mode].kind==='gamma'?.4:.18); // pure tones sound loud: keep them soft
+const level=()=>Math.pow(P.vol,1.5)*({gamma:.4,alpha:.35}[MODES[P.mode].kind]||.18); // pure tones sound loud: keep them soft
 function makePulse(){const sr=ctx.sampleRate,N=sr,a=new Float32Array(N); // exactly 1 s: 40 pulses, 400 Hz carrier → loops seamlessly
  for(let i=0;i<N;i++){const t=i/sr,p=(t*40)%1,env=p<.5?Math.pow(Math.sin(Math.PI*p/.5),2):0;a[i]=Math.sin(2*Math.PI*400*t)*env}
  const b=ctx.createBuffer(1,N,sr);b.copyToChannel(a,0);return b}
+// 12 Hz alpha: 220 Hz in the left ear, 232 Hz in the right (a 12 Hz beat with earphones),
+// plus a gentle 12 Hz swell so it is still felt through the phone speaker
+function makeAlpha(){const L=ctx.createOscillator(),R=ctx.createOscillator(),m=ctx.createChannelMerger(2),am=ctx.createGain(),lfo=ctx.createOscillator(),d=ctx.createGain();
+ L.frequency.value=220;R.frequency.value=232;L.connect(m,0,0);R.connect(m,0,1);m.connect(am);am.gain.value=.8;lfo.frequency.value=12;d.gain.value=.2;lfo.connect(d);d.connect(am.gain);
+ return {connect(g){am.connect(g)},start(){L.start();R.start();lfo.start()},stop(){[L,R,lfo].forEach(o=>{try{o.stop()}catch(_){}})}}}
 function webPlay(){
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){} // play with the silent switch on
  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
  if(ctx.state==='suspended')ctx.resume();
- if(!srcN){if(MODES[P.mode].kind==='gamma'){srcN=ctx.createBufferSource();srcN.buffer=pulseBuf||(pulseBuf=makePulse());srcN.loop=true}
+ if(!srcN){if(MODES[P.mode].kind==='alpha')srcN=makeAlpha();else if(MODES[P.mode].kind==='gamma'){srcN=ctx.createBufferSource();srcN.buffer=pulseBuf||(pulseBuf=makePulse());srcN.loop=true}
   else{srcN=ctx.createOscillator();srcN.type='sine';srcN.frequency.value=852}
   srcN.connect(gain);srcN.start()}
  const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(level(),t+2)}
@@ -2683,9 +2689,9 @@ function webStop(d){if(!ctx||!srcN)return;const t=ctx.currentTime,o=srcN;srcN=nu
  setTimeout(()=>{try{o.stop()}catch(_){}if(!srcN)try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(_){}},d*1000+100)}
 
 function start(){SECS=MODES[P.mode].secs;NZ.on=true;NZ.t0=Date.now();clearTimeout(NZ.tm);
- if(native())post({on:true,kind:MODES[P.mode].kind,vol:P.vol,secs:SECS});else webPlay();medOpen();
- // the tone fades out over the last 3 seconds; the jelly finishes at 0
- NZ.tm=setTimeout(()=>{if(!NZ.on)return;if(native())post({on:false,slow:true,fade:3});else webStop(3)},(SECS-3)*1000);
+ if(native())post({on:true,kind:MODES[P.mode].kind,vol:P.vol,secs:SECS,endFade:MODES[P.mode].fade});else webPlay();medOpen();
+ // the sound slowly fades out at the end (1 min: 3 s, 5 min: 30 s, 10 min: 2 min); the jelly finishes at 0
+ const F=MODES[P.mode].fade;NZ.tm=setTimeout(()=>{if(!NZ.on)return;if(native())post({on:false,slow:true,fade:F});else webStop(F)},(SECS-F)*1000);
  paint()}
 function stop(d){if(!NZ.on)return;NZ.on=false;clearTimeout(NZ.tm);if(native())post({on:false,slow:d>1,fade:d||.6});else webStop(d||.6);medClose(d>1);paint()}
 function setVol(v){P.vol=v;keep();if(!NZ.on)return;if(native())post({on:true,kind:MODES[P.mode].kind,vol:v,secs:Math.max(3,SECS-(Date.now()-NZ.t0)/1000)});else webVol()}
@@ -2729,7 +2735,7 @@ function medClose(soft,now){clearInterval(medT);const m=document.getElementById(
 function openPick(){closePick();const b=document.querySelector('.tr-noise');if(!b)return;const r=b.getBoundingClientRect();
  const bg=document.createElement('div');bg.id='nzBg';document.body.appendChild(bg);
  const p=document.createElement('div');p.id='nzPick';
- p.innerHTML=`<div class="nzk">${Object.keys(MODES).map(k=>`<button data-nzm="${k}" class="${P.mode===k?'sel':''}"><b>${MODES[k].secs/60}:00</b><small>${MODES[k].kind==='gamma'?'40Hz':'852Hz'}</small></button>`).join('')}</div><div class="nzv"><span class="nzq"></span><input type="range" min="5" max="100" value="${Math.round(P.vol*100)}" aria-label="소리 크기"><span class="nzl"></span></div>`;
+ p.innerHTML=`<div class="nzk">${Object.keys(MODES).map(k=>`<button data-nzm="${k}" class="${P.mode===k?'sel':''}"><b>${MODES[k].secs/60}:00</b><small>${MODES[k].hz}</small></button>`).join('')}</div><div class="nzv"><span class="nzq"></span><input type="range" min="5" max="100" value="${Math.round(P.vol*100)}" aria-label="소리 크기"><span class="nzl"></span></div>`;
  document.body.appendChild(p);p.addEventListener('click',e=>{const k=e.target.closest('[data-nzm]');if(!k)return;if(NZ.on)stop(.4);P.mode=k.dataset.nzm;SECS=MODES[P.mode].secs;keep();p.querySelectorAll('[data-nzm]').forEach(x=>x.classList.toggle('sel',x===k))});p.querySelector('input').addEventListener('input',e=>setVol(e.target.value/100));
  p.style.left=Math.max(12,r.left-4)+'px';p.style.bottom=(innerHeight-r.top+12)+'px';
  bg.addEventListener('pointerdown',e=>{e.preventDefault();closePick()})}
@@ -2757,7 +2763,7 @@ html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-s
 @keyframes nzw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
 @media (prefers-reduced-motion:reduce){#app .tr-noise.on .nzb{animation:none}}
 #nzBg{position:fixed;inset:0;z-index:80}
-#nzPick{position:fixed;z-index:81;background:#FFFDF7;border-radius:22px;padding:12px 16px;box-shadow:0 12px 30px -8px rgba(37,58,48,.35),0 2px 0 rgba(37,58,48,.06);animation:nzin .18s ease-out;width:200px}
+#nzPick{position:fixed;z-index:81;background:#FFFDF7;border-radius:22px;padding:12px 14px;box-shadow:0 12px 30px -8px rgba(37,58,48,.35),0 2px 0 rgba(37,58,48,.06);animation:nzin .18s ease-out;width:262px}
 @keyframes nzin{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
 #nzPick .nzv{display:flex;align-items:center;gap:8px}
 #nzPick .nzv span{flex:none;border-radius:50%;background:#253A30}
@@ -2788,7 +2794,7 @@ html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-s
 @keyframes nzsh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(1.08);opacity:.7}}
 @keyframes nzpop{0%{transform:scale(1)}40%{transform:scale(1.12,.9)}70%{transform:scale(.96,1.06)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#nzMed .nzm-jelly,#nzMed .nzm-glow,#nzMed .nzm-sh{animation:none}}
-#nzPick .nzk{display:flex;gap:10px;margin-bottom:10px}
+#nzPick .nzk{display:flex;gap:8px;margin-bottom:10px}
 #nzPick .nzk button{flex:1;border:0;border-radius:16px;padding:9px 0 7px;background:#F1E9DA;color:#253A30;cursor:pointer;display:grid;gap:1px;font-family:var(--tdisp);box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
 #nzPick .nzk button b{font-size:19px;font-weight:400}
 #nzPick .nzk button small{font-size:11px;opacity:.6;font-family:inherit}
