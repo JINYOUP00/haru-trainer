@@ -1031,9 +1031,10 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .j7 .selpart,#app .j7 .presspart{position:absolute;top:0;bottom:0;border-radius:inherit;pointer-events:none}
 #app .j7 .selpart{box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.9),inset 0 3px 8px rgba(0,0,0,.28);background:rgba(0,0,0,.08)}
 #app .j7 .presspart{background:rgba(0,0,0,.16);box-shadow:inset 0 4px 10px rgba(0,0,0,.3)}
-/* long-press a jelly: it wiggles like an iPhone icon, then sliding the finger picks its 30-min parts */
-@keyframes jWig{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-#app .jar .j7.jwig{animation:jWig .24s ease-in-out infinite!important;z-index:3}
+/* long-press a jelly (haptic + the rest dims), then sliding the finger picks its 30-min parts */
+/* long-press focus: every other jelly goes a little greyer and darker */
+#app .jar .j7{transition:filter .22s ease}
+#app .jar.jfocus .j7:not(.jfoc){filter:saturate(.55) brightness(.86)}
 #app .j7 .dragpart{position:absolute;top:0;bottom:0;border-radius:inherit;pointer-events:none;background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.95),inset 0 3px 8px rgba(0,0,0,.25);z-index:2}
 /* no iOS long-press lift/drag preview, callout or text selection on the jelly wall */
 #app .jar,#app .jar *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
@@ -2098,9 +2099,9 @@ function btnEdClick(q){let b;
  const slotAt=(x,y)=>{const el=document.elementFromPoint(x,y);const g=el&&el.closest&&el.closest('.jar .j7.gray[data-e]');if(!g)return null;const r=g.getBoundingClientRect(),n=+g.dataset.gn||1;return +g.dataset.e+Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n)))};
  const paint=()=>document.querySelectorAll('.jar .j7.gray[data-e]').forEach(g=>{g.querySelectorAll('.rsel').forEach(x=>x.remove());g.classList.remove('tgt');g.insertAdjacentHTML('beforeend',rangeHtml(+g.dataset.e,+g.dataset.gn||1))});
  const setR=(lo,hi)=>{const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi)),R=[];for(let k=Math.min(lo,hi);k<=Math.max(lo,hi);k++)if(bl.includes(k))R.push(k);if(J7.range&&R.join()===J7.range.join())return;J7.range=R;paint()};
- const stop=()=>{clearTimeout(T);a=null;armed=false;moved=false;J7.dragging=false};
+ const stop=()=>{clearTimeout(T);if(armed)jFocus(null);a=null;armed=false;moved=false;J7.dragging=false};
  document.addEventListener('pointerdown',e=>{stop();if(J7.sheet||J7.notif==='open')return;const s=slotAt(e.clientX,e.clientY);if(s==null)return;a=s;pid=e.pointerId;x0=e.clientX;y0=e.clientY;
-  const gEl=document.elementFromPoint(e.clientX,e.clientY);const gW=gEl&&gEl.closest&&gEl.closest('.jar .j7.gray');T=setTimeout(()=>{if(a==null)return;armed=true;J7.dragging=true;if(gW&&gW.isConnected)gW.classList.add('jwig');setR(a,a);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},220)},true);
+  const gEl=document.elementFromPoint(e.clientX,e.clientY);const gW=gEl&&gEl.closest&&gEl.closest('.jar .j7.gray');T=setTimeout(()=>{if(a==null)return;armed=true;J7.dragging=true;if(gW&&gW.isConnected)jFocus(gW);setR(a,a);haptic('medium')},220)},true);
  document.addEventListener('pointermove',e=>{if(a==null||e.pointerId!==pid)return;
   if(!armed){if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop();return}
   const s=slotAt(e.clientX,e.clientY);if(s==null)return;if(s!==a)moved=true;setR(a,s)},true);
@@ -2110,15 +2111,18 @@ function btnEdClick(q){let b;
  document.addEventListener('touchmove',e=>{if(armed&&e.cancelable)e.preventDefault()},{passive:false});
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar .j7.gray'))e.preventDefault()},true);
 })();
-// long-press a filled jelly: it wiggles, then slide (finger still down) across it to pick its 30-min parts; letting go opens the edit card for just those parts
+// tap of feedback: the iOS app plays a real haptic; elsewhere a short vibration where the browser allows it
+function haptic(s){try{const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haru;if(h)h.postMessage({type:'haptic',style:s||'medium'});else if(navigator.vibrate)navigator.vibrate(s==='light'?4:12)}catch(_){}}
+function jFocus(el){document.querySelectorAll('#app .jar.jfocus').forEach(j=>j.classList.remove('jfocus'));document.querySelectorAll('#app .j7.jfoc').forEach(j=>j.classList.remove('jfoc'));if(!el||!el.isConnected)return;el.classList.add('jfoc');const j=el.closest('.jar');j&&j.classList.add('jfocus')}
+// long-press a filled jelly: haptic, the rest dims, then slide (finger still down) across it to pick its 30-min parts; letting go opens the edit card for just those parts
 (function(){let el=null,b0=0,n=1,k0=0,k1=0,armed=false,pid=null,T=null,x0=0,y0=0;
  const partAt=x=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n)))};
  const paint=()=>{if(!el||!el.isConnected)return;let d=el.querySelector('.dragpart');if(!d){d=document.createElement('i');d.className='dragpart';el.appendChild(d)}const lo=Math.min(k0,k1),hi=Math.max(k0,k1);d.style.left=(lo/n*100)+'%';d.style.width=((hi-lo+1)/n*100)+'%'};
- const stop=()=>{clearTimeout(T);if(el&&el.isConnected){el.classList.remove('jwig');const d=el.querySelector('.dragpart');d&&d.remove()}el=null;armed=false;pid=null;J7.dragging=false};
+ const stop=()=>{clearTimeout(T);if(armed)jFocus(null);if(el&&el.isConnected){const d=el.querySelector('.dragpart');d&&d.remove()}el=null;armed=false;pid=null;J7.dragging=false};
  document.addEventListener('pointerdown',e=>{stop();if(J7.sheet||J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar .j7.f[data-b]');if(!b||b.classList.contains('gray'))return;
   el=b;b0=+b.dataset.b;n=+b.dataset.n||1;pid=e.pointerId;x0=e.clientX;y0=e.clientY;k0=k1=partAt(e.clientX);
-  T=setTimeout(()=>{if(!el)return;armed=true;J7.dragging=true;el.classList.add('jwig');paint();try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}},420)},true);
- document.addEventListener('pointermove',e=>{if(!el||e.pointerId!==pid)return;if(!armed){if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop();return}const k=partAt(e.clientX);if(k!==k1){k1=k;paint();try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}}},true);
+  T=setTimeout(()=>{if(!el)return;armed=true;J7.dragging=true;jFocus(el);paint();haptic('medium')},420)},true);
+ document.addEventListener('pointermove',e=>{if(!el||e.pointerId!==pid)return;if(!armed){if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop();return}const k=partAt(e.clientX);if(k!==k1){k1=k;paint();haptic('light')}},true);
  document.addEventListener('pointerup',e=>{if(!el)return;if(!armed){stop();return}const lo=Math.min(k0,k1),hi=Math.max(k0,k1),i=b0+lo,cnt=hi-lo+1;stop();J7.dragged=Date.now();
   J7.imEdit=null;J7.imText=null;J7.sel={i,n:cnt,blk:runOf(cellsOf(viewDate()),b0)};J7.chg=false;J7.memo=true;J7.memoText=null;J7.askOpen=false;J7.range=null;rerender()},true);
  document.addEventListener('pointercancel',()=>{if(!armed)stop()},true);
