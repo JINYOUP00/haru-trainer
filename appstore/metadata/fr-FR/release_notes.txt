@@ -1,1 +1,12 @@
-La toute première version de Haru Jelly. Qu'est-ce qui va s'empiler aujourd'hui ?
+Haru Jelly devient encore plus moelleux.
+
+· Temps rempli : les activités du jour en barres de gelée
+· Semaine, mois, année : touchez pour les barres, balayez pour revoir les jours passés
+· Photo du jour : les barres de gelée du jour posées sur votre photo, prête à partager
+· Pause de l'esprit : un son d'une minute avec une gelée aux yeux fermés avant de commencer (5 et 10 minutes aussi)
+· Place : voyez ce que font vos amis et encouragez-les
+· Gelée vide : touchez un créneau vide et remplissez-le par tranches de 30 minutes
+· Notes avec signet, et appui long sur une gelée pour mettre cette activité en avant
+· Apple Watch : répondez d'un simple « Oui » depuis le poignet
+
+Qu'est-ce qui va s'empiler aujourd'hui ?

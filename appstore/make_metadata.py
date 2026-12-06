@@ -6,219 +6,51 @@ M = {
  'ko': dict(
   name='하루젤리',
   subtitle='하루를 기록하는 가장 간단한 방법',
-  promotional_text='흩어지는 시간을 젤리로 모아주는 앱. 오늘은 어떤 젤리가 쌓일까요?',
-  keywords='시간기록,하루기록,타임트래커,일상기록,시간관리,습관,루틴,집중,기분,다이어리,애플워치,자기관리,플래너',
-  description='''흩어지는 시간을 젤리로 모아주는 앱, 하루젤리.
-
-「오늘은 제대로 보내고 싶다」 싶은 날, 하루젤리를 켜 보세요. 정한 간격마다 「지금 뭐 해요?」 하고 살짝 물어보고, 답한 시간은 말랑한 젤리가 되어 차곡차곡 쌓여요. 정확한 분 단위 기록 대신, 오늘을 무엇으로 채웠는지 한눈에 보여 줘요.
-
-■ 알림에서 바로 답하기
-· 같은 일을 하고 있다면 「네, 계속」 한 번이면 끝
-· 자주 하는 활동이 알림 버튼으로 떠요
-· 애플워치에서도 바로 답할 수 있어요
-
-■ 젤리로 쌓이는 하루
-· 1시간은 네모 젤리, 30분은 반쪽 젤리
-· 같은 활동은 하나로 뭉쳐서 쌓여요
-· 하루, 주, 달, 년으로 넘겨 보며 내 시간을 돌아봐요
-
-■ 하루를 마치면 따뜻한 결산
-· 채운 시간, 가장 많이 한 일, 가장 길게 몰입한 시간
-· 잘한 점을 먼저 짚어 주는 한마디
-
-■ 나에게 맞게
-· 30분, 1시간, 2시간 단위로 묻는 간격 선택
-· 잠자는 시간에는 조용히
-· 나만의 활동 버튼 만들기, 기분 젤리
-
-■ 젤리친구
-같은 일을 하고 있는 친구의 젤리가 내 젤리 옆에서 같이 뛰어요. 응원도 보낼 수 있어요.
-
-■ 내 기록은 내 휴대폰에
-하루 기록은 휴대폰에만 저장돼요. 광고와 추적이 없어요.
-
-하루를 기록하는 가장 간단한 방법, 하루젤리.''',
-  release_notes='하루젤리의 첫 버전이에요. 오늘은 어떤 젤리가 쌓일까요?'),
+  promotional_text='막연하게 흘러가는 시간, 젤리로 차곡차곡 보여드립니다. 가끔 살짝 물어볼 테니 한 번만 눌러 주세요. 오늘은 어떤 젤리가 쌓일까요?',
+  keywords='시간기록,하루기록,타임트래커,일상기록,시간관리,습관,루틴,집중,기분,다이어리,애플워치,자기관리,플래너,갓생,인증,친구,시간가계부,생산성,회고,일기,타임로그',
+  description='흩어지는 시간, 젤리로 보여드립니다.\n\n오늘 하루가 어디로 갔는지 막연할 때가 있죠. 하루젤리는 정한 간격마다 「아직 독서 중이에요?」 하고 살짝 물어봐요. 한 번만 누르면 그 시간이 말랑한 젤리가 되어 차곡차곡 쌓여요. 분 단위로 적지 않아도, 내 하루와 한 주, 한 달을 실제로 어떻게 보내는지 한눈에 보여요.\n\n■ 한 번 누르면 끝\n· 같은 일을 하고 있다면 「네, 계속」 한 번\n· 자주 하는 활동이 젤리 버튼으로 떠요\n· 알림에서, 애플워치에서 바로 답할 수 있어요\n\n■ 젤리로 쌓이는 하루\n· 1시간은 네모 젤리, 30분은 반쪽 젤리\n· 같은 활동은 하나로 뭉쳐서 쌓여요\n· 비어 있는 칸은 「빈젤리」를 눌러 나중에 채워요\n· 기분 젤리와 메모 책갈피로 그 시간을 기억해요\n\n■ 채운 시간을 한눈에\n· 오늘 한 일을 젤리 막대로\n· 주, 달, 년으로 넘겨 보고, 누르면 막대그래프로\n· 옆으로 넘기면 지난 기록까지\n\n■ 인증하기\n사진을 찍으면 오늘의 젤리 막대가 사진 위에 얹어져요. 인스타그램 스토리에 올리거나 사진에 저장해요.\n\n■ 마음 리셋\n시작하기 전, 눈 감은 젤리와 함께 1분 동안 소리를 들어요. 5분과 10분 소리도 고를 수 있어요.\n\n■ 광장\n친구들이 지금 뭐 하는지 광장에서 볼 수 있어요. 같은 일을 하는 친구의 젤리는 내 젤리 옆에서 같이 뛰어요. 응원도 보내 보세요. 혼자 하고 싶을 땐 「들어가서 하기」.\n\n■ 나에게 맞게\n· 30분, 1시간, 2시간 단위로 묻는 간격 선택\n· 잠자는 시간에는 조용히\n· 나만의 활동 버튼과 색 만들기\n\n■ 내 기록은 내 휴대폰에\n하루 기록은 휴대폰에만 저장돼요. 광장을 쓸 때만 지금 하는 활동이 친구에게 보여요. 광고와 추적이 없어요.\n\n하루를 기록하는 가장 간단한 방법, 하루젤리.',
+  release_notes='하루젤리가 더 말랑해졌어요.\n\n· 채운 시간: 오늘 한 일을 젤리 막대로 한눈에\n· 주·달·년: 누르면 막대그래프로, 옆으로 넘기면 지난 기록까지\n· 인증하기: 사진 위에 오늘의 젤리 막대를 얹어 공유\n· 마음 리셋: 시작하기 전 1분, 눈 감은 젤리와 함께 듣는 소리 (5분·10분도 있어요)\n· 광장: 친구들이 지금 뭐 하는지 보고 응원하기\n· 빈젤리: 비어 있는 칸을 눌러 30분씩 채우기\n· 메모 책갈피, 길게 누르면 그 활동만 또렷하게\n· 애플워치: 손목에서 「네」 한 번으로 답하기\n\n오늘은 어떤 젤리가 쌓일까요?',
+ ),
  'en-US': dict(
   name='Haru Jelly',
   subtitle='The simplest way to log a day',
-  promotional_text='Gather your scattered hours into jelly. What will stack up today?',
+  promotional_text='Hours that slip by, shown as neatly stacked jelly. We check in gently now and then, and one tap is all it takes. What will stack up today?',
   keywords='time tracker,day log,timesheet,hourly,routine,habit,focus,mood,journal,diary,planner,watch,check in',
-  description='''Haru Jelly gathers your scattered hours into jelly.
-
-On days you really want to make count, turn on Haru Jelly. At the interval you pick, it gently asks “What are you up to?”, and every answer becomes a soft jelly that stacks up. Instead of minute-by-minute logs, you see at a glance what filled your day.
-
-■ Answer right from the notification
-· Still doing the same thing? Just tap “Yes, still”
-· Your most-used activities show up as buttons
-· Answer on Apple Watch, too
-
-■ A day that stacks up in jelly
-· One hour is a square jelly, 30 minutes is half
-· The same activity melts into one jelly
-· Flip through day, week, month and year
-
-■ A warm wrap-up at the end of the day
-· Time filled, what you did most, your longest focus
-· A kind word that starts with what went well
-
-■ Made to fit you
-· Ask every 30 minutes, 1 hour or 2 hours
-· Quiet while you sleep
-· Make your own activity buttons, add a mood to any jelly
-
-■ Jelly Friends
-When a friend is doing the same thing as you, their jelly hops right next to yours. Send them a cheer.
-
-■ Your day stays on your phone
-Your records are stored only on your device. No ads, no tracking.
-
-Haru Jelly: the simplest way to log a day.''',
-  release_notes='The very first Haru Jelly. What will stack up today?'),
+  description="Your scattered hours, shown as jelly.\n\nSome days you can't quite say where the time went. Haru Jelly gently asks “Still reading?” at the interval you pick. One tap, and that time becomes a soft jelly that stacks up. No minute-by-minute logging, yet you can see at a glance how you really spend your day, your week and your month.\n\n■ One tap and done\n· Still doing the same thing? Just tap “Yes, still”\n· Your most-used activities show up as jelly buttons\n· Answer right from the notification or on Apple Watch\n\n■ A day that stacks up in jelly\n· One hour is a square jelly, 30 minutes is half\n· The same activity melts into one jelly\n· Tap an empty jelly to fill it in later\n· Add a mood or a bookmarked note to remember the moment\n\n■ Time filled, at a glance\n· Today's activities as jelly bars\n· Flip through week, month and year, and tap to see bar charts\n· Swipe sideways to look back at earlier records\n\n■ Check-in photo\nTake a photo and today's jelly bars are placed on top of it. Post it to your Instagram Story or save it to Photos.\n\n■ Mind reset\nBefore you start, listen to a one-minute sound with a jelly that closes its eyes. Five- and ten-minute sounds are there too.\n\n■ Plaza\nSee what your friends are doing right now. When a friend is doing the same thing as you, their jelly hops next to yours. Send a cheer. Want to be on your own? Tap “Go inside”.\n\n■ Made to fit you\n· Ask every 30 minutes, 1 hour or 2 hours\n· Quiet while you sleep\n· Make your own activity buttons and colors\n\n■ Your day stays on your phone\nYour records are stored only on your device. Only when you use the Plaza can friends see what you're doing now. No ads, no tracking.\n\nHaru Jelly: the simplest way to log a day.",
+  release_notes="Haru Jelly just got squishier.\n\n· Time filled: today's activities as jelly bars\n· Week, month, year: tap for bar charts, swipe to look back\n· Check-in photo: today's jelly bars on top of your photo, ready to share\n· Mind reset: a one-minute sound with a closed-eyes jelly before you start (5 and 10 minutes too)\n· Plaza: see what friends are doing now and cheer them on\n· Empty jelly: tap an empty slot and fill it 30 minutes at a time\n· Bookmarked notes, and press and hold a jelly to highlight that activity\n· Apple Watch: answer with a single “Yes” from your wrist\n\nWhat will stack up today?",
+ ),
  'ja': dict(
   name='ハルゼリー',
   subtitle='一日を記録するいちばん簡単な方法',
-  promotional_text='散らばる時間をゼリーに集めるアプリ。今日はどんなゼリーが積もるかな？',
-  keywords='時間記録,タイムトラッカー,ライフログ,日記,習慣,ルーティン,集中,気分,手帳,アップルウォッチ,自己管理,記録',
-  description='''散らばる時間をゼリーに集めるアプリ、ハルゼリー。
-
-「今日はしっかり過ごしたい」と思う日に、ハルゼリーをオンにしてみてください。決めた間隔で「今なにしてる？」とそっと聞き、答えた時間はぷるんとしたゼリーになって積もっていきます。分単位の細かい記録ではなく、一日を何で満たしたかがひと目でわかります。
-
-■ 通知からすぐ答える
-・同じことを続けているなら「はい、続けてる」を押すだけ
-・よくする活動が通知のボタンに出てきます
-・Apple Watchからも答えられます
-
-■ ゼリーで積もる一日
-・1時間は四角いゼリー、30分は半分のゼリー
-・同じ活動はひとつにまとまって積もります
-・日・週・月・年でふり返れます
-
-■ 一日の終わりにあたたかいまとめ
-・満たした時間、いちばん多かったこと、最長の集中
-・よかったところから伝えるひとこと
-
-■ 自分に合わせて
-・質問の間隔は30分・1時間・2時間から
-・寝ている時間は静かに
-・自分だけの活動ボタン、気分ゼリー
-
-■ ゼリー友だち
-同じことをしている友だちのゼリーが、あなたのゼリーの横で一緒に跳ねます。応援も送れます。
-
-■ 記録はあなたのスマホに
-一日の記録はスマホにだけ保存されます。広告もトラッキングもありません。
-
-一日を記録するいちばん簡単な方法、ハルゼリー。''',
-  release_notes='ハルゼリーの最初のバージョンです。今日はどんなゼリーが積もるかな？'),
+  promotional_text='なんとなく過ぎていく時間を、ゼリーにしてこつこつ見せます。ときどきそっと聞くので、ワンタップするだけ。今日はどんなゼリーが積もるかな？',
+  keywords='時間記録,タイムトラッカー,ライフログ,日記,習慣,ルーティン,集中,気分,手帳,アップルウォッチ,自己管理,記録,時間管理,振り返り',
+  description='散らばる時間を、ゼリーで見える化。\n\n今日という一日がどこへ行ったのか、ぼんやりしてしまう日がありますよね。ハルゼリーは決めた間隔で「まだ読書中？」とそっと聞きます。ワンタップするだけで、その時間がぷるぷるのゼリーになって積もっていきます。分単位で書かなくても、一日、一週間、一か月を実際にどう過ごしているかがひと目でわかります。\n\n■ ワンタップで完了\n· 同じことを続けているなら「はい、続けてる」を一度\n· よくやる活動がゼリーのボタンで出てきます\n· 通知からも、Apple Watchからもすぐ答えられます\n\n■ ゼリーで積もる一日\n· 1時間は四角いゼリー、30分は半分のゼリー\n· 同じ活動はひとつにまとまって積もります\n· 空いているところは、空のゼリーを押してあとから埋められます\n· 気分ゼリーとメモのしおりで、その時間を覚えておけます\n\n■ 満たした時間をひと目で\n· 今日やったことをゼリーの棒グラフで\n· 週、月、年とめくって、タップすると棒グラフに\n· 横にスワイプすると過去の記録も\n\n■ シェア写真\n写真を撮ると、今日のゼリーの棒グラフが写真の上にのります。Instagramのストーリーに投稿したり、写真に保存したりできます。\n\n■ 心リセット\n始める前に、目を閉じたゼリーと一緒に1分間の音を聞きます。5分と10分の音も選べます。\n\n■ 広場\n友だちが今なにをしているか、広場で見られます。同じことをしている友だちのゼリーは、自分のゼリーの隣で一緒に跳ねます。応援も送れます。ひとりでやりたいときは「中に入る」。\n\n■ 自分に合わせて\n· 30分、1時間、2時間ごとに聞く間隔を選べます\n· 寝ている時間は静かに\n· 自分だけの活動ボタンと色を作れます\n\n■ 記録は自分のiPhoneに\n一日の記録はiPhoneにだけ保存されます。広場を使うときだけ、今やっている活動が友だちに見えます。広告もトラッキングもありません。\n\n一日を記録するいちばん簡単な方法、ハルゼリー。',
+  release_notes='ハルゼリーがもっとぷるぷるになりました。\n\n· 満たした時間：今日やったことをゼリーの棒グラフでひと目で\n· 週・月・年：タップで棒グラフに、横にスワイプで過去の記録も\n· シェア写真：写真の上に今日のゼリーの棒グラフをのせてシェア\n· 心リセット：始める前の1分、目を閉じたゼリーと一緒に聞く音（5分・10分もあります）\n· 広場：友だちが今なにをしているか見て応援\n· 空のゼリー：空いているところを押して30分ずつ埋める\n· メモのしおり、長押しでその活動だけくっきり\n· Apple Watch：手首で「はい」ひとつで答える\n\n今日はどんなゼリーが積もるかな？',
+ ),
  'zh-Hans': dict(
   name='哈鲁果冻',
   subtitle='记录一天最简单的方式',
-  promotional_text='把零散的时间收集成果冻。今天会堆起什么样的果冻呢？',
-  keywords='时间记录,时间管理,打卡,日记,习惯,自律,专注,心情,手账,计划,手表,生活记录',
-  description='''把零散的时间收集成果冻——哈鲁果冻。
-
-在想认真过好的日子里，打开哈鲁果冻吧。它会按你设定的间隔轻声问「现在在做什么？」，每次回答都会变成一颗软软的果冻慢慢堆起来。不用精确到分钟，一眼就能看到今天被什么填满。
-
-■ 在通知里直接回答
-· 还在做同一件事？点一下「是的，还在」就好
-· 常做的活动会出现在通知按钮里
-· 在 Apple Watch 上也能回答
-
-■ 用果冻堆起的一天
-· 1 小时是方形果冻，30 分钟是半块
-· 同样的活动会融成一整块
-· 按天、周、月、年翻看回顾
-
-■ 一天结束时温暖的总结
-· 填满的时间、做得最多的事、最长专注
-· 先说你做得好的地方
-
-■ 按你的节奏
-· 提问间隔可选 30 分钟、1 小时、2 小时
-· 睡觉时保持安静
-· 自定义活动按钮、心情果冻
-
-■ 果冻好友
-朋友在做和你一样的事时，他的果冻会在你的果冻旁一起蹦跳。还可以互相加油。
-
-■ 记录只在你的手机里
-每日记录只保存在手机上。没有广告，没有追踪。
-
-记录一天最简单的方式，哈鲁果冻。''',
-  release_notes='哈鲁果冻的第一个版本。今天会堆起什么样的果冻呢？'),
+  promotional_text='不知不觉流走的时间，变成一块块果冻给你看。偶尔轻轻问一句，点一下就好。今天会堆起什么样的果冻呢？',
+  keywords='时间记录,时间管理,打卡,日记,习惯,自律,专注,心情,手账,计划,手表,生活记录,复盘,效率,时间统计',
+  description='零散的时间，用果冻看得见。\n\n有时候会说不清今天的时间都去哪儿了。哈鲁果冻会按你设定的间隔轻轻问一句「还在阅读吗？」。点一下，这段时间就变成一块软软的果冻，一块一块堆起来。不用按分钟记录，也能一眼看出自己的一天、一周、一个月到底是怎么过的。\n\n■ 点一下就好\n· 还在做同一件事？点一下「是的，还在」\n· 常做的事情会变成果冻按钮\n· 在通知里、在 Apple Watch 上都能直接回答\n\n■ 用果冻堆起来的一天\n· 1小时是一块方果冻，30分钟是半块\n· 相同的活动会连成一块\n· 空着的格子，点一下空果冻就能补上\n· 用心情果冻和备忘书签记住那段时间\n\n■ 填满的时间，一目了然\n· 今天做的事变成果冻柱状图\n· 翻看周、月、年，点一下变成柱状图\n· 左右滑动，回看以前的记录\n\n■ 打卡照片\n拍一张照片，今天的果冻柱状图就会叠在照片上。可以发到 Instagram 快拍，也可以保存到相册。\n\n■ 心情重置\n开始之前，和闭着眼睛的果冻一起听1分钟的声音。也可以选5分钟和10分钟。\n\n■ 广场\n在广场上可以看到朋友现在在做什么。和你做同一件事的朋友，果冻会在你的果冻旁边一起跳。还可以给朋友加油。想一个人待着的时候，点「进屋去」。\n\n■ 适合你的节奏\n· 可选每30分钟、1小时、2小时问一次\n· 睡觉时间保持安静\n· 创建自己的活动按钮和颜色\n\n■ 记录只在你的手机里\n一天的记录只保存在手机里。只有使用广场时，朋友才能看到你现在在做什么。没有广告，没有跟踪。\n\n记录一天最简单的方式，哈鲁果冻。',
+  release_notes='哈鲁果冻变得更软弹了。\n\n· 填满的时间：今天做的事变成果冻柱状图，一目了然\n· 周、月、年：点一下变成柱状图，左右滑动回看以前的记录\n· 打卡照片：把今天的果冻柱状图叠在照片上分享\n· 心情重置：开始之前的1分钟，和闭着眼睛的果冻一起听声音（也有5分钟和10分钟）\n· 广场：看看朋友现在在做什么，给他们加油\n· 空果冻：点一下空格子，每次补上30分钟\n· 备忘书签，长按只突出那一种活动\n· Apple Watch：在手腕上点一下「是」就能回答\n\n今天会堆起什么样的果冻呢？',
+ ),
  'es-ES': dict(
   name='Haru Jelly',
   subtitle='Registra tu día sin esfuerzo',
-  promotional_text='Reúne tus horas dispersas en gelatinas. ¿Qué se apilará hoy?',
+  promotional_text='Las horas que se escapan sin darte cuenta, convertidas en gelatinas bien apiladas. Te pregunto de vez en cuando y basta un toque. ¿Qué se apilará hoy?',
   keywords='registro de tiempo,diario,rutina,hábitos,enfoque,ánimo,agenda,planificador,reloj,productividad',
-  description='''Haru Jelly reúne tus horas dispersas en gelatinas.
-
-Los días que quieres aprovechar de verdad, activa Haru Jelly. En el intervalo que elijas te pregunta con suavidad «¿Qué haces ahora?», y cada respuesta se convierte en una gelatina blandita que se va apilando. En lugar de registrar cada minuto, ves de un vistazo con qué llenaste tu día.
-
-■ Responde desde la notificación
-· ¿Sigues con lo mismo? Toca «Sí, sigo» y listo
-· Tus actividades más usadas aparecen como botones
-· También puedes responder desde el Apple Watch
-
-■ Un día que se apila en gelatinas
-· Una hora es una gelatina cuadrada; 30 minutos, media
-· La misma actividad se funde en una sola gelatina
-· Repasa por día, semana, mes y año
-
-■ Un resumen cálido al final del día
-· Tiempo lleno, lo que más hiciste y tu mayor enfoque
-· Unas palabras que empiezan por lo que salió bien
-
-■ A tu medida
-· Pregunta cada 30 minutos, 1 hora o 2 horas
-· Silencio mientras duermes
-· Crea tus propios botones y añade tu estado de ánimo
-
-■ Amigos gelatina
-Cuando un amigo hace lo mismo que tú, su gelatina salta junto a la tuya. Envíale ánimos.
-
-■ Tu día se queda en tu teléfono
-Tus registros se guardan solo en tu dispositivo. Sin anuncios ni rastreo.
-
-Haru Jelly: la forma más sencilla de registrar tu día.''',
-  release_notes='La primera versión de Haru Jelly. ¿Qué se apilará hoy?'),
+  description='Tus horas dispersas, convertidas en gelatina.\n\nHay días en los que no sabes muy bien adónde se fue el tiempo. Haru Jelly te pregunta con suavidad «¿Sigues con Lectura?» en el intervalo que elijas. Un toque, y ese rato se convierte en una gelatina blandita que se va apilando. Sin apuntar minuto a minuto, ves de un vistazo cómo pasas de verdad tu día, tu semana y tu mes.\n\n■ Un toque y listo\n· ¿Sigues con lo mismo? Toca «Sí, sigo»\n· Tus actividades más habituales aparecen como botones de gelatina\n· Responde desde la notificación o en el Apple Watch\n\n■ Un día que se apila en gelatinas\n· Una hora es una gelatina cuadrada; 30 minutos, media\n· La misma actividad se funde en una sola gelatina\n· Toca una gelatina vacía para rellenarla más tarde\n· Añade un estado de ánimo o una nota con marcador para recordar ese rato\n\n■ Tiempo lleno, de un vistazo\n· Lo que has hecho hoy, en barras de gelatina\n· Pasa por semana, mes y año, y toca para ver el gráfico de barras\n· Desliza a los lados para ver registros anteriores\n\n■ Foto del día\nHaz una foto y las barras de gelatina de hoy se colocan encima. Súbela a tu historia de Instagram o guárdala en Fotos.\n\n■ Reinicio mental\nAntes de empezar, escucha un sonido de un minuto junto a una gelatina con los ojos cerrados. También hay sonidos de 5 y 10 minutos.\n\n■ Plaza\nMira qué están haciendo tus amigos ahora. Cuando un amigo hace lo mismo que tú, su gelatina salta junto a la tuya. Envíale ánimos. ¿Prefieres ir a tu aire? Toca «Entrar».\n\n■ A tu medida\n· Pregunta cada 30 minutos, 1 hora o 2 horas\n· Silencio mientras duermes\n· Crea tus propios botones de actividad y colores\n\n■ Tu día se queda en tu teléfono\nTus registros se guardan solo en tu dispositivo. Solo cuando usas la Plaza tus amigos ven lo que haces ahora. Sin anuncios ni rastreo.\n\nHaru Jelly: la forma más sencilla de registrar tu día.',
+  release_notes='Haru Jelly ahora es aún más blandita.\n\n· Tiempo lleno: lo que has hecho hoy, en barras de gelatina\n· Semana, mes, año: toca para ver barras y desliza para ver registros anteriores\n· Foto del día: las barras de gelatina de hoy sobre tu foto, lista para compartir\n· Reinicio mental: un sonido de un minuto con una gelatina de ojos cerrados antes de empezar (también 5 y 10 minutos)\n· Plaza: mira qué hacen tus amigos ahora y envíales ánimos\n· Gelatina vacía: toca un hueco y rellénalo de 30 en 30 minutos\n· Notas con marcador, y mantén pulsada una gelatina para resaltar esa actividad\n· Apple Watch: responde con un solo «Sí» desde la muñeca\n\n¿Qué se apilará hoy?',
+ ),
  'fr-FR': dict(
   name='Haru Jelly',
   subtitle='Votre journée, tout simplement',
-  promotional_text="Rassemblez vos heures éparpillées en gelées. Qu'est-ce qui va s'empiler aujourd'hui ?",
+  promotional_text="Les heures qui filent sans qu'on s'en rende compte, empilées en gelées. Une petite question de temps en temps, un geste suffit. Qu'est-ce qui va s'empiler aujourd'hui ?",
   keywords='suivi du temps,journal,routine,habitudes,concentration,humeur,agenda,planner,montre,productivité',
-  description='''Haru Jelly rassemble vos heures éparpillées en gelées.
-
-Les jours où vous voulez vraiment en profiter, activez Haru Jelly. À l'intervalle choisi, l'app vous demande doucement « Tu fais quoi, là ? » et chaque réponse devient une gelée moelleuse qui s'empile. Au lieu de tout noter à la minute près, vous voyez d'un coup d'œil ce qui a rempli votre journée.
-
-■ Répondez depuis la notification
-· Toujours la même chose ? Touchez « Oui, toujours », c'est tout
-· Vos activités habituelles apparaissent en boutons
-· Répondez aussi depuis l'Apple Watch
-
-■ Une journée qui s'empile en gelées
-· Une heure, c'est une gelée carrée ; 30 minutes, une demie
-· La même activité se fond en une seule gelée
-· Parcourez jour, semaine, mois et année
-
-■ Un bilan bienveillant en fin de journée
-· Temps rempli, activité principale, plus long focus
-· Un mot qui commence par ce qui s'est bien passé
-
-■ À votre rythme
-· Une question toutes les 30 min, 1 h ou 2 h
-· Silence pendant votre sommeil
-· Vos propres boutons d'activité et l'humeur du moment
-
-■ Amis gelée
-Quand un ami fait la même chose que vous, sa gelée sautille à côté de la vôtre. Envoyez-lui un encouragement.
-
-■ Votre journée reste sur votre téléphone
-Vos données sont stockées uniquement sur votre appareil. Ni publicité, ni pistage.
-
-Haru Jelly : votre journée, tout simplement.''',
-  release_notes="La toute première version de Haru Jelly. Qu'est-ce qui va s'empiler aujourd'hui ?"),
+  description="Vos heures éparpillées, en gelées.\n\nCertains jours, on ne sait plus très bien où le temps est passé. Haru Jelly vous demande doucement « Toujours : Lecture ? » à l'intervalle choisi. Un geste, et ce moment devient une gelée toute douce qui s'empile. Sans noter minute par minute, vous voyez d'un coup d'œil comment vous passez vraiment votre journée, votre semaine et votre mois.\n\n■ Un geste suffit\n· Toujours la même activité ? Touchez « Oui, toujours »\n· Vos activités les plus fréquentes apparaissent en boutons gelée\n· Répondez depuis la notification ou sur l'Apple Watch\n\n■ Une journée qui s'empile en gelées\n· Une heure, c'est une gelée carrée ; 30 minutes, une demi-gelée\n· La même activité fusionne en une seule gelée\n· Touchez une gelée vide pour la remplir plus tard\n· Ajoutez une humeur ou une note avec signet pour vous souvenir du moment\n\n■ Le temps rempli, d'un coup d'œil\n· Les activités du jour en barres de gelée\n· Passez de la semaine au mois et à l'année, touchez pour voir le graphique en barres\n· Balayez sur le côté pour revoir les jours passés\n\n■ Photo du jour\nPrenez une photo et les barres de gelée du jour se posent dessus. Publiez-la en story Instagram ou enregistrez-la dans Photos.\n\n■ Pause de l'esprit\nAvant de commencer, écoutez un son d'une minute avec une gelée aux yeux fermés. Des sons de 5 et 10 minutes sont aussi proposés.\n\n■ Place\nVoyez ce que font vos amis en ce moment. Quand un ami fait la même chose que vous, sa gelée sautille à côté de la vôtre. Envoyez-lui un encouragement. Envie d'être tranquille ? Touchez « Rentrer ».\n\n■ À votre mesure\n· Une question toutes les 30 minutes, 1 heure ou 2 heures\n· Silence pendant votre sommeil\n· Créez vos propres boutons d'activité et vos couleurs\n\n■ Votre journée reste sur votre téléphone\nVos données sont stockées uniquement sur votre appareil. Vos amis ne voient votre activité du moment que si vous utilisez la Place. Ni publicité, ni pistage.\n\nHaru Jelly : votre journée, tout simplement.",
+  release_notes="Haru Jelly devient encore plus moelleux.\n\n· Temps rempli : les activités du jour en barres de gelée\n· Semaine, mois, année : touchez pour les barres, balayez pour revoir les jours passés\n· Photo du jour : les barres de gelée du jour posées sur votre photo, prête à partager\n· Pause de l'esprit : un son d'une minute avec une gelée aux yeux fermés avant de commencer (5 et 10 minutes aussi)\n· Place : voyez ce que font vos amis et encouragez-les\n· Gelée vide : touchez un créneau vide et remplissez-le par tranches de 30 minutes\n· Notes avec signet, et appui long sur une gelée pour mettre cette activité en avant\n· Apple Watch : répondez d'un simple « Oui » depuis le poignet\n\nQu'est-ce qui va s'empiler aujourd'hui ?",
+ ),
 }
 LIMITS = dict(name=30, subtitle=30, promotional_text=170, keywords=100, description=4000, release_notes=4000)
 LANG = {'ko': 'ko', 'en-US': 'en', 'ja': 'ja', 'zh-Hans': 'zh', 'es-ES': 'es', 'fr-FR': 'fr'}
