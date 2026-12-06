@@ -1300,6 +1300,7 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 /* memo tabs: each a little crooked, in the color picked */
 #app .j7.f .mtabs i,#app .j7.f .mtabs i:nth-child(n){background:linear-gradient(180deg,color-mix(in srgb,var(--mc,#fff) 70%,#fff),var(--mc,#fff));transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rt,0deg));transform-origin:50% 100%}
 #app .mcols{display:flex;gap:10px;padding:0 4px}
+#app .mcols{display:none!important} /* post-it color picker removed from memo (user 2026-12-06) */
 #app .mcols button{width:22px;height:30px;border:0;padding:0;border-radius:4px 4px 3px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 70%,#fff),var(--mc));box-shadow:0 1.5px 3px rgba(37,58,48,.25),0 0 0 .5px rgba(37,58,48,.15);cursor:pointer;transition:transform .15s}
 #app .mcols button.on{transform:translateY(-4px) rotate(-4deg);box-shadow:0 0 0 2px #253A30,0 3px 5px rgba(37,58,48,.3)}
 
@@ -1711,7 +1712,7 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
     let md=0,mf=0,lm='',tabs='';for(let z=0;z<n;z++){const x=cs[it.i+z];const m=x&&x.m||'';if(m&&m!==lm&&md<4){md++;const h=hashN(m+'|'+(it.i+z)),h2=hashN(m+'#'+md);tabs+=`<i style="--mc:${x.mc||'#FFFFFF'};--rt:${((h-.5)*9).toFixed(1)}deg;--dy:${((h2-.5)*3).toFixed(1)}px;--dx:${((h-.5)*2.5).toFixed(1)}px"></i>`}lm=m;if(x&&x.f&&!mf)mf=x.f}
     row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?`data-mc="${Math.min(md,4)}"`:''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${md?`<span class="mtabs">${tabs}</span>`:''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
    else{const tg=!(J7.range&&J7.range.length)&&J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
-    row+=`<div class="j7 f gray ${tg} ${J7.sel&&J7.sel.info?'idim':''} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" data-gn="${n}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}">${rangeHtml(it.i,n)}</div>`}
+    row+=`<div class="j7 f gray ${tg} ${J7.sel&&J7.sel.info?'idim':''} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" data-gn="${n}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}">${rangeHtml(it.i,n)}${tg&&n>1?`<i class="rsel" style="left:${(J7.target-it.i)/n*100}%;width:${100/n}%"></i>`:''}</div>`}
    q+=n;k+=n}
   for(;k<SPR;k++)row+=`<div class="j7 fut" style="grid-column:${k+1}"></div>`;
   rowsArr.push(`<div class="jgrid">${row}</div>`)}
@@ -2002,7 +2003,11 @@ app.addEventListener('click',e=>{const T=e.target;
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){if(!J7.sel)return;const vd=viewDate(),cs=cellsOf(vd),a=J7.sel.i,n=J7.sel.n,prev=[];for(let i=a;i<a+n;i++){prev.push(cs[i]?JSON.parse(JSON.stringify(cs[i])):null);setCell(vd,i,inSleep(i)?0:null)}J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.imEdit=null;rerender();try{window.pushSync&&window.pushSync()}catch(_){}undoToast(n,()=>{prev.forEach((v,z)=>setCell(vd,a+z,v));J7.drop=new Set(prev.map((_,z)=>a+z));render();try{window.pushSync&&window.pushSync()}catch(_){}});return}
  if((b=q('.jar [data-b]'))){J7.imEdit=null;J7.imText=null;const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info&&!(J7.sel.i>=blk.i&&J7.sel.i<blk.i+blk.n)){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}J7.sel={i,n,blk};J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
- if((b=q('.jar [data-e]'))){if(J7.sel&&!J7.sel.info){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}J7.range=null;J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
+ if((b=q('.jar [data-e]'))){if(J7.sel&&!J7.sel.info){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}
+  // the 30-min part under the finger; with the 빈젤리 card open, a tap inside the same empty jelly moves to that part, a tap on another empty jelly closes the card
+  const e0=+b.dataset.e,gn=+b.dataset.gn||1,r0=b.getBoundingClientRect(),slot=e0+Math.max(0,Math.min(gn-1,Math.floor((e.clientX-r0.left)/r0.width*gn)));
+  if(J7.askOpen){const R=J7.range&&J7.range.length?J7.range:(J7.target!=null?[J7.target]:[]);if(R.length&&!R.some(i=>i>=e0&&i<e0+gn)){J7.askOpen=false;J7.target=null;J7.range=null;J7.making=false;rerender();return}}
+  J7.range=null;J7.target=slot;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
   if(b.dataset.cat){J7.mkCat=b.dataset.cat;rerender();return}
