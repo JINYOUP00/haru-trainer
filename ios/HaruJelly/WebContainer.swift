@@ -12,6 +12,12 @@ struct WebContainer: UIViewRepresentable {
         config.userContentController.add(context.coordinator, name: "haru")
         // tell the web screen which language the app runs in (i18n.js reads it)
         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_LANG='\(L10n.lang)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        // app version for 설정 › 버전 정보, e.g. "1.1 (5)"
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? ""
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        let appVer = build.isEmpty ? short : short + " (" + build + ")"
+        config.userContentController.addUserScript(WKUserScript(source: "window.HARU_APPVER='\(appVer)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         // TestFlight (and Xcode) builds only: lets the web show the paid/free test switch in settings
         if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
             config.userContentController.addUserScript(WKUserScript(source: "window.HARU_TF=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))

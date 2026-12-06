@@ -1577,6 +1577,12 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #app .tr-back.tr-back2{display:inline-flex;align-items:center;gap:6px;padding:9px 16px 9px 12px;margin:2px 0 6px;border-radius:999px;background:var(--tacc,#F7CF5C);color:var(--tonacc,#253A30);font-size:15px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 #app .tr-back.tr-back2:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.12)}
 
+/* 버전 정보 */
+#app .verline{margin:14px 0 4px;display:flex;flex-direction:column;gap:4px;align-items:center}
+#app .verline p{margin:0;display:flex;gap:8px;font-size:12px;color:#9A8F78}
+#app .verline b{font-weight:600;color:#7A6F5A;font-variant-numeric:tabular-nums}
+#app.thA .verline p{color:var(--tmut)}#app.thA .verline b{color:var(--tfg)}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1590,7 +1596,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 11:07';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -1811,7 +1817,7 @@ function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHt
  ${first?'':`${plusRow()}${btnEditor()}
  ${backupHtml()}<div class="sgrp srow2"><button class="ghost" data-testask="1">지금 질문 받아보기</button><button class="ghost warn" data-wipe="1">${J7.wipe?'한 번 더 누르면 모두 지워져요':'기록 모두 지우기'}</button></div>`}
  ${first?'<button class="pri" data-shdone="1">시작하기</button>':''}
- <p class="note">기록은 이 휴대폰에만 저장돼요.</p></div>`}
+ <p class="note">기록은 이 휴대폰에만 저장돼요.</p>${verHtml()}<p class="note" hidden></p></div>`}
 function renderSheet(){const h=document.getElementById('sheet'),o=h.querySelector('.sheet'),k=String(J7.sheet),same=!!(o&&J7._shk===k),top=o?o.scrollTop:0;h.innerHTML=sheetHtml();J7._shk=J7.sheet?k:null;const n=h.querySelector('.sheet');if(n&&same){n.classList.add('still');n.scrollTop=top;const bg=h.querySelector('.shbg');bg&&bg.classList.add('still')}}
 
 function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;
@@ -2170,6 +2176,9 @@ function undoToast(n,fn){let el=document.getElementById('undot');if(!el){el=docu
  el.innerHTML=`<span>${t} 기록을 지웠어요</span><button data-undo="1">되돌리기</button>`;el._fn=fn;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
  clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('show');el._fn=null},5000)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#undot [data-undo]');if(!b)return;e.stopPropagation();e.preventDefault();const el=document.getElementById('undot');const f=el._fn;el._fn=null;el.classList.remove('show');f&&f()},true);
+
+// 설정 맨 아래 버전 정보: 앱(설치한 앱, 앱스토어 업데이트) + 화면(자주 바뀌는 웹 화면)
+function verHtml(){const a=window.HARU_APPVER,w=window.WEBVER;return `<div class="verline">${a?`<p><span>앱 버전</span><b>${esc(a)}</b></p>`:''}<p><span>화면 업데이트</span><b>${esc(w||'개발 중')}</b></p></div>`}
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
