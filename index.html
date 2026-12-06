@@ -1685,6 +1685,8 @@ function setCell(d,i,v){const k=dk(d);S.days[k]=S.days[k]||{};if(v==null)delete 
 function gridStart(cs,nowi){let f=48;for(let i=0;i<48;i++){if(!inSleep(i)||(cs[i]&&!cs[i].a)){f=i;break}}
  if(nowi<48&&!inSleep(nowi))f=Math.min(f,nowi);return Math.floor(Math.min(f,47)/8)*8}
 function blanks(cs,nowi,start){const o=[];for(let i=start;i<Math.min(nowi,48);i++)if(!cs[i])o.push(i);return o}
+// the empty slots a 빈젤리 answer may go into: past blanks plus the current (now) slot, so tapping the now-jelly fills now and not the oldest blank
+function fillable(cs,nowi,bl){return nowi<48&&!cs[nowi]&&!bl.includes(nowi)?bl.concat(nowi):bl}
 
 const J7={drop:new Set(),first:true,page:0,scope:'day',off:0,askOpen:false,notif:null,making:false,mkName:'',mkCat:'grow',target:null,sel:null,sheet:false,wipe:false};
 function viewDate(){const d=today0();d.setDate(d.getDate()+(J7.scope==='day'?J7.off:0));return d}
@@ -1704,7 +1706,7 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
  const nRows=Math.max(3,Math.ceil((seq.length+1)/SPR));const rowsArr=[];
  for(let r=0;r<nRows;r++){const part=seq.slice(r*SPR,(r+1)*SPR);let row='';let k=0;
   for(let q=0;q<part.length;){const it=part[q];
-   if(it.now){row+=`<div class="j7 now" data-e="${it.i}" title="지금" style="grid-column:${k+1}"></div>`;q++;k++;continue}
+   if(it.now){row+=`<div class="j7 now ${J7.askOpen&&J7.target===it.i&&!(J7.range&&J7.range.length)?'tgt':''}" data-e="${it.i}" title="지금" style="grid-column:${k+1}"></div>`;q++;k++;continue}
    let n=1;const same=(a,b)=>b&&!b.now&&b.i===a.i+n&&(a.e?b.e&&b.e.c===a.e.c&&b.e.s===a.e.s:!b.e);
    while(q+n<part.length&&same(it,part[q+n]))n++;
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
@@ -1763,12 +1765,12 @@ function baseList(){return S.btns||ANS}
 function allButtons(){return baseList().concat(S.custom.map(x=>[x[0],x[1]]))}
 function j7html(){
  const sc=J7.scope,vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),start=gridStart(cs,nowi),bl=blanks(cs,nowi,start);
- if(J7.target!=null&&!bl.includes(J7.target))J7.target=null;
- const tgt=J7.target!=null?J7.target:bl[0];
+ const fl=fillable(cs,nowi,bl);if(J7.target!=null&&!fl.includes(J7.target))J7.target=null;
+ const tgt=J7.target!=null?J7.target:fl[0];
  let pi=tgt-1;while(pi>=0&&!cs[pi])pi--;const prev=pi>=0?cs[pi]:null;
  const chip=(c,s,mine)=>`<button data-c="${c}" data-s="${s}" class="${mine?'mine':''}" style="--jc:${colorOf(c,s)}">${s}</button>`;
  const askT=J7.range&&J7.range.length?`${slotT(J7.range[0])}–${slotT(J7.range[J7.range.length-1]+1)} · ${J7.range.length}칸`:`${slotT(tgt)}–${slotT(tgt+1)}`;
- const ask=bl.length?`<div class="selsheet nt open fillsheet"><div class="nh"><i class="ai aiempty"></i><b>빈젤리</b><span>${askT}</span><button class="nx" data-askopen="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="ask chg fill"><div class="ans" style="${chipCols()}">${baseList().map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}<button data-addopen="fill" class="addbtn">${J7.adding==='fill'?'✕':'＋ 추가'}</button></div>${addForm('fill')}</div></div>`:'';
+ const ask=fl.length?`<div class="selsheet nt open fillsheet"><div class="nh"><i class="ai aiempty"></i><b>빈젤리</b><span>${askT}</span><button class="nx" data-askopen="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="ask chg fill"><div class="ans" style="${chipCols()}">${baseList().map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}<button data-addopen="fill" class="addbtn">${J7.adding==='fill'?'✕':'＋ 추가'}</button></div>${addForm('fill')}</div></div>`:'';
  let SV=null,ranked;
  if(sc==='day'){const tot={};cs.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tot[k]=(tot[k]||0)+.5});ranked=Object.entries(tot).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]})}
  else{SV=scopeView(sc,J7.off);ranked=CATS.map(c=>[c,C[c].n,SV.agg[c]||0]).filter(x=>x[2]>0)}
@@ -1787,9 +1789,9 @@ function j7html(){
   const rlab=`<div class="molab">${rdD.getMonth()+1}월 ${rdD.getDate()}일</div>`;
   const tbars=barsOf([rc],0,'아직 채운 젤리가 없어요');
   const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div></div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''} ${bClass(k,SCS.indexOf(k),ix)}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
-  return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
+  return `${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${(pc=>CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}${pc?`<b class="kpct">${pc[k]}%</b>`:''}</span>`).join(''))(legendPct(ix))}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
- return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
+ return `${top}${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}
  <div class="pager ${J7.view==='log'&&sc==='day'?'lockx':''} ${J7.dslide||''}" id="j7pager">
   <div class="pg"><div class="jar ${sc}">${sc==='day'?`<div class="molab daylab">${viewDate().getMonth()+1}월 ${viewDate().getDate()}일</div>`+(J7.off<0&&!cs.some(e=>e&&!e.a)?'<div class="none7 dayempty">이날은 기록이 없어요</div>':sqRows(cs,nowi,start)):SV.html}</div></div>
   <div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar"><div class="rank">${bars}</div></div></div></div>
@@ -1932,7 +1934,7 @@ function rerender(){J7.drop=new Set();render()}
 
 function saveMemo(){memoWrite();const a=document.activeElement;if(a&&a.blur)a.blur();rerender()}
 function rangeHtml(i0,n){const R=J7.range;if(!R||!R.length)return '';let h='',z=0;while(z<n){if(R.includes(i0+z)){let w=1;while(z+w<n&&R.includes(i0+z+w))w++;h+=`<i class="rsel" style="left:${z/n*100}%;width:${w/n*100}%"></i>`;z+=w}else z++}return h}
-function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi));if(!bl.length)return;
+function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=fillable(cs,nowi,blanks(cs,nowi,gridStart(cs,nowi)));if(!bl.length)return;
  if(J7.range&&J7.range.length){const R=J7.range.filter(i=>bl.includes(i));J7.range=null;if(R.length){R.forEach(i=>setCell(vd,i,{c:v.c,s:v.s}));J7.drop=new Set(R);const nx=bl.find(i=>i>R[R.length-1]&&!R.includes(i));J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif();return}}
  const t=J7.target!=null&&bl.includes(J7.target)?J7.target:bl[0];setCell(vd,t,{c:v.c,s:v.s});J7.drop=new Set([t]);
  const nx=bl.find(i=>i>t);J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif()}
@@ -2013,7 +2015,7 @@ app.addEventListener('click',e=>{const T=e.target;
   if(b.dataset.cat){J7.mkCat=b.dataset.cat;rerender();return}
   if(b.dataset.mksave){const n=(J7.mkName||'').trim();if(!n){const i=document.getElementById('mkname');i&&i.focus();return}
    S.custom.push([J7.mkCat,n]);save();J7.making=false;J7.mkName='';rerender();return}
-  if(b.dataset.same){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi));const t=J7.target!=null&&bl.includes(J7.target)?J7.target:bl[0];let k=t-1;while(k>=0&&!cs[k])k--;if(k<0)return;fillAsk(cs[k]);return}
+  if(b.dataset.same){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=fillable(cs,nowi,blanks(cs,nowi,gridStart(cs,nowi)));const t=J7.target!=null&&bl.includes(J7.target)?J7.target:bl[0];let k=t-1;while(k>=0&&!cs[k])k--;if(k<0)return;fillAsk(cs[k]);return}
   if(b.dataset.c)fillAsk({c:b.dataset.c,s:b.dataset.s});return}
 });
 app.addEventListener('keydown',e=>{
