@@ -1615,6 +1615,14 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #app .rankjar .certbtn span{display:none}
 #app .rankjar .certbtn:active{transform:scale(.9);box-shadow:inset 0 -2px 4px rgba(0,0,0,.3)}
 
+/* 하단 줄: 단위 · 오늘은 그만 · 카메라(인증하기) */
+#app .tr-cta2:has(.tr-cam){grid-template-columns:1fr 1fr auto!important;gap:10px!important;align-items:stretch}
+#app .tr-cam{width:58px;min-height:52px;border:0;border-radius:22px;display:grid;place-items:center;color:#FFF8E8;cursor:pointer;background:radial-gradient(120% 90% at 30% 18%,#5C7A6B 0%,#35503F 45%,#253A30 100%);box-shadow:inset 0 -5px 8px rgba(0,0,0,.3),inset 0 3px 4px rgba(255,255,255,.22),0 4px 0 #17261F,0 8px 14px -6px rgba(37,58,48,.5);position:relative;overflow:hidden;transition:transform .12s}
+#app .tr-cam::after{content:"";position:absolute;left:10px;top:6px;width:40%;height:8px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+#app .tr-cam svg{width:24px;height:24px}
+#app .tr-cam:active{transform:translateY(3px) scale(.96);box-shadow:inset 0 -3px 6px rgba(0,0,0,.3),0 1px 0 #17261F}
+#app.thA .tr-cam{background:radial-gradient(120% 90% at 30% 18%,#FFF3B8,#F7CF5C 55%,#E9B43C);color:#14201B;box-shadow:inset 0 -5px 8px rgba(176,120,20,.35),inset 0 3px 4px rgba(255,255,255,.7),0 4px 0 #B88A22}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1628,7 +1636,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 11:43';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 11:44';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -1766,7 +1774,7 @@ function j7html(){
   const tall=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]),tr=tall.slice(0,6),tm=tr.length?tr[0][2]:1;
   const rlab=`<div class="molab">${rdD.getMonth()+1}월 ${rdD.getDate()}일</div>`;
   const tbars=barsOf([rc],0,'아직 채운 젤리가 없어요');
-  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div>${certCan()?`<button class="certbtn" data-cert="1" aria-label="인증하기">${CAM_SVG}<span>인증하기</span></button>`:''}</div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''} ${bClass(k,SCS.indexOf(k),ix)}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
+  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div></div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''} ${bClass(k,SCS.indexOf(k),ix)}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
   return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${(pc=>CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}${pc?`<b class="kpct">${pc[k]}%</b>`:''}</span>`).join(''))(legendPct(ix))}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
@@ -2218,7 +2226,7 @@ function verHtml(){const a=window.HARU_APPVER,w=window.WEBVER;return `<div class
 // ---- 인스타 인증: 사진 위에 「채운 시간」 젤리 막대를 얹어 9:16 이미지로 ----
 const CAM_SVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-1.8c.3-.4.7-.7 1.2-.7h2.6c.5 0 .9.3 1.2.7L15.8 6h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
 // the iOS app needs a build with camera permission (it injects HARU_CAM); the web always can
-function certCan(){return !plNative()||!!window.HARU_CAM}
+window.certCan=certCan;function certCan(){return !plNative()||!!window.HARU_CAM}
 function certRows(){const d=new Date(today0());d.setDate(d.getDate()+(J7.rday||0));const tt={};let tot=0;cellsOf(d).forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5;tot+=.5});
  const all=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return{c,s:sub,h}}).sort((a,b)=>b.h-a.h);return all.filter((x,i)=>i<6&&(i===0||x.h/tot>=.04))}
 function certPick(){let i=document.getElementById('certin');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='certin';i.style.display='none';document.body.appendChild(i);
@@ -2321,7 +2329,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
   <div class="tr-hrs">${curRunHtml(hrs)}${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta2"><button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
+function onFoot(){return `<div class="tr-cta2"><button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button>${window.certCan&&certCan()?`<button class="tr-cam" data-cert="1" aria-label="인증하기">${CAM_SVG}</button>`:''}</div>`}
 
 function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=cellsOf(dd),dend=t.date===dk(new Date())?nowSlot()+1:48;const w=[];for(let i=0;i<dend;i++)w.push([i,dc[i]]);const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;
