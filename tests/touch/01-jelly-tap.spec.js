@@ -1,5 +1,5 @@
 // 젤리를 눌렀을 때: 고치는 카드, 빈젤리 카드
-const { test, expect, state, today, filled, empty, partPoint, tap, tapAt, settle } = require('./helpers');
+const { test, expect, state, today, filled, empty, partPoint, tap, tapAt, settle, pressDown, moveTo, lift } = require('./helpers');
 
 test('채운 젤리를 누르면 고치는 카드가 열리고, 그대로 열려 있어요', async ({ app }) => {
   await tap(app, filled(app, 14), { fx: 0.6 }); // 업무 7:00–10:00, the part around 8:30
@@ -87,4 +87,15 @@ test('지금 시간의 젤리를 눌러 채우면 지금 칸에 채워져요', a
   const t = await today(app);
   expect(t[30], '지금(15:00) 칸이 채워져야 해요').toBe('친구');
   expect(t[22], '가장 오래된 빈칸에 채워지면 안 돼요').toBeUndefined();
+});
+
+test('손가락이 조금 미끄러진 가벼운 터치도 탭으로 쳐서 카드가 열려요', async ({ app }) => {
+  // a quick touch that slides ~20px sends no click from the browser; the app must still treat it as a tap
+  const p = await partPoint(filled(app, 14), 3, 6);
+  await pressDown(app, p.x, p.y, 30);
+  await moveTo(app, p.x, p.y, p.x - 20, p.y + 5, 4, 20);
+  await lift(app, p.x - 20, p.y + 5);
+  await settle(app, 600);
+  await expect(app.locator('.selsheet'), '살짝 미끄러진 터치에도 카드가 떠야 해요').toBeVisible();
+  expect((await state(app)).page, '화면이 옆으로 넘어가면 안 돼요').toBe(0);
 });
