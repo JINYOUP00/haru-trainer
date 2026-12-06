@@ -1659,7 +1659,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 20:09';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 20:20';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -2113,6 +2113,15 @@ function btnEdClick(q){let b;
  document.addEventListener('pointercancel',()=>{if(armed){J7.range=null;paint()}stop()},true);
  document.addEventListener('touchmove',e=>{if(armed&&e.cancelable)e.preventDefault()},{passive:false});
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar .j7.gray'))e.preventDefault()},true);
+})();
+// a light touch counts as a tap: when the finger slid a little (the browser then sends no click) but lifted quickly, press the jelly anyway
+(function(){let t0=0,x0=0,y0=0,el=null,far=false,gotClick=0;const LIM=24;
+ document.addEventListener('touchstart',e=>{el=null;if(e.touches.length!==1)return;const j=e.target.closest&&e.target.closest('#app .jar .j7[data-b],#app .jar .j7[data-e]');if(!j)return;el=j;far=false;t0=Date.now();x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchmove',e=>{if(el&&Math.hypot(e.touches[0].clientX-x0,e.touches[0].clientY-y0)>LIM)far=true},{passive:true});
+ document.addEventListener('click',e=>{if(e.isTrusted)gotClick=Date.now()},true);
+ document.addEventListener('touchcancel',()=>{el=null},{passive:true});
+ document.addEventListener('touchend',e=>{const j=el;el=null;if(!j||far||J7.dragging||Date.now()-t0>350)return;const t=e.changedTouches[0];if(Math.hypot(t.clientX-x0,t.clientY-y0)>LIM)return;const ended=Date.now();
+  setTimeout(()=>{if(gotClick>=ended-20||!j.isConnected||(J7.dragged&&Date.now()-J7.dragged<400))return;j.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:x0,clientY:y0,view:window}))},70)},{passive:true});
 })();
 // tap of feedback: the iOS app plays a real haptic; elsewhere a short vibration where the browser allows it
 // iOS app builds that know 'haptic' set HARU_HAPTIC; otherwise (Safari, older app builds) iOS 18+ gives a tick when a switch checkbox is toggled through its label
