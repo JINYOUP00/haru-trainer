@@ -2128,11 +2128,13 @@ function jFocus(el,more){document.querySelectorAll('#app .jar.jfocus').forEach(j
   el=b;b0=+b.dataset.b;n=+b.dataset.n||1;pid=e.pointerId;x0=e.clientX;y0=e.clientY;k0=k1=partAt(e.clientX);
   T=setTimeout(()=>{if(!el)return;armed=true;J7.dragging=true;const rn=runOf(cellsOf(viewDate()),b0);jFocus(el,[...document.querySelectorAll('#app .jar .j7.f[data-b]')].filter(x=>{const q=+x.dataset.b;return q>=rn.i&&q<rn.i+rn.n}));paint();haptic('medium')},420)},true);
  document.addEventListener('pointermove',e=>{if(!el||e.pointerId!==pid)return;if(!armed){if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop();return}const k=partAt(e.clientX);if(k!==k1){k1=k;paint();haptic('light')}},true);
- document.addEventListener('pointerup',e=>{if(!el)return;if(!armed){stop();return}const lo=Math.min(k0,k1),hi=Math.max(k0,k1),i=b0+lo,cnt=hi-lo+1;stop();J7.dragged=Date.now();
-  J7.imEdit=null;J7.imText=null;J7.sel={i,n:cnt,blk:runOf(cellsOf(viewDate()),b0)};J7.chg=false;J7.memo=true;J7.memoText=null;J7.askOpen=false;J7.range=null;rerender()},true);
+ const fin=e=>{if(!el)return;if(!armed){stop();return}const lo=Math.min(k0,k1),hi=Math.max(k0,k1),i=b0+lo,cnt=hi-lo+1;stop();J7.dragged=Date.now();
+  J7.imEdit=null;J7.imText=null;J7.sel={i,n:cnt,blk:runOf(cellsOf(viewDate()),b0)};J7.chg=false;J7.memo=true;J7.memoText=null;J7.askOpen=false;J7.range=null;rerender()};
+ document.addEventListener('pointerup',fin,true);
  document.addEventListener('pointercancel',()=>{if(!armed)stop()},true);
  document.addEventListener('touchmove',e=>{if(armed&&e.cancelable)e.preventDefault()},{passive:false});
- document.addEventListener('touchend',()=>{if(armed&&el){/* pointerup does the work */}},{passive:true});
+ // a long hold can end with pointercancel instead of pointerup: the lifted finger still finishes the pick
+ document.addEventListener('touchend',()=>{if(armed&&el)setTimeout(fin,0)},{passive:true});document.addEventListener('touchcancel',()=>{if(armed&&el)stop()},{passive:true});
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar'))e.preventDefault()},true);
  document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.jar'))e.preventDefault()},true);
  document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closest('.jar'))e.preventDefault()},true);
