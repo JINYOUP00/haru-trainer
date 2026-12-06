@@ -2649,69 +2649,48 @@ setTimeout(giftCheck,1400);document.addEventListener('visibilitychange',()=>{if(
 
 </script>
 <script>
-// ---- 집중 소리 (brown / pink / white noise): leftmost footer button; tap = on/off, long-press = pick sound + volume ----
-// Fades out on its own when the activity changes (「아니요」 → another jelly), the day ends, or after 2 hours.
+// ---- 마음 리셋 (before starting work): leftmost footer button plays a soft high tone for 60 seconds
+// while a jelly sits still and meditates, with the seconds counting down. Tap = start / stop. Long-press = volume.
 // In the iOS app (build with HARU_NOISE) the app plays it, so it keeps going with the screen locked.
 (function(){
-const KINDS={brown:{c:'#8A5A3C',fg:'#FFF3E2',trim:1},pink:{c:'#F0A2B4',fg:'#4A2330',trim:.62},white:{c:'#F3EEE2',fg:'#253A30',trim:.36}};
-const ORDER=['brown','pink','white'],MAX_MS=2*3600e3,KEY='haru-noise';
-let P={kind:'brown',vol:.3,tip:0};try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
-if(!KINDS[P.kind])P.kind='brown';
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(_){}};
-const NZ={on:false,s:undefined,t0:0};
+const SECS=60,HZ=8000,COL='#7FC3D9',FG='#14303A',KEY='haru-noise';
+let P={vol:.5,tip:0};let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
+Object.assign(P,st);if(st.v!==4){P.v=4;P.vol=.4}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(_){}};keep();
+const NZ={on:false,t0:0,tm:null};
 const native=()=>!!window.HARU_NOISE&&(()=>{try{return !!window.webkit.messageHandlers.haru}catch(_){return false}})();
 const post=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign({type:'noise'},o))}catch(_){}};
 
-// --- web engine: one looping buffer per kind, made on the phone (no sound files) ---
-let ctx=null,gain=null,src=null,bufs={};
-function makeBuf(kind){
- const sr=ctx.sampleRate,N=sr*8,F=sr|0,a=new Float32Array(N+F);
- let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,last=0;
- for(let i=0;i<N+F;i++){const w=Math.random()*2-1;
-  if(kind==='white')a[i]=w;
-  else if(kind==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;a[i]=b0+b1+b2+b3+b4+b5+b6+w*.5362;b6=w*.115926}
-  else{last=(last+.02*w)/1.02;a[i]=last}}
- const out=new Float32Array(N);for(let i=0;i<N;i++)out[i]=a[i];
- for(let i=0;i<F;i++){const k=i/F;out[i]=a[i]*Math.sqrt(k)+a[N+i]*Math.sqrt(1-k)} // seamless loop
- let m=0;for(let i=0;i<N;i++)m+=out[i]*out[i];const rms=Math.sqrt(m/N)||1;
- const g=.18/rms;for(let i=0;i<N;i++)out[i]=Math.max(-1,Math.min(1,out[i]*g));
- const b=ctx.createBuffer(1,N,sr);b.copyToChannel(out,0);return b}
-const level=()=>Math.pow(P.vol,1.6)*KINDS[P.kind].trim*1.6;
+// --- web engine: a pure high tone (sine), faded in and out so it never clicks ---
+let ctx=null,gain=null,osc=null;
+const level=()=>Math.pow(P.vol,1.5)*.18; // a pure tone sounds loud: keep it soft
 function webPlay(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){} // play with the silent switch on
  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
  if(ctx.state==='suspended')ctx.resume();
- const t=ctx.currentTime,old=src;
- src=ctx.createBufferSource();src.buffer=bufs[P.kind]||(bufs[P.kind]=makeBuf(P.kind));src.loop=true;
- if(old){const g2=ctx.createGain();g2.gain.value=1;try{old.disconnect();old.connect(g2)}catch(_){}g2.connect(gain);g2.gain.setTargetAtTime(0,t,.25);setTimeout(()=>{try{old.stop()}catch(_){}},1500)}
- src.connect(gain);src.start();
- gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(level(),t+(old?.6:3))}
+ if(!osc){osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=HZ;osc.connect(gain);osc.start()}
+ const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(level(),t+2)}
 function webVol(){if(!ctx)return;const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(level(),t,.08)}
-function webStop(slow){if(!ctx||!src)return;const t=ctx.currentTime,s=src,d=slow?6:.8;src=null;
- gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+d);setTimeout(()=>{try{s.stop()}catch(_){}},d*1000+100)}
+function webStop(d){if(!ctx||!osc)return;const t=ctx.currentTime,o=osc;osc=null;
+ gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+d);
+ setTimeout(()=>{try{o.stop()}catch(_){}if(!osc)try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(_){}},d*1000+100)}
 
-// --- what is being done right now (last filled jelly up to now) ---
-function curAct(){try{if(!S.train||S.train.ended)return null;const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.s)return x.s}}catch(_){}return null}
+function start(){NZ.on=true;NZ.t0=Date.now();clearTimeout(NZ.tm);
+ if(native())post({on:true,kind:'tone',vol:P.vol,secs:SECS});else webPlay();medOpen();
+ // the tone fades out over the last 3 seconds; the jelly finishes at 0
+ NZ.tm=setTimeout(()=>{if(!NZ.on)return;if(native())post({on:false,slow:true,fade:3});else webStop(3)},(SECS-3)*1000);
+ paint()}
+function stop(d){if(!NZ.on)return;NZ.on=false;clearTimeout(NZ.tm);if(native())post({on:false,slow:d>1,fade:d||.6});else webStop(d||.6);medClose(d>1);paint()}
+function setVol(v){P.vol=v;keep();if(!NZ.on)return;if(native())post({on:true,kind:'tone',vol:v,secs:Math.max(3,SECS-(Date.now()-NZ.t0)/1000)});else webVol()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NZ.on&&Date.now()-NZ.t0>SECS*1000){NZ.on=false;paint()}});
+window.haruNoise={stopped(){NZ.on=false;clearTimeout(NZ.tm);medClose(true);paint()}};
 
-function start(){NZ.on=true;NZ.t0=Date.now();NZ.s=curAct();
- if(native())post({on:true,kind:P.kind,vol:P.vol});else webPlay();
- if(!P.tip){P.tip=1;keep();tip()}paint()}
-function stop(slow){if(!NZ.on)return;NZ.on=false;if(native())post({on:false,slow:!!slow});else webStop(slow);paint()}
-function setKind(k){P.kind=k;keep();if(!NZ.on)return start();if(native())post({on:true,kind:k,vol:P.vol});else webPlay();paint()}
-function setVol(v){P.vol=v;keep();if(!NZ.on)return;if(native())post({on:true,kind:P.kind,vol:v});else webVol()}
-function check(){if(!NZ.on)return;
- if(Date.now()-NZ.t0>MAX_MS)return stop(true);
- if(!S.train||S.train.ended)return stop(true);
- const a=curAct();if(NZ.s==null){NZ.s=a;return}
- if(a&&a!==NZ.s)stop(true)}
-setInterval(check,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(check,600)});
-// the app stopped it by itself (2 hours / another jelly picked on the lock screen)
-window.haruNoise={stopped(){NZ.on=false;paint()}};
-
-// --- button ---
-const BARS=[5,9,13,9,5];
-const svg=()=>`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">${BARS.map((h,i)=>`<rect class="nzb" style="--d:${i*.13}s" x="${3.2+i*3.8}" y="${12-h/2}" width="2.2" height="${h}" rx="1.1" fill="currentColor"/>`).join('')}</svg>`;
-window.nzBtn=()=>`<button class="tr-cam tr-noise${NZ.on?' on':''}" data-noise="1" aria-label="집중 소리" style="${NZ.on?`--nzc:${KINDS[P.kind].c};--nzf:${KINDS[P.kind].fg}`:''}">${svg()}</button>`;
-function paint(){document.querySelectorAll('.tr-noise').forEach(b=>{b.outerHTML=nzBtn()});const p=document.getElementById('nzPick');if(p)fillPick(p)}
+// --- button: off = plain, flat bars; on = blue, moving bars + a ring that runs down the 60 s ---
+const BARS=[6,11,16,11,6],FLAT=[3,3,3,3,3];
+const svg=()=>`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">${(NZ.on?BARS:FLAT).map((h,i)=>`<rect class="nzb" style="--d:${i*.13}s" x="${3.2+i*3.8}" y="${12-h/2}" width="2.2" height="${h}" rx="1.1" fill="currentColor"/>`).join('')}</svg>`;
+const ring=()=>NZ.on?`<svg class="nzr" viewBox="0 0 52 52" aria-hidden="true" style="animation-duration:${SECS}s;animation-delay:-${((Date.now()-NZ.t0)/1000).toFixed(2)}s"><rect x="2.5" y="2.5" width="47" height="47" rx="18" pathLength="100"/></svg>`:'';
+window.nzBtn=()=>`<button class="tr-cam tr-noise${NZ.on?' on':''}" data-noise="1" aria-label="마음 리셋" aria-pressed="${NZ.on}" style="--nzc:${COL};--nzf:${FG}">${svg()}${ring()}</button>`;
+function paint(){document.querySelectorAll('.tr-noise').forEach(b=>{b.outerHTML=nzBtn()})}
 
 let pressT=null,longed=false;
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-noise]');if(!b)return;longed=false;clearTimeout(pressT);
@@ -2719,52 +2698,89 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(pressT),true));
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-noise]'))e.preventDefault()},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-noise]');if(!b)return;e.stopPropagation();e.preventDefault();
- if(longed){longed=false;return}NZ.on?stop(false):start()},true);
+ if(longed){longed=false;return}NZ.on?stop(.6):start()},true);
 
-// --- picker: 3 sound jellies + volume ---
-function fillPick(p){p.innerHTML=`<div class="nzk">${ORDER.map(k=>`<button data-nzk="${k}" class="${P.kind===k&&NZ.on?'on':''}${P.kind===k?' sel':''}" style="--c:${KINDS[k].c}" aria-label="${({brown:'브라운 노이즈',pink:'핑크 노이즈',white:'화이트 노이즈'})[k]}"><i></i></button>`).join('')}</div>
-<div class="nzv"><span class="nzq"></span><input type="range" min="5" max="100" value="${Math.round(P.vol*100)}" aria-label="소리 크기"><span class="nzl"></span></div>`;
- p.querySelector('input').addEventListener('input',e=>setVol(e.target.value/100))}
+
+// --- 60 s meditation: the jelly of what you're doing sits still, eyes closed, breathing slowly ---
+function jellyCol(){try{const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.c)return JC[x.c]||JC.grow}}catch(_){}return JC.grow}
+let medT=null;
+function medOpen(){medClose(false,true);const m=document.createElement('div');m.id='nzMed';const c=jellyCol();
+ m.innerHTML=`<div class="nzm-in" style="--j:${c};--d:${SECS}s">
+  <svg class="nzm-ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" class="bg"/><circle cx="110" cy="110" r="100" class="fg" pathLength="100"/></svg>
+  <div class="nzm-glow"></div>
+  <div class="nzm-jelly"><b><i class="ce"></i><i class="ce"></i><i class="cm"></i><i class="ck"></i><i class="ck r"></i></b><span class="nzm-sh"></span></div>
+  <div class="nzm-n">${SECS}</div></div>`;
+ document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('show'));
+ m.addEventListener('click',()=>stop(.6));
+ const tick=()=>{const left=Math.max(0,Math.ceil(SECS-(Date.now()-NZ.t0)/1000));const n=m.querySelector('.nzm-n');if(n)n.textContent=left;if(left<=0)return medDone()};
+ clearInterval(medT);medT=setInterval(tick,250)}
+function medDone(){clearInterval(medT);const m=document.getElementById('nzMed');if(!m)return;m.classList.add('done');stop(1.5)}
+function medClose(soft,now){clearInterval(medT);const m=document.getElementById('nzMed');if(!m)return;
+ if(now){m.remove();return}if(soft)m.classList.add('done');setTimeout(()=>{m.classList.remove('show');setTimeout(()=>m.remove(),500)},soft?1200:0)}
+
+// --- long-press: volume ---
 function openPick(){closePick();const b=document.querySelector('.tr-noise');if(!b)return;const r=b.getBoundingClientRect();
  const bg=document.createElement('div');bg.id='nzBg';document.body.appendChild(bg);
- const p=document.createElement('div');p.id='nzPick';fillPick(p);document.body.appendChild(p);
+ const p=document.createElement('div');p.id='nzPick';
+ p.innerHTML=`<div class="nzv"><span class="nzq"></span><input type="range" min="5" max="100" value="${Math.round(P.vol*100)}" aria-label="소리 크기"><span class="nzl"></span></div>`;
+ document.body.appendChild(p);p.querySelector('input').addEventListener('input',e=>setVol(e.target.value/100));
  p.style.left=Math.max(12,r.left-4)+'px';p.style.bottom=(innerHeight-r.top+12)+'px';
- bg.addEventListener('pointerdown',e=>{e.preventDefault();closePick()});
- p.addEventListener('click',e=>{const k=e.target.closest('[data-nzk]');if(k)setKind(k.dataset.nzk)})}
+ bg.addEventListener('pointerdown',e=>{e.preventDefault();closePick()})}
 function closePick(){['nzPick','nzBg'].forEach(id=>{const x=document.getElementById(id);if(x)x.remove()})}
 
 function tip(){const b=document.querySelector('.tr-noise');if(!b)return;const r=b.getBoundingClientRect();const t=document.createElement('div');t.className='nztip';t.textContent='작게 들을 때 가장 좋아요';
  t.style.left=Math.max(12,r.left-4)+'px';t.style.bottom=(innerHeight-r.top+12)+'px';document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2600);setTimeout(()=>t.remove(),3200)}
-
 document.querySelectorAll('.tr-cta2').forEach(f=>{if(!f.querySelector('.tr-noise'))f.insertAdjacentHTML('afterbegin',nzBtn())});
 })();
 </script>
 <style>
 #app .tr-cta2:has(.tr-noise){grid-template-columns:auto 1fr 1fr auto!important}
 #app .tr-cta2:has(.tr-noise):not(:has([data-cert])){grid-template-columns:auto 1fr 1fr!important}
-#app .tr-cam.tr-noise{width:52px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #app .tr-cta2:has(.tr-noise):has([data-cert]){gap:8px!important}
-#app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-size:16px!important;letter-spacing:-.2px;padding-left:4px!important;padding-right:4px!important}
+#app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-size:16px!important;padding-left:4px!important;padding-right:4px!important}
 #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-cam{width:52px}
 html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-size:min(16px,3.7vw)!important}
-#app .tr-noise .nzb{opacity:.55;transform-box:fill-box;transform-origin:center}
-#app .tr-noise.on{background:var(--nzc)!important;color:var(--nzf)!important}
-#app .tr-noise.on .nzb{opacity:1;animation:nzw 1.6s ease-in-out var(--d) infinite}
+#app .tr-cam.tr-noise{width:52px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#app .tr-cam.tr-noise:not(.on){background:var(--tsurf,#F1E9DA)!important;color:var(--tsfg,#253A30)!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.06)!important}
+#app .tr-noise .nzb{opacity:.45;transform-box:fill-box;transform-origin:center}
+#app .tr-noise.on{background:var(--nzc)!important;color:var(--nzf)!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)!important}
+#app .tr-noise.on .nzb{opacity:1;animation:nzw 1.1s ease-in-out var(--d) infinite}
+#app .tr-noise .nzr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#14303A;stroke-width:3;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:0;animation-name:nzring;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes nzring{to{stroke-dashoffset:100}}
 @keyframes nzw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
 @media (prefers-reduced-motion:reduce){#app .tr-noise.on .nzb{animation:none}}
 #nzBg{position:fixed;inset:0;z-index:80}
-#nzPick{position:fixed;z-index:81;background:#FFFDF7;border-radius:24px;padding:14px 14px 12px;box-shadow:0 12px 30px -8px rgba(37,58,48,.35),0 2px 0 rgba(37,58,48,.06);animation:nzin .18s ease-out;width:212px}
+#nzPick{position:fixed;z-index:81;background:#FFFDF7;border-radius:22px;padding:12px 16px;box-shadow:0 12px 30px -8px rgba(37,58,48,.35),0 2px 0 rgba(37,58,48,.06);animation:nzin .18s ease-out;width:200px}
 @keyframes nzin{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
-#nzPick .nzk{display:flex;gap:12px;justify-content:space-between}
-#nzPick .nzk button{width:56px;height:56px;border:0;border-radius:18px;background:var(--c);cursor:pointer;position:relative;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 3px 3px rgba(255,255,255,.35);transition:transform .12s}
-#nzPick .nzk button:active{transform:scale(.94)}
-#nzPick .nzk button.sel{outline:3px solid #253A30;outline-offset:3px}
-#nzPick .nzk button i{position:absolute;left:9px;top:7px;width:38%;height:7px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0))}
-#nzPick .nzv{display:flex;align-items:center;gap:8px;margin-top:14px}
+#nzPick .nzv{display:flex;align-items:center;gap:8px}
 #nzPick .nzv span{flex:none;border-radius:50%;background:#253A30}
 #nzPick .nzq{width:6px;height:6px;opacity:.5}
 #nzPick .nzl{width:12px;height:12px;opacity:.8}
 #nzPick input[type=range]{flex:1;accent-color:#253A30;height:28px;margin:0}
+#nzMed{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(251,247,239,.96);opacity:0;transition:opacity .5s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#nzMed.show{opacity:1}
+#nzMed .nzm-in{position:relative;width:240px;height:240px;display:grid;place-items:center}
+#nzMed .nzm-ring{position:absolute;inset:10px;width:220px;height:220px;transform:rotate(-90deg)}
+#nzMed .nzm-ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+#nzMed .nzm-ring .bg{stroke:rgba(37,58,48,.08)}
+#nzMed .nzm-ring .fg{stroke:var(--j);stroke-dasharray:100 100;stroke-dashoffset:0;animation:nzring var(--d) linear forwards}
+#nzMed .nzm-glow{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--j) 30%,transparent),transparent 70%);animation:nzbreath 6s ease-in-out infinite}
+#nzMed .nzm-jelly{position:relative;width:112px;height:96px;animation:nzbreath 6s ease-in-out infinite;transform-origin:50% 100%}
+#nzMed .nzm-jelly b{position:absolute;inset:0;border-radius:46% 46% 40% 40%/56% 56% 44% 44%;background:radial-gradient(110% 90% at 32% 22%,color-mix(in srgb,var(--j) 55%,#fff) 0%,var(--j) 52%,color-mix(in srgb,var(--j) 80%,#000) 100%);box-shadow:inset 0 -8px 12px rgba(0,0,0,.14),inset 0 6px 8px rgba(255,255,255,.35)}
+#nzMed .nzm-jelly b::after{content:"";position:absolute;left:18px;top:10px;width:36%;height:13px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+#nzMed .ce{position:absolute;top:44px;width:16px;height:8px;border:2.6px solid #253A30;border-top:0;border-radius:0 0 16px 16px;left:30px}
+#nzMed .ce+.ce{left:auto;right:30px}
+#nzMed .cm{position:absolute;top:60px;left:50%;width:10px;height:3px;margin-left:-5px;border-radius:3px;background:#253A30;opacity:.7}
+#nzMed .ck{position:absolute;top:56px;left:18px;width:14px;height:7px;border-radius:50%;background:rgba(255,140,140,.35)}
+#nzMed .ck.r{left:auto;right:18px}
+#nzMed .nzm-sh{position:absolute;left:14%;right:14%;bottom:-12px;height:10px;border-radius:50%;background:rgba(37,58,48,.12);animation:nzsh 6s ease-in-out infinite}
+#nzMed .nzm-n{position:absolute;bottom:-46px;left:0;right:0;text-align:center;font-family:var(--tdisp);font-size:30px;color:#253A30;opacity:.75;font-variant-numeric:tabular-nums}
+#nzMed.done .ce{height:12px;width:12px;border:0;border-radius:50%;background:#253A30;top:42px;margin:0 2px}
+#nzMed.done .nzm-jelly{animation:nzpop .6s ease-out}
+@keyframes nzbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.06,1.04)}}
+@keyframes nzsh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(1.08);opacity:.7}}
+@keyframes nzpop{0%{transform:scale(1)}40%{transform:scale(1.12,.9)}70%{transform:scale(.96,1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#nzMed .nzm-jelly,#nzMed .nzm-glow,#nzMed .nzm-sh{animation:none}}
 .nztip{position:fixed;z-index:81;background:#253A30;color:#FFF8E8;font-size:14px;padding:9px 13px;border-radius:14px;transition:opacity .5s;pointer-events:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .nztip.out{opacity:0}
 </style>

@@ -43,26 +43,50 @@ final class Noise {
         var gain: Float = 0       // current (smoothed)
         var want: Float = 0       // where gain is heading
         var step: Float = 0.00001 // change per sample
+        var hpA: Float = 0.9845, hx: Float = 0, hy: Float = 0 // 120 Hz high-pass
+        var seed: UInt32 = 2463534242
+        var h2Prev: Float = 0
+        var ph: Float = 0, phInc: Float = 8000 / 48000
+        var h2A: Float = 0.79, h2x1: Float = 0, h2y1: Float = 0, h2y2: Float = 0 // 2 kHz high-pass, twice (high sound)
         mutating func next() -> Float {
-            let w = Float.random(in: -1...1)
+            // fast random (no system calls on the audio thread)
+            seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5
+            let w = Float(seed) / Float(UInt32.max) * 2 - 1
             var x: Float
             switch kind {
+            case 4:
+                // soft pure high tone (마음 리셋)
+                ph += phInc; if ph > 1 { ph -= 1 }
+                let t = sinf(2 * Float.pi * ph)
+                if gain < want { gain = min(want, gain + step) } else if gain > want { gain = max(want, gain - step) }
+                return t * gain
+            case 3:
+                // bright high-frequency hiss: white noise with everything under ~2 kHz cut away
+                h2y1 = h2A * (h2y1 + w - h2x1); let prev = h2y2
+                h2y2 = h2A * (h2y2 + h2y1 - h2Prev); h2Prev = h2y1; h2x1 = w
+                _ = prev
+                x = h2y2 * 0.48
+                if gain < want { gain = min(want, gain + step) } else if gain > want { gain = max(want, gain - step) }
+                return max(-1, min(1, x * gain))
             case 2:
-                x = w * 0.18
+                x = w
             case 1:
                 b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759
                 b2 = 0.969 * b2 + w * 0.153852; b3 = 0.8665 * b3 + w * 0.3104856
                 b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898
-                x = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.06; b6 = w * 0.115926
+                x = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362; b6 = w * 0.115926
             default:
-                last = (last + 0.02 * w) / 1.02; x = last * 1.6
+                last = (last + 0.02 * w) / 1.02; x = last
             }
+            // cut the deepest rumble (phone speakers can't play it), then even out loudness
+            hy = hpA * (hy + x - hx); hx = x
+            x = hy * (kind == 0 ? 4.7 : kind == 1 ? 0.152 : 0.35)
             if gain < want { gain = min(want, gain + step) } else if gain > want { gain = max(want, gain - step) }
             return max(-1, min(1, x * gain))
         }
     }
 
-    private static let trim: [String: Float] = ["brown": 1, "pink": 0.62, "white": 0.36]
+    private static let trim: [String: Float] = ["brown": 1, "pink": 0.8, "white": 0.55, "high": 0.8 / 1.1, "tone": 1]
     private static let limit: TimeInterval = 2 * 3600
     private static var rate: Float { let r = AVAudioSession.sharedInstance().sampleRate; return Float(r > 0 ? r : 44100) }
 
@@ -72,27 +96,37 @@ final class Noise {
         DispatchQueue.main.async {
             if on {
                 let k = body["kind"] as? String ?? "brown"
-                let v = (body["vol"] as? NSNumber)?.floatValue ?? 0.3
-                self.play(kind: k, vol: v)
+                let v = (body["vol"] as? NSNumber)?.floatValue ?? 0.5
+                let secs = (body["secs"] as? NSNumber)?.doubleValue
+                self.play(kind: k, vol: v, secs: secs)
             } else {
-                self.stop(slow: body["slow"] as? Bool ?? false)
+                let fade = (body["fade"] as? NSNumber)?.floatValue
+                self.stop(slow: body["slow"] as? Bool ?? false, fade: fade)
             }
         }
     }
 
-    private func level(_ vol: Float) -> Float { pow(max(0, min(1, vol)), 1.6) * (Noise.trim[kind] ?? 1) * 1.6 }
+    private func level(_ vol: Float) -> Float {
+        if kind == "tone" { return pow(max(0, min(1, vol)), 1.5) * 0.18 }
+        return pow(max(0, min(1, vol)), 1.4) * (Noise.trim[kind] ?? 1) * 1.1
+    }
 
-    private func play(kind k: String, vol: Float) {
+    private func play(kind k: String, vol: Float, secs: Double? = nil) {
         let wasOn = isOn
         kind = Noise.trim[k] != nil ? k : "brown"
         target = level(vol)
-        let kindIndex = ["brown": 0, "pink": 1, "white": 2][kind] ?? 0
+        let kindIndex = ["brown": 0, "pink": 1, "white": 2, "high": 3, "tone": 4][kind] ?? 0
         if !wasOn {
             do {
                 try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
                 try AVAudioSession.sharedInstance().setActive(true)
             } catch { return }
             let sr = Noise.rate
+            let rc = 1 / (2 * Float.pi * 120)
+            g.pointee.hpA = rc / (rc + 1 / sr)
+            let rc2 = 1 / (2 * Float.pi * 2000)
+            g.pointee.h2A = rc2 / (rc2 + 1 / sr)
+            g.pointee.phInc = 8000 / sr
             if node == nil {
                 let n = AVAudioSourceNode { [unowned self] _, _, frameCount, abl -> OSStatus in
                     let bufs = UnsafeMutableAudioBufferListPointer(abl)
@@ -114,7 +148,8 @@ final class Noise {
             do { try engine.start() } catch { return }
             isOn = true
             limitTimer?.invalidate()
-            limitTimer = Timer.scheduledTimer(withTimeInterval: Noise.limit, repeats: false) { [weak self] _ in self?.autoStop() }
+            // a timed sound (마음 리셋 60 s) ends a little after the screen's own fade; otherwise the 2-hour limit
+            limitTimer = Timer.scheduledTimer(withTimeInterval: secs.map { $0 + 1 } ?? Noise.limit, repeats: false) { [weak self] _ in self?.autoStop() }
         } else if g.pointee.kind != kindIndex {
             let sr = Noise.rate
             // switch sound: dip down, change, come back
@@ -129,12 +164,12 @@ final class Noise {
         }
     }
 
-    private func stop(slow: Bool) {
+    private func stop(slow: Bool, fade: Float? = nil) {
         guard isOn else { return }
         isOn = false
         limitTimer?.invalidate()
         let sr = Noise.rate
-        let secs: Float = slow ? 6 : 0.8
+        let secs: Float = fade ?? (slow ? 6 : 0.8)
         g.pointee.want = 0; g.pointee.step = max(g.pointee.gain, 0.0001) / (sr * secs)
         fadeTimer?.invalidate()
         fadeTimer = Timer.scheduledTimer(withTimeInterval: TimeInterval(secs) + 0.2, repeats: false) { [weak self] _ in
