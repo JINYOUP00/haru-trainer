@@ -2727,11 +2727,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 // --- 60 s meditation: the jelly of what you're doing sits still, eyes closed, breathing slowly ---
 function jellyCol(){try{const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.c)return colorOf(x.c,x.s)||JC.grow}}catch(_){}return JC.grow}
+// highlight: a soft curved streak that follows the jelly's round top-left, plus a small glint
+const HL='<defs><filter id="nzhb"><feGaussianBlur stdDeviation="1.1"/></filter></defs><path d="M31 55 Q37 27 74 17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8" filter="url(#nzhb)"/><circle cx="118" cy="35" r="3.2" fill="#fff" opacity=".8"/>';
 let medT=null;const fmt=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
 function medOpen(){medClose(false,true);const m=document.createElement('div');m.id='nzMed';const c=jellyCol();
  m.innerHTML=`<div class="nzm-in ${MODES[P.mode].kind}" style="--j:${c};--d:${SECS}s;--ink:${c===JC.work?'#F4F0E7':'#253A30'}">
   <svg class="nzm-ring" viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="134" class="bg"/><circle cx="140" cy="140" r="134" class="fg" pathLength="100"/></svg>
-    <div class="nzm-jelly"><b><i class="ce"></i><i class="ce"></i><i class="cm"></i></b><span class="nzm-sh"></span></div>
+    <div class="nzm-jelly"><b><svg class="hl" viewBox="0 0 158 142" aria-hidden="true">${HL}</svg><i class="ce"></i><i class="ce"></i><i class="cm"></i></b><span class="nzm-sh"></span></div>
   <div class="nzm-t" translate="no">mind reset</div><div class="nzm-n">${fmt(SECS)}</div></div>`;
  document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('show'));
  m.addEventListener('click',()=>stop(.6));
@@ -2790,22 +2792,21 @@ html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-s
 @keyframes nzfill{to{stroke-dashoffset:0}}
 #nzMed .nzm-jelly{position:relative;width:158px;height:142px;margin-top:-6px;animation:nzbreath 6s ease-in-out infinite;transform-origin:50% 100%}
 #nzMed .nzm-jelly b{position:absolute;inset:0;border-radius:50% 50% 47% 47%/56% 56% 44% 44%;background:radial-gradient(95% 95% at 36% 26%,color-mix(in srgb,var(--j) 70%,#fff) 0%,var(--j) 46%,color-mix(in srgb,var(--j) 72%,#2a2a2a) 100%);box-shadow:inset 0 -12px 14px rgba(0,0,0,.2),inset 0 -3px 5px rgba(255,255,255,.22),inset 0 7px 9px rgba(255,255,255,.3);overflow:hidden}
-#nzMed .nzm-jelly b::before{content:"";position:absolute;left:19%;top:9%;width:34%;height:9%;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.25));transform:rotate(-14deg)}
-#nzMed .nzm-jelly b::after{content:"";position:absolute;right:15%;top:20%;width:6%;height:5%;border-radius:50%;background:rgba(255,255,255,.75)}
+#nzMed .nzm-jelly .hl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #nzMed .ce{position:absolute;top:69px;left:49px;width:19px;height:10px;border:2px solid #fff;border-top:0;border-radius:0 0 21px 21px;box-sizing:border-box}
 #nzMed .ce+.ce{left:auto;right:49px}
 #nzMed .cm{position:absolute;top:88px;left:50%;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:#fff}
 #nzMed .nzm-sh{position:absolute;left:25%;right:25%;bottom:-22px;height:12px;border-radius:50%;background:rgba(0,0,0,.22);animation:nzsh 6s ease-in-out infinite}
-#nzMed .nzm-n{position:absolute;bottom:-58px;left:0;right:0;text-align:center;font-family:var(--tdisp);font-size:28px;color:#fff;opacity:.85;font-variant-numeric:tabular-nums}
+#nzMed .nzm-n{position:absolute;bottom:-58px;left:0;right:0;text-align:center;font-family:"Jua","Noto Sans KR",sans-serif;font-size:28px;color:#fff;opacity:.85;font-variant-numeric:tabular-nums}
 #nzMed.done .ce{height:10px;width:10px;border:0;border-radius:50%;background:#fff;top:67px;margin:0 5px}
-#nzMed .nzm-t{position:absolute;top:-64px;left:0;right:0;text-align:center;font-family:var(--tdisp);font-size:26px;letter-spacing:1.5px;color:#fff;opacity:.92}
+#nzMed .nzm-t{position:absolute;top:-66px;left:0;right:0;text-align:center;font-family:"Jua","Noto Sans KR",sans-serif;font-size:28px;letter-spacing:.5px;color:#fff;opacity:.95}
 #nzMed.done .nzm-jelly{animation:nzpop .6s ease-out}
 @keyframes nzbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.13,1.1)}}
 @keyframes nzsh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(1.16);opacity:.65}}
 @keyframes nzpop{0%{transform:scale(1)}40%{transform:scale(1.12,.9)}70%{transform:scale(.96,1.06)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#nzMed .nzm-jelly,#nzMed .nzm-sh{animation:none}}
 #nzPick .nzk{display:flex;gap:8px;margin-bottom:10px}
-#nzPick .nzk button{flex:1;border:0;border-radius:16px;padding:9px 0 7px;background:#F1E9DA;color:#253A30;cursor:pointer;display:grid;gap:1px;font-family:var(--tdisp);box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
+#nzPick .nzk button{flex:1;border:0;border-radius:16px;padding:9px 0 7px;background:#F1E9DA;color:#253A30;cursor:pointer;display:grid;gap:1px;font-family:"Jua","Noto Sans KR",sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
 #nzPick .nzk button b{font-size:19px;font-weight:400}
 #nzPick .nzk button small{font-size:11px;opacity:.6;font-family:inherit}
 #nzPick .nzk button.sel{background:#7FC3D9;color:#14303A;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
