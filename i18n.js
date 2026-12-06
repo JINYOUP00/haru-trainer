@@ -258,6 +258,7 @@
     "선물": ["Gift", "プレゼント", "礼物", "Regalo", "Cadeau"],
     "꾸준히 쌓아 온 젤리예요. 정말 잘했어요!": ["Jellies you stacked day by day. Great job!", "コツコツ積んできたゼリーです。よくがんばりました！", "这是你一点点堆起来的果冻。真棒！", "Gelatinas que fuiste sumando. ¡Muy bien!", "Des gelées empilées jour après jour. Bravo !"],
     "되돌리기": ["Undo", "元に戻す", "撤销", "Deshacer", "Annuler"],
+    "돌아가기": ["Back", "戻る", "返回", "Volver", "Retour"],
     "친구들이 지금 뭐 하는지": ["What your friends are doing now", "友だちがいま何をしているか", "朋友们现在在做什么", "Lo que hacen tus amigos ahora", "Ce que font vos amis en ce moment"],
     "광장에서 볼 수 있어요": ["shows up in the Plaza", "広場で見られます", "都能在广场看到", "aparece en la plaza", "apparaît sur la place"],
     "광장에서 쓸 내 아이디를 먼저 정해요": ["First, pick your Plaza ID", "まず広場で使うIDを決めましょう", "先定一个广场ID", "Primero elige tu ID de la plaza", "D'abord, choisissez votre ID"],

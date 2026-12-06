@@ -1573,6 +1573,10 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #undot.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #undot button{border:0;border-radius:12px;padding:8px 12px;font:inherit;font-weight:800;background:#F7CF5C;color:#253A30;cursor:pointer}
 
+/* 다른 날 기록 보기 → 눈에 띄는 「돌아가기」 */
+#app .tr-back.tr-back2{display:inline-flex;align-items:center;gap:6px;padding:9px 16px 9px 12px;margin:2px 0 6px;border-radius:999px;background:var(--tacc,#F7CF5C);color:var(--tonacc,#253A30);font-size:15px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+#app .tr-back.tr-back2:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -2244,7 +2248,7 @@ j7html=function(){const v=view();const box=document.getElementById('v7in');box.c
  if(v==='summary')return summaryHtml();
  J7.swipe=v==='on';
  if(v==='on'){if(!J7.scope)J7.scope='day';J7.off=0;return onHead()+baseHtml()+onFoot()}
- return `<button class="tr-back" data-train-back="1">‹ 하루젤리</button>`+baseHtml()};
+ return `<button class="tr-back tr-back2" data-train-back="1"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>돌아가기</button>`+baseHtml()};
 
 // hourly question only while training is on
 const baseTick=tick;
