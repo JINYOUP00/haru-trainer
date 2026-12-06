@@ -1659,7 +1659,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 20:20';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 20:40';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -2735,14 +2735,15 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 
 // --- 60 s meditation: the jelly of what you're doing sits still, eyes closed, breathing slowly ---
-function jellyCol(){try{const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.c)return JC[x.c]||JC.grow}}catch(_){}return JC.grow}
-let medT=null;const fmt=x=>SECS>60?`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`:String(x);
+function jellyCol(){try{const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.c)return colorOf(x.c,x.s)||JC.grow}}catch(_){}return JC.grow}
+// highlight: a thin rim light around the jelly's round top, plus a short curved streak
+const HL='<defs><filter id="nzh1"><feGaussianBlur stdDeviation="1.1"/></filter><filter id="nzh2"><feGaussianBlur stdDeviation="2.2"/></filter><linearGradient id="nzrg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".75"/><stop offset=".7" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M20 62 C24 30 50 9 79 9 C108 9 134 30 138 62" fill="none" stroke="url(#nzrg)" stroke-width="4" stroke-linecap="round" filter="url(#nzh2)"/><path d="M38 44 Q44 28 62 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75" filter="url(#nzh1)"/>';
+let medT=null;const fmt=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
 function medOpen(){medClose(false,true);const m=document.createElement('div');m.id='nzMed';const c=jellyCol();
  m.innerHTML=`<div class="nzm-in ${MODES[P.mode].kind}" style="--j:${c};--d:${SECS}s;--ink:${c===JC.work?'#F4F0E7':'#253A30'}">
-  <svg class="nzm-ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" class="bg"/><circle cx="110" cy="110" r="100" class="fg" pathLength="100"/></svg>
-  <div class="nzm-glow"></div>
-  <div class="nzm-jelly"><b><i class="ce"></i><i class="ce"></i><i class="cm"></i><i class="ck"></i><i class="ck r"></i></b><span class="nzm-sh"></span></div>
-  <div class="nzm-n">${fmt(SECS)}</div></div>`;
+  <svg class="nzm-ring" viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="134" class="bg"/><circle cx="140" cy="140" r="134" class="fg" pathLength="100"/></svg>
+    <div class="nzm-jelly"><b><svg class="hl" viewBox="0 0 158 142" aria-hidden="true">${HL}</svg><i class="ce"></i><i class="ce"></i><i class="cm"></i></b><span class="nzm-sh"></span></div>
+  <div class="nzm-t" translate="no">mind reset</div><div class="nzm-n">${fmt(SECS)}</div></div>`;
  document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('show'));
  m.addEventListener('click',()=>stop(.6));
  const tick=()=>{const left=Math.max(0,Math.ceil(SECS-(Date.now()-NZ.t0)/1000));const n=m.querySelector('.nzm-n');if(n)n.textContent=fmt(left);if(left<=0)return medDone()};
@@ -2790,32 +2791,31 @@ html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-s
 #nzPick .nzq{width:6px;height:6px;opacity:.5}
 #nzPick .nzl{width:12px;height:12px;opacity:.8}
 #nzPick input[type=range]{flex:1;accent-color:#253A30;height:28px;margin:0}
-#nzMed{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(251,247,239,.96);opacity:0;transition:opacity .5s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#nzMed{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#757575;opacity:0;transition:opacity .5s}
 #nzMed.show{opacity:1}
-#nzMed .nzm-in{position:relative;width:240px;height:240px;display:grid;place-items:center}
-#nzMed .nzm-ring{position:absolute;inset:10px;width:220px;height:220px;transform:rotate(-90deg)}
-#nzMed .nzm-ring circle{fill:none;stroke-width:5;stroke-linecap:round}
-#nzMed .nzm-ring .bg{stroke:rgba(37,58,48,.08)}
-#nzMed .nzm-ring .fg{stroke:var(--j);stroke-dasharray:100 100;stroke-dashoffset:0;animation:nzring var(--d) linear forwards}
-#nzMed .nzm-glow{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--j) 30%,transparent),transparent 70%);animation:nzbreath 6s ease-in-out infinite}
-#nzMed .nzm-jelly{position:relative;width:112px;height:96px;animation:nzbreath 6s ease-in-out infinite;transform-origin:50% 100%}
-#nzMed .nzm-jelly b{position:absolute;inset:0;border-radius:46% 46% 40% 40%/56% 56% 44% 44%;background:radial-gradient(110% 90% at 32% 22%,color-mix(in srgb,var(--j) 55%,#fff) 0%,var(--j) 52%,color-mix(in srgb,var(--j) 80%,#000) 100%);box-shadow:inset 0 -8px 12px rgba(0,0,0,.14),inset 0 6px 8px rgba(255,255,255,.35)}
-#nzMed .nzm-jelly b::after{content:"";position:absolute;left:9%;right:9%;top:5%;height:44%;border-radius:46% 46% 38% 38%/62% 62% 38% 38%;background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 80%)}
-#nzMed .ce{position:absolute;top:44px;width:16px;height:8px;border:2.6px solid var(--ink);border-top:0;border-radius:0 0 16px 16px;left:30px}
-#nzMed .ce+.ce{left:auto;right:30px}
-#nzMed .cm{position:absolute;top:60px;left:50%;width:10px;height:3px;margin-left:-5px;border-radius:3px;background:var(--ink);opacity:.7}
-#nzMed .ck{position:absolute;top:56px;left:18px;width:14px;height:7px;border-radius:50%;background:rgba(255,140,140,.35)}
-#nzMed .ck.r{left:auto;right:18px}
-#nzMed .nzm-sh{position:absolute;left:14%;right:14%;bottom:-12px;height:10px;border-radius:50%;background:rgba(37,58,48,.12);animation:nzsh 6s ease-in-out infinite}
-#nzMed .nzm-n{position:absolute;bottom:-46px;left:0;right:0;text-align:center;font-family:var(--tdisp);font-size:30px;color:#253A30;opacity:.75;font-variant-numeric:tabular-nums}
-#nzMed.done .ce{height:12px;width:12px;border:0;border-radius:50%;background:var(--ink);top:42px;margin:0 2px}
+#nzMed .nzm-in{position:relative;width:280px;height:280px;display:grid;place-items:center}
+#nzMed .nzm-ring{position:absolute;inset:0;width:280px;height:280px;transform:rotate(-90deg)}
+#nzMed .nzm-ring circle{fill:none;stroke-width:6.5;stroke-linecap:round}
+#nzMed .nzm-ring .bg{stroke:rgba(255,255,255,.28)}
+#nzMed .nzm-ring .fg{stroke:#fff;stroke-dasharray:100 100;stroke-dashoffset:100;animation:nzfill var(--d) linear forwards}
+@keyframes nzfill{to{stroke-dashoffset:0}}
+#nzMed .nzm-jelly{position:relative;width:158px;height:142px;margin-top:-6px;animation:nzbreath 6s ease-in-out infinite;transform-origin:50% 100%}
+#nzMed .nzm-jelly b{position:absolute;inset:0;border-radius:50% 50% 47% 47%/56% 56% 44% 44%;background:radial-gradient(95% 95% at 36% 26%,color-mix(in srgb,var(--j) 70%,#fff) 0%,var(--j) 46%,color-mix(in srgb,var(--j) 72%,#2a2a2a) 100%);box-shadow:inset 0 -12px 14px rgba(0,0,0,.2),inset 0 -3px 5px rgba(255,255,255,.22),inset 0 7px 9px rgba(255,255,255,.3);overflow:hidden}
+#nzMed .nzm-jelly .hl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#nzMed .ce{position:absolute;top:69px;left:49px;width:19px;height:10px;border:2px solid #fff;border-top:0;border-radius:0 0 21px 21px;box-sizing:border-box}
+#nzMed .ce+.ce{left:auto;right:49px}
+#nzMed .cm{position:absolute;top:88px;left:50%;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:#fff}
+#nzMed .nzm-sh{position:absolute;left:25%;right:25%;bottom:-22px;height:12px;border-radius:50%;background:rgba(0,0,0,.22);animation:nzsh 6s ease-in-out infinite}
+#nzMed .nzm-n{position:absolute;bottom:-58px;left:0;right:0;text-align:center;font-family:"Jua","Noto Sans KR",sans-serif;font-size:28px;color:#fff;opacity:.85;font-variant-numeric:tabular-nums}
+#nzMed.done .ce{height:10px;width:10px;border:0;border-radius:50%;background:#fff;top:67px;margin:0 5px}
+#nzMed .nzm-t{position:absolute;top:-66px;left:0;right:0;text-align:center;font-family:"Jua","Noto Sans KR",sans-serif;font-size:28px;letter-spacing:.5px;color:#fff;opacity:.95}
 #nzMed.done .nzm-jelly{animation:nzpop .6s ease-out}
 @keyframes nzbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.13,1.1)}}
 @keyframes nzsh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(1.16);opacity:.65}}
 @keyframes nzpop{0%{transform:scale(1)}40%{transform:scale(1.12,.9)}70%{transform:scale(.96,1.06)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){#nzMed .nzm-jelly,#nzMed .nzm-glow,#nzMed .nzm-sh{animation:none}}
+@media (prefers-reduced-motion:reduce){#nzMed .nzm-jelly,#nzMed .nzm-sh{animation:none}}
 #nzPick .nzk{display:flex;gap:8px;margin-bottom:10px}
-#nzPick .nzk button{flex:1;border:0;border-radius:16px;padding:9px 0 7px;background:#F1E9DA;color:#253A30;cursor:pointer;display:grid;gap:1px;font-family:var(--tdisp);box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
+#nzPick .nzk button{flex:1;border:0;border-radius:16px;padding:9px 0 7px;background:#F1E9DA;color:#253A30;cursor:pointer;display:grid;gap:1px;font-family:"Jua","Noto Sans KR",sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
 #nzPick .nzk button b{font-size:19px;font-weight:400}
 #nzPick .nzk button small{font-size:11px;opacity:.6;font-family:inherit}
 #nzPick .nzk button.sel{background:#7FC3D9;color:#14303A;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
