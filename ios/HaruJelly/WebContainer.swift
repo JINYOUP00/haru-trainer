@@ -20,6 +20,8 @@ struct WebContainer: UIViewRepresentable {
         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_APPVER='\(appVer)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         // this build has camera permission + image sharing: the web shows 「인증하기」
         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_CAM=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        // this build plays 집중 소리 itself, so it keeps going with the screen locked
+        config.userContentController.addUserScript(WKUserScript(source: "window.HARU_NOISE=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         // TestFlight (and Xcode) builds only: lets the web show the paid/free test switch in settings
         if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
             config.userContentController.addUserScript(WKUserScript(source: "window.HARU_TF=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -55,6 +57,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         nc.addObserver(self, selector: #selector(flush), name: UIApplication.didBecomeActiveNotification, object: nil)
         nc.addObserver(self, selector: #selector(openAsk), name: Notifier.openAsk, object: nil)
         nc.addObserver(self, selector: #selector(openIfPending), name: UIApplication.didBecomeActiveNotification, object: nil)
+        nc.addObserver(self, selector: #selector(noiseStopped), name: Noise.didStop, object: nil)
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -75,6 +78,8 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             if let b64 = body["data"] as? String, let data = Data(base64Encoded: b64), let img = UIImage(data: data) {
                 DispatchQueue.main.async { self.share(img) }
             }
+        case "noise":
+            Noise.shared.handle(body)
         case "asked":
             // answered inside the app: clear that question from the notification list
             Notifier.shared.clearDelivered()
@@ -107,6 +112,11 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         web.evaluateJavaScript("window.haruNative ? window.haruNative.apply(\(json)) : -1") { result, error in
             if error == nil, let n = result as? Int, n >= 0 { Notifier.shared.clearQueue() }
         }
+    }
+
+    /// The app faded the focus sound out by itself (2 hours, or another jelly picked): turn the button off.
+    @objc func noiseStopped() {
+        web?.evaluateJavaScript("window.haruNoise && window.haruNoise.stopped()", completionHandler: nil)
     }
 
     /// A tap on the banner can arrive before the page is visible; try again once the app is in front.

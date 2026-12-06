@@ -6,6 +6,8 @@ import UserNotifications
 final class Notifier {
     static let shared = Notifier()
     static let didQueue = Notification.Name("haruDidQueue")
+    /// Another activity was picked (notification / Watch): the focus sound fades out.
+    static let pickedOther = Notification.Name("haruPickedOther")
     static let openAsk = Notification.Name("haruOpenAsk")
 
     struct Btn: Codable, Equatable { let c: String; let s: String }
@@ -131,7 +133,10 @@ final class Notifier {
         // Keep the next questions right even if the app stays closed.
         if var p = savedPlan() {
             var rest = p.buttons.filter { $0 != chosen }
-            if let old = p.cur, old != chosen { rest.insert(old, at: 0) }
+            if let old = p.cur, old != chosen {
+                rest.insert(old, at: 0)
+                DispatchQueue.main.async { NotificationCenter.default.post(name: Notifier.pickedOther, object: nil) }
+            }
             p.cur = chosen
             p.act = Notifier.statusName(chosen.s)
             p.buttons = Array(rest.prefix(6))
