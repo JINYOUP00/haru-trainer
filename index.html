@@ -1656,7 +1656,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 18:06';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 19:35';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -2382,7 +2382,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
   <div class="tr-hrs">${curRunHtml(hrs)}${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta2"><button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button>${window.certCan&&certCan()?`<button class="tr-cam" data-cert="1" aria-label="인증하기">${CAM_SVG}</button>`:''}</div>`}
+function onFoot(){return `<div class="tr-cta2">${window.nzBtn?nzBtn():''}<button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button>${window.certCan&&certCan()?`<button class="tr-cam" data-cert="1" aria-label="인증하기">${CAM_SVG}</button>`:''}</div>`}
 
 function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=cellsOf(dd),dend=t.date===dk(new Date())?nowSlot()+1:48;const w=[];for(let i=0;i<dend;i++)w.push([i,dc[i]]);const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;
@@ -2648,6 +2648,126 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 setTimeout(giftCheck,1400);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(giftCheck,800)});
 
 </script>
+<script>
+// ---- 집중 소리 (brown / pink / white noise): leftmost footer button; tap = on/off, long-press = pick sound + volume ----
+// Fades out on its own when the activity changes (「아니요」 → another jelly), the day ends, or after 2 hours.
+// In the iOS app (build with HARU_NOISE) the app plays it, so it keeps going with the screen locked.
+(function(){
+const KINDS={brown:{c:'#8A5A3C',fg:'#FFF3E2',trim:1},pink:{c:'#F0A2B4',fg:'#4A2330',trim:.62},white:{c:'#F3EEE2',fg:'#253A30',trim:.36}};
+const ORDER=['brown','pink','white'],MAX_MS=2*3600e3,KEY='haru-noise';
+let P={kind:'brown',vol:.3,tip:0};try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
+if(!KINDS[P.kind])P.kind='brown';
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(_){}};
+const NZ={on:false,s:undefined,t0:0};
+const native=()=>!!window.HARU_NOISE&&(()=>{try{return !!window.webkit.messageHandlers.haru}catch(_){return false}})();
+const post=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign({type:'noise'},o))}catch(_){}};
+
+// --- web engine: one looping buffer per kind, made on the phone (no sound files) ---
+let ctx=null,gain=null,src=null,bufs={};
+function makeBuf(kind){
+ const sr=ctx.sampleRate,N=sr*8,F=sr|0,a=new Float32Array(N+F);
+ let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,last=0;
+ for(let i=0;i<N+F;i++){const w=Math.random()*2-1;
+  if(kind==='white')a[i]=w;
+  else if(kind==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;a[i]=b0+b1+b2+b3+b4+b5+b6+w*.5362;b6=w*.115926}
+  else{last=(last+.02*w)/1.02;a[i]=last}}
+ const out=new Float32Array(N);for(let i=0;i<N;i++)out[i]=a[i];
+ for(let i=0;i<F;i++){const k=i/F;out[i]=a[i]*Math.sqrt(k)+a[N+i]*Math.sqrt(1-k)} // seamless loop
+ let m=0;for(let i=0;i<N;i++)m+=out[i]*out[i];const rms=Math.sqrt(m/N)||1;
+ const g=.18/rms;for(let i=0;i<N;i++)out[i]=Math.max(-1,Math.min(1,out[i]*g));
+ const b=ctx.createBuffer(1,N,sr);b.copyToChannel(out,0);return b}
+const level=()=>Math.pow(P.vol,1.6)*KINDS[P.kind].trim*1.6;
+function webPlay(){
+ if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
+ if(ctx.state==='suspended')ctx.resume();
+ const t=ctx.currentTime,old=src;
+ src=ctx.createBufferSource();src.buffer=bufs[P.kind]||(bufs[P.kind]=makeBuf(P.kind));src.loop=true;
+ if(old){const g2=ctx.createGain();g2.gain.value=1;try{old.disconnect();old.connect(g2)}catch(_){}g2.connect(gain);g2.gain.setTargetAtTime(0,t,.25);setTimeout(()=>{try{old.stop()}catch(_){}},1500)}
+ src.connect(gain);src.start();
+ gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(level(),t+(old?.6:3))}
+function webVol(){if(!ctx)return;const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(level(),t,.08)}
+function webStop(slow){if(!ctx||!src)return;const t=ctx.currentTime,s=src,d=slow?6:.8;src=null;
+ gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+d);setTimeout(()=>{try{s.stop()}catch(_){}},d*1000+100)}
+
+// --- what is being done right now (last filled jelly up to now) ---
+function curAct(){try{if(!S.train||S.train.ended)return null;const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.s)return x.s}}catch(_){}return null}
+
+function start(){NZ.on=true;NZ.t0=Date.now();NZ.s=curAct();
+ if(native())post({on:true,kind:P.kind,vol:P.vol});else webPlay();
+ if(!P.tip){P.tip=1;keep();tip()}paint()}
+function stop(slow){if(!NZ.on)return;NZ.on=false;if(native())post({on:false,slow:!!slow});else webStop(slow);paint()}
+function setKind(k){P.kind=k;keep();if(!NZ.on)return start();if(native())post({on:true,kind:k,vol:P.vol});else webPlay();paint()}
+function setVol(v){P.vol=v;keep();if(!NZ.on)return;if(native())post({on:true,kind:P.kind,vol:v});else webVol()}
+function check(){if(!NZ.on)return;
+ if(Date.now()-NZ.t0>MAX_MS)return stop(true);
+ if(!S.train||S.train.ended)return stop(true);
+ const a=curAct();if(NZ.s==null){NZ.s=a;return}
+ if(a&&a!==NZ.s)stop(true)}
+setInterval(check,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(check,600)});
+// the app stopped it by itself (2 hours / another jelly picked on the lock screen)
+window.haruNoise={stopped(){NZ.on=false;paint()}};
+
+// --- button ---
+const BARS=[5,9,13,9,5];
+const svg=()=>`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">${BARS.map((h,i)=>`<rect class="nzb" style="--d:${i*.13}s" x="${3.2+i*3.8}" y="${12-h/2}" width="2.2" height="${h}" rx="1.1" fill="currentColor"/>`).join('')}</svg>`;
+window.nzBtn=()=>`<button class="tr-cam tr-noise${NZ.on?' on':''}" data-noise="1" aria-label="집중 소리" style="${NZ.on?`--nzc:${KINDS[P.kind].c};--nzf:${KINDS[P.kind].fg}`:''}">${svg()}</button>`;
+function paint(){document.querySelectorAll('.tr-noise').forEach(b=>{b.outerHTML=nzBtn()});const p=document.getElementById('nzPick');if(p)fillPick(p)}
+
+let pressT=null,longed=false;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-noise]');if(!b)return;longed=false;clearTimeout(pressT);
+ pressT=setTimeout(()=>{longed=true;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}openPick()},450)},true);
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(pressT),true));
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-noise]'))e.preventDefault()},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-noise]');if(!b)return;e.stopPropagation();e.preventDefault();
+ if(longed){longed=false;return}NZ.on?stop(false):start()},true);
+
+// --- picker: 3 sound jellies + volume ---
+function fillPick(p){p.innerHTML=`<div class="nzk">${ORDER.map(k=>`<button data-nzk="${k}" class="${P.kind===k&&NZ.on?'on':''}${P.kind===k?' sel':''}" style="--c:${KINDS[k].c}" aria-label="${({brown:'브라운 노이즈',pink:'핑크 노이즈',white:'화이트 노이즈'})[k]}"><i></i></button>`).join('')}</div>
+<div class="nzv"><span class="nzq"></span><input type="range" min="5" max="100" value="${Math.round(P.vol*100)}" aria-label="소리 크기"><span class="nzl"></span></div>`;
+ p.querySelector('input').addEventListener('input',e=>setVol(e.target.value/100))}
+function openPick(){closePick();const b=document.querySelector('.tr-noise');if(!b)return;const r=b.getBoundingClientRect();
+ const bg=document.createElement('div');bg.id='nzBg';document.body.appendChild(bg);
+ const p=document.createElement('div');p.id='nzPick';fillPick(p);document.body.appendChild(p);
+ p.style.left=Math.max(12,r.left-4)+'px';p.style.bottom=(innerHeight-r.top+12)+'px';
+ bg.addEventListener('pointerdown',e=>{e.preventDefault();closePick()});
+ p.addEventListener('click',e=>{const k=e.target.closest('[data-nzk]');if(k)setKind(k.dataset.nzk)})}
+function closePick(){['nzPick','nzBg'].forEach(id=>{const x=document.getElementById(id);if(x)x.remove()})}
+
+function tip(){const b=document.querySelector('.tr-noise');if(!b)return;const r=b.getBoundingClientRect();const t=document.createElement('div');t.className='nztip';t.textContent='작게 들을 때 가장 좋아요';
+ t.style.left=Math.max(12,r.left-4)+'px';t.style.bottom=(innerHeight-r.top+12)+'px';document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2600);setTimeout(()=>t.remove(),3200)}
+
+document.querySelectorAll('.tr-cta2').forEach(f=>{if(!f.querySelector('.tr-noise'))f.insertAdjacentHTML('afterbegin',nzBtn())});
+})();
+</script>
+<style>
+#app .tr-cta2:has(.tr-noise){grid-template-columns:auto 1fr 1fr auto!important}
+#app .tr-cta2:has(.tr-noise):not(:has([data-cert])){grid-template-columns:auto 1fr 1fr!important}
+#app .tr-cam.tr-noise{width:52px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#app .tr-cta2:has(.tr-noise):has([data-cert]){gap:8px!important}
+#app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-size:16px!important;letter-spacing:-.2px;padding-left:4px!important;padding-right:4px!important}
+#app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-cam{width:52px}
+html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-size:min(16px,3.7vw)!important}
+#app .tr-noise .nzb{opacity:.55;transform-box:fill-box;transform-origin:center}
+#app .tr-noise.on{background:var(--nzc)!important;color:var(--nzf)!important}
+#app .tr-noise.on .nzb{opacity:1;animation:nzw 1.6s ease-in-out var(--d) infinite}
+@keyframes nzw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+@media (prefers-reduced-motion:reduce){#app .tr-noise.on .nzb{animation:none}}
+#nzBg{position:fixed;inset:0;z-index:80}
+#nzPick{position:fixed;z-index:81;background:#FFFDF7;border-radius:24px;padding:14px 14px 12px;box-shadow:0 12px 30px -8px rgba(37,58,48,.35),0 2px 0 rgba(37,58,48,.06);animation:nzin .18s ease-out;width:212px}
+@keyframes nzin{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+#nzPick .nzk{display:flex;gap:12px;justify-content:space-between}
+#nzPick .nzk button{width:56px;height:56px;border:0;border-radius:18px;background:var(--c);cursor:pointer;position:relative;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 3px 3px rgba(255,255,255,.35);transition:transform .12s}
+#nzPick .nzk button:active{transform:scale(.94)}
+#nzPick .nzk button.sel{outline:3px solid #253A30;outline-offset:3px}
+#nzPick .nzk button i{position:absolute;left:9px;top:7px;width:38%;height:7px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0))}
+#nzPick .nzv{display:flex;align-items:center;gap:8px;margin-top:14px}
+#nzPick .nzv span{flex:none;border-radius:50%;background:#253A30}
+#nzPick .nzq{width:6px;height:6px;opacity:.5}
+#nzPick .nzl{width:12px;height:12px;opacity:.8}
+#nzPick input[type=range]{flex:1;accent-color:#253A30;height:28px;margin:0}
+.nztip{position:fixed;z-index:81;background:#253A30;color:#FFF8E8;font-size:14px;padding:9px 13px;border-radius:14px;transition:opacity .5s;pointer-events:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.nztip.out{opacity:0}
+</style>
 <script>
 // ---- phone notifications (home-screen web app): push every hour even when the app is closed ----
 (function(){

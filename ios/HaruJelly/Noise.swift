@@ -1,0 +1,155 @@
+import AVFoundation
+import UIKit
+
+/// 집중 소리: brown / pink / white noise made on the phone (no sound files).
+/// Plays on with the screen locked (UIBackgroundModes audio), mixes with other apps' sound,
+/// fades in, and fades out by itself after 2 hours or when another jelly is picked on the lock screen.
+final class Noise {
+    static let shared = Noise()
+    /// Told when the app stopped the sound by itself, so the button on the web screen turns off.
+    static let didStop = Notification.Name("haruNoiseDidStop")
+
+    private let engine = AVAudioEngine()
+    private var node: AVAudioSourceNode?
+    private var kind = "brown"
+    private var target: Float = 0
+    private var fadeTimer: Timer?
+    private var limitTimer: Timer?
+    private(set) var isOn = false
+
+    // generator state, shared with the audio thread through a pointer (no Swift exclusivity checks)
+    private let g: UnsafeMutablePointer<Gen> = {
+        let p = UnsafeMutablePointer<Gen>.allocate(capacity: 1)
+        p.initialize(to: Gen())
+        return p
+    }()
+
+    private init() {
+        let nc = NotificationCenter.default
+        nc.addObserver(forName: Notifier.pickedOther, object: nil, queue: .main) { [weak self] _ in self?.autoStop() }
+        // a phone call etc. stops the engine: start again afterwards if the sound is still on
+        nc.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
+            guard let self = self, self.isOn,
+                  let raw = n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue: raw) == .ended else { return }
+            try? AVAudioSession.sharedInstance().setActive(true)
+            try? self.engine.start()
+        }
+    }
+
+    private struct Gen {
+        var kind = 0 // 0 brown, 1 pink, 2 white
+        var b0: Float = 0, b1: Float = 0, b2: Float = 0, b3: Float = 0, b4: Float = 0, b5: Float = 0, b6: Float = 0, last: Float = 0
+        var gain: Float = 0       // current (smoothed)
+        var want: Float = 0       // where gain is heading
+        var step: Float = 0.00001 // change per sample
+        mutating func next() -> Float {
+            let w = Float.random(in: -1...1)
+            var x: Float
+            switch kind {
+            case 2:
+                x = w * 0.18
+            case 1:
+                b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759
+                b2 = 0.969 * b2 + w * 0.153852; b3 = 0.8665 * b3 + w * 0.3104856
+                b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898
+                x = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.06; b6 = w * 0.115926
+            default:
+                last = (last + 0.02 * w) / 1.02; x = last * 1.6
+            }
+            if gain < want { gain = min(want, gain + step) } else if gain > want { gain = max(want, gain - step) }
+            return max(-1, min(1, x * gain))
+        }
+    }
+
+    private static let trim: [String: Float] = ["brown": 1, "pink": 0.62, "white": 0.36]
+    private static let limit: TimeInterval = 2 * 3600
+    private static var rate: Float { let r = AVAudioSession.sharedInstance().sampleRate; return Float(r > 0 ? r : 44100) }
+
+    /// From the web screen: ["on": true, "kind": "brown", "vol": 0.3] or ["on": false, "slow": true]
+    func handle(_ body: [String: Any]) {
+        let on = body["on"] as? Bool ?? false
+        DispatchQueue.main.async {
+            if on {
+                let k = body["kind"] as? String ?? "brown"
+                let v = (body["vol"] as? NSNumber)?.floatValue ?? 0.3
+                self.play(kind: k, vol: v)
+            } else {
+                self.stop(slow: body["slow"] as? Bool ?? false)
+            }
+        }
+    }
+
+    private func level(_ vol: Float) -> Float { pow(max(0, min(1, vol)), 1.6) * (Noise.trim[kind] ?? 1) * 1.6 }
+
+    private func play(kind k: String, vol: Float) {
+        let wasOn = isOn
+        kind = Noise.trim[k] != nil ? k : "brown"
+        target = level(vol)
+        let kindIndex = ["brown": 0, "pink": 1, "white": 2][kind] ?? 0
+        if !wasOn {
+            do {
+                try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+                try AVAudioSession.sharedInstance().setActive(true)
+            } catch { return }
+            let sr = Noise.rate
+            if node == nil {
+                let n = AVAudioSourceNode { [unowned self] _, _, frameCount, abl -> OSStatus in
+                    let bufs = UnsafeMutableAudioBufferListPointer(abl)
+                    for f in 0..<Int(frameCount) {
+                        let s = self.g.pointee.next()
+                        for b in bufs { b.mData?.assumingMemoryBound(to: Float.self)[f] = s }
+                    }
+                    return noErr
+                }
+                let fmt = AVAudioFormat(standardFormatWithSampleRate: Double(sr), channels: 1)
+                engine.attach(n)
+                engine.connect(n, to: engine.mainMixerNode, format: fmt)
+                node = n
+            }
+            if !engine.isRunning { g.pointee.gain = 0 }
+            g.pointee.kind = kindIndex
+            g.pointee.want = target
+            g.pointee.step = target / (sr * 3) // 3 s fade-in
+            do { try engine.start() } catch { return }
+            isOn = true
+            limitTimer?.invalidate()
+            limitTimer = Timer.scheduledTimer(withTimeInterval: Noise.limit, repeats: false) { [weak self] _ in self?.autoStop() }
+        } else if g.pointee.kind != kindIndex {
+            let sr = Noise.rate
+            // switch sound: dip down, change, come back
+            g.pointee.want = 0; g.pointee.step = max(g.pointee.gain, 0.0001) / (sr * 0.3)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+                guard let self = self, self.isOn else { return }
+                self.g.pointee.kind = kindIndex; self.g.pointee.want = self.target; self.g.pointee.step = max(self.target, 0.0001) / (sr * 0.6)
+            }
+        } else {
+            let sr = Noise.rate
+            g.pointee.want = target; g.pointee.step = max(abs(target - g.pointee.gain), 0.0001) / (sr * 0.15)
+        }
+    }
+
+    private func stop(slow: Bool) {
+        guard isOn else { return }
+        isOn = false
+        limitTimer?.invalidate()
+        let sr = Noise.rate
+        let secs: Float = slow ? 6 : 0.8
+        g.pointee.want = 0; g.pointee.step = max(g.pointee.gain, 0.0001) / (sr * secs)
+        fadeTimer?.invalidate()
+        fadeTimer = Timer.scheduledTimer(withTimeInterval: TimeInterval(secs) + 0.2, repeats: false) { [weak self] _ in
+            guard let self = self, !self.isOn else { return }
+            self.engine.pause()
+            try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
+        }
+    }
+
+    /// 2 hours, or another jelly picked from the notification / Watch: fade out and tell the web screen.
+    func autoStop() {
+        DispatchQueue.main.async {
+            guard self.isOn else { return }
+            self.stop(slow: true)
+            NotificationCenter.default.post(name: Noise.didStop, object: nil)
+        }
+    }
+}
