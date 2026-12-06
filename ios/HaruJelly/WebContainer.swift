@@ -80,6 +80,10 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             }
         case "noise":
             Noise.shared.handle(body)
+        case "haptic":
+            // long-press on a jelly and each 30-min part picked while dragging
+            let style: UIImpactFeedbackGenerator.FeedbackStyle = (body["style"] as? String) == "light" ? .light : .medium
+            DispatchQueue.main.async { UIImpactFeedbackGenerator(style: style).impactOccurred() }
         case "asked":
             // answered inside the app: clear that question from the notification list
             Notifier.shared.clearDelivered()
