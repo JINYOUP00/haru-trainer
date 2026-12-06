@@ -2649,11 +2649,11 @@ setTimeout(giftCheck,1400);document.addEventListener('visibilitychange',()=>{if(
 
 </script>
 <script>
-// ---- 마음 리셋 (before starting work): leftmost footer button plays a soft high tone for 60 seconds
+// ---- 마음 리셋 (before starting work): leftmost footer button plays a soft 852 Hz tone for 60 seconds
 // while a jelly sits still and meditates, with the seconds counting down. Tap = start / stop. Long-press = volume.
 // In the iOS app (build with HARU_NOISE) the app plays it, so it keeps going with the screen locked.
 (function(){
-const SECS=60,HZ=8000,COL='#7FC3D9',FG='#14303A',KEY='haru-noise';
+const SECS=60,HZ=852,COL='#7FC3D9',FG='#14303A',KEY='haru-noise';
 let P={vol:.5,tip:0};let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
 Object.assign(P,st);if(st.v!==4){P.v=4;P.vol=.4}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(_){}};keep();
@@ -2661,7 +2661,7 @@ const NZ={on:false,t0:0,tm:null};
 const native=()=>!!window.HARU_NOISE&&(()=>{try{return !!window.webkit.messageHandlers.haru}catch(_){return false}})();
 const post=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign({type:'noise'},o))}catch(_){}};
 
-// --- web engine: a pure high tone (sine), faded in and out so it never clicks ---
+// --- web engine: a pure 852 Hz tone (sine), faded in and out so it never clicks ---
 let ctx=null,gain=null,osc=null;
 const level=()=>Math.pow(P.vol,1.5)*.18; // a pure tone sounds loud: keep it soft
 function webPlay(){

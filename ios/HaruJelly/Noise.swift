@@ -46,7 +46,7 @@ final class Noise {
         var hpA: Float = 0.9845, hx: Float = 0, hy: Float = 0 // 120 Hz high-pass
         var seed: UInt32 = 2463534242
         var h2Prev: Float = 0
-        var ph: Float = 0, phInc: Float = 8000 / 48000
+        var ph: Float = 0, phInc: Float = 852 / 48000
         var h2A: Float = 0.79, h2x1: Float = 0, h2y1: Float = 0, h2y2: Float = 0 // 2 kHz high-pass, twice (high sound)
         mutating func next() -> Float {
             // fast random (no system calls on the audio thread)
@@ -55,7 +55,7 @@ final class Noise {
             var x: Float
             switch kind {
             case 4:
-                // soft pure high tone (마음 리셋)
+                // soft pure 852 Hz tone (마음 리셋)
                 ph += phInc; if ph > 1 { ph -= 1 }
                 let t = sinf(2 * Float.pi * ph)
                 if gain < want { gain = min(want, gain + step) } else if gain > want { gain = max(want, gain - step) }
@@ -126,7 +126,7 @@ final class Noise {
             g.pointee.hpA = rc / (rc + 1 / sr)
             let rc2 = 1 / (2 * Float.pi * 2000)
             g.pointee.h2A = rc2 / (rc2 + 1 / sr)
-            g.pointee.phInc = 8000 / sr
+            g.pointee.phInc = 852 / sr
             if node == nil {
                 let n = AVAudioSourceNode { [unowned self] _, _, frameCount, abl -> OSStatus in
                     let bufs = UnsafeMutableAudioBufferListPointer(abl)
