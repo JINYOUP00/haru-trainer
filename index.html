@@ -1035,6 +1035,8 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 /* long-press focus: every other jelly goes a little greyer and darker */
 #app .jar .j7{transition:filter .22s ease}
 #app .jar.jfocus .j7:not(.jfoc){filter:saturate(.55) brightness(.86)}
+#app .jar.jfocus .j7.jfoc{filter:none!important}
+#app .jar.jfocus .j7.jfoc .presspart{display:none}
 #app .j7 .dragpart{position:absolute;top:0;bottom:0;border-radius:inherit;pointer-events:none;background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.95),inset 0 3px 8px rgba(0,0,0,.25);z-index:2}
 /* no iOS long-press lift/drag preview, callout or text selection on the jelly wall */
 #app .jar,#app .jar *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
@@ -2084,7 +2086,7 @@ function btnEdClick(q){let b;
 // long-press an activity button: buttons wiggle, tap one to edit it
 (function(){const SEL='.ans>button[data-s],.nchips>button[data-ns],button[data-chs]';let T=null,sx=0,sy=0,fired=false;
  const wig=on=>{J7.wig=on;document.body.classList.toggle('wig',on)};
- document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(SEL);if(!b||J7.wig)return;fired=false;sx=e.clientX;sy=e.clientY;clearTimeout(T);T=setTimeout(()=>{fired=true;wig(true);try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}},480)},true);
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(SEL);if(!b||J7.wig)return;fired=false;sx=e.clientX;sy=e.clientY;clearTimeout(T);T=setTimeout(()=>{fired=true;wig(true);haptic('medium')},480)},true);
  document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(T)},true);
  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>clearTimeout(T),true));
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(SEL))e.preventDefault()},true);
@@ -2112,8 +2114,10 @@ function btnEdClick(q){let b;
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar .j7.gray'))e.preventDefault()},true);
 })();
 // tap of feedback: the iOS app plays a real haptic; elsewhere a short vibration where the browser allows it
-function haptic(s){try{const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haru;if(h)h.postMessage({type:'haptic',style:s||'medium'});else if(navigator.vibrate)navigator.vibrate(s==='light'?4:12)}catch(_){}}
-function jFocus(el){document.querySelectorAll('#app .jar.jfocus').forEach(j=>j.classList.remove('jfocus'));document.querySelectorAll('#app .j7.jfoc').forEach(j=>j.classList.remove('jfoc'));if(!el||!el.isConnected)return;el.classList.add('jfoc');const j=el.closest('.jar');j&&j.classList.add('jfocus')}
+// iOS app builds that know 'haptic' set HARU_HAPTIC; otherwise (Safari, older app builds) iOS 18+ gives a tick when a switch checkbox is toggled through its label
+let _hapL=null;function hapSwitch(){if(!_hapL){_hapL=document.createElement('label');_hapL.setAttribute('aria-hidden','true');_hapL.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;_hapL.appendChild(i);document.body.appendChild(_hapL);window.addEventListener('click',e=>{if(_hapL.contains(e.target))e.stopImmediatePropagation()},true)}_hapL.click()}
+function haptic(s){try{const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haru;if(h&&window.HARU_HAPTIC){h.postMessage({type:'haptic',style:s||'medium'});return}if(navigator.vibrate){navigator.vibrate(s==='light'?4:12);return}hapSwitch()}catch(_){}}
+function jFocus(el,more){document.querySelectorAll('#app .jar.jfocus').forEach(j=>j.classList.remove('jfocus'));document.querySelectorAll('#app .j7.jfoc').forEach(j=>j.classList.remove('jfoc'));if(!el||!el.isConnected)return;el.classList.add('jfoc');(more||[]).forEach(x=>x.classList.add('jfoc'));const j=el.closest('.jar');j&&j.classList.add('jfocus')}
 // long-press a filled jelly: haptic, the rest dims, then slide (finger still down) across it to pick its 30-min parts; letting go opens the edit card for just those parts
 (function(){let el=null,b0=0,n=1,k0=0,k1=0,armed=false,pid=null,T=null,x0=0,y0=0;
  const partAt=x=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n)))};
@@ -2121,7 +2125,7 @@ function jFocus(el){document.querySelectorAll('#app .jar.jfocus').forEach(j=>j.c
  const stop=()=>{clearTimeout(T);if(armed)jFocus(null);if(el&&el.isConnected){const d=el.querySelector('.dragpart');d&&d.remove()}el=null;armed=false;pid=null;J7.dragging=false};
  document.addEventListener('pointerdown',e=>{stop();if(J7.sheet||J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar .j7.f[data-b]');if(!b||b.classList.contains('gray'))return;
   el=b;b0=+b.dataset.b;n=+b.dataset.n||1;pid=e.pointerId;x0=e.clientX;y0=e.clientY;k0=k1=partAt(e.clientX);
-  T=setTimeout(()=>{if(!el)return;armed=true;J7.dragging=true;jFocus(el);paint();haptic('medium')},420)},true);
+  T=setTimeout(()=>{if(!el)return;armed=true;J7.dragging=true;const rn=runOf(cellsOf(viewDate()),b0);jFocus(el,[...document.querySelectorAll('#app .jar .j7.f[data-b]')].filter(x=>{const q=+x.dataset.b;return q>=rn.i&&q<rn.i+rn.n}));paint();haptic('medium')},420)},true);
  document.addEventListener('pointermove',e=>{if(!el||e.pointerId!==pid)return;if(!armed){if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop();return}const k=partAt(e.clientX);if(k!==k1){k1=k;paint();haptic('light')}},true);
  document.addEventListener('pointerup',e=>{if(!el)return;if(!armed){stop();return}const lo=Math.min(k0,k1),hi=Math.max(k0,k1),i=b0+lo,cnt=hi-lo+1;stop();J7.dragged=Date.now();
   J7.imEdit=null;J7.imText=null;J7.sel={i,n:cnt,blk:runOf(cellsOf(viewDate()),b0)};J7.chg=false;J7.memo=true;J7.memoText=null;J7.askOpen=false;J7.range=null;rerender()},true);
@@ -2719,7 +2723,7 @@ function paint(){document.querySelectorAll('.tr-noise').forEach(b=>{b.outerHTML=
 
 let pressT=null,longed=false;
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-noise]');if(!b)return;longed=false;clearTimeout(pressT);
- pressT=setTimeout(()=>{longed=true;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}openPick()},450)},true);
+ pressT=setTimeout(()=>{longed=true;if(window.haptic)haptic('medium');else try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}openPick()},450)},true);
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(pressT),true));
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-noise]'))e.preventDefault()},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-noise]');if(!b)return;e.stopPropagation();e.preventDefault();
