@@ -1758,12 +1758,12 @@ function scopeView(sc,off){let html='',title='',agg={};const T=today0();
   const sun=new Date(mon);sun.setDate(mon.getDate()+6);title=`${mon.getMonth()+1}월 ${mon.getDate()}일 – ${sun.getMonth()===mon.getMonth()?'':sun.getMonth()+1+'월 '}${sun.getDate()}일`;
   html=`<div class="wk">${html}</div>`}
  else if(sc==='month'){const f=new Date(T.getFullYear(),T.getMonth()+off,1),days=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();const wk=[];let cur=null;
-  for(let i=1;i<=days;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);if(!cur||d.getDay()===1){cur={m:{},n:0,now:false};wk.push(cur)}if(d.getTime()===T.getTime())cur.now=true;const m=mixOf(d);if(m){addMix(cur.m,m);addMix(agg,m);cur.n++}}
-  const mmx=Math.max(1,...wk.map(w=>w.n?sumMix(w.m):0));html=`<div class="wk u5" style="--n:${wk.length}">${wk.map((w,k)=>sjar(w.n?w.m:null,mmx,`${k+1}주`,w.now?'today':'')).join('')}</div>`;title=`${f.getFullYear()}년 ${f.getMonth()+1}월`}
+  for(let i=1;i<=days;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);if(!cur||d.getDay()===1){const mn=new Date(d);mn.setDate(d.getDate()-((d.getDay()+6)%7));cur={m:{},n:0,now:false,mon:mn};wk.push(cur)}if(d.getTime()===T.getTime())cur.now=true;const m=mixOf(d);if(m){addMix(cur.m,m);addMix(agg,m);cur.n++}}
+  const mmx=Math.max(1,...wk.map(w=>w.n?sumMix(w.m):0));const cmon=new Date(T);cmon.setDate(T.getDate()-((T.getDay()+6)%7));html=`<div class="wk u5" style="--n:${wk.length}">${wk.map((w,k)=>{const wo=Math.round((w.mon-cmon)/(7*864e5));return sjar(w.n?w.m:null,mmx,`${k+1}주`,w.now?'today':'',wo<=0?`data-wk="${wo}" role="button"`:'')}).join('')}</div>`;title=`${f.getFullYear()}년 ${f.getMonth()+1}월`}
  else{const y=T.getFullYear()+off,YM=[];for(let mo=0;mo<12;mo++){const dn=new Date(y,mo+1,0).getDate();const m={};let n=0;
    for(let i=1;i<=dn;i++){const x=mixOf(new Date(y,mo,i));if(x){addMix(m,x);n++}}
    if(n)addMix(agg,m);YM.push([n?m:null,mo])}
-  const ymx=Math.max(1,...YM.map(([m])=>m?sumMix(m):0));html=YM.map(([m,mo])=>sjar(m,ymx,`${mo+1}`,(y===T.getFullYear()&&mo===T.getMonth())?'today':'')).join('');
+  const ymx=Math.max(1,...YM.map(([m])=>m?sumMix(m):0));html=YM.map(([m,mo])=>{const mo2=(y-T.getFullYear())*12+mo-T.getMonth();return sjar(m,ymx,`${mo+1}`,(y===T.getFullYear()&&mo===T.getMonth())?'today':'',mo2<=0?`data-mon="${mo2}" role="button"`:'')}).join('');
   title=`${y}년`;html=`<div class="wk u12">${html}</div>`}
  return {html,title,agg}}
 
@@ -1783,10 +1783,10 @@ function j7html(){
  ranked=ranked.sort((a,b)=>b[2]-a[2]).slice(0,6);
  const mx=ranked.length?ranked[0][2]:1;const fmt=h=>h>=100?Math.round(h):Math.round(h*2)/2;
  const bars=ranked.length?ranked.map(([c,lab,h],ri)=>`<div class="bc"><div class="hrs">${fmt(h)}</div><div class="bar7" style="height:${Math.max(8,h/mx*70)}%;--jc:${sc==='day'?colorOf(c,lab):JC[c]};animation-delay:${ri*.08}s"></div><div class="bl">${esc(lab)}</div></div>`).join(''):'<div class="none7">아직 채운 젤리가 없어요</div>';
- const pg=J7.page;
+ if(J7.view==='log')J7.page=1;const pg=J7.page;
  const title=sc==='day'?`${vd.getMonth()+1}월 ${vd.getDate()}일 ${WDK[vd.getDay()]}${J7.off===0?'<small>오늘</small>':''}`:SV.title;
  const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
- const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${J7.view==='log'&&sc==='day'?`<button class="fillbtn logbar" data-logbar="1">${pg?'블럭으로 보기':'막대그래프로 보기'}</button>`:sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
+ const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${J7.view==='log'?'':sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
  if(sc==='day'&&J7.sel&&J7.sel.info){const e=cs[J7.sel.i];if(e)selbar=infoHtml(cs,e);else J7.sel=null}else if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selsheet nt open"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span>${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button class="ndel" data-clear="1" aria-label="지우기"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c.05.7.6 1.3 1.3 1.3h3.2c.7 0 1.25-.6 1.3-1.3l.6-8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}</div><div class="mcols">${MEMOC.map(x=>{const cur=J7.memoCol||blockMemoCol(cs,J7.sel.i)||MEMOC[0];return `<button data-mcol="${x}" class="${cur===x?'on':''}" style="--mc:${x}" aria-label="메모 색"></button>`}).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||blockMemo(cs,J7.sel.i)))}" enterkeyhint="done"></div></div>`:'')+'</div>';else J7.sel=null}
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','채운 시간','주','달','년'],ix=J7.spage||0;J7.page=ix;
@@ -1798,10 +1798,10 @@ function j7html(){
   return `${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${(pc=>CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}${pc?`<b class="kpct">${pc[k]}%</b>`:''}</span>`).join(''))(legendPct(ix))}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}
- <div class="pager ${J7.view==='log'&&sc==='day'?'lockx':''} ${J7.dslide||''}" id="j7pager">
+ <div class="pager ${J7.view==='log'?'lockx':''} ${J7.dslide||''}" id="j7pager">
   <div class="pg"><div class="jar ${sc}">${sc==='day'?`<div class="molab daylab">${viewDate().getMonth()+1}월 ${viewDate().getDate()}일</div>`+(J7.off<0&&!cs.some(e=>e&&!e.a)?'<div class="none7 dayempty">이날은 기록이 없어요</div>':sqRows(cs,nowi,start)):SV.html}</div></div>
   <div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar"><div class="rank">${bars}</div></div></div></div>
- ${pg?'':`<div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div>`}<div class="dots"><i class="${pg?'':'on'}"></i><i class="${pg?'on':''}"></i></div>`}
+ ${pg?'':`<div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div>`}${J7.view==='log'?'':`<div class="dots"><i class="${pg?'':'on'}"></i><i class="${pg?'on':''}"></i></div>`}`}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
 // ---- hourly question: "지금 뭐 해요?" once an hour, never during sleep ----
@@ -1894,7 +1894,7 @@ pg.addEventListener('touchend',tEnd,{passive:true});pg.addEventListener('touchca
  pg.addEventListener('wheel',()=>{J7.userT=Date.now()},{passive:true});pg.addEventListener('pointerdown',()=>{J7.userT=Date.now()},{passive:true});
  const mj=pg.querySelector('.jar.month');if(mj){let y0=null,x0=0;mj.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});mj.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.3){J7.mj=Date.now();monGo(dy<0?1:-1)}});mj.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX)||Math.abs(e.deltaY)<20)return;e.preventDefault();if(Date.now()-(J7._mw||0)<500)return;J7._mw=Date.now();monGo(e.deltaY>0?1:-1)},{passive:false})}
  pg.onscroll=()=>{J7.scrollT=Date.now();liveDots(pg);boingScroll(pg);clearTimeout(pg._t);pg._t=setTimeout(pg._commit,140)};
- pg._commit=()=>{if(J7.touching){J7.scrollT=Date.now();return}J7.scrollT=0;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&n===0&&pg.scrollLeft<2&&J7.swipe&&(J7.progT||0)>(J7.userT||0)&&Date.now()-J7.progT<600){pg.scrollLeft=J7.page*pg.clientWidth;return}if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;if(n!==1){J7.rday=0;J7.pie=false}J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.moff=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}};
+ pg._commit=()=>{if(pg.classList.contains('lockx'))return;if(J7.touching){J7.scrollT=Date.now();return}J7.scrollT=0;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&n===0&&pg.scrollLeft<2&&J7.swipe&&(J7.progT||0)>(J7.userT||0)&&Date.now()-J7.progT<600){pg.scrollLeft=J7.page*pg.clientWidth;return}if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;if(n!==1){J7.rday=0;J7.pie=false}J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.moff=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}};
  if('onscrollend' in pg)pg.addEventListener('scrollend',()=>{if(J7.touching)return;clearTimeout(pg._t);pg._commit()})}
 // move the page dots and legend % the moment the swipe crosses halfway, before the page re-renders
 function liveDots(pg){if(!J7.swipe)return;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n===pg._ln)return;pg._ln=n;const LB=['하루','채운 시간','주','달','년'],SCS=['day','rank','week','month','year'];
@@ -1993,10 +1993,10 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-testask]')){J7.sheet=false;renderSheet();rerender();showBanner();return}
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
- if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));if(!(J7.view==='log'&&J7.scope==='day'))J7.page=0;else J7.dslide=+b.dataset.off>0?'sl-l':'sl-r';J7.sel=null;J7.target=null;rerender();return}
- if(J7.swipe&&(b=q('.pager.swipe .jar.week,.pager.swipe .jar.month,.pager.swipe .jar.year'))&&(b.classList.contains('graph')||b.classList.contains('year')||!q('[data-day],[data-mon]')||(b.classList.contains('week')&&!q('.sjf,.sjl')))){const k=['week','month','year'].find(x=>b.classList.contains(x));if(!(J7.mj&&Date.now()-J7.mj<400)){J7.pgr=J7.pgr||{};const gv=!J7.pgr[k];J7.pgr={week:gv,month:gv,year:gv};rerender()}return}
- if((b=q('.jar [data-day],.jar [data-mon]'))){const isDay=b.dataset.day!=null,off=+(isDay?b.dataset.day:b.dataset.mon);
-  J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
+ if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));if(J7.view!=='log')J7.page=0;else J7.dslide=+b.dataset.off>0?'sl-l':'sl-r';J7.sel=null;J7.target=null;rerender();return}
+ // (주·달·년 pages no longer flip between blocks and bars on tap; tapping a day/week/month opens its bar graph)
+ if((b=q('.jar [data-day],.jar [data-wk],.jar [data-mon]'))){const sc2=b.dataset.day!=null?'day':b.dataset.wk!=null?'week':'month',off=+(b.dataset.day!=null?b.dataset.day:b.dataset.wk!=null?b.dataset.wk:b.dataset.mon);
+  J7.view='log';J7.lastView='log';J7.scope=sc2;J7.off=off;J7.page=1;J7.anim2=true;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
  if((b=q('[data-swp]'))){J7.userT=Date.now();const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:+b.dataset.swp*pg.clientWidth,behavior:'smooth'});return}
  if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.range=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=!J7.chg;J7.memoText=null;rerender();return}
