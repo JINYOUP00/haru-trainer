@@ -252,6 +252,16 @@
     "유료로 보기": ["View as paid", "有料で見る", "按付费查看", "Ver como pago", "Voir payant"],
     "무료로 보기": ["View as free", "無料で見る", "按免费查看", "Ver como gratis", "Voir gratuit"],
     "메모는 다른 곳을 누르면 저장돼요": ["Notes save when you tap elsewhere", "メモはほかを押すと保存されます", "点击其他地方即可保存备注", "La nota se guarda al tocar fuera", "La note s'enregistre en touchant ailleurs"],
+    "일주일 동안 쌓인 젤리가": ["A week of jellies", "1週間ぶんのゼリーが", "一周堆起的果冻", "Una semana de gelatinas", "Une semaine de gelées"],
+    "선물로 왔어요": ["arrived as a gift", "プレゼントになって届きました", "变成礼物送来了", "llegó como regalo", "arrive en cadeau"],
+    "선물 열기": ["Open the gift", "プレゼントを開ける", "打开礼物", "Abrir el regalo", "Ouvrir le cadeau"],
+    "선물": ["Gift", "プレゼント", "礼物", "Regalo", "Cadeau"],
+    "꾸준히 쌓아 온 젤리예요. 정말 잘했어요!": ["Jellies you stacked day by day. Great job!", "コツコツ積んできたゼリーです。よくがんばりました！", "这是你一点点堆起来的果冻。真棒！", "Gelatinas que fuiste sumando. ¡Muy bien!", "Des gelées empilées jour après jour. Bravo !"],
+    "되돌리기": ["Undo", "元に戻す", "撤销", "Deshacer", "Annuler"],
+    "돌아가기": ["Back", "戻る", "返回", "Volver", "Retour"],
+    "앱 버전": ["App version", "アプリのバージョン", "应用版本", "Versión de la app", "Version de l'app"],
+    "화면 업데이트": ["Screen update", "画面の更新", "界面更新", "Actualización de pantalla", "Mise à jour de l'écran"],
+    "개발 중": ["dev", "開発中", "开发中", "desarrollo", "dév"],
     "친구들이 지금 뭐 하는지": ["What your friends are doing now", "友だちがいま何をしているか", "朋友们现在在做什么", "Lo que hacen tus amigos ahora", "Ce que font vos amis en ce moment"],
     "광장에서 볼 수 있어요": ["shows up in the Plaza", "広場で見られます", "都能在广场看到", "aparece en la plaza", "apparaît sur la place"],
     "광장에서 쓸 내 아이디를 먼저 정해요": ["First, pick your Plaza ID", "まず広場で使うIDを決めましょう", "先定一个广场ID", "Primero elige tu ID de la plaza", "D'abord, choisissez votre ID"],
@@ -446,6 +456,14 @@
       var k = m[4] === '까지' ? 0 : m[4] === '에 첫 결제가 돼요' ? 1 : 2;
       return [[ 'Until ' + dt, 'First charge on ' + dt, 'Yours until ' + dt ],[ dt + 'まで', dt + 'に初回のお支払い', dt + 'まで使えます' ],[ '至' + dt, dt + '首次扣费', '可用至' + dt ],[ 'Hasta el ' + dt, 'Primer cobro el ' + dt, 'Tuyo hasta el ' + dt ],[ "Jusqu'au " + dt, 'Premier paiement le ' + dt, "À vous jusqu'au " + dt ]][L][k]; }],
     [/^(사용 중|무료 체험 중) · (\d{4})년 (\d+)월 (\d+)일까지$/, function (m) { var dt = (lang === 'ja' || lang === 'zh') ? m[2] + '年' + (+m[3]) + '月' + (+m[4]) + '日' : md(m[3], m[4]); return tr(m[1] === '사용 중' ? '이용권을 쓰고 있어요' : '무료 체험 중') .replace(/^You're using the Pass$/, 'Active') + ' · ' + [ 'until ' + dt, dt + 'まで', '至' + dt, 'hasta el ' + dt, "jusqu'au " + dt ][L]; }],
+    [/^(\d+)일째 선물$/, function (m) { return ['Day ' + m[1] + ' gift', m[1] + '日目のプレゼント', '第' + m[1] + '天的礼物', 'Regalo del día ' + m[1], 'Cadeau du jour ' + m[1]][L]; }],
+    [/^「(.+)」는 주로 (새벽|아침|오후|저녁)\((\d+)–(\d+)시\)에 했어요$/, function (m) { var a = A(m[1]), b = {'새벽': 0, '아침': 1, '오후': 2, '저녁': 3}[m[2]], r = m[3] + '–' + m[4];
+      return [['early morning', 'morning', 'afternoon', 'evening'][b] , ['未明', '朝', '午後', '夜'][b], ['凌晨', '上午', '下午', '晚上'][b], ['la madrugada', 'la mañana', 'la tarde', 'la noche'][b], ['le petit matin', 'le matin', "l'après-midi", 'le soir'][b]].map(function (w, i) {
+        return ['You mostly did ' + a + ' in the ' + w + ' (' + r + 'h)', a + 'はおもに' + w + '（' + r + '時）にしました', a + '主要在' + w + '（' + r + '点）', 'Hiciste ' + a + ' sobre todo por ' + w + ' (' + r + ' h)', 'Vous avez surtout fait ' + a + ' ' + w + ' (' + r + ' h)'][i]; })[L]; }],
+    [/^일주일 동안 (.+)을 채웠어요\.$/, function (m) { var d = T(m[1]); return ['You filled ' + d + ' this week.', '1週間で' + d + 'を積みました。', '这一周填满了' + d + '。', 'Llenaste ' + d + ' esta semana.', 'Vous avez rempli ' + d + ' cette semaine.'][L]; }],
+    [/^(.+ – .+) · (\d+)일$/, function (m) { return T(m[1]) + ' · ' + T(m[2] + '일'); }],
+    [/^(\S+) · (\d+:\d\d–\d+:\d\d)$/, function (m) { return A(m[1]) + ' · ' + m[2]; }],
+    [/^(.+) 기록을 지웠어요$/, function (m) { var d = T(m[1]); return ['Deleted ' + d, d + 'の記録を消しました', '已删除' + d + '的记录', 'Borradas ' + d, d + ' effacées'][L]; }],
     // jelly tooltip: "업무 9:00–9:30"
     [/^(\S+) (\d+:\d\d–\d+:\d\d)$/, function (m) { return A(m[1]) + ' ' + m[2]; }]
   ];

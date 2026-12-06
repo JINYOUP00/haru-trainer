@@ -12,14 +12,16 @@ const NT = {
 const ACTS = { '업무': ['Work', '仕事', '工作', 'Trabajo', 'Travail'], '운동': ['Exercise', '運動', '运动', 'Ejercicio', 'Sport'], '독서': ['Reading', '読書', '阅读', 'Lectura', 'Lecture'], '식사': ['Meal', '食事', '吃饭', 'Comida', 'Repas'], '집안일': ['Chores', '家事', '家务', 'Tareas', 'Ménage'], '친구': ['Friends', '友だち', '朋友', 'Amigos', 'Amis'], '사교': ['Socializing', '交流', '社交', 'Socializar', 'Entre amis'], 'SNS': ['Social media', 'SNS', '社交媒体', 'Redes', 'Réseaux'] };
 const ING = { '업무': 'working', '운동': 'exercising', '독서': 'reading', '식사': 'eating', '집안일': 'doing chores', '친구': 'with friends', '사교': 'with friends', 'SNS': 'on social media', '공부': 'studying', '수면': 'sleeping' };
 const actName = a => (LG === 'ko' || !ACTS[a]) ? a : ACTS[a][['en', 'ja', 'zh', 'es', 'fr'].indexOf(LG)];
-const CACHE = 'ta-v3';
+const CACHE = 'ta-v4';
 const FILES = ['./', './i18n.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
+  // always ask the server first (a quick 304 when nothing changed), so a new version shows right away
+  const req = e.request.mode === 'navigate' ? new Request(u.href, { cache: 'no-cache', credentials: 'same-origin' }) : new Request(e.request, { cache: 'no-cache' });
+  e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
     .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./'))));
 });
 self.addEventListener('push', e => {
