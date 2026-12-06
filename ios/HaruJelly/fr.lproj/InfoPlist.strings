@@ -1,3 +1,5 @@
 /* App name under the icon on the Home Screen */
 "CFBundleDisplayName" = "Haru Jelly";
 "CFBundleName" = "Haru Jelly";
+"NSCameraUsageDescription" = "Haru Jelly utilise l’appareil photo pour ta photo avec les gelées.";
+"NSPhotoLibraryAddUsageDescription" = "Haru Jelly enregistre ta photo dans la photothèque.";

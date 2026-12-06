@@ -1,3 +1,5 @@
 /* App name under the icon on the Home Screen */
 "CFBundleDisplayName" = "하루젤리";
 "CFBundleName" = "하루젤리";
+"NSCameraUsageDescription" = "인증 사진을 찍어 젤리 기록을 얹을 때 카메라를 써요.";
+"NSPhotoLibraryAddUsageDescription" = "만든 인증 사진을 사진첩에 저장할 때 써요.";

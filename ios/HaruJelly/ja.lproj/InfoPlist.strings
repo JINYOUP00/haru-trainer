@@ -1,3 +1,5 @@
 /* App name under the icon on the Home Screen */
 "CFBundleDisplayName" = "ハルゼリー";
 "CFBundleName" = "ハルゼリー";
+"NSCameraUsageDescription" = "ゼリー記録をのせた写真を撮るためにカメラを使います。";
+"NSPhotoLibraryAddUsageDescription" = "作った写真を写真ライブラリに保存します。";
