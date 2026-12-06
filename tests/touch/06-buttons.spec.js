@@ -1,0 +1,105 @@
+// 아래 줄 버튼, 설정, 메모, 처음 시작
+const { test, expect, state, today, tap, tapAt, swipe, settle, openApp, seedState } = require('./helpers');
+
+test('마음 리셋 버튼은 누르면 켜지고 다시 누르면 꺼져요 (점검 중에는 소리를 내지 않아요)', async ({ app }) => {
+  const btn = app.locator('[data-noise]');
+  await expect(btn).toBeVisible();
+  await tap(app, btn);
+  await expect(btn).toHaveClass(/\bon\b/);
+  const a = await app.evaluate(() => window.__audio);
+  expect(a.ctx + a.play, '켜면 소리를 준비해야 해요').toBeGreaterThan(0);
+  await settle(app, 2000);
+  await expect(btn, '켜 둔 동안 저절로 꺼지면 안 돼요').toHaveClass(/\bon\b/);
+  await tap(app, btn);
+  await expect(btn).not.toHaveClass(/\bon\b/);
+});
+
+test('단위 버튼은 누를 때마다 30분 → 1시간 → 2시간으로 바뀌어요', async ({ app }) => {
+  const btn = app.locator('[data-train-cycle]');
+  const seen = [await btn.innerText()];
+  for (let i = 0; i < 3; i++) { await tap(app, btn); seen.push(await btn.innerText()); }
+  expect(new Set(seen.slice(0, 3)), '세 가지 단위가 차례로 나와야 해요').toEqual(new Set(['30분 단위', '1시간 단위', '2시간 단위']));
+  expect(seen[3], '세 번 누르면 처음으로').toBe(seen[0]);
+});
+
+test('「오늘은 그만」 을 누르면 마무리 화면이 나오고, 저장하면 처음 화면으로 가요', async ({ app }) => {
+  await tap(app, '[data-train-end]');
+  await expect(app.locator('[data-train-save]')).toBeVisible();
+  await tap(app, '[data-train-save]');
+  await expect(app.locator('[data-train-on]')).toBeVisible();
+  expect(Object.keys(await today(app)).length, '기록은 그대로 남아야 해요').toBe(11);
+  // and it can be turned on again
+  await tap(app, '[data-train-on]');
+  await expect(app.locator('[data-train-ask]')).toBeVisible();
+});
+
+test('인증하기(카메라) 버튼을 눌러도 오류가 나지 않아요', async ({ app }) => {
+  await app.evaluate(() => { HTMLInputElement.prototype.click = function () {}; }); // no real file picker
+  await tap(app, '[data-cert]');
+  await settle(app, 500);
+  await expect(app.locator('#app')).toBeVisible();
+});
+
+test('설정은 열리고, ✕ / 바깥 누르기 / 왼쪽으로 밀기로 닫혀요', async ({ app }) => {
+  const sheet = app.locator('#sheet .sheet');
+  await tap(app, '[data-set]');
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toContainText('설정');
+  await app.waitForTimeout(400);
+  await tap(app, '#sheet [data-shdone]');
+  await expect(sheet).toHaveCount(0);
+
+  await tap(app, '[data-set]');
+  await expect(sheet).toBeVisible();
+  await app.waitForTimeout(400);
+  await tapAt(app, 195, 20); // the dark part above the sheet
+  await expect(sheet).toHaveCount(0);
+
+  await tap(app, '[data-set]');
+  await expect(sheet).toBeVisible();
+  await app.waitForTimeout(400);
+  const h = await sheet.locator('h3, h2').first().boundingBox();
+  await swipe(app, 330, h.y + h.height / 2, 60, h.y + h.height / 2);
+  await expect(sheet, '왼쪽으로 밀면 닫혀야 해요').toHaveCount(0);
+  expect((await state(app)).page, '설정을 닫을 때 뒤 화면이 넘어가면 안 돼요').toBe(0);
+});
+
+test('설정이 열려 있는 동안 뒤의 젤리는 눌리지 않아요', async ({ app }) => {
+  await tap(app, '[data-set]');
+  await expect(app.locator('#sheet .sheet')).toBeVisible();
+  await settle(app, 3000);
+  await expect(app.locator('#sheet .sheet'), '설정이 저절로 닫히면 안 돼요').toBeVisible();
+  expect(await state(app)).toMatchObject({ sel: null, askOpen: false });
+});
+
+test('메모 목록이 열리고 닫혀요', async ({ app }) => {
+  await tap(app, '[data-memos]');
+  const sheet = app.locator('#sheet .sheet');
+  await expect(sheet).toBeVisible();
+  await app.waitForTimeout(400);
+  await tapAt(app, 195, 20);
+  await expect(sheet).toHaveCount(0);
+});
+
+test('처음 켠 사람: 잠자는 시간을 정하고 시작하면 켜기 화면이 나와요', async ({ page }) => {
+  const errors = await openApp(page, { state: null });
+  const sheet = page.locator('#sheet .sheet');
+  await expect(sheet).toContainText('잠자는 시간');
+  await page.waitForTimeout(400);
+  await tap(page, page.locator('#sheet button', { hasText: '시작하기' }));
+  await expect(sheet).toHaveCount(0);
+  await expect(page.locator('[data-train-on]')).toBeVisible();
+  await tap(page, '[data-train-on]');
+  await expect(page.locator('[data-train-ask]')).toBeVisible();
+  await expect(page.locator('#j7pager .jar .j7.now')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('켜기 전 화면에서 「기록 보기」 가 열리고 돌아와요', async ({ page }) => {
+  const errors = await openApp(page, { state: seedState({ train: null }) });
+  await tap(page, '[data-train-log]');
+  await expect(page.locator('[data-train-back]')).toBeVisible();
+  await tap(page, '[data-train-back]');
+  await expect(page.locator('[data-train-on]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
