@@ -162,6 +162,12 @@
     '곧 끝나요': ['Almost done', 'もうすぐ終わり', '快结束了', 'Ya casi', 'Bientôt fini'],
     '시간째': ['h so far', '時間目', '小时了', 'h en marcha', 'h déjà'],
     '시간': ['h', '時間', '小时', 'h', 'h'],
+    '집중 소리': ['Focus sound', '集中サウンド', '专注声音', 'Sonido de enfoque', 'Son de concentration'],
+    '작게 들을 때 가장 좋아요': ['Best at a low volume', '小さめの音がいちばんです', '小声听效果最好', 'Mejor a volumen bajo', 'Idéal à faible volume'],
+    '브라운 노이즈': ['Brown noise', 'ブラウンノイズ', '布朗噪音', 'Ruido marrón', 'Bruit brun'],
+    '핑크 노이즈': ['Pink noise', 'ピンクノイズ', '粉红噪音', 'Ruido rosa', 'Bruit rose'],
+    '화이트 노이즈': ['White noise', 'ホワイトノイズ', '白噪音', 'Ruido blanco', 'Bruit blanc'],
+    '소리 크기': ['Volume', '音量', '音量', 'Volumen', 'Volume'],
     '오늘은 그만': ['Done for today', '今日はここまで', '今天就到这里', 'Basta por hoy', 'Terminer'],
     '오늘, 수고했어요.': ['You did well today.', '今日もおつかれさま。', '今天辛苦了。', 'Hoy lo hiciste bien.', 'Bravo pour aujourd’hui.'],
     '일에 꾸준히 집중했어요. 오늘 정말 단단했어요.': ['You stayed focused on work. A really solid day.', '仕事にしっかり集中できました。今日はとても力強い一日でした。', '你一直专注在工作上，今天非常扎实。', 'Te mantuviste enfocado en el trabajo. Un día muy sólido.', 'Vous êtes resté concentré sur le travail. Une journée vraiment solide.'],
@@ -267,6 +273,9 @@
     "다시 찍기": ["Retake", "撮り直す", "重拍", "Repetir", "Reprendre"],
     "공유하기": ["Share", "シェア", "分享", "Compartir", "Partager"],
     "인스타그램 스토리에 올리거나 사진에 저장할 수 있어요": ["Post it to your Instagram Story or save it to Photos", "インスタのストーリーに投稿したり、写真に保存できます", "可以发到 Instagram 快拍或保存到相册", "Súbela a tu historia de Instagram o guárdala en Fotos", "Publiez-la en story Instagram ou enregistrez-la dans Photos"],
+    "막대그래프로 보기": ["Bar chart", "棒グラフで見る", "看柱状图", "Ver barras", "Voir en barres"],
+    "블럭으로 보기": ["Block view", "ブロックで見る", "看方块", "Ver bloques", "Voir en blocs"],
+    "빈젤리": ["Empty jelly", "空きゼリー", "空果冻", "Gelatina vacía", "Gelée vide"],
     "친구들이 지금 뭐 하는지": ["What your friends are doing now", "友だちがいま何をしているか", "朋友们现在在做什么", "Lo que hacen tus amigos ahora", "Ce que font vos amis en ce moment"],
     "광장에서 볼 수 있어요": ["shows up in the Plaza", "広場で見られます", "都能在广场看到", "aparece en la plaza", "apparaît sur la place"],
     "광장에서 쓸 내 아이디를 먼저 정해요": ["First, pick your Plaza ID", "まず広場で使うIDを決めましょう", "先定一个广场ID", "Primero elige tu ID de la plaza", "D'abord, choisissez votre ID"],
@@ -469,6 +478,7 @@
     [/^(.+ – .+) · (\d+)일$/, function (m) { return T(m[1]) + ' · ' + T(m[2] + '일'); }],
     [/^(\S+) · (\d+:\d\d–\d+:\d\d)$/, function (m) { return A(m[1]) + ' · ' + m[2]; }],
     [/^(.+) 기록을 지웠어요$/, function (m) { var d = T(m[1]); return ['Deleted ' + d, d + 'の記録を消しました', '已删除' + d + '的记录', 'Borradas ' + d, d + ' effacées'][L]; }],
+    [/^(\d+:\d\d–\d+:\d\d) · (\d+)칸$/, function (m) { return m[1] + ' · ' + [m[2] + ' slots', m[2] + 'マス', m[2] + '格', m[2] + ' huecos', m[2] + ' cases'][L]; }],
     // jelly tooltip: "업무 9:00–9:30"
     [/^(\S+) (\d+:\d\d–\d+:\d\d)$/, function (m) { return A(m[1]) + ' ' + m[2]; }]
   ];

@@ -1031,6 +1031,15 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .j7 .selpart,#app .j7 .presspart{position:absolute;top:0;bottom:0;border-radius:inherit;pointer-events:none}
 #app .j7 .selpart{box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.9),inset 0 3px 8px rgba(0,0,0,.28);background:rgba(0,0,0,.08)}
 #app .j7 .presspart{background:rgba(0,0,0,.16);box-shadow:inset 0 4px 10px rgba(0,0,0,.3)}
+/* long-press a jelly (haptic + the rest dims), then sliding the finger picks its 30-min parts */
+/* long-press focus: every other jelly goes a little greyer and darker */
+#app .jar .j7{transition:filter .22s ease}
+#app .jar.jfocus .j7:not(.jfoc){filter:saturate(.55) brightness(.86)}
+#app .jar.jfocus .j7.jfoc{filter:none!important}
+#app .jar.jfocus .j7.jfoc .presspart{display:none}
+#app .j7 .dragpart{position:absolute;top:0;bottom:0;border-radius:inherit;pointer-events:none;background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.95),inset 0 3px 8px rgba(0,0,0,.25);z-index:2}
+/* no iOS long-press lift/drag preview, callout or text selection on the jelly wall */
+#app .jar,#app .jar *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 /* ostrich-feather duster */
 .tr-run .duster{width:22px;height:36px;right:-15px;bottom:6px}
 .tr-run .duster svg{overflow:visible}
@@ -1300,6 +1309,7 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 /* memo tabs: each a little crooked, in the color picked */
 #app .j7.f .mtabs i,#app .j7.f .mtabs i:nth-child(n){background:linear-gradient(180deg,color-mix(in srgb,var(--mc,#fff) 70%,#fff),var(--mc,#fff));transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rt,0deg));transform-origin:50% 100%}
 #app .mcols{display:flex;gap:10px;padding:0 4px}
+#app .mcols{display:none!important} /* post-it color picker removed from memo (user 2026-12-06) */
 #app .mcols button{width:22px;height:30px;border:0;padding:0;border-radius:4px 4px 3px 3px;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 70%,#fff),var(--mc));box-shadow:0 1.5px 3px rgba(37,58,48,.25),0 0 0 .5px rgba(37,58,48,.15);cursor:pointer;transition:transform .15s}
 #app .mcols button.on{transform:translateY(-4px) rotate(-4deg);box-shadow:0 0 0 2px #253A30,0 3px 5px rgba(37,58,48,.3)}
 
@@ -1311,7 +1321,8 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .sheet>.shx{position:sticky;top:2px;float:none;align-self:flex-end;margin:-6px -4px -32px auto;flex:none;z-index:6;background:rgba(243,236,223,.95);box-shadow:0 2px 6px rgba(37,58,48,.12)}
 
 /* drag-select empty jellies */
-#app .jar .j7.gray{touch-action:none}
+/* no touch-action:none here: it stopped 하루→채운 시간 swipes that began on an empty jelly; the drag blocks scrolling only once armed */
+#app .jar .j7.gray{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #app .j7.gray .rsel{position:absolute;top:0;bottom:0;border-radius:inherit;background:rgba(247,207,92,.55);box-shadow:inset 0 0 0 2.5px #F7CF5C;pointer-events:none;z-index:2}
 
 /* 살짝 숨기: friends only see 「쉬는 중」 */
@@ -1603,6 +1614,38 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #app .tr-back.tr-back2::after{content:"";position:absolute;left:12px;top:5px;width:34%;height:9px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
 #app .tr-back.tr-back2:active{transform:scale(.95,.9) translateY(1px);box-shadow:inset 0 -3px 6px rgba(176,120,20,.35),inset 0 2px 3px rgba(255,255,255,.6),0 2px 6px -3px rgba(190,140,30,.5)}
 
+/* 기록 보기 하루: 날짜만 넘기는 스와이프 */
+#app .pager.lockx{overflow-x:hidden;touch-action:pan-y;scroll-snap-type:none}
+#app .pager.sl-l .pg{animation:dsl .32s cubic-bezier(.3,.7,.4,1) both}#app .pager.sl-r .pg{animation:dsr .32s cubic-bezier(.3,.7,.4,1) both}
+@keyframes dsl{from{transform:translateX(40px);opacity:.2}to{transform:none;opacity:1}}@keyframes dsr{from{transform:translateX(-40px);opacity:.2}to{transform:none;opacity:1}}
+#app .fillbtn.logbar{background:#253A30;color:#FFF8E8}
+#app.thA .fillbtn.logbar{background:#F7CF5C;color:#14201B}
+/* 채운 시간: 막대는 바닥에 붙이고, 인증하기는 왼쪽 위 작은 카메라 젤리 버튼으로 */
+#app .pg2 .rankjar{padding-bottom:0}
+#app .rankjar .certbtn{left:12px;top:8px;bottom:auto;transform:none;width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;background:radial-gradient(120% 90% at 30% 20%,#4A6457,#253A30 70%);box-shadow:inset 0 -3px 5px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.25),0 3px 8px -2px rgba(37,58,48,.45)}
+#app .rankjar .certbtn span{display:none}
+#app .rankjar .certbtn:active{transform:scale(.9);box-shadow:inset 0 -2px 4px rgba(0,0,0,.3)}
+
+/* 하단 줄: 단위 · 오늘은 그만 · 카메라(인증하기) */
+#app .tr-cta2:has(.tr-cam){grid-template-columns:1fr 1fr auto!important;gap:10px!important;align-items:stretch}
+#app .tr-cam{width:58px;min-height:52px;border:0;border-radius:22px;display:grid;place-items:center;color:#FFF8E8;cursor:pointer;background:radial-gradient(120% 90% at 30% 18%,#5C7A6B 0%,#35503F 45%,#253A30 100%);box-shadow:inset 0 -5px 8px rgba(0,0,0,.3),inset 0 3px 4px rgba(255,255,255,.22),0 4px 0 #17261F,0 8px 14px -6px rgba(37,58,48,.5);position:relative;overflow:hidden;transition:transform .12s}
+#app .tr-cam::after{content:"";position:absolute;left:10px;top:6px;width:40%;height:8px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+#app .tr-cam svg{width:24px;height:24px}
+#app .tr-cam:active{transform:translateY(3px) scale(.96);box-shadow:inset 0 -3px 6px rgba(0,0,0,.3),0 1px 0 #17261F}
+#app.thA .tr-cam{background:radial-gradient(120% 90% at 30% 18%,#FFF3B8,#F7CF5C 55%,#E9B43C);color:#14201B;box-shadow:inset 0 -5px 8px rgba(176,120,20,.35),inset 0 3px 4px rgba(255,255,255,.7),0 4px 0 #B88A22}
+/* 카메라 버튼: 「오늘은 그만」과 같은 모양(납작한 둥근 사각, 아래 안쪽 그림자), 색은 진초록 그대로 */
+#app .tr-cam{width:64px;height:52px;min-height:52px;border-radius:20px;background:#253A30;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:transform .12s}
+#app .tr-cam::after{display:none}
+#app .tr-cam:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+#app.thA .tr-cam{background:#F7CF5C;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+
+/* 빈젤리 채우기 창 = 젤리 수정 창과 같은 모양 */
+#app .selsheet .nh .ai.aiempty{background:rgba(255,255,255,.35)!important;box-shadow:inset 0 0 0 1.5px rgba(150,140,120,.45)!important}
+/* 빈 젤리: 흰색 대신 투명 젤리 */
+#app .jar .j7.f.gray{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1.5px rgba(160,148,125,.32),inset 0 -6px 10px -8px rgba(160,148,125,.35)!important;opacity:1}
+#app .jar .j7.f.gray::before,#app .jar .j7.f.gray::after{opacity:.5}
+#app.thA .jar .j7.f.gray{background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)!important}
+
 /* home-screen app: keep clear of the notch and home bar */
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
@@ -1616,7 +1659,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 11:31';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 20:36';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -1651,6 +1694,8 @@ function setCell(d,i,v){const k=dk(d);S.days[k]=S.days[k]||{};if(v==null)delete 
 function gridStart(cs,nowi){let f=48;for(let i=0;i<48;i++){if(!inSleep(i)||(cs[i]&&!cs[i].a)){f=i;break}}
  if(nowi<48&&!inSleep(nowi))f=Math.min(f,nowi);return Math.floor(Math.min(f,47)/8)*8}
 function blanks(cs,nowi,start){const o=[];for(let i=start;i<Math.min(nowi,48);i++)if(!cs[i])o.push(i);return o}
+// the empty slots a 빈젤리 answer may go into: past blanks plus the current (now) slot, so tapping the now-jelly fills now and not the oldest blank
+function fillable(cs,nowi,bl){return nowi<48&&!cs[nowi]&&!bl.includes(nowi)?bl.concat(nowi):bl}
 
 const J7={drop:new Set(),first:true,page:0,scope:'day',off:0,askOpen:false,notif:null,making:false,mkName:'',mkCat:'grow',target:null,sel:null,sheet:false,wipe:false};
 function viewDate(){const d=today0();d.setDate(d.getDate()+(J7.scope==='day'?J7.off:0));return d}
@@ -1670,15 +1715,15 @@ function sqRows(cs,nowi){const seq=[];const last=Math.min(nowi,47);
  const nRows=Math.max(3,Math.ceil((seq.length+1)/SPR));const rowsArr=[];
  for(let r=0;r<nRows;r++){const part=seq.slice(r*SPR,(r+1)*SPR);let row='';let k=0;
   for(let q=0;q<part.length;){const it=part[q];
-   if(it.now){row+=`<div class="j7 now" data-e="${it.i}" title="지금" style="grid-column:${k+1}"></div>`;q++;k++;continue}
+   if(it.now){row+=`<div class="j7 now ${J7.askOpen&&J7.target===it.i&&!(J7.range&&J7.range.length)?'tgt':''}" data-e="${it.i}" title="지금" style="grid-column:${k+1}"></div>`;q++;k++;continue}
    let n=1;const same=(a,b)=>b&&!b.now&&b.i===a.i+n&&(a.e?b.e&&b.e.c===a.e.c&&b.e.s===a.e.s:!b.e);
    while(q+n<part.length&&same(it,part[q+n]))n++;
    const delay=J7.first?`animation-delay:${.2+r*.1+k*.03}s`:'';
    if(it.e){const e=it.e;const isNew=[...Array(n)].some((_,z)=>J7.drop.has(it.i+z));const sk=J7.sel&&J7.sel.i>=it.i&&J7.sel.i<it.i+n?J7.sel.i-it.i:-1;const sel=sk>=0||(J7.sel&&J7.sel.info&&it.i<J7.sel.i+J7.sel.n&&it.i+n>J7.sel.i)?(J7.sel.info?(J7.pop?'sel isel jpop':'sel isel'):'sel'):(J7.sel&&J7.sel.info?'idim':'');
     let md=0,mf=0,lm='',tabs='';for(let z=0;z<n;z++){const x=cs[it.i+z];const m=x&&x.m||'';if(m&&m!==lm&&md<4){md++;const h=hashN(m+'|'+(it.i+z)),h2=hashN(m+'#'+md);tabs+=`<i style="--mc:${x.mc||'#FFFFFF'};--rt:${((h-.5)*9).toFixed(1)}deg;--dy:${((h2-.5)*3).toFixed(1)}px;--dx:${((h-.5)*2.5).toFixed(1)}px"></i>`}lm=m;if(x&&x.f&&!mf)mf=x.f}
-    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?`data-mc="${Math.min(md,4)}"`:''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${md?`<span class="mtabs">${tabs}</span>`:''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${100/n}%"></i>`:''}</div>`}
+    row+=`<div class="j7 f ${sel} ${J7.first?'drop':isNew?'jpud':''} ${n===1?'half':''}" data-b="${it.i}" data-n="${n}" ${md?`data-mc="${Math.min(md,4)}"`:''} title="${e.s} ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${colorOf(e.c,e.s)};${delay}">${mf?moodBean(mf).replace('class="mb2 ','class="mb2 eng '):''}${md?`<span class="mtabs">${tabs}</span>`:''}${sk>=0&&!J7.sel.info?`<i class="selpart" style="left:${sk/n*100}%;width:${Math.min(J7.sel.n,n-sk)/n*100}%"></i>`:''}</div>`}
    else{const tg=!(J7.range&&J7.range.length)&&J7.askOpen&&J7.target!=null&&J7.target>=it.i&&J7.target<it.i+n?'tgt':'';
-    row+=`<div class="j7 f gray ${tg} ${J7.sel&&J7.sel.info?'idim':''} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" data-gn="${n}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}">${rangeHtml(it.i,n)}</div>`}
+    row+=`<div class="j7 f gray ${tg} ${J7.sel&&J7.sel.info?'idim':''} ${n===1?'half':''} ${J7.first?'drop':''}" data-e="${it.i}" data-gn="${n}" title="기록 안 됨 ${slotT(it.i)}–${slotT(it.i+n)}" style="grid-column:${k+1}/${k+n+1};--jc:${GRAY};${delay}">${rangeHtml(it.i,n)}${tg&&n>1?`<i class="rsel" style="left:${(J7.target-it.i)/n*100}%;width:${100/n}%"></i>`:''}</div>`}
    q+=n;k+=n}
   for(;k<SPR;k++)row+=`<div class="j7 fut" style="grid-column:${k+1}"></div>`;
   rowsArr.push(`<div class="jgrid">${row}</div>`)}
@@ -1716,12 +1761,12 @@ function scopeView(sc,off){let html='',title='',agg={};const T=today0();
   const sun=new Date(mon);sun.setDate(mon.getDate()+6);title=`${mon.getMonth()+1}월 ${mon.getDate()}일 – ${sun.getMonth()===mon.getMonth()?'':sun.getMonth()+1+'월 '}${sun.getDate()}일`;
   html=`<div class="wk">${html}</div>`}
  else if(sc==='month'){const f=new Date(T.getFullYear(),T.getMonth()+off,1),days=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();const wk=[];let cur=null;
-  for(let i=1;i<=days;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);if(!cur||d.getDay()===1){cur={m:{},n:0,now:false};wk.push(cur)}if(d.getTime()===T.getTime())cur.now=true;const m=mixOf(d);if(m){addMix(cur.m,m);addMix(agg,m);cur.n++}}
-  const mmx=Math.max(1,...wk.map(w=>w.n?sumMix(w.m):0));html=`<div class="wk u5" style="--n:${wk.length}">${wk.map((w,k)=>sjar(w.n?w.m:null,mmx,`${k+1}주`,w.now?'today':'')).join('')}</div>`;title=`${f.getFullYear()}년 ${f.getMonth()+1}월`}
+  for(let i=1;i<=days;i++){const d=new Date(f.getFullYear(),f.getMonth(),i);if(!cur||d.getDay()===1){const mn=new Date(d);mn.setDate(d.getDate()-((d.getDay()+6)%7));cur={m:{},n:0,now:false,mon:mn};wk.push(cur)}if(d.getTime()===T.getTime())cur.now=true;const m=mixOf(d);if(m){addMix(cur.m,m);addMix(agg,m);cur.n++}}
+  const mmx=Math.max(1,...wk.map(w=>w.n?sumMix(w.m):0));const cmon=new Date(T);cmon.setDate(T.getDate()-((T.getDay()+6)%7));html=`<div class="wk u5" style="--n:${wk.length}">${wk.map((w,k)=>{const wo=Math.round((w.mon-cmon)/(7*864e5));return sjar(w.n?w.m:null,mmx,`${k+1}주`,w.now?'today':'',wo<=0?`data-wk="${wo}" role="button"`:'')}).join('')}</div>`;title=`${f.getFullYear()}년 ${f.getMonth()+1}월`}
  else{const y=T.getFullYear()+off,YM=[];for(let mo=0;mo<12;mo++){const dn=new Date(y,mo+1,0).getDate();const m={};let n=0;
    for(let i=1;i<=dn;i++){const x=mixOf(new Date(y,mo,i));if(x){addMix(m,x);n++}}
    if(n)addMix(agg,m);YM.push([n?m:null,mo])}
-  const ymx=Math.max(1,...YM.map(([m])=>m?sumMix(m):0));html=YM.map(([m,mo])=>sjar(m,ymx,`${mo+1}`,(y===T.getFullYear()&&mo===T.getMonth())?'today':'')).join('');
+  const ymx=Math.max(1,...YM.map(([m])=>m?sumMix(m):0));html=YM.map(([m,mo])=>{const mo2=(y-T.getFullYear())*12+mo-T.getMonth();return sjar(m,ymx,`${mo+1}`,(y===T.getFullYear()&&mo===T.getMonth())?'today':'',mo2<=0?`data-mon="${mo2}" role="button"`:'')}).join('');
   title=`${y}년`;html=`<div class="wk u12">${html}</div>`}
  return {html,title,agg}}
 
@@ -1729,24 +1774,22 @@ function baseList(){return S.btns||ANS}
 function allButtons(){return baseList().concat(S.custom.map(x=>[x[0],x[1]]))}
 function j7html(){
  const sc=J7.scope,vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),start=gridStart(cs,nowi),bl=blanks(cs,nowi,start);
- if(J7.target!=null&&!bl.includes(J7.target))J7.target=null;
- const tgt=J7.target!=null?J7.target:bl[0];
+ const fl=fillable(cs,nowi,bl);if(J7.target!=null&&!fl.includes(J7.target))J7.target=null;
+ const tgt=J7.target!=null?J7.target:fl[0];
  let pi=tgt-1;while(pi>=0&&!cs[pi])pi--;const prev=pi>=0?cs[pi]:null;
  const chip=(c,s,mine)=>`<button data-c="${c}" data-s="${s}" class="${mine?'mine':''}" style="--jc:${colorOf(c,s)}">${s}</button>`;
- const ask=bl.length?`<div class="ask"><div class="q">${J7.range&&J7.range.length?`${slotT(J7.range[0])}–${slotT(J7.range[J7.range.length-1]+1)}<span>${J7.range.length}칸 한 번에 채우기</span>`:`${slotT(tgt)}–${slotT(tgt+1)}<span>칸 채우기</span>${bl.length>1?`<em>${bl.length}칸 남음</em>`:''}`}</div>
-  <div class="ans">${baseList().map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}</div>
-  <div class="row2"><button class="more" data-make="1">${J7.making?'✕':'＋ 직접'}</button></div>
-  ${J7.making?`<div class="mk"><input id="j7free" placeholder="한 번만 쓰기 (Enter)" enterkeyhint="done"><div class="mkline"><input id="mkname" maxlength="6" placeholder="버튼으로 저장할 이름" value="${esc(J7.mkName)}"></div><div class="mkc">${CATS.map(k=>`<button data-cat="${k}" class="${J7.mkCat===k?'on':''}" style="--jc:${JC[k]}">${C[k].n}</button>`).join('')}</div><div class="mkgo"><button data-mksave="1" class="save">버튼 만들기</button></div></div>`:''}</div>`:'';
+ const askT=J7.range&&J7.range.length?`${slotT(J7.range[0])}–${slotT(J7.range[J7.range.length-1]+1)} · ${J7.range.length}칸`:`${slotT(tgt)}–${slotT(tgt+1)}`;
+ const ask=fl.length?`<div class="selsheet nt open fillsheet"><div class="nh"><i class="ai aiempty"></i><b>빈젤리</b><span>${askT}</span><button class="nx" data-askopen="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="ask chg fill"><div class="ans" style="${chipCols()}">${baseList().map(([c,s])=>chip(c,s)).join('')}${S.custom.map(([c,s])=>chip(c,s,1)).join('')}<button data-addopen="fill" class="addbtn">${J7.adding==='fill'?'✕':'＋ 추가'}</button></div>${addForm('fill')}</div></div>`:'';
  let SV=null,ranked;
  if(sc==='day'){const tot={};cs.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tot[k]=(tot[k]||0)+.5});ranked=Object.entries(tot).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]})}
  else{SV=scopeView(sc,J7.off);ranked=CATS.map(c=>[c,C[c].n,SV.agg[c]||0]).filter(x=>x[2]>0)}
  ranked=ranked.sort((a,b)=>b[2]-a[2]).slice(0,6);
  const mx=ranked.length?ranked[0][2]:1;const fmt=h=>h>=100?Math.round(h):Math.round(h*2)/2;
  const bars=ranked.length?ranked.map(([c,lab,h],ri)=>`<div class="bc"><div class="hrs">${fmt(h)}</div><div class="bar7" style="height:${Math.max(8,h/mx*70)}%;--jc:${sc==='day'?colorOf(c,lab):JC[c]};animation-delay:${ri*.08}s"></div><div class="bl">${esc(lab)}</div></div>`).join(''):'<div class="none7">아직 채운 젤리가 없어요</div>';
- const pg=J7.page;
+ if(J7.view==='log')J7.page=1;const pg=J7.page;
  const title=sc==='day'?`${vd.getMonth()+1}월 ${vd.getDate()}일 ${WDK[vd.getDay()]}${J7.off===0?'<small>오늘</small>':''}`:SV.title;
  const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
- const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
+ const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${J7.view==='log'?'':sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
  if(sc==='day'&&J7.sel&&J7.sel.info){const e=cs[J7.sel.i];if(e)selbar=infoHtml(cs,e);else J7.sel=null}else if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selsheet nt open"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span>${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button class="ndel" data-clear="1" aria-label="지우기"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c.05.7.6 1.3 1.3 1.3h3.2c.7 0 1.25-.6 1.3-1.3l.6-8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}</div><div class="mcols">${MEMOC.map(x=>{const cur=J7.memoCol||blockMemoCol(cs,J7.sel.i)||MEMOC[0];return `<button data-mcol="${x}" class="${cur===x?'on':''}" style="--mc:${x}" aria-label="메모 색"></button>`}).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||blockMemo(cs,J7.sel.i)))}" enterkeyhint="done"></div></div>`:'')+'</div>';else J7.sel=null}
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','채운 시간','주','달','년'],ix=J7.spage||0;J7.page=ix;
@@ -1754,19 +1797,19 @@ function j7html(){
   const tall=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]),tr=tall.slice(0,6),tm=tr.length?tr[0][2]:1;
   const rlab=`<div class="molab">${rdD.getMonth()+1}월 ${rdD.getDate()}일</div>`;
   const tbars=barsOf([rc],0,'아직 채운 젤리가 없어요');
-  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div>${certCan()?`<button class="certbtn" data-cert="1">${CAM_SVG}<span>인증하기</span></button>`:''}</div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''} ${bClass(k,SCS.indexOf(k),ix)}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
-  return `${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
+  const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div></div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''} ${bClass(k,SCS.indexOf(k),ix)}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
+  return `${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${(pc=>CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}${pc?`<b class="kpct">${pc[k]}%</b>`:''}</span>`).join(''))(legendPct(ix))}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
- return `${top}${sc==='day'&&bl.length&&J7.askOpen?ask:''}${selbar}
- <div class="pager" id="j7pager">
+ return `${top}${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}
+ <div class="pager ${J7.view==='log'?'lockx':''} ${J7.dslide||''}" id="j7pager">
   <div class="pg"><div class="jar ${sc}">${sc==='day'?`<div class="molab daylab">${viewDate().getMonth()+1}월 ${viewDate().getDate()}일</div>`+(J7.off<0&&!cs.some(e=>e&&!e.a)?'<div class="none7 dayempty">이날은 기록이 없어요</div>':sqRows(cs,nowi,start)):SV.html}</div></div>
   <div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar"><div class="rank">${bars}</div></div></div></div>
- ${pg?'':`<div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div>`}<div class="dots"><i class="${pg?'':'on'}"></i><i class="${pg?'on':''}"></i></div>`}
+ ${pg?'':`<div class="keys7">${CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}</span>`).join('')}</div>`}${J7.view==='log'?'':`<div class="dots"><i class="${pg?'':'on'}"></i><i class="${pg?'on':''}"></i></div>`}`}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
 // ---- hourly question: "지금 뭐 해요?" once an hour, never during sleep ----
 const per=()=>Math.max(1,Math.round((S.every||60)/30));
-const hourKey=()=>{const d=new Date(),k=per();return k===2?dk(d)+'@'+d.getHours():dk(d)+'@p'+k+'-'+Math.floor(nowSlot()/k)};
+const hourKey=()=>hourKeyAt(new Date()),hourKeyAt=d=>{const k=per(),sl=d.getHours()*2+(d.getMinutes()>=30?1:0);return k===2?dk(d)+'@'+d.getHours():dk(d)+'@p'+k+'-'+Math.floor(sl/k)};
 function nextAskText(){const k=per(),n=nowSlot();let x=(Math.floor(n/k)+1)*k;for(let j=0;j<48;j++,x+=k){const sl=x%48;if(!inSleep(sl))return `다음 질문은 ${Math.floor(sl/2)}:${sl%2?'30':'00'}`}return ''}
 function askRange(){const t=today0(),cs=cellsOf(t),n=nowSlot();const o=[n];for(let j=1;j<per();j++){const i=n-j;if(i<0||cs[i]||inSleep(i))break;o.unshift(i)}return o.filter(i=>!cs[i])}
 function addForm(ctx){return J7.adding===ctx?`<div class="addf"><input id="addname" maxlength="6" placeholder="활동 이름 (예: 공부)" value="${esc(J7.addName||'')}" enterkeyhint="done"><div class="addsw">${SWATCH.map(x=>`<button class="sw${J7.addCol===x?' on':''}" data-addcol="${x}" style="--jc:${x}" aria-label="색 ${x}"></button>`).join('')}<label class="sw pick${J7.addCol&&!SWATCH.includes(J7.addCol)?' on':''}" style="--jc:${J7.addCol&&!SWATCH.includes(J7.addCol)?J7.addCol:'conic-gradient(#F08A7E,#F7CF5C,#B8C47E,#7CC3DA,#C9A7E8,#F08A7E)'}" aria-label="다른 색"><input type="color" id="addcolin" value="${J7.addCol||'#8FB8E8'}"></label></div><span>어디에 넣을까요?</span><div class="addc">${CATS.map(k=>`<button data-addcat="${k}" data-addctx="${ctx}" style="--jc:${J7.addCol||JC[k]}">${C[k].n}</button>`).join('')}</div></div>`:''}
@@ -1820,8 +1863,10 @@ function tick(){const d=new Date(),k=dk(d),s=nowSlot();
  if(!S.hourly||!S.setup||J7.notif||J7.sheet)return;
  if(inSleep(s))return;if(S.asked[hourKey()])return;if(J7.snooze&&Date.now()<J7.snooze)return;
  if(cellsOf(today0())[s]){S.asked[hourKey()]=1;save();return}
+ // in the iOS app, answers picked on the watch/notification arrive a few seconds after opening: wait for them first
+ if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haru&&(performance.now()<4000||Date.now()-(J7.visT||0)<4000))return;
  showBanner()}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&J7.notif!=='banner')document.title=BASE_TITLE;if(!document.hidden)tick()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)J7.visT=Date.now();if(!document.hidden&&J7.notif!=='banner')document.title=BASE_TITLE;if(!document.hidden)tick()});
 
 // ---- settings sheet ----
 const timeOpts=sel=>{let o='';for(let i=0;i<48;i++)o+=`<option value="${i}" ${i===sel?'selected':''}>${i<24?'오전':'오후'} ${pad(Math.floor(i/2)%12===0?12:Math.floor(i/2)%12)}:${i%2?'30':'00'}</option>`;return o};
@@ -1840,15 +1885,20 @@ function sheetHtml(){if(!J7.sheet)return '';if(J7.sheet==='memos')return memosHt
  <p class="note">기록은 이 휴대폰에만 저장돼요.</p>${verHtml()}<p class="note" hidden></p></div>`}
 function renderSheet(){const h=document.getElementById('sheet'),o=h.querySelector('.sheet'),k=String(J7.sheet),same=!!(o&&J7._shk===k),top=o?o.scrollTop:0;h.innerHTML=sheetHtml();J7._shk=J7.sheet?k:null;const n=h.querySelector('.sheet');if(n&&same){n.classList.add('still');n.scrollTop=top;const bg=h.querySelector('.shbg');bg&&bg.classList.add('still')}}
 
-function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;
+function j7bind(){const pg=document.getElementById('j7pager');if(!pg)return;pg.scrollLeft=J7.page*pg.clientWidth;J7.dslide='';
+ // 기록 보기의 하루: 옆으로 밀면 화면 모양(젤리/막대)은 그대로, 날짜만 앞뒤로
+ if(pg.classList.contains('lockx')){let sx=null,sy=0;pg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  pg.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx)*.8)return;logDay(dx<0?1:-1)},{passive:true})}
  // a freshly drawn pager can get its position reset by iOS right after we set it; that must not count as the person swiping back to 하루
  J7.progT=Date.now();requestAnimationFrame(()=>{if(!J7.touching&&J7.swipe&&pg.clientWidth&&Math.abs(pg.scrollLeft-J7.page*pg.clientWidth)>2)pg.scrollLeft=J7.page*pg.clientWidth});
  pg.addEventListener('touchstart',()=>{J7.touching=true;J7.userT=Date.now()},{passive:true});
- const tEnd=()=>{J7.touching=false;J7.userT=Date.now()};pg.addEventListener('touchend',tEnd,{passive:true});pg.addEventListener('touchcancel',tEnd,{passive:true});
+ const tEnd=()=>{J7.touching=false;J7.userT=Date.now();clearTimeout(pg._t);pg._t=setTimeout(pg._commit,160)};// if the page already settled while the finger was still down, no more scroll events come: commit now or the swipe is lost on the next redraw
+pg.addEventListener('touchend',tEnd,{passive:true});pg.addEventListener('touchcancel',tEnd,{passive:true});
  pg.addEventListener('wheel',()=>{J7.userT=Date.now()},{passive:true});pg.addEventListener('pointerdown',()=>{J7.userT=Date.now()},{passive:true});
  const mj=pg.querySelector('.jar.month');if(mj){let y0=null,x0=0;mj.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});mj.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)*1.3){J7.mj=Date.now();monGo(dy<0?1:-1)}});mj.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX)||Math.abs(e.deltaY)<20)return;e.preventDefault();if(Date.now()-(J7._mw||0)<500)return;J7._mw=Date.now();monGo(e.deltaY>0?1:-1)},{passive:false})}
  pg.onscroll=()=>{J7.scrollT=Date.now();liveDots(pg);boingScroll(pg);clearTimeout(pg._t);pg._t=setTimeout(pg._commit,140)};
- pg._commit=()=>{if(J7.touching){J7.scrollT=Date.now();return}J7.scrollT=0;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&n===0&&pg.scrollLeft<2&&J7.swipe&&(J7.progT||0)>(J7.userT||0)&&Date.now()-J7.progT<600){pg.scrollLeft=J7.page*pg.clientWidth;return}if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;if(n!==1){J7.rday=0;J7.pie=false}J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.moff=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}};
+ pg._commit=()=>{if(!pg.isConnected||!pg.clientWidth||pg.classList.contains('lockx'))return;// a redraw replaces the pager: the old one (width 0) must not count as a page change
+ if(J7.touching){J7.scrollT=Date.now();return}J7.scrollT=0;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&n===0&&pg.scrollLeft<2&&J7.swipe&&(J7.progT||0)>(J7.userT||0)&&Date.now()-J7.progT<600){pg.scrollLeft=J7.page*pg.clientWidth;return}if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;if(n!==1){J7.rday=0;J7.pie=false}J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.moff=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}};
  if('onscrollend' in pg)pg.addEventListener('scrollend',()=>{if(J7.touching)return;clearTimeout(pg._t);pg._commit()})}
 // move the page dots and legend % the moment the swipe crosses halfway, before the page re-renders
 function liveDots(pg){if(!J7.swipe)return;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n===pg._ln)return;pg._ln=n;const LB=['하루','채운 시간','주','달','년'],SCS=['day','rank','week','month','year'];
@@ -1894,7 +1944,7 @@ function rerender(){J7.drop=new Set();render()}
 
 function saveMemo(){memoWrite();const a=document.activeElement;if(a&&a.blur)a.blur();rerender()}
 function rangeHtml(i0,n){const R=J7.range;if(!R||!R.length)return '';let h='',z=0;while(z<n){if(R.includes(i0+z)){let w=1;while(z+w<n&&R.includes(i0+z+w))w++;h+=`<i class="rsel" style="left:${z/n*100}%;width:${w/n*100}%"></i>`;z+=w}else z++}return h}
-function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi));if(!bl.length)return;
+function fillAsk(v){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=fillable(cs,nowi,blanks(cs,nowi,gridStart(cs,nowi)));if(!bl.length)return;
  if(J7.range&&J7.range.length){const R=J7.range.filter(i=>bl.includes(i));J7.range=null;if(R.length){R.forEach(i=>setCell(vd,i,{c:v.c,s:v.s}));J7.drop=new Set(R);const nx=bl.find(i=>i>R[R.length-1]&&!R.includes(i));J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif();return}}
  const t=J7.target!=null&&bl.includes(J7.target)?J7.target:bl[0];setCell(vd,t,{c:v.c,s:v.s});J7.drop=new Set([t]);
  const nx=bl.find(i=>i>t);J7.target=nx!=null?nx:null;render();if(J7.notif)renderNotif()}
@@ -1909,7 +1959,7 @@ document.addEventListener('click',e=>{const T=e.target,inn=s=>T.closest(s);if(J7
  if(J7.notif==='open'&&!inn('#notif')){if(J7.notifSrc==='hourly')J7.snooze=Date.now()+10*60*1000;J7.adding=null;closeNotif(false);shut=true}
  else if(J7.sel&&inn('.jar [data-b]')){}
  else if(J7.sel&&!inn('.selsheet')){J7.imEdit=null;J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.adding=null;shut=true;rerender()}
- else if(J7.askOpen&&!inn('.ask,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.range=null;J7.making=false;shut=true;rerender()}
+ else if(J7.askOpen&&!inn('.ask,.fillsheet,[data-askopen],.jar [data-e]')){J7.askOpen=false;J7.target=null;J7.range=null;J7.making=false;shut=true;rerender()}
  if(shut){e.stopPropagation();e.preventDefault()}},true);
 const app=document.getElementById('app');
 app.addEventListener('click',e=>{const T=e.target;
@@ -1922,6 +1972,7 @@ app.addEventListener('click',e=>{const T=e.target;
  if((b=q('[data-addcat]'))){const n=(J7.addName||'').trim();if(!n){const i=document.getElementById('addname');i&&i.focus();return}
   const cat=b.dataset.addcat,ctx=b.dataset.addctx;if(!allButtons().some(([c,x])=>x===n))S.custom.push([cat,n]);if(J7.addCol){S.ccol=S.ccol||{};S.ccol[n]=J7.addCol}save();J7.adding=null;J7.addName='';J7.addCol=null;
   const v={c:cat,s:n};
+  if(ctx==='fill'){fillAsk(v);return}
   if(ctx==='chg'){const vd=viewDate();blockSet(vd,v);J7.sel=null;J7.chg=false;rerender();return}
   const r=askRange();r.forEach(i=>setCell(today0(),i,v));J7.lastAns=v.s;J7.notif='done';S.asked[hourKey()]=1;save();document.title=BASE_TITLE;try{window.webkit&&window.webkit.messageHandlers.haru.postMessage({type:'asked'})}catch(_){}
   if(J7.scope==='day'&&J7.off===0){J7.drop=new Set(r);render()}renderNotif();
@@ -1946,10 +1997,10 @@ app.addEventListener('click',e=>{const T=e.target;
   if(q('[data-testask]')){J7.sheet=false;renderSheet();rerender();showBanner();return}
   if(q('[data-wipe]')){if(!J7.wipe){J7.wipe=true;renderSheet();return}S.days={};S.asked={};save();J7.wipe=false;J7.sheet=false;renderSheet();rerender();return}
   return}
- if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));J7.page=0;J7.sel=null;J7.target=null;rerender();return}
- if(J7.swipe&&(b=q('.pager.swipe .jar.week,.pager.swipe .jar.month,.pager.swipe .jar.year'))&&(b.classList.contains('graph')||b.classList.contains('year')||!q('[data-day],[data-mon]')||(b.classList.contains('week')&&!q('.sjf,.sjl')))){const k=['week','month','year'].find(x=>b.classList.contains(x));if(!(J7.mj&&Date.now()-J7.mj<400)){J7.pgr=J7.pgr||{};const gv=!J7.pgr[k];J7.pgr={week:gv,month:gv,year:gv};rerender()}return}
- if((b=q('.jar [data-day],.jar [data-mon]'))){const isDay=b.dataset.day!=null,off=+(isDay?b.dataset.day:b.dataset.mon);
-  J7.view='log';J7.lastView='log';J7.scope=isDay?'day':'month';J7.off=off;J7.page=0;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
+ if((b=q('[data-scope],[data-off]'))){if(b.dataset.scope){J7.scope=b.dataset.scope;J7.off=0}else J7.off=Math.min(0,J7.off+(+b.dataset.off));if(J7.view!=='log')J7.page=0;else J7.dslide=+b.dataset.off>0?'sl-l':'sl-r';J7.sel=null;J7.target=null;rerender();return}
+ // (주·달·년 pages no longer flip between blocks and bars on tap; tapping a day/week/month opens its bar graph)
+ if((b=q('.jar [data-day],.jar [data-wk],.jar [data-mon]'))){const sc2=b.dataset.day!=null?'day':b.dataset.wk!=null?'week':'month',off=+(b.dataset.day!=null?b.dataset.day:b.dataset.wk!=null?b.dataset.wk:b.dataset.mon);
+  J7.view='log';J7.lastView='log';J7.scope=sc2;J7.off=off;J7.page=1;J7.anim2=true;J7.sel=null;J7.askOpen=false;J7.first=true;render();return}
  if((b=q('[data-swp]'))){J7.userT=Date.now();const pg=document.getElementById('j7pager');pg&&pg.scrollTo({left:+b.dataset.swp*pg.clientWidth,behavior:'smooth'});return}
  if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.range=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=!J7.chg;J7.memoText=null;rerender();return}
@@ -1963,14 +2014,18 @@ app.addEventListener('click',e=>{const T=e.target;
  if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.chg=false;J7.memo=true;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){if(!J7.sel)return;const vd=viewDate(),cs=cellsOf(vd),a=J7.sel.i,n=J7.sel.n,prev=[];for(let i=a;i<a+n;i++){prev.push(cs[i]?JSON.parse(JSON.stringify(cs[i])):null);setCell(vd,i,inSleep(i)?0:null)}J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.imEdit=null;rerender();try{window.pushSync&&window.pushSync()}catch(_){}undoToast(n,()=>{prev.forEach((v,z)=>setCell(vd,a+z,v));J7.drop=new Set(prev.map((_,z)=>a+z));render();try{window.pushSync&&window.pushSync()}catch(_){}});return}
- if((b=q('.jar [data-b]'))){J7.imEdit=null;J7.imText=null;const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info&&!(J7.sel.i>=blk.i&&J7.sel.i<blk.i+blk.n)){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}if(J7.sel&&!J7.sel.info)J7.sel={i,n,blk};else if(J7.sel&&J7.sel.info)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
- if((b=q('.jar [data-e]'))){if(J7.sel&&!J7.sel.info){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}J7.range=null;J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
+ if((b=q('.jar [data-b]'))){J7.imEdit=null;J7.imText=null;const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info&&!(J7.sel.i>=blk.i&&J7.sel.i<blk.i+blk.n)){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}J7.sel={i,n,blk};J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
+ if((b=q('.jar [data-e]'))){if(J7.sel&&!J7.sel.info){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}
+  // the 30-min part under the finger; with the 빈젤리 card open, a tap inside the same empty jelly moves to that part, a tap on another empty jelly closes the card
+  const e0=+b.dataset.e,gn=+b.dataset.gn||1,r0=b.getBoundingClientRect(),slot=e0+Math.max(0,Math.min(gn-1,Math.floor((e.clientX-r0.left)/r0.width*gn)));
+  if(J7.askOpen){const R=J7.range&&J7.range.length?J7.range:(J7.target!=null?[J7.target]:[]);if(R.length&&!R.some(i=>i>=e0&&i<e0+gn)){J7.askOpen=false;J7.target=null;J7.range=null;J7.making=false;rerender();return}}
+  J7.range=null;J7.target=slot;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
   if(b.dataset.cat){J7.mkCat=b.dataset.cat;rerender();return}
   if(b.dataset.mksave){const n=(J7.mkName||'').trim();if(!n){const i=document.getElementById('mkname');i&&i.focus();return}
    S.custom.push([J7.mkCat,n]);save();J7.making=false;J7.mkName='';rerender();return}
-  if(b.dataset.same){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi));const t=J7.target!=null&&bl.includes(J7.target)?J7.target:bl[0];let k=t-1;while(k>=0&&!cs[k])k--;if(k<0)return;fillAsk(cs[k]);return}
+  if(b.dataset.same){const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=fillable(cs,nowi,blanks(cs,nowi,gridStart(cs,nowi)));const t=J7.target!=null&&bl.includes(J7.target)?J7.target:bl[0];let k=t-1;while(k>=0&&!cs[k])k--;if(k<0)return;fillAsk(cs[k]);return}
   if(b.dataset.c)fillAsk({c:b.dataset.c,s:b.dataset.s});return}
 });
 app.addEventListener('keydown',e=>{
@@ -2032,7 +2087,7 @@ function btnEdClick(q){let b;
 // long-press an activity button: buttons wiggle, tap one to edit it
 (function(){const SEL='.ans>button[data-s],.nchips>button[data-ns],button[data-chs]';let T=null,sx=0,sy=0,fired=false;
  const wig=on=>{J7.wig=on;document.body.classList.toggle('wig',on)};
- document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(SEL);if(!b||J7.wig)return;fired=false;sx=e.clientX;sy=e.clientY;clearTimeout(T);T=setTimeout(()=>{fired=true;wig(true);try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}},480)},true);
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(SEL);if(!b||J7.wig)return;fired=false;sx=e.clientX;sy=e.clientY;clearTimeout(T);T=setTimeout(()=>{fired=true;wig(true);haptic('medium')},480)},true);
  document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(T)},true);
  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>clearTimeout(T),true));
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(SEL))e.preventDefault()},true);
@@ -2047,17 +2102,44 @@ function btnEdClick(q){let b;
  const slotAt=(x,y)=>{const el=document.elementFromPoint(x,y);const g=el&&el.closest&&el.closest('.jar .j7.gray[data-e]');if(!g)return null;const r=g.getBoundingClientRect(),n=+g.dataset.gn||1;return +g.dataset.e+Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n)))};
  const paint=()=>document.querySelectorAll('.jar .j7.gray[data-e]').forEach(g=>{g.querySelectorAll('.rsel').forEach(x=>x.remove());g.classList.remove('tgt');g.insertAdjacentHTML('beforeend',rangeHtml(+g.dataset.e,+g.dataset.gn||1))});
  const setR=(lo,hi)=>{const vd=viewDate(),cs=cellsOf(vd),nowi=nowiOf(vd),bl=blanks(cs,nowi,gridStart(cs,nowi)),R=[];for(let k=Math.min(lo,hi);k<=Math.max(lo,hi);k++)if(bl.includes(k))R.push(k);if(J7.range&&R.join()===J7.range.join())return;J7.range=R;paint()};
- const stop=()=>{clearTimeout(T);a=null;armed=false;moved=false;J7.dragging=false};
+ const stop=()=>{clearTimeout(T);if(armed)jFocus(null);a=null;armed=false;moved=false;J7.dragging=false};
  document.addEventListener('pointerdown',e=>{stop();if(J7.sheet||J7.notif==='open')return;const s=slotAt(e.clientX,e.clientY);if(s==null)return;a=s;pid=e.pointerId;x0=e.clientX;y0=e.clientY;
-  T=setTimeout(()=>{if(a==null)return;armed=true;J7.dragging=true;setR(a,a);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},220)},true);
+  const gEl=document.elementFromPoint(e.clientX,e.clientY);const gW=gEl&&gEl.closest&&gEl.closest('.jar .j7.gray');T=setTimeout(()=>{if(a==null)return;armed=true;J7.dragging=true;if(gW&&gW.isConnected)jFocus(gW);setR(a,a);haptic('medium')},220)},true);
  document.addEventListener('pointermove',e=>{if(a==null||e.pointerId!==pid)return;
   if(!armed){if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop();return}
   const s=slotAt(e.clientX,e.clientY);if(s==null)return;if(s!==a)moved=true;setR(a,s)},true);
  document.addEventListener('pointerup',e=>{if(a==null)return;const was=armed;stop();if(!was)return;J7.dragged=Date.now();const R=J7.range||[];
   if(!R.length)J7.range=null;else{J7.target=R[0];J7.askOpen=true;J7.sel=null;J7.making=false}rerender()},true);
  document.addEventListener('pointercancel',()=>{if(armed){J7.range=null;paint()}stop()},true);
+ document.addEventListener('touchmove',e=>{if(armed&&e.cancelable)e.preventDefault()},{passive:false});
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar .j7.gray'))e.preventDefault()},true);
 })();
+// tap of feedback: the iOS app plays a real haptic; elsewhere a short vibration where the browser allows it
+// iOS app builds that know 'haptic' set HARU_HAPTIC; otherwise (Safari, older app builds) iOS 18+ gives a tick when a switch checkbox is toggled through its label
+let _hapL=null;function hapSwitch(){if(!_hapL){_hapL=document.createElement('label');_hapL.setAttribute('aria-hidden','true');_hapL.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;_hapL.appendChild(i);document.body.appendChild(_hapL);window.addEventListener('click',e=>{if(_hapL.contains(e.target))e.stopImmediatePropagation()},true)}_hapL.click()}
+function haptic(s){try{const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haru;if(h&&window.HARU_HAPTIC){h.postMessage({type:'haptic',style:s||'medium'});return}if(navigator.vibrate){navigator.vibrate(s==='light'?4:12);return}hapSwitch()}catch(_){}}
+function jFocus(el,more){document.querySelectorAll('#app .jar.jfocus').forEach(j=>j.classList.remove('jfocus'));document.querySelectorAll('#app .j7.jfoc').forEach(j=>j.classList.remove('jfoc'));if(!el||!el.isConnected)return;el.classList.add('jfoc');(more||[]).forEach(x=>x.classList.add('jfoc'));const j=el.closest('.jar');j&&j.classList.add('jfocus')}
+// long-press a filled jelly: haptic, the rest dims, then slide (finger still down) across it to pick its 30-min parts; letting go opens the edit card for just those parts
+(function(){let el=null,b0=0,n=1,k0=0,k1=0,armed=false,pid=null,T=null,x0=0,y0=0;
+ const partAt=x=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(n-1,Math.floor((x-r.left)/r.width*n)))};
+ const paint=()=>{if(!el||!el.isConnected)return;let d=el.querySelector('.dragpart');if(!d){d=document.createElement('i');d.className='dragpart';el.appendChild(d)}const lo=Math.min(k0,k1),hi=Math.max(k0,k1);d.style.left=(lo/n*100)+'%';d.style.width=((hi-lo+1)/n*100)+'%'};
+ const stop=()=>{clearTimeout(T);if(armed)jFocus(null);if(el&&el.isConnected){const d=el.querySelector('.dragpart');d&&d.remove()}el=null;armed=false;pid=null;J7.dragging=false};
+ document.addEventListener('pointerdown',e=>{stop();if(J7.sheet||J7.notif==='open')return;const b=e.target.closest&&e.target.closest('.jar .j7.f[data-b]');if(!b||b.classList.contains('gray'))return;
+  el=b;b0=+b.dataset.b;n=+b.dataset.n||1;pid=e.pointerId;x0=e.clientX;y0=e.clientY;k0=k1=partAt(e.clientX);
+  T=setTimeout(()=>{if(!el)return;armed=true;J7.dragging=true;const rn=runOf(cellsOf(viewDate()),b0);jFocus(el,[...document.querySelectorAll('#app .jar .j7.f[data-b]')].filter(x=>{const q=+x.dataset.b;return q>=rn.i&&q<rn.i+rn.n}));paint();haptic('medium')},420)},true);
+ document.addEventListener('pointermove',e=>{if(!el||e.pointerId!==pid)return;if(!armed){if(Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop();return}const k=partAt(e.clientX);if(k!==k1){k1=k;paint();haptic('light')}},true);
+ const fin=e=>{if(!el)return;if(!armed){stop();return}const lo=Math.min(k0,k1),hi=Math.max(k0,k1),i=b0+lo,cnt=hi-lo+1;stop();J7.dragged=Date.now();
+  J7.imEdit=null;J7.imText=null;J7.sel={i,n:cnt,blk:runOf(cellsOf(viewDate()),b0)};J7.chg=false;J7.memo=true;J7.memoText=null;J7.askOpen=false;J7.range=null;rerender()};
+ document.addEventListener('pointerup',fin,true);
+ document.addEventListener('pointercancel',()=>{if(!armed)stop()},true);
+ document.addEventListener('touchmove',e=>{if(armed&&e.cancelable)e.preventDefault()},{passive:false});
+ // a long hold can end with pointercancel instead of pointerup: the lifted finger still finishes the pick
+ document.addEventListener('touchend',()=>{if(armed&&el)setTimeout(fin,0)},{passive:true});document.addEventListener('touchcancel',()=>{if(armed&&el)stop()},{passive:true});
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.jar'))e.preventDefault()},true);
+ document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.jar'))e.preventDefault()},true);
+ document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closest('.jar'))e.preventDefault()},true);
+})();
+
 
 // ---- 기록 백업: save everything to a file, and bring it back on a new phone ----
 function backupHtml(){const r=J7.bk;return `<div class="sgrp bkgrp"><div class="slab">기록 백업</div>
@@ -2203,7 +2285,7 @@ function verHtml(){const a=window.HARU_APPVER,w=window.WEBVER;return `<div class
 // ---- 인스타 인증: 사진 위에 「채운 시간」 젤리 막대를 얹어 9:16 이미지로 ----
 const CAM_SVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-1.8c.3-.4.7-.7 1.2-.7h2.6c.5 0 .9.3 1.2.7L15.8 6h1.7A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
 // the iOS app needs a build with camera permission (it injects HARU_CAM); the web always can
-function certCan(){return !plNative()||!!window.HARU_CAM}
+window.certCan=certCan;function certCan(){return !plNative()||!!window.HARU_CAM}
 function certRows(){const d=new Date(today0());d.setDate(d.getDate()+(J7.rday||0));const tt={};let tot=0;cellsOf(d).forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5;tot+=.5});
  const all=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return{c,s:sub,h}}).sort((a,b)=>b.h-a.h);return all.filter((x,i)=>i<6&&(i===0||x.h/tot>=.04))}
 function certPick(){let i=document.getElementById('certin');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='certin';i.style.display='none';document.body.appendChild(i);
@@ -2224,6 +2306,11 @@ async function certMake(file){const W=1080,H=1920;let img;try{img=await createIm
   c.shadowBlur=14;c.shadowOffsetY=3;c.fillStyle='#fff';c.font='700 60px Jua,"Noto Sans KR",sans-serif';c.fillText(String(r.h>=10?Math.round(r.h):Math.round(r.h*2)/2),x+bw/2,y-22);
   c.font='700 40px Jua,"Noto Sans KR",sans-serif';const lab=String(T(r.s)||r.s||'');c.fillText(lab.length>6?lab.slice(0,6)+'…':lab,x+bw/2,base+62)});
  if(!rows.length){c.shadowBlur=14;c.fillStyle='#fff';c.font='700 48px Jua,"Noto Sans KR",sans-serif';c.fillText(T('아직 채운 젤리가 없어요'),W/2,base-40)}
+ // 오른쪽 위 「하루젤리」 로고: 노란 젤리 + 글자
+ {c.textAlign='right';c.font='400 56px Jua,"Noto Sans KR",sans-serif';const name=String(T('하루젤리')||'하루젤리'),tw=c.measureText(name).width,rx=W-64,ty=132,js=50,jx=rx-tw-18-js,jy=ty-44;
+  c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=16;c.shadowOffsetY=4;certRR(jx,jy,js,js,16,c);const yg=c.createLinearGradient(0,jy,0,jy+js);yg.addColorStop(0,'#FFE58A');yg.addColorStop(1,'#E9B43C');c.fillStyle=yg;c.fill();
+  c.shadowBlur=0;c.shadowOffsetY=0;c.fillStyle='rgba(255,255,255,.75)';certRR(jx+9,jy+6,js*.38,8,4,c);c.fill();c.fillStyle='#253A30';c.fillRect(jx+16,jy+22,5,9);c.fillRect(jx+js-21,jy+22,5,9);
+  c.shadowBlur=14;c.shadowOffsetY=3;c.fillStyle='#fff';c.fillText(name,rx,ty);c.shadowBlur=0;c.textAlign='center'}
  cv.toBlob(b=>{if(!b)return;CERT.blob=b;CERT.url&&URL.revokeObjectURL(CERT.url);CERT.url=URL.createObjectURL(b);CERT.data=cv.toDataURL('image/jpeg',.9);J7.sheet='cert';renderSheet()},'image/jpeg',.9)}
 const CERT={};
 function certHtml(){return `<div class="shbg" data-shx="1"></div><div class="sheet certsh" role="dialog" aria-label="인증하기"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button><h3>인증 사진</h3><img class="certimg" src="${CERT.url}" alt=""><div class="srow2 certbtns"><button class="ghost" data-certre="1">다시 찍기</button><button class="pl-cta" data-certshare="1">공유하기</button></div><p class="sub pl-c">인스타그램 스토리에 올리거나 사진에 저장할 수 있어요</p></div>`}
@@ -2232,6 +2319,20 @@ async function certShare(){if(plNative()&&window.HARU_CAM){try{window.webkit.mes
  const a=document.createElement('a');a.href=CERT.url;a.download='harujelly.jpg';document.body.appendChild(a);a.click();a.remove()}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cert],[data-certre],[data-certshare]');if(!t)return;e.stopPropagation();e.preventDefault();
  if(t.dataset.certshare){certShare();return}if(t.dataset.certre){J7.sheet=false;renderSheet()}certPick()},true);
+
+function logDay(d){const n=Math.min(0,J7.off+d);if(n===J7.off)return;J7.off=n;J7.sel=null;J7.askOpen=false;J7.dslide=d>0?'sl-l':'sl-r';J7.anim2=J7.page===1;J7.drop=new Set();render();J7.anim2=false}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-logbar]');if(!t)return;e.stopPropagation();e.preventDefault();J7.page=J7.page?0:1;J7.sel=null;J7.anim2=J7.page===1;render();J7.anim2=false},true);
+
+// 기록 보기: 화면을 아래로 끌어내리면 「돌아가기」처럼 내려가며 닫혀요
+(()=>{let y0=null,x0=0,dy=0,on=false;const box=()=>document.getElementById('v7in');
+ const scrolled=t=>{for(let n=t;n&&n!==document.body;n=n.parentElement){if(n.scrollHeight>n.clientHeight+2&&n.scrollTop>0&&/(auto|scroll)/.test(getComputedStyle(n).overflowY))return true}return (window.scrollY||document.documentElement.scrollTop)>0};
+ document.addEventListener('touchstart',e=>{y0=null;on=false;if(J7.view!=='log'||J7.sheet||J7.sel||J7.notif==='open')return;const t=e.target;if(!t.closest||!t.closest('#v7in')||t.closest('button,input,select,textarea')&&!t.closest('.jar'))return;if(scrolled(t))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0,dx=Math.abs(e.touches[0].clientX-x0);if(!on){if(d<10)return;if(dx>d){y0=null;return}on=true}dy=Math.max(0,d);const b=box();if(b){b.style.transition='none';b.style.transform=`translateY(${dy*.55}px)`;b.style.opacity=String(1-Math.min(.35,dy/900))}if(e.cancelable)e.preventDefault()},{passive:false});
+ const end=()=>{if(y0==null)return;y0=null;if(!on)return;on=false;const b=box();if(!b)return;
+  if(dy>110){b.style.transition='transform .28s cubic-bezier(.4,0,.9,.6),opacity .28s';b.style.transform='translateY(70vh)';b.style.opacity='0';
+   setTimeout(()=>{const bk=document.querySelector('[data-train-back]');b.style.transition='none';b.style.transform='translateY(-18px)';b.style.opacity='0';bk&&bk.click();requestAnimationFrame(()=>{const nb=box();if(!nb)return;nb.style.transition='transform .3s cubic-bezier(.3,.7,.4,1),opacity .25s';nb.style.transform='';nb.style.opacity=''})},260)}
+  else{b.style.transition='transform .25s cubic-bezier(.3,1.3,.5,1),opacity .2s';b.style.transform='';b.style.opacity=''}};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true})})();
 
 // ---- 하루젤리: turn it on for a hard day, check in hourly, close the day with a summary ----
 (function(){
@@ -2292,7 +2393,7 @@ function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);cons
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
   <div class="tr-hrs">${curRunHtml(hrs)}${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
-function onFoot(){return `<div class="tr-cta2"><button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button></div>`}
+function onFoot(){return `<div class="tr-cta2">${window.nzBtn?nzBtn():''}<button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button>${window.certCan&&certCan()?`<button class="tr-cam" data-cert="1" aria-label="인증하기">${CAM_SVG}</button>`:''}</div>`}
 
 function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=cellsOf(dd),dend=t.date===dk(new Date())?nowSlot()+1:48;const w=[];for(let i=0;i<dend;i++)w.push([i,dc[i]]);const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2;
@@ -2426,8 +2527,10 @@ window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;if
   let v=a.c&&a.s?{c:a.c,s:a.s}:null;
   if(a.same){let k=slot-1;while(k>=0&&(!cs[k]||cs[k].a))k--;if(k<0&&cs[slot]&&!cs[slot].a)k=slot;if(k<0)return;v={c:cs[k].c,s:cs[k].s}}
   if(!v)return;const p=Math.round((S.every||60)/30);setCell(day,slot,v);n++;
-  for(let j=1;j<p;j++){const i=slot-j;if(i<0||cs[i]||inSleep(i))break;setCell(day,i,v)}});
- if(n){save();J7.drop=new Set();render()}return n}};
+  for(let j=1;j<p;j++){const i=slot-j;if(i<0||cs[i]||inSleep(i))break;setCell(day,i,v)}
+  // the question is answered: don't ask again for it, and fill up to now if the answer came a bit late
+  S.asked[hourKeyAt(d)]=1;const now=new Date();if(dk(day)===dk(now)&&now-d<3*3600e3){const ns=nowSlot(),c2=cellsOf(day);for(let i=slot+1;i<=ns;i++){if(c2[i]||inSleep(i))continue;setCell(day,i,v)}S.asked[hourKey()]=1}});
+ if(n){save();J7.drop=new Set();if(J7.notif==='open'){J7.notif=null;J7.adding=null;document.title=BASE_TITLE;renderNotif()}try{window.webkit.messageHandlers.haru.postMessage({type:'asked'})}catch(_){}render()}return n}};
 document.addEventListener('haru-ask',()=>{if(S.asked[hourKey()]||cellsOf(today0())[nowSlot()]){try{window.webkit.messageHandlers.haru.postMessage({type:'asked'})}catch(_){}return}if(J7.notif==='open')return;J7.notifSrc='hourly';J7.notif='open';renderNotif()});
 if(NATIVE){const _r=render;render=function(){_r();nativeSchedule()};document.documentElement.classList.add('native');try{window.webkit.messageHandlers.haru.postMessage({type:'ready'})}catch(_){}}
 
@@ -2487,7 +2590,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.c
   const r=await frApi('check',{q});J7.frpFound=r.exists?{ok:1,id:q,friend:(S.fr.list||[]).includes(q)}:{ok:0,id:q};frPanel();return}
  if(t.dataset.frpAdd){const v=t.dataset.frpAdd;const r=await frApi('add',{id:S.fr.id,key:S.fr.key,friend:v});
   if(r.ok){S.fr.list=r.friends;save();J7.frpView='';J7.frpFound=null;await frSync();frPanel();frToast(`${v}님과 친구가 됐어요!`)}else{J7.frpMsg='친구 추가가 안 됐어요. 잠시 뒤에 다시 해 주세요';frPanel()}return}},true);
-function frPanel(){let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}
+function frPanel(){if(J7.frDrag)return;let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}
  // refreshing an open panel must not replay the slide-in (it looked like a bounce every 15s)
  const old=el.querySelector('.frp'),top=old?old.scrollTop:0;el.classList.toggle('still',!!old);el.innerHTML=frPanelHtml();const nw=el.querySelector('.frp');if(nw&&top)nw.scrollTop=top}
 window.frOpenX=v=>frOpen(v);function frOpen(v){J7.frOpen=v;frPanel();clearInterval(FR.live);if(v){frSync().then(frPanel);FR.live=setInterval(()=>frSync().then(frPanel),15e3)}}
@@ -2502,8 +2605,17 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopProp
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')start(e.clientX,e.clientY,e.target)});
  document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')end(e.clientX,e.clientY)});
  /* close by swiping back to the left */
- document.addEventListener('touchstart',e=>{if(J7.frOpen&&e.target.closest&&e.target.closest('.frp'))lft=e.touches[0].clientX},{passive:true});
- document.addEventListener('touchend',e=>{if(J7.frOpen&&lft&&lft-e.changedTouches[0].clientX>70)frOpen(false);lft=0},{passive:true})})();
+ // the panel follows the finger to the left; let go past a third of its width (or with a quick flick) and it slides away, otherwise it springs back
+ let fy=0,fdx=0,fmode=0,ft=0;const pn=()=>document.querySelector('#frpanel .frp'),bgp=()=>document.querySelector('#frpanel .frp-bg');
+ document.addEventListener('touchstart',e=>{lft=0;fmode=0;if(!J7.frOpen||!e.target.closest||!e.target.closest('.frp,.frp-bg')||e.target.closest('input,textarea,select'))return;lft=e.touches[0].clientX;fy=e.touches[0].clientY;fdx=0;ft=Date.now()},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!lft)return;const t=e.touches[0],dx=t.clientX-lft,dy=t.clientY-fy;
+  if(!fmode){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(dx<0&&Math.abs(dx)>Math.abs(dy)){fmode=1;J7.frDrag=true}else{lft=0;return}}
+  fdx=Math.min(0,dx);const p=pn(),g=bgp();if(p){p.style.animation='none';p.style.transition='none';p.style.transform=`translateX(${fdx}px)`}
+  if(g&&p){g.style.animation='none';g.style.transition='none';g.style.opacity=String(Math.max(0,1+fdx/p.offsetWidth))}if(e.cancelable)e.preventDefault()},{passive:false});
+ const fEnd=()=>{if(!lft)return;lft=0;if(!fmode)return;fmode=0;const p=pn(),g=bgp();if(!p){J7.frDrag=false;return}const w=p.offsetWidth,fast=fdx<-40&&Date.now()-ft<250;
+  if(fdx<-w/3||fast){p.style.transition='transform .22s cubic-bezier(.4,0,.9,.6)';p.style.transform='translateX(-105%)';if(g){g.style.transition='opacity .22s';g.style.opacity='0'}setTimeout(()=>{J7.frDrag=false;frOpen(false)},210)}
+  else{p.style.transition='transform .28s cubic-bezier(.3,1.3,.5,1)';p.style.transform='translateX(0)';if(g){g.style.transition='opacity .2s';g.style.opacity='1'}setTimeout(()=>{J7.frDrag=false},290)}};
+ document.addEventListener('touchend',fEnd,{passive:true});document.addEventListener('touchcancel',fEnd,{passive:true})})();
 
 })();
 
@@ -2547,6 +2659,162 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 setTimeout(giftCheck,1400);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(giftCheck,800)});
 
 </script>
+<script>
+// ---- 마음 리셋 (focus at the start of work): leftmost footer button plays a sound while a jelly sits still and meditates,
+// with the time counting down. 1 min soft 852 Hz tone / 5 min 40 Hz pulse ("두두두두") / 10 min 12 Hz alpha beat.
+// Tap = start / stop. Long-press = pick 1 min / 5 min + volume.
+// In the iOS app (build with HARU_NOISE) the app plays it, so it keeps going with the screen locked.
+(function(){
+// fade = seconds over which the sound slowly gets quieter and disappears at the end
+const MODES={m1:{secs:60,kind:'tone',fade:3,hz:'852Hz'},m5:{secs:300,kind:'gamma',fade:30,hz:'40Hz'},m10:{secs:600,kind:'alpha',fade:120,hz:'12Hz'}},COL='#7FC3D9',FG='#14303A',KEY='haru-noise';
+let SECS=60;
+let P={vol:.5,tip:0};let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
+Object.assign(P,st);if(st.v!==4){P.v=4;P.vol=.4}if(!MODES[P.mode])P.mode='m1';SECS=MODES[P.mode].secs;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(_){}};keep();
+const NZ={on:false,t0:0,tm:null};
+const native=()=>!!window.HARU_NOISE&&(()=>{try{return !!window.webkit.messageHandlers.haru}catch(_){return false}})();
+const post=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign({type:'noise'},o))}catch(_){}};
+
+// --- web engine: 852 Hz = a pure sine; 40 Hz = a 400 Hz tone pulsing 40 times a second (phone speakers can't play 40 Hz itself) ---
+let ctx=null,gain=null,srcN=null,pulseBuf=null;
+const level=()=>Math.pow(P.vol,1.5)*({gamma:.4,alpha:.35}[MODES[P.mode].kind]||.18); // pure tones sound loud: keep them soft
+function makePulse(){const sr=ctx.sampleRate,N=sr,a=new Float32Array(N); // exactly 1 s: 40 pulses, 400 Hz carrier → loops seamlessly
+ for(let i=0;i<N;i++){const t=i/sr,p=(t*40)%1,env=p<.5?Math.pow(Math.sin(Math.PI*p/.5),2):0;a[i]=Math.sin(2*Math.PI*400*t)*env}
+ const b=ctx.createBuffer(1,N,sr);b.copyToChannel(a,0);return b}
+// 12 Hz alpha: 220 Hz in the left ear, 232 Hz in the right (a 12 Hz beat with earphones),
+// plus a gentle 12 Hz swell so it is still felt through the phone speaker
+function makeAlpha(){const L=ctx.createOscillator(),R=ctx.createOscillator(),m=ctx.createChannelMerger(2),am=ctx.createGain(),lfo=ctx.createOscillator(),d=ctx.createGain();
+ L.frequency.value=220;R.frequency.value=232;L.connect(m,0,0);R.connect(m,0,1);m.connect(am);am.gain.value=.8;lfo.frequency.value=12;d.gain.value=.2;lfo.connect(d);d.connect(am.gain);
+ return {connect(g){am.connect(g)},start(){L.start();R.start();lfo.start()},stop(){[L,R,lfo].forEach(o=>{try{o.stop()}catch(_){}})}}}
+function webPlay(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){} // play with the silent switch on
+ if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
+ if(ctx.state==='suspended')ctx.resume();
+ if(!srcN){if(MODES[P.mode].kind==='alpha')srcN=makeAlpha();else if(MODES[P.mode].kind==='gamma'){srcN=ctx.createBufferSource();srcN.buffer=pulseBuf||(pulseBuf=makePulse());srcN.loop=true}
+  else{srcN=ctx.createOscillator();srcN.type='sine';srcN.frequency.value=852}
+  srcN.connect(gain);srcN.start()}
+ const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(level(),t+2)}
+function webVol(){if(!ctx)return;const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(level(),t,.08)}
+function webStop(d){if(!ctx||!srcN)return;const t=ctx.currentTime,o=srcN;srcN=null;
+ gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+d);
+ setTimeout(()=>{try{o.stop()}catch(_){}if(!srcN)try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(_){}},d*1000+100)}
+
+function start(){SECS=MODES[P.mode].secs;NZ.on=true;NZ.t0=Date.now();clearTimeout(NZ.tm);
+ if(native())post({on:true,kind:MODES[P.mode].kind,vol:P.vol,secs:SECS,endFade:MODES[P.mode].fade});else webPlay();medOpen();
+ // the sound slowly fades out at the end (1 min: 3 s, 5 min: 30 s, 10 min: 2 min); the jelly finishes at 0
+ const F=MODES[P.mode].fade;NZ.tm=setTimeout(()=>{if(!NZ.on)return;if(native())post({on:false,slow:true,fade:F});else webStop(F)},(SECS-F)*1000);
+ paint()}
+function stop(d){if(!NZ.on)return;NZ.on=false;clearTimeout(NZ.tm);if(native())post({on:false,slow:d>1,fade:d||.6});else webStop(d||.6);medClose(d>1);paint()}
+function setVol(v){P.vol=v;keep();if(!NZ.on)return;if(native())post({on:true,kind:MODES[P.mode].kind,vol:v,secs:Math.max(3,SECS-(Date.now()-NZ.t0)/1000)});else webVol()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NZ.on&&Date.now()-NZ.t0>SECS*1000){NZ.on=false;paint()}});
+window.haruNoise={stopped(){NZ.on=false;clearTimeout(NZ.tm);medClose(true);paint()}};
+
+// --- button: off = plain, flat bars; on = blue, moving bars + a ring that runs down the 60 s ---
+// icon: a jelly with its eyes closed (the same face as the meditating jelly)
+const svg=()=>`<svg class="nzi" viewBox="0 0 26 26" width="30" height="30" aria-hidden="true"><path d="M4.5 18.5c0-6.2 3.8-11 8.5-11s8.5 4.8 8.5 11c0 1.4-1 2-2.4 2H6.9c-1.4 0-2.4-.6-2.4-2z" fill="currentColor" opacity="${NZ.on?.28:.16}"/><path d="M4.5 18.5c0-6.2 3.8-11 8.5-11s8.5 4.8 8.5 11c0 1.4-1 2-2.4 2H6.9c-1.4 0-2.4-.6-2.4-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 14.4q1.6 1.8 3.2 0M14.6 14.4q1.6 1.8 3.2 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const ring=()=>NZ.on?`<svg class="nzr" viewBox="0 0 52 52" aria-hidden="true" style="animation-duration:${SECS}s;animation-delay:-${((Date.now()-NZ.t0)/1000).toFixed(2)}s"><rect x="2.5" y="2.5" width="47" height="47" rx="18" pathLength="100"/></svg>`:'';
+window.nzBtn=()=>`<button class="tr-cam tr-noise${NZ.on?' on':''}" data-noise="1" aria-label="마음 리셋" aria-pressed="${NZ.on}" style="--nzc:${COL};--nzf:${FG}">${svg()}${ring()}</button>`;
+function paint(){document.querySelectorAll('.tr-noise').forEach(b=>{b.outerHTML=nzBtn()})}
+
+let pressT=null,longed=false;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-noise]');if(!b)return;longed=false;clearTimeout(pressT);
+ pressT=setTimeout(()=>{longed=true;if(window.haptic)haptic('medium');else try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}openPick()},450)},true);
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(pressT),true));
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-noise]'))e.preventDefault()},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-noise]');if(!b)return;e.stopPropagation();e.preventDefault();
+ if(longed){longed=false;return}NZ.on?stop(.6):start()},true);
+
+
+// --- 60 s meditation: the jelly of what you're doing sits still, eyes closed, breathing slowly ---
+function jellyCol(){try{const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.c)return colorOf(x.c,x.s)||JC.grow}}catch(_){}return JC.grow}
+// highlight: a thin rim light around the jelly's round top, plus a short curved streak
+const HL='<defs><filter id="nzh1"><feGaussianBlur stdDeviation="1.1"/></filter><filter id="nzh2"><feGaussianBlur stdDeviation="2.2"/></filter><linearGradient id="nzrg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".75"/><stop offset=".7" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M20 62 C24 30 50 9 79 9 C108 9 134 30 138 62" fill="none" stroke="url(#nzrg)" stroke-width="4" stroke-linecap="round" filter="url(#nzh2)"/><path d="M38 44 Q44 28 62 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75" filter="url(#nzh1)"/>';
+let medT=null;const fmt=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
+function medOpen(){medClose(false,true);const m=document.createElement('div');m.id='nzMed';const c=jellyCol();
+ m.innerHTML=`<div class="nzm-in ${MODES[P.mode].kind}" style="--j:${c};--d:${SECS}s;--ink:${c===JC.work?'#F4F0E7':'#253A30'}">
+  <svg class="nzm-ring" viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="134" class="bg"/><circle cx="140" cy="140" r="134" class="fg" pathLength="100"/></svg>
+    <div class="nzm-jelly"><b><svg class="hl" viewBox="0 0 158 142" aria-hidden="true">${HL}</svg><i class="ce"></i><i class="ce"></i><i class="cm"></i></b><span class="nzm-sh"></span></div>
+  <div class="nzm-t" translate="no">mind reset</div><div class="nzm-n">${fmt(SECS)}</div></div>`;
+ document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('show'));
+ m.addEventListener('click',()=>stop(.6));
+ const tick=()=>{const left=Math.max(0,Math.ceil(SECS-(Date.now()-NZ.t0)/1000));const n=m.querySelector('.nzm-n');if(n)n.textContent=fmt(left);if(left<=0)return medDone()};
+ clearInterval(medT);medT=setInterval(tick,250)}
+function medDone(){clearInterval(medT);const m=document.getElementById('nzMed');if(!m)return;m.classList.add('done');stop(1.5)}
+function medClose(soft,now){clearInterval(medT);const m=document.getElementById('nzMed');if(!m)return;
+ if(now){m.remove();return}if(soft)m.classList.add('done');setTimeout(()=>{m.classList.remove('show');setTimeout(()=>m.remove(),500)},soft?1200:0)}
+
+// --- long-press: volume ---
+function openPick(){closePick();const b=document.querySelector('.tr-noise');if(!b)return;const r=b.getBoundingClientRect();
+ const bg=document.createElement('div');bg.id='nzBg';document.body.appendChild(bg);
+ const p=document.createElement('div');p.id='nzPick';
+ p.innerHTML=`<div class="nzk">${Object.keys(MODES).map(k=>`<button data-nzm="${k}" class="${P.mode===k?'sel':''}"><b>${MODES[k].secs/60}:00</b><small>${MODES[k].hz}</small></button>`).join('')}</div><div class="nzv"><span class="nzq"></span><input type="range" min="5" max="100" value="${Math.round(P.vol*100)}" aria-label="소리 크기"><span class="nzl"></span></div>`;
+ document.body.appendChild(p);p.addEventListener('click',e=>{const k=e.target.closest('[data-nzm]');if(!k)return;if(NZ.on)stop(.4);P.mode=k.dataset.nzm;SECS=MODES[P.mode].secs;keep();p.querySelectorAll('[data-nzm]').forEach(x=>x.classList.toggle('sel',x===k))});p.querySelector('input').addEventListener('input',e=>setVol(e.target.value/100));
+ p.style.left=Math.max(12,r.left-4)+'px';p.style.bottom=(innerHeight-r.top+12)+'px';
+ bg.addEventListener('pointerdown',e=>{e.preventDefault();closePick()})}
+function closePick(){['nzPick','nzBg'].forEach(id=>{const x=document.getElementById(id);if(x)x.remove()})}
+
+function tip(){const b=document.querySelector('.tr-noise');if(!b)return;const r=b.getBoundingClientRect();const t=document.createElement('div');t.className='nztip';t.textContent='작게 들을 때 가장 좋아요';
+ t.style.left=Math.max(12,r.left-4)+'px';t.style.bottom=(innerHeight-r.top+12)+'px';document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),2600);setTimeout(()=>t.remove(),3200)}
+document.querySelectorAll('.tr-cta2').forEach(f=>{if(!f.querySelector('.tr-noise'))f.insertAdjacentHTML('afterbegin',nzBtn())});
+})();
+</script>
+<style>
+#app .tr-cta2:has(.tr-noise){grid-template-columns:auto 1fr 1fr auto!important}
+#app .tr-cta2:has(.tr-noise):not(:has([data-cert])){grid-template-columns:auto 1fr 1fr!important}
+#app .tr-cta2:has(.tr-noise):has([data-cert]){gap:8px!important}
+#app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-size:16px!important;padding-left:4px!important;padding-right:4px!important}
+#app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-cam{width:52px}
+html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-size:min(16px,3.7vw)!important}
+#app .tr-cam.tr-noise{width:52px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#app .tr-cam.tr-noise:not(.on){background:var(--tsurf,#F1E9DA)!important;color:var(--tsfg,#253A30)!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.06)!important}
+#app .tr-cam.tr-noise svg.nzi{width:30px;height:30px;transform-origin:50% 80%}
+#app .tr-noise.on{background:var(--nzc)!important;color:var(--nzf)!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)!important}
+#app .tr-noise.on svg.nzi{animation:nzbreath 6s ease-in-out infinite}
+#app .tr-noise .nzr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#14303A;stroke-width:3;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:0;animation-name:nzring;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes nzring{to{stroke-dashoffset:100}}
+@keyframes nzw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+@media (prefers-reduced-motion:reduce){#app .tr-noise.on svg.nzi{animation:none}}
+#nzBg{position:fixed;inset:0;z-index:80}
+#nzPick{position:fixed;z-index:81;background:#FFFDF7;border-radius:22px;padding:12px 14px;box-shadow:0 12px 30px -8px rgba(37,58,48,.35),0 2px 0 rgba(37,58,48,.06);animation:nzin .18s ease-out;width:262px}
+@keyframes nzin{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+#nzPick .nzv{display:flex;align-items:center;gap:8px}
+#nzPick .nzv span{flex:none;border-radius:50%;background:#253A30}
+#nzPick .nzq{width:6px;height:6px;opacity:.5}
+#nzPick .nzl{width:12px;height:12px;opacity:.8}
+#nzPick input[type=range]{flex:1;accent-color:#253A30;height:28px;margin:0}
+#nzMed{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#757575;opacity:0;transition:opacity .5s}
+#nzMed.show{opacity:1}
+#nzMed .nzm-in{position:relative;width:280px;height:280px;display:grid;place-items:center}
+#nzMed .nzm-ring{position:absolute;inset:0;width:280px;height:280px;transform:rotate(-90deg)}
+#nzMed .nzm-ring circle{fill:none;stroke-width:6.5;stroke-linecap:round}
+#nzMed .nzm-ring .bg{stroke:rgba(255,255,255,.28)}
+#nzMed .nzm-ring .fg{stroke:#fff;stroke-dasharray:100 100;stroke-dashoffset:100;animation:nzfill var(--d) linear forwards}
+@keyframes nzfill{to{stroke-dashoffset:0}}
+#nzMed .nzm-jelly{position:relative;width:158px;height:142px;margin-top:-6px;animation:nzbreath 6s ease-in-out infinite;transform-origin:50% 100%}
+#nzMed .nzm-jelly b{position:absolute;inset:0;border-radius:50% 50% 47% 47%/56% 56% 44% 44%;background:radial-gradient(95% 95% at 36% 26%,color-mix(in srgb,var(--j) 70%,#fff) 0%,var(--j) 46%,color-mix(in srgb,var(--j) 72%,#2a2a2a) 100%);box-shadow:inset 0 -12px 14px rgba(0,0,0,.2),inset 0 -3px 5px rgba(255,255,255,.22),inset 0 7px 9px rgba(255,255,255,.3);overflow:hidden}
+#nzMed .nzm-jelly .hl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#nzMed .ce{position:absolute;top:69px;left:49px;width:19px;height:10px;border:2px solid #fff;border-top:0;border-radius:0 0 21px 21px;box-sizing:border-box}
+#nzMed .ce+.ce{left:auto;right:49px}
+#nzMed .cm{position:absolute;top:88px;left:50%;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:#fff}
+#nzMed .nzm-sh{position:absolute;left:25%;right:25%;bottom:-22px;height:12px;border-radius:50%;background:rgba(0,0,0,.22);animation:nzsh 6s ease-in-out infinite}
+#nzMed .nzm-n{position:absolute;bottom:-58px;left:0;right:0;text-align:center;font-family:"Jua","Noto Sans KR",sans-serif;font-size:28px;color:#fff;opacity:.85;font-variant-numeric:tabular-nums}
+#nzMed.done .ce{height:10px;width:10px;border:0;border-radius:50%;background:#fff;top:67px;margin:0 5px}
+#nzMed .nzm-t{position:absolute;top:-66px;left:0;right:0;text-align:center;font-family:"Jua","Noto Sans KR",sans-serif;font-size:28px;letter-spacing:.5px;color:#fff;opacity:.95}
+#nzMed.done .nzm-jelly{animation:nzpop .6s ease-out}
+@keyframes nzbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.13,1.1)}}
+@keyframes nzsh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(1.16);opacity:.65}}
+@keyframes nzpop{0%{transform:scale(1)}40%{transform:scale(1.12,.9)}70%{transform:scale(.96,1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#nzMed .nzm-jelly,#nzMed .nzm-sh{animation:none}}
+#nzPick .nzk{display:flex;gap:8px;margin-bottom:10px}
+#nzPick .nzk button{flex:1;border:0;border-radius:16px;padding:9px 0 7px;background:#F1E9DA;color:#253A30;cursor:pointer;display:grid;gap:1px;font-family:"Jua","Noto Sans KR",sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
+#nzPick .nzk button b{font-size:19px;font-weight:400}
+#nzPick .nzk button small{font-size:11px;opacity:.6;font-family:inherit}
+#nzPick .nzk button.sel{background:#7FC3D9;color:#14303A;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+#nzMed .nzm-in.gamma .nzm-jelly b{animation:nzhum .1s linear infinite}
+@keyframes nzhum{0%,100%{transform:translateY(0)}50%{transform:translateY(.6px)}}
+.nztip{position:fixed;z-index:81;background:#253A30;color:#FFF8E8;font-size:14px;padding:9px 13px;border-radius:14px;transition:opacity .5s;pointer-events:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.nztip.out{opacity:0}
+</style>
 <script>
 // ---- phone notifications (home-screen web app): push every hour even when the app is closed ----
 (function(){

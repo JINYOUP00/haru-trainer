@@ -21,6 +21,7 @@
 		B1B2C3D4E5F600000000000B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B1B2C3D4E5F6000000000006 /* PrivacyInfo.xcprivacy */; };
 		B1B2C3D4E5F600000000000C /* HaruJellyNotify.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B1B2C3D4E5F6000000000005 /* HaruJellyNotify.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A1B2C3D4E5F6000000000031 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000030 /* Store.swift */; };
+		A1B2C3D4E5F6000000000041 /* Noise.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000040 /* Noise.swift */; };
 		A1B2C3D4E5F6000000000027 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000026 /* WatchLink.swift */; };
 		C1B2C3D4E5F6000000000011 /* HaruJellyWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F6000000000001 /* HaruJellyWatchApp.swift */; };
 		C1B2C3D4E5F6000000000012 /* NotificationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B2C3D4E5F6000000000002 /* NotificationController.swift */; };
@@ -95,6 +96,7 @@
 		B1B2C3D4E5F6000000000006 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B1B2C3D4E5F6000000000005 /* HaruJellyNotify.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HaruJellyNotify.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1B2C3D4E5F6000000000030 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000040 /* Noise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Noise.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000026 /* WatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
 		C1B2C3D4E5F6000000000001 /* HaruJellyWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaruJellyWatchApp.swift; sourceTree = "<group>"; };
 		C1B2C3D4E5F6000000000002 /* NotificationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationController.swift; sourceTree = "<group>"; };
@@ -159,6 +161,7 @@
 				A1B2C3D4E5F6000000000018 /* L10n.swift */,
 				A1B2C3D4E5F6000000000026 /* WatchLink.swift */,
 				A1B2C3D4E5F6000000000030 /* Store.swift */,
+				A1B2C3D4E5F6000000000040 /* Noise.swift */,
 				A1B2C3D4E5F6000000000004 /* Assets.xcassets */,
 				A1B2C3D4E5F600000000001A /* InfoPlist.strings */,
 				A1B2C3D4E5F600000000001C /* PrivacyInfo.xcprivacy */,
@@ -353,6 +356,7 @@
 				A1B2C3D4E5F6000000000019 /* L10n.swift in Sources */,
 				A1B2C3D4E5F6000000000027 /* WatchLink.swift in Sources */,
 				A1B2C3D4E5F6000000000031 /* Store.swift in Sources */,
+				A1B2C3D4E5F6000000000041 /* Noise.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -446,6 +450,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "인증 사진을 찍어 젤리 기록을 얹을 때 카메라를 써요.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "만든 인증 사진을 사진첩에 저장할 때 써요.";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UIBackgroundModes = audio;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -476,6 +481,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "인증 사진을 찍어 젤리 기록을 얹을 때 카메라를 써요.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "만든 인증 사진을 사진첩에 저장할 때 써요.";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UIBackgroundModes = audio;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
