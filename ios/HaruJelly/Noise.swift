@@ -47,6 +47,7 @@ final class Noise {
         var seed: UInt32 = 2463534242
         var h2Prev: Float = 0
         var ph: Float = 0, phInc: Float = 852 / 48000
+        var cph: Float = 0, cInc: Float = 400 / 48000, pph: Float = 0, pInc: Float = 40 / 48000
         var h2A: Float = 0.79, h2x1: Float = 0, h2y1: Float = 0, h2y2: Float = 0 // 2 kHz high-pass, twice (high sound)
         mutating func next() -> Float {
             // fast random (no system calls on the audio thread)
@@ -54,6 +55,14 @@ final class Noise {
             let w = Float(seed) / Float(UInt32.max) * 2 - 1
             var x: Float
             switch kind {
+            case 5:
+                // 40 Hz pulse ("두두두두"): a 400 Hz tone switched on and off 40 times a second
+                cph += cInc; if cph > 1 { cph -= 1 }
+                pph += pInc; if pph > 1 { pph -= 1 }
+                let e: Float = pph < 0.5 ? powf(sinf(Float.pi * pph / 0.5), 2) : 0
+                let t = sinf(2 * Float.pi * cph) * e
+                if gain < want { gain = min(want, gain + step) } else if gain > want { gain = max(want, gain - step) }
+                return t * gain
             case 4:
                 // soft pure 852 Hz tone (마음 리셋)
                 ph += phInc; if ph > 1 { ph -= 1 }
@@ -86,7 +95,7 @@ final class Noise {
         }
     }
 
-    private static let trim: [String: Float] = ["brown": 1, "pink": 0.8, "white": 0.55, "high": 0.8 / 1.1, "tone": 1]
+    private static let trim: [String: Float] = ["brown": 1, "pink": 0.8, "white": 0.55, "high": 0.8 / 1.1, "tone": 1, "gamma": 1]
     private static let limit: TimeInterval = 2 * 3600
     private static var rate: Float { let r = AVAudioSession.sharedInstance().sampleRate; return Float(r > 0 ? r : 44100) }
 
@@ -108,6 +117,7 @@ final class Noise {
 
     private func level(_ vol: Float) -> Float {
         if kind == "tone" { return pow(max(0, min(1, vol)), 1.5) * 0.18 }
+        if kind == "gamma" { return pow(max(0, min(1, vol)), 1.5) * 0.4 }
         return pow(max(0, min(1, vol)), 1.4) * (Noise.trim[kind] ?? 1) * 1.1
     }
 
@@ -115,7 +125,7 @@ final class Noise {
         let wasOn = isOn
         kind = Noise.trim[k] != nil ? k : "brown"
         target = level(vol)
-        let kindIndex = ["brown": 0, "pink": 1, "white": 2, "high": 3, "tone": 4][kind] ?? 0
+        let kindIndex = ["brown": 0, "pink": 1, "white": 2, "high": 3, "tone": 4, "gamma": 5][kind] ?? 0
         if !wasOn {
             do {
                 try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
@@ -127,6 +137,8 @@ final class Noise {
             let rc2 = 1 / (2 * Float.pi * 2000)
             g.pointee.h2A = rc2 / (rc2 + 1 / sr)
             g.pointee.phInc = 852 / sr
+            g.pointee.cInc = 400 / sr
+            g.pointee.pInc = 40 / sr
             if node == nil {
                 let n = AVAudioSourceNode { [unowned self] _, _, frameCount, abl -> OSStatus in
                     let bufs = UnsafeMutableAudioBufferListPointer(abl)

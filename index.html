@@ -2649,39 +2649,46 @@ setTimeout(giftCheck,1400);document.addEventListener('visibilitychange',()=>{if(
 
 </script>
 <script>
-// ---- 마음 리셋 (before starting work): leftmost footer button plays a soft 852 Hz tone for 60 seconds
-// while a jelly sits still and meditates, with the seconds counting down. Tap = start / stop. Long-press = volume.
+// ---- 마음 리셋 (focus at the start of work): leftmost footer button plays a sound while a jelly sits still and meditates,
+// with the time counting down. Two kinds: 1 min soft 852 Hz tone, or 5 min 40 Hz pulse ("두두두두").
+// Tap = start / stop. Long-press = pick 1 min / 5 min + volume.
 // In the iOS app (build with HARU_NOISE) the app plays it, so it keeps going with the screen locked.
 (function(){
-const SECS=60,HZ=852,COL='#7FC3D9',FG='#14303A',KEY='haru-noise';
+const MODES={m1:{secs:60,kind:'tone'},m5:{secs:300,kind:'gamma'}},COL='#7FC3D9',FG='#14303A',KEY='haru-noise';
+let SECS=60;
 let P={vol:.5,tip:0};let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
-Object.assign(P,st);if(st.v!==4){P.v=4;P.vol=.4}
+Object.assign(P,st);if(st.v!==4){P.v=4;P.vol=.4}if(!MODES[P.mode])P.mode='m1';SECS=MODES[P.mode].secs;
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(_){}};keep();
 const NZ={on:false,t0:0,tm:null};
 const native=()=>!!window.HARU_NOISE&&(()=>{try{return !!window.webkit.messageHandlers.haru}catch(_){return false}})();
 const post=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign({type:'noise'},o))}catch(_){}};
 
-// --- web engine: a pure 852 Hz tone (sine), faded in and out so it never clicks ---
-let ctx=null,gain=null,osc=null;
-const level=()=>Math.pow(P.vol,1.5)*.18; // a pure tone sounds loud: keep it soft
+// --- web engine: 852 Hz = a pure sine; 40 Hz = a 400 Hz tone pulsing 40 times a second (phone speakers can't play 40 Hz itself) ---
+let ctx=null,gain=null,srcN=null,pulseBuf=null;
+const level=()=>Math.pow(P.vol,1.5)*(MODES[P.mode].kind==='gamma'?.4:.18); // pure tones sound loud: keep them soft
+function makePulse(){const sr=ctx.sampleRate,N=sr,a=new Float32Array(N); // exactly 1 s: 40 pulses, 400 Hz carrier → loops seamlessly
+ for(let i=0;i<N;i++){const t=i/sr,p=(t*40)%1,env=p<.5?Math.pow(Math.sin(Math.PI*p/.5),2):0;a[i]=Math.sin(2*Math.PI*400*t)*env}
+ const b=ctx.createBuffer(1,N,sr);b.copyToChannel(a,0);return b}
 function webPlay(){
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){} // play with the silent switch on
  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
  if(ctx.state==='suspended')ctx.resume();
- if(!osc){osc=ctx.createOscillator();osc.type='sine';osc.frequency.value=HZ;osc.connect(gain);osc.start()}
+ if(!srcN){if(MODES[P.mode].kind==='gamma'){srcN=ctx.createBufferSource();srcN.buffer=pulseBuf||(pulseBuf=makePulse());srcN.loop=true}
+  else{srcN=ctx.createOscillator();srcN.type='sine';srcN.frequency.value=852}
+  srcN.connect(gain);srcN.start()}
  const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(level(),t+2)}
 function webVol(){if(!ctx)return;const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(level(),t,.08)}
-function webStop(d){if(!ctx||!osc)return;const t=ctx.currentTime,o=osc;osc=null;
+function webStop(d){if(!ctx||!srcN)return;const t=ctx.currentTime,o=srcN;srcN=null;
  gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+d);
- setTimeout(()=>{try{o.stop()}catch(_){}if(!osc)try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(_){}},d*1000+100)}
+ setTimeout(()=>{try{o.stop()}catch(_){}if(!srcN)try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(_){}},d*1000+100)}
 
-function start(){NZ.on=true;NZ.t0=Date.now();clearTimeout(NZ.tm);
- if(native())post({on:true,kind:'tone',vol:P.vol,secs:SECS});else webPlay();medOpen();
+function start(){SECS=MODES[P.mode].secs;NZ.on=true;NZ.t0=Date.now();clearTimeout(NZ.tm);
+ if(native())post({on:true,kind:MODES[P.mode].kind,vol:P.vol,secs:SECS});else webPlay();medOpen();
  // the tone fades out over the last 3 seconds; the jelly finishes at 0
  NZ.tm=setTimeout(()=>{if(!NZ.on)return;if(native())post({on:false,slow:true,fade:3});else webStop(3)},(SECS-3)*1000);
  paint()}
 function stop(d){if(!NZ.on)return;NZ.on=false;clearTimeout(NZ.tm);if(native())post({on:false,slow:d>1,fade:d||.6});else webStop(d||.6);medClose(d>1);paint()}
-function setVol(v){P.vol=v;keep();if(!NZ.on)return;if(native())post({on:true,kind:'tone',vol:v,secs:Math.max(3,SECS-(Date.now()-NZ.t0)/1000)});else webVol()}
+function setVol(v){P.vol=v;keep();if(!NZ.on)return;if(native())post({on:true,kind:MODES[P.mode].kind,vol:v,secs:Math.max(3,SECS-(Date.now()-NZ.t0)/1000)});else webVol()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NZ.on&&Date.now()-NZ.t0>SECS*1000){NZ.on=false;paint()}});
 window.haruNoise={stopped(){NZ.on=false;clearTimeout(NZ.tm);medClose(true);paint()}};
 
@@ -2703,16 +2710,16 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 // --- 60 s meditation: the jelly of what you're doing sits still, eyes closed, breathing slowly ---
 function jellyCol(){try{const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.c)return JC[x.c]||JC.grow}}catch(_){}return JC.grow}
-let medT=null;
+let medT=null;const fmt=x=>SECS>60?`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`:String(x);
 function medOpen(){medClose(false,true);const m=document.createElement('div');m.id='nzMed';const c=jellyCol();
- m.innerHTML=`<div class="nzm-in" style="--j:${c};--d:${SECS}s">
+ m.innerHTML=`<div class="nzm-in ${MODES[P.mode].kind}" style="--j:${c};--d:${SECS}s;--ink:${c===JC.work?'#F4F0E7':'#253A30'}">
   <svg class="nzm-ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" class="bg"/><circle cx="110" cy="110" r="100" class="fg" pathLength="100"/></svg>
   <div class="nzm-glow"></div>
   <div class="nzm-jelly"><b><i class="ce"></i><i class="ce"></i><i class="cm"></i><i class="ck"></i><i class="ck r"></i></b><span class="nzm-sh"></span></div>
-  <div class="nzm-n">${SECS}</div></div>`;
+  <div class="nzm-n">${fmt(SECS)}</div></div>`;
  document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('show'));
  m.addEventListener('click',()=>stop(.6));
- const tick=()=>{const left=Math.max(0,Math.ceil(SECS-(Date.now()-NZ.t0)/1000));const n=m.querySelector('.nzm-n');if(n)n.textContent=left;if(left<=0)return medDone()};
+ const tick=()=>{const left=Math.max(0,Math.ceil(SECS-(Date.now()-NZ.t0)/1000));const n=m.querySelector('.nzm-n');if(n)n.textContent=fmt(left);if(left<=0)return medDone()};
  clearInterval(medT);medT=setInterval(tick,250)}
 function medDone(){clearInterval(medT);const m=document.getElementById('nzMed');if(!m)return;m.classList.add('done');stop(1.5)}
 function medClose(soft,now){clearInterval(medT);const m=document.getElementById('nzMed');if(!m)return;
@@ -2722,8 +2729,8 @@ function medClose(soft,now){clearInterval(medT);const m=document.getElementById(
 function openPick(){closePick();const b=document.querySelector('.tr-noise');if(!b)return;const r=b.getBoundingClientRect();
  const bg=document.createElement('div');bg.id='nzBg';document.body.appendChild(bg);
  const p=document.createElement('div');p.id='nzPick';
- p.innerHTML=`<div class="nzv"><span class="nzq"></span><input type="range" min="5" max="100" value="${Math.round(P.vol*100)}" aria-label="소리 크기"><span class="nzl"></span></div>`;
- document.body.appendChild(p);p.querySelector('input').addEventListener('input',e=>setVol(e.target.value/100));
+ p.innerHTML=`<div class="nzk">${Object.keys(MODES).map(k=>`<button data-nzm="${k}" class="${P.mode===k?'sel':''}"><b>${MODES[k].secs/60}:00</b><small>${MODES[k].kind==='gamma'?'40Hz':'852Hz'}</small></button>`).join('')}</div><div class="nzv"><span class="nzq"></span><input type="range" min="5" max="100" value="${Math.round(P.vol*100)}" aria-label="소리 크기"><span class="nzl"></span></div>`;
+ document.body.appendChild(p);p.addEventListener('click',e=>{const k=e.target.closest('[data-nzm]');if(!k)return;if(NZ.on)stop(.4);P.mode=k.dataset.nzm;SECS=MODES[P.mode].secs;keep();p.querySelectorAll('[data-nzm]').forEach(x=>x.classList.toggle('sel',x===k))});p.querySelector('input').addEventListener('input',e=>setVol(e.target.value/100));
  p.style.left=Math.max(12,r.left-4)+'px';p.style.bottom=(innerHeight-r.top+12)+'px';
  bg.addEventListener('pointerdown',e=>{e.preventDefault();closePick()})}
 function closePick(){['nzPick','nzBg'].forEach(id=>{const x=document.getElementById(id);if(x)x.remove()})}
@@ -2768,19 +2775,26 @@ html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-s
 #nzMed .nzm-jelly{position:relative;width:112px;height:96px;animation:nzbreath 6s ease-in-out infinite;transform-origin:50% 100%}
 #nzMed .nzm-jelly b{position:absolute;inset:0;border-radius:46% 46% 40% 40%/56% 56% 44% 44%;background:radial-gradient(110% 90% at 32% 22%,color-mix(in srgb,var(--j) 55%,#fff) 0%,var(--j) 52%,color-mix(in srgb,var(--j) 80%,#000) 100%);box-shadow:inset 0 -8px 12px rgba(0,0,0,.14),inset 0 6px 8px rgba(255,255,255,.35)}
 #nzMed .nzm-jelly b::after{content:"";position:absolute;left:18px;top:10px;width:36%;height:13px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
-#nzMed .ce{position:absolute;top:44px;width:16px;height:8px;border:2.6px solid #253A30;border-top:0;border-radius:0 0 16px 16px;left:30px}
+#nzMed .ce{position:absolute;top:44px;width:16px;height:8px;border:2.6px solid var(--ink);border-top:0;border-radius:0 0 16px 16px;left:30px}
 #nzMed .ce+.ce{left:auto;right:30px}
-#nzMed .cm{position:absolute;top:60px;left:50%;width:10px;height:3px;margin-left:-5px;border-radius:3px;background:#253A30;opacity:.7}
+#nzMed .cm{position:absolute;top:60px;left:50%;width:10px;height:3px;margin-left:-5px;border-radius:3px;background:var(--ink);opacity:.7}
 #nzMed .ck{position:absolute;top:56px;left:18px;width:14px;height:7px;border-radius:50%;background:rgba(255,140,140,.35)}
 #nzMed .ck.r{left:auto;right:18px}
 #nzMed .nzm-sh{position:absolute;left:14%;right:14%;bottom:-12px;height:10px;border-radius:50%;background:rgba(37,58,48,.12);animation:nzsh 6s ease-in-out infinite}
 #nzMed .nzm-n{position:absolute;bottom:-46px;left:0;right:0;text-align:center;font-family:var(--tdisp);font-size:30px;color:#253A30;opacity:.75;font-variant-numeric:tabular-nums}
-#nzMed.done .ce{height:12px;width:12px;border:0;border-radius:50%;background:#253A30;top:42px;margin:0 2px}
+#nzMed.done .ce{height:12px;width:12px;border:0;border-radius:50%;background:var(--ink);top:42px;margin:0 2px}
 #nzMed.done .nzm-jelly{animation:nzpop .6s ease-out}
 @keyframes nzbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.06,1.04)}}
 @keyframes nzsh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(1.08);opacity:.7}}
 @keyframes nzpop{0%{transform:scale(1)}40%{transform:scale(1.12,.9)}70%{transform:scale(.96,1.06)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#nzMed .nzm-jelly,#nzMed .nzm-glow,#nzMed .nzm-sh{animation:none}}
+#nzPick .nzk{display:flex;gap:10px;margin-bottom:10px}
+#nzPick .nzk button{flex:1;border:0;border-radius:16px;padding:9px 0 7px;background:#F1E9DA;color:#253A30;cursor:pointer;display:grid;gap:1px;font-family:var(--tdisp);box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
+#nzPick .nzk button b{font-size:19px;font-weight:400}
+#nzPick .nzk button small{font-size:11px;opacity:.6;font-family:inherit}
+#nzPick .nzk button.sel{background:#7FC3D9;color:#14303A;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+#nzMed .nzm-in.gamma .nzm-jelly b{animation:nzhum .1s linear infinite}
+@keyframes nzhum{0%,100%{transform:translateY(0)}50%{transform:translateY(.6px)}}
 .nztip{position:fixed;z-index:81;background:#253A30;color:#FFF8E8;font-size:14px;padding:9px 13px;border-radius:14px;transition:opacity .5s;pointer-events:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .nztip.out{opacity:0}
 </style>
