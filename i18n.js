@@ -257,6 +257,7 @@
     "선물 열기": ["Open the gift", "プレゼントを開ける", "打开礼物", "Abrir el regalo", "Ouvrir le cadeau"],
     "선물": ["Gift", "プレゼント", "礼物", "Regalo", "Cadeau"],
     "꾸준히 쌓아 온 젤리예요. 정말 잘했어요!": ["Jellies you stacked day by day. Great job!", "コツコツ積んできたゼリーです。よくがんばりました！", "这是你一点点堆起来的果冻。真棒！", "Gelatinas que fuiste sumando. ¡Muy bien!", "Des gelées empilées jour après jour. Bravo !"],
+    "되돌리기": ["Undo", "元に戻す", "撤销", "Deshacer", "Annuler"],
     "친구들이 지금 뭐 하는지": ["What your friends are doing now", "友だちがいま何をしているか", "朋友们现在在做什么", "Lo que hacen tus amigos ahora", "Ce que font vos amis en ce moment"],
     "광장에서 볼 수 있어요": ["shows up in the Plaza", "広場で見られます", "都能在广场看到", "aparece en la plaza", "apparaît sur la place"],
     "광장에서 쓸 내 아이디를 먼저 정해요": ["First, pick your Plaza ID", "まず広場で使うIDを決めましょう", "先定一个广场ID", "Primero elige tu ID de la plaza", "D'abord, choisissez votre ID"],
@@ -458,6 +459,7 @@
     [/^일주일 동안 (.+)을 채웠어요\.$/, function (m) { var d = T(m[1]); return ['You filled ' + d + ' this week.', '1週間で' + d + 'を積みました。', '这一周填满了' + d + '。', 'Llenaste ' + d + ' esta semana.', 'Vous avez rempli ' + d + ' cette semaine.'][L]; }],
     [/^(.+ – .+) · (\d+)일$/, function (m) { return T(m[1]) + ' · ' + T(m[2] + '일'); }],
     [/^(\S+) · (\d+:\d\d–\d+:\d\d)$/, function (m) { return A(m[1]) + ' · ' + m[2]; }],
+    [/^(.+) 기록을 지웠어요$/, function (m) { var d = T(m[1]); return ['Deleted ' + d, d + 'の記録を消しました', '已删除' + d + '的记录', 'Borradas ' + d, d + ' effacées'][L]; }],
     // jelly tooltip: "업무 9:00–9:30"
     [/^(\S+) (\d+:\d\d–\d+:\d\d)$/, function (m) { return A(m[1]) + ' ' + m[2]; }]
   ];
