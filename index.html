@@ -1623,7 +1623,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 11:37';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 11:40';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -1973,7 +1973,7 @@ app.addEventListener('click',e=>{const T=e.target;
  if((b=q('[data-chc]'))){const vd=viewDate();blockSet(vd,{c:b.dataset.chc,s:b.dataset.chs});J7.chg=false;J7.memo=true;rerender();try{window.pushSync&&window.pushSync()}catch(e){}return}
  if(q('[data-selx]')){J7.chg=false;J7.memo=false;J7.sel=null;rerender();return}
  if(q('[data-clear]')){if(!J7.sel)return;const vd=viewDate(),cs=cellsOf(vd),a=J7.sel.i,n=J7.sel.n,prev=[];for(let i=a;i<a+n;i++){prev.push(cs[i]?JSON.parse(JSON.stringify(cs[i])):null);setCell(vd,i,inSleep(i)?0:null)}J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;J7.imEdit=null;rerender();try{window.pushSync&&window.pushSync()}catch(_){}undoToast(n,()=>{prev.forEach((v,z)=>setCell(vd,a+z,v));J7.drop=new Set(prev.map((_,z)=>a+z));render();try{window.pushSync&&window.pushSync()}catch(_){}});return}
- if((b=q('.jar [data-b]'))){J7.imEdit=null;J7.imText=null;const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info&&!(J7.sel.i>=blk.i&&J7.sel.i<blk.i+blk.n)){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}if(J7.sel&&!J7.sel.info)J7.sel={i,n,blk};else if(J7.sel&&J7.sel.info)J7.sel={i,n,blk};else{J7.sel=blk;J7.pop=1}J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
+ if((b=q('.jar [data-b]'))){J7.imEdit=null;J7.imText=null;const r0=b.getBoundingClientRect(),bn=+b.dataset.n,k=Math.max(0,Math.min(bn-1,Math.floor((e.clientX-r0.left)/r0.width*bn))),i=+b.dataset.b+k,n=1;const blk=runOf(cellsOf(viewDate()),+b.dataset.b);if(J7.sel&&!J7.sel.info&&!(J7.sel.i>=blk.i&&J7.sel.i<blk.i+blk.n)){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}J7.sel={i,n,blk};J7.chg=false;J7.memo=!J7.sel.info;J7.memoText=null;J7.askOpen=false;rerender();J7.pop=0;return}
  if((b=q('.jar [data-e]'))){if(J7.sel&&!J7.sel.info){J7.sel=null;J7.chg=false;J7.memo=false;J7.memoText=null;rerender();return}J7.range=null;J7.target=+b.dataset.e;J7.askOpen=true;J7.sel=null;rerender();return}
  if((b=q('.ask button'))){
   if(b.dataset.make){J7.making=!J7.making;rerender();const i=document.getElementById('j7free');i&&i.focus();return}
