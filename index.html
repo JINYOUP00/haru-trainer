@@ -1659,7 +1659,7 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 20:09';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.06 20:36';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -2727,8 +2727,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 // --- 60 s meditation: the jelly of what you're doing sits still, eyes closed, breathing slowly ---
 function jellyCol(){try{const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.c)return colorOf(x.c,x.s)||JC.grow}}catch(_){}return JC.grow}
-// highlight: a soft curved streak that follows the jelly's round top-left, plus a small glint
-const HL='<defs><filter id="nzhb"><feGaussianBlur stdDeviation="1.1"/></filter></defs><path d="M31 55 Q37 27 74 17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8" filter="url(#nzhb)"/><circle cx="118" cy="35" r="3.2" fill="#fff" opacity=".8"/>';
+// highlight: a thin rim light around the jelly's round top, plus a short curved streak
+const HL='<defs><filter id="nzh1"><feGaussianBlur stdDeviation="1.1"/></filter><filter id="nzh2"><feGaussianBlur stdDeviation="2.2"/></filter><linearGradient id="nzrg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".75"/><stop offset=".7" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M20 62 C24 30 50 9 79 9 C108 9 134 30 138 62" fill="none" stroke="url(#nzrg)" stroke-width="4" stroke-linecap="round" filter="url(#nzh2)"/><path d="M38 44 Q44 28 62 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75" filter="url(#nzh1)"/>';
 let medT=null;const fmt=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
 function medOpen(){medClose(false,true);const m=document.createElement('div');m.id='nzMed';const c=jellyCol();
  m.innerHTML=`<div class="nzm-in ${MODES[P.mode].kind}" style="--j:${c};--d:${SECS}s;--ink:${c===JC.work?'#F4F0E7':'#253A30'}">
