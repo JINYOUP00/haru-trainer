@@ -2720,7 +2720,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 // --- 60 s meditation: the jelly of what you're doing sits still, eyes closed, breathing slowly ---
 function jellyCol(){try{const cs=cellsOf(today0());for(let i=nowSlot();i>=0;i--){const x=cs[i];if(x&&!x.a&&x.c)return JC[x.c]||JC.grow}}catch(_){}return JC.grow}
-let medT=null;const fmt=x=>SECS>60?`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`:String(x);
+let medT=null;const fmt=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
 function medOpen(){medClose(false,true);const m=document.createElement('div');m.id='nzMed';const c=jellyCol();
  m.innerHTML=`<div class="nzm-in ${MODES[P.mode].kind}" style="--j:${c};--d:${SECS}s;--ink:${c===JC.work?'#F4F0E7':'#253A30'}">
   <svg class="nzm-ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" class="bg"/><circle cx="110" cy="110" r="100" class="fg" pathLength="100"/></svg>
