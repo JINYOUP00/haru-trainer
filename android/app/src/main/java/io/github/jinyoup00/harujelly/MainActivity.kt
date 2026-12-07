@@ -18,6 +18,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.window.OnBackInvokedDispatcher
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -109,6 +110,10 @@ class MainActivity : Activity() {
             }
         }
 
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { goBack() }
+        }
+
         if (savedInstanceState == null) web.loadUrl(HOME) else web.restoreState(savedInstanceState)
         if (intent?.getBooleanExtra("ask", false) == true) Notifier.pendingOpen = true
     }
@@ -147,13 +152,16 @@ class MainActivity : Activity() {
         super.onDestroy()
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
-        // back closes an open sheet on the web screen first; otherwise the app goes to the background
+    /** Back closes an open sheet on the web screen first; otherwise the app goes to the background. */
+    private fun goBack() {
         web.evaluateJavascript(
             "(function(){var x=document.querySelector('[data-shx],[data-shdone]');if(x){x.click();return 1}return 0})()",
         ) { r -> if (r != "1") moveTaskToBack(true) }
     }
+
+    @Suppress("GestureBackNavigation") // Android 13+ goes through the callback registered in onCreate
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() = goBack()
 
     /** Hand answers picked on the notification to the web screen. */
     fun flush() = runOnUiThread {
