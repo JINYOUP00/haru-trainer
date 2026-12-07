@@ -161,6 +161,8 @@
     '기록 보기': ['See records', '記録を見る', '查看记录', 'Ver registros', 'Historique'],
     '곧 끝나요': ['Almost done', 'もうすぐ終わり', '快结束了', 'Ya casi', 'Bientôt fini'],
     '시간째': ['h so far', '時間目', '小时了', 'h en marcha', 'h déjà'],
+    '분째': ['min so far', '分目', '分钟了', 'min en marcha', 'min déjà'],
+    '시간 30분째': ['h 30 min so far', '時間30分目', '小时30分了', 'h 30 min en marcha', 'h 30 min déjà'],
     '시간': ['h', '時間', '小时', 'h', 'h'],
     '집중 소리': ['Focus sound', '集中サウンド', '专注声音', 'Sonido de enfoque', 'Son de concentration'],
     '작게 들을 때 가장 좋아요': ['Best at a low volume', '小さめの音がいちばんです', '小声听效果最好', 'Mejor a volumen bajo', 'Idéal à faible volume'],

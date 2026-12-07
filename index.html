@@ -1860,6 +1860,7 @@ function showBanner(){J7.notif='open';J7.notifSrc='hourly';renderNotif();sysNote
 function closeNotif(markAsked){if(markAsked){try{window.webkit&&window.webkit.messageHandlers.haru.postMessage({type:'asked'})}catch(_){}S.asked[hourKey()]=1;const keep={};Object.keys(S.asked).slice(-60).forEach(k=>keep[k]=1);S.asked=keep;save()}J7.notif=null;document.title=BASE_TITLE;renderNotif()}
 function tick(){const d=new Date(),k=dk(d),s=nowSlot();
  if(k!==J7.lastDk||s!==J7.lastSlot){const rolled=J7.lastDk&&k!==J7.lastDk;J7.lastDk=k;J7.lastSlot=s;if(rolled&&J7.off<0&&J7.scope==='day')J7.off--;if(!J7.sheet)render()}
+ runTick();
  if(!S.hourly||!S.setup||J7.notif||J7.sheet)return;
  if(inSleep(s))return;if(S.asked[hourKey()])return;if(J7.snooze&&Date.now()<J7.snooze)return;
  if(cellsOf(today0())[s]){S.asked[hourKey()]=1;save();return}
@@ -2622,6 +2623,10 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopProp
 /* how long the current activity has been going, from where its jelly run starts */
 function curRunHtml(hrs){const t=S.train,cs=cellsOf(today0()),now=nowSlot();let i=now;while(i>=(t?t.start:0)&&!(cs[i]&&!cs[i].a))i--;if(i<(t?t.start:0)||!cs[i])return `<b>${hrs}</b><span>시간째</span>`;const e=cs[i];let a=i;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c===e.c&&cs[a-1].s===e.s)a--;
  const st=today0().getTime()+a*1800000;const min=Math.max(0,Math.floor((Date.now()-st)/60000));if(min<60)return `<b>${Math.max(1,min)}</b><span>분째</span>`;const h=Math.floor(min/60),m=min%60>=30?30:0;return `<b>${h}</b><span>시간${m?' 30분':''}째</span>`}
+
+/* the screen is only redrawn every 30 minutes, so the "N분째" counter is refreshed here on every tick */
+function runTick(){const h=document.querySelector('.tr-hrs'),t=S.train;if(!h||!t)return;const html=curRunHtml(Math.floor(Math.max(0,Date.now()-t.startMs)/3600000)+1);if(h.dataset.run===html)return;
+ const d=document.createElement('div');d.innerHTML=html;const b=h.querySelector(':scope>b'),sp=h.querySelector(':scope>span');if(!b||!sp)return;h.dataset.run=html;b.textContent=d.querySelector('b').textContent;sp.textContent=d.querySelector('span').textContent}
 
 // ---- 7일째 선물: every 7 logged days, a gift box opens into a jelly report of the week ----
 function giftDays(){return Object.keys(S.days||{}).filter(k=>Object.values(S.days[k]||{}).some(x=>x&&typeof x==='object'&&!x.a&&x.s)).sort()}
