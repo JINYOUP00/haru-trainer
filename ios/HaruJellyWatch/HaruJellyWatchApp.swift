@@ -29,9 +29,13 @@ struct WatchHome: View {
         Group {
             if sent {
                 VStack(spacing: 8) {
-                    JellyFace(dark: false).frame(width: 40, height: 22)
-                    Text(L10n.t("recorded")).font(.system(size: 16, weight: .bold, design: .rounded))
+                    JellyFace(dark: false, ink: Look.doodle ? Look.ink : nil).frame(width: 40, height: 22)
+                    Text(L10n.t("recorded"))
+                        .font(Look.doodle ? Look.font(20) : .system(size: 16, weight: .bold, design: .rounded))
+                        .foregroundColor(Look.doodle ? Look.ink : nil)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Look.doodle ? Look.paper.ignoresSafeArea() : nil)
             } else if let ask {
                 JellyGrid(tiles: ask.all) { tile in
                     Phone.shared.send(tile, t: Date().timeIntervalSince1970 * 1000)
@@ -40,7 +44,10 @@ struct WatchHome: View {
                 }
             } else {
                 Text(L10n.t("noJelly"))
-                    .font(.system(size: 14)).multilineTextAlignment(.center).foregroundColor(.gray)
+                    .font(Look.doodle ? Look.font(17) : .system(size: 14)).multilineTextAlignment(.center)
+                    .foregroundColor(Look.doodle ? Look.ink : .gray)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Look.doodle ? Look.paper.ignoresSafeArea() : nil)
             }
         }
         .onAppear { ask = Ask.last() }

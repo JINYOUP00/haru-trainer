@@ -83,6 +83,21 @@ test('설정에서 「낙서」 디자인을 누르면 바뀌고, 그 상태에�
   await expect(app.locator('#app'), '크림으로 되돌아가야 해요').toHaveClass(/\bthB\b/);
 });
 
+test('감정을 넣으면 줄 끝에 ✕ 가 생기고, ✕ 를 누르면 감정이 지워져요', async ({ app }) => {
+  const moods = () => app.evaluate((k) => Object.values(S.days[k] || {}).filter((v) => v && v.f).length, '2026-12-06');
+  await tap(app, filled(app, 14));
+  await tap(app, filled(app, 14));
+  const x = app.locator('.selsheet .moods [data-moodx]');
+  await expect(app.locator('.selsheet .moods [data-mood="5"]')).toBeVisible();
+  await expect(x, '감정이 없을 때는 ✕ 가 보이지 않아요').toBeHidden();
+  await tap(app, app.locator('.selsheet .moods [data-mood="5"]'));
+  expect(await moods(), '감정이 기록돼야 해요').toBeGreaterThan(0);
+  await expect(x, '감정을 넣으면 ✕ 가 보여야 해요').toBeVisible();
+  await tap(app, x);
+  expect(await moods(), '✕ 를 누르면 감정이 지워져야 해요').toBe(0);
+  await expect(app.locator('.selsheet'), '감정을 지워도 창은 그대로 있어야 해요').toBeVisible();
+});
+
 test('설정이 열려 있는 동안 뒤의 젤리는 눌리지 않아요', async ({ app }) => {
   await tap(app, '[data-set]');
   await expect(app.locator('#sheet .sheet')).toBeVisible();
@@ -121,4 +136,22 @@ test('켜기 전 화면에서 「기록 보기」 가 열리고 돌아와요', a
   await tap(page, '[data-train-back]');
   await expect(page.locator('[data-train-on]')).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('광장에서 「찔러보기」 를 누르면 글 없이 친구 젤리가 띠용 하고 ! 가 붙어요', async ({ page }) => {
+  const errors = await openApp(page, { extra: { fr: { id: 'me', key: 'k', list: [] }, frDemo: true } });
+  await swipe(page, 40, 420, 300, 420, { steps: 6 });
+  const row = page.locator('#frpanel .frp-row', { hasText: '젤리친구' });
+  await expect(row).toBeVisible();
+  await page.waitForTimeout(500);
+  await tap(page, row.locator('[data-poke]'));
+  await expect(row, '젤리가 띠용 해야 해요').toHaveClass(/\bpoking\b/);
+  await expect(row.locator('.frp-bean .frp-bang'), '젤리 위에 ! 가 붙어야 해요').toHaveText('!');
+  const name = await row.locator('.frp-bean b').evaluate((el) => getComputedStyle(el).animationName);
+  expect(name).toBe('beanDdiyong');
+  const toast = page.locator('#frtoast.show');
+  await expect(toast, '「툭 찔러봤어요」 글은 나오지 않아야 해요').toHaveCount(0);
+  await expect(row.locator('.frp-bang'), '! 는 잠깐 뒤에 사라져요').toHaveCount(0, { timeout: 3000 });
+  await expect(row).not.toHaveClass(/\bpoking\b/);
+  expect(errors, '앱에서 스크립트 오류가 났어요').toEqual([]);
 });
