@@ -2181,7 +2181,8 @@ function plReady(){return tfMode()||(PL.products&&PL.products.length&&plProd('ye
 function plPrice(k){const p=plProd(k);return p?p.price:(k==='yearly'?'₩19,000':'₩1,900')}
 function plTrial(){const p=plProd(PL.plan);return p?(p.trialOk!==false&&p.trialDays?p.trialDays:0):0}
 function plDate(ms){const d=new Date(ms);return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`}
-window.plLocked=()=>tfMode()==='free'||!!(plNative()&&PL.products&&PL.products.length&&!isPlus());
+// 이용권(구독) 상품이 스토어에 있을 때만 잠가요. 선물 상품만 있으면 살 방법이 없으니 잠그지 않아요
+window.plLocked=()=>tfMode()==='free'||!!(plNative()&&plProd('yearly')&&plProd('monthly')&&!isPlus());
 document.addEventListener('click',e=>{if(!plLocked())return;const t=e.target.closest('.ans button,.nchips button,[data-s],[data-ns],[data-mood],[data-chc],[data-clear],[data-infm],#memoin,#imemo,[data-mksave],[data-edsave],[data-train-on],[data-nsame],[data-nc]');if(!t||t.closest('.plsh,.btnsh'))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();PL.msg='';J7.notif=false;J7.sheet='plus';try{renderNotif()}catch(_){}renderSheet()},true);
 function plInfo(){if(tfMode()==='plus')return {on:true,until:Date.now()+30*864e5};if(tfMode()==='free')return {};const a=S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now())?S.plus:null;return a||(S.gpass&&S.gpass.until>Date.now()?{on:true,until:S.gpass.until,gift:1}:{})}
