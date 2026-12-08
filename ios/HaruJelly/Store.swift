@@ -3,7 +3,8 @@ import StoreKit
 import UIKit
 
 /// 하루젤리 이용권: monthly / yearly subscription (the app itself gives 7 free days first)
-/// and one-month / one-year gift passes (non-renewing, bought for a friend).
+/// and one-month / one-year gift passes (one-time purchases bought for a friend: register them in
+/// App Store Connect as Consumable, outside the 「하루젤리 이용권」 subscription group).
 /// The web screen asks for prices, buys, restores, and gets told whether 이용권 is active.
 @MainActor
 final class Store {
@@ -56,6 +57,8 @@ final class Store {
         for p in list {
             products[p.id] = p
             var o: [String: Any] = ["id": p.id, "price": p.displayPrice, "name": p.displayName]
+            // the web screen offers a gift only when its product is a one-time purchase, never a subscription
+            o["kind"] = p.type == .autoRenewable ? "sub" : "once"
             if let sub = p.subscription {
                 o["unit"] = sub.subscriptionPeriod.unit == .year ? "year" : "month"
                 if let intro = sub.introductoryOffer, intro.paymentMode == .freeTrial {

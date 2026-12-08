@@ -335,7 +335,7 @@
     "1년 이용권 선물하기": ["Gift a 1-year Pass", "1年利用券をプレゼント", "赠送1年会员", "Regala un Pase de 1 año", "Offrir un Pass 1 an"],
     "써 보니 좋았다면, 친구에게 1년을 선물해요": ["Loved it? Give a friend a year", "使ってよかったら、友だちに1年をプレゼント", "用着不错的话，送朋友一年吧", "¿Te gustó? Regala un año a un amigo", "Vous aimez ? Offrez un an à un ami"],
     "하루젤리 1년 이용권": ["HaruJelly 1-year Pass", "ハルゼリー1年利用券", "哈鲁果冻1年会员", "Pase HaruJelly de 1 año", "Pass HaruJelly 1 an"],
-    "한 번 결제 · 자동으로 갱신되지 않아요": ["One payment · does not renew", "1回払い・自動更新なし", "一次付费·不会自动续费", "Un solo pago · no se renueva", "Paiement unique · sans renouvellement"],
+    "한 번만 결제돼요": ["One-time payment", "1回だけのお支払いです", "只需付款一次", "Un solo pago", "Paiement unique"],
     "받을 친구": ["For", "贈る相手", "送给", "Para", "Pour"],
     "이름이나 아이디 (안 써도 돼요)": ["Name or ID (optional)", "名前かID（なくてもOK）", "名字或ID（可不填）", "Nombre o ID (opcional)", "Nom ou ID (facultatif)"],
     "한마디": ["Message", "ひとこと", "留言", "Mensaje", "Message"],
