@@ -1663,6 +1663,8 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 #app.ph{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #notif{top:calc(10px + env(safe-area-inset-top,0px))}
 .pushrow .ptx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.natoff .ptx{display:flex;flex-direction:column;gap:2px;min-width:0}.natoff .ptx span{font-size:12px;color:#7A6F5A;line-height:1.45}
+.natoff button,#app .tr-noff{flex:none;border:0;border-radius:999px;padding:7px 12px;background:rgba(240,132,60,.16);color:#B5541A;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .pushrow .ptx span{font-size:12px;color:#7A6F5A;line-height:1.45}
 </style>
 </head>
@@ -2422,7 +2424,7 @@ function statusText(){const cs=cellsOf(today0()),n=nowSlot();let k=-1;for(const 
 window.beanHtml=beanHtml;
 function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);const hrs=Math.floor(el/3600000)+1;
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
- const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
+ const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=window.notifOff&&notifOff()?'<button class="tr-noff" data-notifset="1">알림이 꺼져 있어요</button>':(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
   <div class="tr-hrs">${curRunHtml(hrs)}${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta2">${window.nzBtn?nzBtn():''}<button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button>${window.certCan&&certCan()?`<button class="tr-cam" data-cert="1" aria-label="인증하기">${CAM_SVG}</button>`:''}</div>`}
@@ -2566,6 +2568,15 @@ window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;if
  if(n){save();J7.drop=new Set();if(J7.notif==='open'){J7.notif=null;J7.adding=null;document.title=BASE_TITLE;renderNotif()}try{window.webkit.messageHandlers.haru.postMessage({type:'asked'})}catch(_){}render()}return n}};
 document.addEventListener('haru-ask',()=>{if(S.asked[hourKey()]||cellsOf(today0())[nowSlot()]){try{window.webkit.messageHandlers.haru.postMessage({type:'asked'})}catch(_){}return}if(J7.notif==='open')return;J7.notifSrc='hourly';J7.notif='open';renderNotif()});
 if(NATIVE){const _r=render;render=function(){_r();nativeSchedule()};document.documentElement.classList.add('native');try{window.webkit.messageHandlers.haru.postMessage({type:'ready'})}catch(_){}}
+// coming back to the app: hand the plan to the phone again, so reminders that were never set (or got lost) are set again
+document.addEventListener('visibilitychange',()=>{if(NATIVE&&!document.hidden){natLast='';nativeSchedule()}});
+// the iPhone app says when its notifications are switched off in the phone's settings: say so where the next question time is shown
+let natNotif='';
+window.haruNotifState=s=>{const was=natNotif;natNotif=s==='denied'?'denied':'ok';if(was===natNotif)return;if(was==='denied'){natLast='';nativeSchedule()}render();if(J7.sheet)renderSheet()};
+window.notifOff=()=>NATIVE&&natNotif==='denied'&&!!S.hourly;
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('[data-notifset]'))return;e.stopPropagation();try{window.webkit.messageHandlers.haru.postMessage({type:'openSettings'})}catch(_){}},true);
+{const _sh=sheetHtml;sheetHtml=function(){const h=_sh();if(!h||natNotif!=='denied')return h;
+ return h.replace('<div class="srow"><label for="hourly">','<div class="srow natoff"><div class="ptx"><b>휴대폰 알림</b><span>알림이 막혀 있어요. 휴대폰 설정 → 알림에서 하루젤리를 허용해 주세요.</span></div><button data-notifset="1">설정 열기</button></div><div class="srow"><label for="hourly">')}}
 
 window.trainerPrefs=()=>S.train?{date:S.train.date,until:S.train.until}:null;
 render();

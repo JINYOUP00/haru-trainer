@@ -140,6 +140,8 @@
     '크림': ['Cream', 'クリーム', '奶油', 'Crema', 'Crème'],
     '노랑': ['Yellow', 'イエロー', '黄色', 'Amarillo', 'Jaune'],
     '낙서': ['Doodle', 'らくがき', '涂鸦', 'Garabato', 'Gribouillis'],
+    '알림이 꺼져 있어요': ['Notifications are off', '通知がオフです', '通知已关闭', 'Notificaciones desactivadas', 'Notifications désactivées'],
+    '설정 열기': ['Open Settings', '設定を開く', '打开设置', 'Abrir Ajustes', 'Ouvrir Réglages'],
     '휴대폰 알림': ['Phone notifications', 'スマホ通知', '手机通知', 'Notificaciones', 'Notifications'],
     '알림 지금 받아보기': ['Send a test notification', '今すぐ通知を試す', '现在试一条通知', 'Probar una notificación', 'Tester une notification'],
     '젤리 쌓기를 켠 날에는 앱을 닫아도 정한 간격마다 알림이 와요.': ["On days you turn it on, you'll get a nudge at your interval, even with the app closed.", 'オンにした日は、アプリを閉じていても決めた間隔で通知が届きます。', '开启的那天，即使关掉应用，也会按设定间隔提醒你。', 'Los días que lo activas, recibirás un aviso en cada intervalo aunque cierres la app.', "Les jours où vous l'activez, une notification arrive à chaque intervalle, même app fermée."],
