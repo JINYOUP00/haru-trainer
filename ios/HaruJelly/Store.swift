@@ -83,8 +83,9 @@ final class Store {
                     send?(["event": "buy", "id": id, "ok": false, "error": "verify"]); return
                 }
                 await t.finish()
-                // a gift pass comes back with its transaction id so the web can make a gift code
-                send?(["event": "buy", "id": id, "ok": true, "tx": String(t.id)])
+                // a gift pass comes back with Apple's signed purchase record: the server checks it
+                // before it makes the gift link, so a link can only come from a real purchase
+                send?(["event": "buy", "id": id, "ok": true, "tx": String(t.id), "jws": result.jwsRepresentation])
                 await pushStatus()
             case .userCancelled:
                 send?(["event": "buy", "id": id, "ok": false, "error": "cancel"])
