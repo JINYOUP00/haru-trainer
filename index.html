@@ -1555,6 +1555,12 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 /* 찔러보기: 글자 버튼 */
 #app .frp-poke{width:auto;height:32px;padding:0 12px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px #E6DCC8;font:inherit;font-size:13px;font-weight:700;color:#5F6B62;white-space:nowrap}
 #app .frp-poke:active{transform:scale(.94);background:#FFF4D6}
+/* 찔러보기: 글 대신 젤리가 띠용 하고 ! 가 붙어요 */
+#app .frp-row.poking .frp-bean b{animation:beanDdiyong .9s cubic-bezier(.3,0,.4,1);transform-origin:50% 100%}
+@keyframes beanDdiyong{0%{transform:none}12%{transform:scale(1.2,.7)}30%{transform:scale(.8,1.36) translateY(-5px)}48%{transform:scale(1.14,.84)}64%{transform:scale(.93,1.1)}80%{transform:scale(1.04,.96)}100%{transform:none}}
+#app .frp-bang{position:absolute;right:-5px;top:-11px;font-style:normal;font-size:22px;line-height:1;font-weight:900;color:#F0843C;-webkit-text-stroke:.6px #F0843C;pointer-events:none;transform-origin:50% 100%;animation:bangPop 1.25s ease-out both}
+@keyframes bangPop{0%{opacity:0;transform:scale(.2) rotate(0)}14%{opacity:1;transform:scale(1.45) rotate(16deg)}26%{transform:scale(.9) rotate(10deg)}36%,78%{opacity:1;transform:scale(1) rotate(12deg)}100%{opacity:0;transform:scale(1) translateY(-5px) rotate(12deg)}}
+#app.thD .frp-bang{color:var(--ink);-webkit-text-stroke:0;font-family:"Gaegu",var(--sans);font-size:26px;top:-14px}
 #app .sheet .gp-enter .ghost{width:100%}
 #app .gpsh .frp-in{margin:10px 0 4px}
 #app .sheet .gp-top{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,#FFE0D6,#FFF1C2);font:inherit;font-size:15px;color:#253A30;cursor:pointer;text-align:left}
@@ -2504,10 +2510,11 @@ function friendBeans(){const fs=frSame();if(!fs.length)return '';
  return fs.map((x,k)=>`<button class="frb" data-fr="${esc(x.id)}" style="right:${62+k*44}px;--bean:${colorOf(x.st.c,x.st.s)};${colorOf(x.st.c,x.st.s)==='#3E4558'?'--ink:#F4F0E7;':''}animation-delay:${-.18*(k+1)}s" aria-label="${esc(x.id)} 응원하기"><span class="shadow"></span><b class="bd" style="animation-delay:${-.18*(k+1)}s"><i class="eye"></i><i class="eye"></i></b><small>${esc(x.id)}</small>${J7.frSel===x.id?`<span class="frcheer" data-cheer="${esc(x.id)}">응원하기</span>`:''}</button>`).join('')}
 window.friendBeans=friendBeans;
 document.addEventListener('click',async e=>{const pk=e.target.closest('[data-poke]');if(!pk)return;e.stopPropagation();const to=pk.dataset.poke,row=pk.closest('.frp-row');
- if(row){row.classList.remove('poking');void row.offsetWidth;row.classList.add('poking');setTimeout(()=>row.classList.remove('poking'),900)}
+ if(row){row.classList.remove('poking');void row.offsetWidth;row.classList.add('poking');clearTimeout(row._pk);row.querySelectorAll('.frp-bang').forEach(x=>x.remove());const bn=row.querySelector('.frp-bean');if(bn){const bg=document.createElement('em');bg.className='frp-bang';bg.textContent='!';bg.setAttribute('aria-hidden','true');bn.appendChild(bg)}
+  row._pk=setTimeout(()=>{row.classList.remove('poking');row.querySelectorAll('.frp-bang').forEach(x=>x.remove())},1300)}
  if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
- if(to==='젤리친구'||!S.fr){frToast(`${to}님을 툭 찔러봤어요`,'');return}
- const r=await frApi('cheer',{id:S.fr.id,key:S.fr.key,to,k:'poke'});frToast(r.ok?`${to}님을 툭 찔러봤어요`:'못 보냈어요. 잠시 뒤에 다시 해 주세요','')},true);
+ if(to==='젤리친구'||!S.fr)return;
+ const r=await frApi('cheer',{id:S.fr.id,key:S.fr.key,to,k:'poke'});if(!r.ok)frToast('못 보냈어요. 잠시 뒤에 다시 해 주세요','')},true);
 app.addEventListener('click',async e=>{
  const ch=e.target.closest('[data-cheer]');if(ch){e.stopPropagation();const to=ch.dataset.cheer;J7.frSel=null;render();
   if(to==='젤리친구'){frToast('젤리친구에게 응원을 보냈어요');return}
