@@ -83,6 +83,21 @@ test('설정에서 「낙서」 디자인을 누르면 바뀌고, 그 상태에�
   await expect(app.locator('#app'), '크림으로 되돌아가야 해요').toHaveClass(/\bthB\b/);
 });
 
+test('감정을 넣으면 줄 끝에 ✕ 가 생기고, ✕ 를 누르면 감정이 지워져요', async ({ app }) => {
+  const moods = () => app.evaluate((k) => Object.values(S.days[k] || {}).filter((v) => v && v.f).length, '2026-12-06');
+  await tap(app, filled(app, 14));
+  await tap(app, filled(app, 14));
+  const x = app.locator('.selsheet .moods [data-moodx]');
+  await expect(app.locator('.selsheet .moods [data-mood="5"]')).toBeVisible();
+  await expect(x, '감정이 없을 때는 ✕ 가 보이지 않아요').toBeHidden();
+  await tap(app, app.locator('.selsheet .moods [data-mood="5"]'));
+  expect(await moods(), '감정이 기록돼야 해요').toBeGreaterThan(0);
+  await expect(x, '감정을 넣으면 ✕ 가 보여야 해요').toBeVisible();
+  await tap(app, x);
+  expect(await moods(), '✕ 를 누르면 감정이 지워져야 해요').toBe(0);
+  await expect(app.locator('.selsheet'), '감정을 지워도 창은 그대로 있어야 해요').toBeVisible();
+});
+
 test('설정이 열려 있는 동안 뒤의 젤리는 눌리지 않아요', async ({ app }) => {
   await tap(app, '[data-set]');
   await expect(app.locator('#sheet .sheet')).toBeVisible();

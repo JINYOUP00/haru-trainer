@@ -1084,6 +1084,11 @@ html.native .pushrow,html.native [data-pushtest]{display:none!important}
 #app .nchips>button,#app .ask .ans>button,#app .ask.chg .ans>button{flex:none!important;width:100%;min-width:0;margin:0!important;padding-left:2px!important;padding-right:2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 /* mood picker: 7 faces, all in full tone */
 #app .moods{grid-template-columns:repeat(6,1fr)!important;gap:4px!important}
+/* ✕ at the end of the mood row: take back a mood that was put on */
+#app .moods{grid-template-columns:repeat(6,1fr) 30px!important}
+#app .moods button.moodx{align-self:center;justify-self:center;display:grid!important;place-items:center;width:28px;height:28px;padding:0!important;border-radius:50%;background:rgba(37,58,48,.08)!important;color:#253A30;transform:none}
+#app.thA .moods button.moodx,#app.thC .moods button.moodx{background:rgba(255,255,255,.16)!important;color:#F4F0E7}
+#app .moods button.moodx.off{visibility:hidden;pointer-events:none}
 #app .moods button:not(.on) .mb2,#app .moods button:not(.on) .mb{opacity:1!important;filter:none!important}
 #app .moods button.on .mb2{transform:scale(1.06);box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #253A30}
 #app .ask.memo{padding-top:12px}
@@ -1798,7 +1803,7 @@ function j7html(){
  const tabs=`<div class="scope7">${[['day','하루'],['week','주'],['month','달'],['year','년']].map(([k,t])=>`<button data-scope="${k}" class="${sc===k?'on':''}">${t}</button>`).join('')}</div>`;
  const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${J7.view==='log'?'':sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
- if(sc==='day'&&J7.sel&&J7.sel.info){const e=cs[J7.sel.i];if(e)selbar=infoHtml(cs,e);else J7.sel=null}else if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selsheet nt open"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span>${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button class="ndel" data-clear="1" aria-label="지우기"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c.05.7.6 1.3 1.3 1.3h3.2c.7 0 1.25-.6 1.3-1.3l.6-8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}</div><div class="mcols">${MEMOC.map(x=>{const cur=J7.memoCol||blockMemoCol(cs,J7.sel.i)||MEMOC[0];return `<button data-mcol="${x}" class="${cur===x?'on':''}" style="--mc:${x}" aria-label="메모 색"></button>`}).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||blockMemo(cs,J7.sel.i)))}" enterkeyhint="done"></div></div>`:'')+'</div>';else J7.sel=null}
+ if(sc==='day'&&J7.sel&&J7.sel.info){const e=cs[J7.sel.i];if(e)selbar=infoHtml(cs,e);else J7.sel=null}else if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selsheet nt open"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span>${slotT(J7.sel.i)}–${slotT(J7.sel.i+J7.sel.n)}</span><button class="ndel" data-clear="1" aria-label="지우기"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c.05.7.6 1.3 1.3 1.3h3.2c.7 0 1.25-.6 1.3-1.3l.6-8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}<button data-moodx="1" class="moodx${e.f?'':' off'}" aria-label="감정 지우기"${e.f?'':' tabindex="-1"'}>${X16}</button></div><div class="mcols">${MEMOC.map(x=>{const cur=J7.memoCol||blockMemoCol(cs,J7.sel.i)||MEMOC[0];return `<button data-mcol="${x}" class="${cur===x?'on':''}" style="--mc:${x}" aria-label="메모 색"></button>`}).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||blockMemo(cs,J7.sel.i)))}" enterkeyhint="done"></div></div>`:'')+'</div>';else J7.sel=null}
  if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','채운 시간','주','달','년'],ix=J7.spage||0;J7.page=ix;
   const tc=cellsOf(today0()),rdD=new Date(today0());rdD.setDate(rdD.getDate()+(J7.rday||0));const rc=J7.rday?cellsOf(rdD):tc,tt={};rc.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});
   const tall=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]),tr=tall.slice(0,6),tm=tr.length?tr[0][2]:1;
@@ -2013,6 +2018,7 @@ app.addEventListener('click',e=>{const T=e.target;
  if(q('[data-askopen]')){J7.askOpen=!J7.askOpen;J7.target=null;J7.range=null;J7.sel=null;rerender();return}
  if(q('[data-chg]')){J7.chg=!J7.chg;J7.memo=!J7.chg;J7.memoText=null;rerender();return}
  if(q('[data-memo]')){J7.memo=!J7.memo;J7.chg=false;J7.memoText=null;J7.memoCol=null;rerender();if(J7.memo){const i=document.getElementById('memoin');i&&i.focus({preventScroll:true})}return}
+ if((b=q('[data-moodx]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i];if(!c0||!c0.f)return;const patch={f:undefined};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}if(J7.memoCol)patch.mc=J7.memoCol;J7.memoCol=null;blockSet(vd,patch);J7.memo=true;J7.chg=false;J7.memoText=null;rerender();try{window.pushSync&&window.pushSync()}catch(_){}return}
  if((b=q('[data-mood]'))){const vd=viewDate(),c0=cellsOf(vd)[J7.sel.i],f=+b.dataset.mood;const patch={f:c0&&c0.f===f?undefined:f};if(J7.memoText!=null){const t=J7.memoText.trim();patch.m=t||undefined}if(J7.memoCol)patch.mc=J7.memoCol;J7.memoCol=null;blockSet(vd,patch);J7.memo=true;J7.chg=false;J7.memoText=null;rerender();try{window.pushSync&&window.pushSync()}catch(_){}return}
  if(q('[data-infm]')&&J7.sel&&J7.sel.info){J7.imEdit=J7.sel.i;J7.imText=null;J7.memoCol=null;rerender();const i=document.getElementById('imemo');if(i){i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}return}
  if((b=q('[data-imcol]'))){J7.memoCol=b.dataset.imcol;rerender();return}
@@ -3000,7 +3006,7 @@ body:lang(zh):has(#app.thD) :is(.gift,#nzPick,#frtoast,#nzMed,.nztip),body:lang(
 #app.thD .gp-bow{background:radial-gradient(circle at 25% 50%,#e8503a 0 6px,#151515 6px 7.6px,transparent 8px),radial-gradient(circle at 75% 50%,#e8503a 0 6px,#151515 6px 7.6px,transparent 8px)!important}
 #app.thD .frp-bean b{background:var(--bean)!important;box-shadow:inset 0 0 0 1.8px #151515!important;filter:url(#inkwob)}
 #app.thD .certsh img{box-shadow:0 0 0 2.2px var(--ink);border-radius:14px 11px 15px 10px/11px 15px 10px 14px}
-#app.thD .frp b{white-space:nowrap}
+#app.thD .frp-list b{white-space:nowrap;font-size:14px}
 #app.thD .frp [data-cheer]{background:transparent!important;box-shadow:none!important}
 /* hearts drawn with a pen (광장 응원, 관계 젤리) */
 #app.thD :is(.frp-cheer,.tr-run .heart) svg{filter:url(#inkwob);overflow:visible}
@@ -3008,6 +3014,10 @@ body:lang(zh):has(#app.thD) :is(.gift,#nzPick,#frtoast,#nzMed,.nztip),body:lang(
 #app.thD :is(.frp-cheer,.tr-run .heart) svg path:nth-of-type(2){fill:#f28b7f;stroke:#151515;stroke-width:1.1;stroke-linejoin:round}
 #app.thD .frp-cheer{background:transparent!important;box-shadow:none!important;outline:0}
 #app.thD .frp-bean i{background:#151515}
+/* a recorded mood is drawn straight onto the jelly: just the face, no tile */
+#app.thD .j7 .mb2.eng{background:none!important;box-shadow:none!important;filter:none;border-radius:0;color:#151515;opacity:.92}
+#app.thD .j7[style*="#3E4558"] .mb2.eng{color:#fff}
+#app.thD .moods button.moodx{background:transparent!important;box-shadow:inset 0 0 0 1.8px var(--ink)!important;color:var(--ink)}
 </style>
 <!-- doodle:end -->
 <script>
