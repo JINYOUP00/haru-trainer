@@ -2480,7 +2480,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data
  if(b.dataset.trainCycle){S.every=({30:60,60:120,120:30})[S.every||60];save();sync();render();return}
  if(b.dataset.every){S.every=+b.dataset.every;save();sync();renderSheet();render();return}
  if(b.dataset.quiet){S.quiet=!S.quiet;save();sync();renderSheet();try{window.haruWriteLast&&window.haruWriteLast()}catch(_){}return}
- if(b.dataset.theme){S.theme=b.dataset.theme;save();applyTheme();renderSheet();return}
+ if(b.dataset.theme){S.theme=b.dataset.theme;save();applyTheme();renderSheet();try{nativeSchedule()}catch(_){}return}
 },true);
 app.addEventListener('change',e=>{if(e.target.id==='trainUntil'){S.lastUntil=+e.target.value;save()}});
 
@@ -2558,7 +2558,7 @@ function natTop(cur,n){const cnt={};const t=today0();for(let k=0;k<14;k++){const
  allButtons().forEach(([c,s])=>{const key=c+'|'+s;cnt[key]=(cnt[key]||0)+.01});
  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k])=>{const[c,s]=k.split('|');return{c,s}}).filter(x=>!(cur&&x.c===cur.c&&x.s===cur.s)).slice(0,n||6)}
 function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active()&&!(window.plLocked&&plLocked());const e=on?curEntry():null;
- const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,quiet:!!S.quiet,
+ const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,quiet:!!S.quiet,theme:S.theme||'B',
   act:e?actName(e.s):null,cur:e?{c:e.c,s:e.s}:null,buttons:natTop(e),all:natTop(null,16),colors:Object.fromEntries(allButtons().map(([c,x])=>[x,colorOf(c,x)]))};
  const j=JSON.stringify(msg);if(j===natLast)return;natLast=j;try{window.webkit.messageHandlers.haru.postMessage(msg)}catch(_){}}
 window.haruNative={apply(list){if(!Array.isArray(list)||!list.length)return 0;if(window.plLocked&&plLocked())return 0;let n=0;

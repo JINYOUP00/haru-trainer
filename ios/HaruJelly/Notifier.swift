@@ -28,6 +28,8 @@ final class Notifier {
         var colors: [String: String]?
         /// 「조용히 알림 보내기」: no sound or vibration.
         var quiet: Bool?
+        /// The design picked in settings ("D" = 낙서); the Apple Watch draws its jellies to match.
+        var theme: String?
     }
 
     private let center = UNUserNotificationCenter.current()
@@ -42,6 +44,7 @@ final class Notifier {
     // MARK: plan from the web app
     func apply(_ plan: Plan) {
         if let data = try? JSONEncoder().encode(plan) { defaults.set(data, forKey: "plan") }
+        WatchLink.shared.setTheme(plan.theme)
         registerCategory(plan)
         center.removePendingNotificationRequests(withIdentifiers: ids)
         // a question already answered in the app shouldn't stay in the notification list
@@ -83,6 +86,7 @@ final class Notifier {
         if let cur = plan.cur { info["cur"] = row(cur) }
         let list = (plan.all ?? plan.buttons).filter { $0 != plan.cur }
         info["btns"] = list.prefix(16).map(row)
+        info["theme"] = plan.theme ?? "B"
         return info
     }
 

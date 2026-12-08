@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import CoreText
 
 /// One jelly button. `same` is the 「계속」 jelly (keep the current activity).
 struct Tile: Identifiable, Equatable {
@@ -20,6 +21,70 @@ struct Tile: Identifiable, Equatable {
         .init(c: "life", s: "집안일", hex: "#CDB9A0"), .init(c: "rel", s: "친구", hex: "#F4A47F"),
         .init(c: "work", s: "업무", hex: "#3E4558"),
     ]
+}
+
+/// 낙서 디자인. The iPhone app tells the watch which design is on ("D" = 낙서): in each question's
+/// notification, and through WatchConnectivity when the design is changed in settings.
+enum Look {
+    private static let key = "theme"
+    static var doodle: Bool { UserDefaults.standard.string(forKey: key) == "D" }
+    static func save(_ theme: String) { UserDefaults.standard.set(theme, forKey: key) }
+
+    static let paper = Color(hex: 0xECE7DC)
+    static let ink = Color(hex: 0x151515)
+    static let accent = Color(hex: 0x2F9BE6)
+
+    private static var fontReady = false
+    /// Gaegu, the handwriting font of the 낙서 design (bundled with the watch app). Falls back to the system font.
+    static func font(_ size: CGFloat) -> Font {
+        if !fontReady {
+            fontReady = true
+            if let url = Bundle.main.url(forResource: "Gaegu-Bold", withExtension: "ttf") {
+                CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+            }
+        }
+        return .custom("Gaegu-Bold", size: size)
+    }
+    /// The app's usual lettering, or Gaegu in the 낙서 design.
+    static func text(_ size: CGFloat) -> Font {
+        doodle ? font(size + 3) : .system(size: size, weight: .heavy, design: .rounded)
+    }
+}
+
+/// A rounded box (or an oval) drawn as if by hand: the outline wobbles a little.
+struct Wobble: Shape {
+    var radius: CGFloat = 20
+    var seed: UInt64 = 1
+    var oval = false
+
+    func path(in rect: CGRect) -> Path {
+        var state = seed &* 6364136223846793005 &+ 1442695040888963407
+        func jitter(_ amount: CGFloat) -> CGFloat {
+            state = state &* 6364136223846793005 &+ 1442695040888963407
+            return (CGFloat((state >> 33) % 2001) / 1000 - 1) * amount
+        }
+        let r = rect.insetBy(dx: 2.5, dy: 2.5)
+        guard r.width > 4, r.height > 4 else { return Path() }
+        let base = oval ? Path(ellipseIn: r) : Path(roundedRect: r, cornerRadius: min(radius, min(r.width, r.height) / 2), style: .continuous)
+        let n = max(14, Int((r.width + r.height) / 9))
+        var pts: [CGPoint] = []
+        for i in 1...n {
+            guard let p = base.trimmedPath(from: 0, to: CGFloat(i) / CGFloat(n)).currentPoint else { continue }
+            pts.append(CGPoint(x: p.x + jitter(1.3), y: p.y + jitter(1.3)))
+        }
+        guard pts.count > 3 else { return base }
+        func mid(_ a: CGPoint, _ b: CGPoint) -> CGPoint { CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2) }
+        var path = Path()
+        path.move(to: mid(pts[pts.count - 1], pts[0]))
+        for i in 0..<pts.count { path.addQuadCurve(to: mid(pts[i], pts[(i + 1) % pts.count]), control: pts[i]) }
+        path.closeSubpath()
+        return path
+    }
+}
+
+extension Tile {
+    /// The same wobble every time for the same jelly.
+    var wobbleSeed: UInt64 { s.unicodeScalars.reduce(UInt64(7)) { ($0 &* 31) &+ UInt64($1.value) } }
 }
 
 /// What a question offers: the current activity (if any) and the other jellies.
@@ -70,6 +135,7 @@ struct JellyGrid: View {
             }
             .padding(.horizontal, 2)
         }
+        .background(Look.doodle ? Look.paper.ignoresSafeArea() : nil)
     }
 }
 
@@ -77,8 +143,34 @@ struct JellyTile: View {
     let tile: Tile
 
     var body: some View {
+        if Look.doodle { doodle } else { jelly }
+    }
+
+    /// 낙서 디자인: flat marker colour inside a wobbly pen line.
+    private var doodle: some View {
+        let ink = tile.dark ? Color.white : Look.ink
+        let shape = Wobble(radius: 22, seed: tile.wobbleSeed)
+        return ZStack {
+            shape.fill(tile.color)
+            shape.stroke(Look.ink, style: StrokeStyle(lineWidth: tile.same ? 4.5 : 2.6, lineCap: .round, lineJoin: .round))
+            VStack(spacing: 3) {
+                JellyFace(dark: tile.dark, ink: ink).frame(width: 30, height: 18)
+                Text(tile.label)
+                    .font(Look.font(21))
+                    .foregroundColor(ink)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                    .padding(.horizontal, 6)
+            }
+        }
+        .overlay(alignment: .topLeading) {
+            Capsule().fill(Color.white.opacity(0.8)).frame(width: 16, height: 3).rotationEffect(.degrees(-6)).padding(.leading, 13).padding(.top, 11)
+        }
+        .aspectRatio(1, contentMode: .fit)
+    }
+
+    private var jelly: some View {
         let ink = tile.dark ? Color(hex: 0xF4F0E7) : Color(hex: 0x253A30)
-        ZStack {
+        return ZStack {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(LinearGradient(colors: [tile.color.mix(.white, 0.28), tile.color], startPoint: .top, endPoint: .bottom))
             // soft shine on top, like the jellies in the app
@@ -112,6 +204,48 @@ struct YesNo: View {
     let onNo: () -> Void
 
     var body: some View {
+        if Look.doodle { doodle } else { jelly }
+    }
+
+    /// 낙서 디자인: paper, pen lines, the question in blue handwriting.
+    private var doodle: some View {
+        let line = StrokeStyle(lineWidth: 2.6, lineCap: .round, lineJoin: .round)
+        return VStack(spacing: 6) {
+            ZStack {
+                Wobble(seed: cur.wobbleSeed, oval: true).fill(cur.color)
+                Wobble(seed: cur.wobbleSeed, oval: true).stroke(Look.ink, style: line)
+                JellyFace(dark: cur.dark, ink: cur.dark ? .white : Look.ink).frame(width: 24, height: 13).offset(y: -3)
+            }
+            .frame(width: 72, height: 58)
+            Text(title.isEmpty ? L10n.t("ask") : title)
+                .font(Look.font(21))
+                .foregroundColor(Look.accent)
+                .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
+            HStack(spacing: 6) {
+                Button(action: onYes) {
+                    Text(L10n.t("yes"))
+                        .font(Look.font(22))
+                        .foregroundColor(cur.dark ? .white : Look.ink)
+                        .frame(maxWidth: .infinity).padding(.vertical, 9)
+                        .background(Wobble(radius: 18, seed: 11).fill(cur.color))
+                        .overlay(Wobble(radius: 18, seed: 11).stroke(Look.ink, style: line))
+                }
+                .buttonStyle(Squish())
+                Button(action: onNo) {
+                    Text(L10n.t("no"))
+                        .font(Look.font(22))
+                        .foregroundColor(Look.ink)
+                        .frame(maxWidth: .infinity).padding(.vertical, 9)
+                        .overlay(Wobble(radius: 18, seed: 23).stroke(Look.ink, style: line))
+                }
+                .buttonStyle(Squish())
+            }
+        }
+        .padding(8)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Look.paper))
+    }
+
+    private var jelly: some View {
         VStack(spacing: 8) {
             ZStack {
                 Ellipse()
@@ -149,8 +283,10 @@ struct YesNo: View {
 /// Two dot eyes and a small smile.
 struct JellyFace: View {
     let dark: Bool
+    /// The 낙서 design draws the face in pen black (or white on a dark jelly).
+    var ink: Color? = nil
     var body: some View {
-        let ink = dark ? Color(hex: 0xF4F0E7) : Color(hex: 0x253A30)
+        let ink = self.ink ?? (dark ? Color(hex: 0xF4F0E7) : Color(hex: 0x253A30))
         GeometryReader { g in
             let w = g.size.width, h = g.size.height
             ZStack {

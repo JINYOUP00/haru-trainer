@@ -28,7 +28,13 @@ final class Phone: NSObject, WCSessionDelegate {
         }
     }
 
+    /// The design was changed on the iPhone ("D" = 낙서).
+    func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
+        if let theme = applicationContext["theme"] as? String { Look.save(theme) }
+    }
+
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
+        if let theme = session.receivedApplicationContext["theme"] as? String { Look.save(theme) }
         guard activationState == .activated else { return }
         DispatchQueue.main.async {
             let q = self.waiting

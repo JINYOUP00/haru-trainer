@@ -23,6 +23,8 @@ final class NotificationController: WKUserNotificationHostingController<Notifica
         Phone.shared.start()
         t = notification.date.timeIntervalSince1970 * 1000
         ask = Ask(userInfo: notification.request.content.userInfo)
+        // which design the iPhone app is in ("D" = 낙서)
+        if let theme = notification.request.content.userInfo["theme"] as? String { Look.save(theme) }
         title = notification.request.content.title
         ask.save()
         // Only the jellies: no system list of action buttons under them.
@@ -42,6 +44,8 @@ struct NotificationBody: View {
             YesNo(cur: cur, title: title, onYes: { onPick(cur) }, onNo: { withAnimation(.spring(response: 0.3)) { others = true } })
         } else {
             JellyGrid(tiles: ask.tiles, onPick: onPick)
+                .padding(Look.doodle ? 6 : 0)
+                .background(Look.doodle ? RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Look.paper) : nil)
         }
     }
 }
