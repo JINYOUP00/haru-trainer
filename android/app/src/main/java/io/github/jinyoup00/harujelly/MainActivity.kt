@@ -24,6 +24,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import com.android.installreferrer.api.InstallReferrerClient
+import com.android.installreferrer.api.InstallReferrerStateListener
 import org.json.JSONObject
 
 /**
@@ -116,6 +118,8 @@ class MainActivity : Activity() {
 
         if (savedInstanceState == null) web.loadUrl(HOME) else web.restoreState(savedInstanceState)
         if (intent?.getBooleanExtra("ask", false) == true) Notifier.pendingOpen = true
+        giftFromLink(intent)
+        giftFromInstall()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -124,6 +128,8 @@ class MainActivity : Activity() {
             Notifier.pendingOpen = true
             openAsk()
         }
+        giftFromLink(intent)
+        giveGift()
     }
 
     override fun onResume() {
@@ -180,6 +186,54 @@ class MainActivity : Activity() {
         }
     }
 
+    // ---- 선물 코드 ----
+    private fun prefs() = getSharedPreferences("haru", MODE_PRIVATE)
+
+    private fun cleanCode(raw: String?): String? =
+        raw?.trim()?.takeIf { it.matches(Regex("[A-Za-z0-9]{4,32}")) }
+
+    /** harujelly://gift?code=CODE : the web screen asks before using it. */
+    private fun giftFromLink(intent: Intent?) {
+        val uri = intent?.data ?: return
+        if (uri.scheme != "harujelly" || uri.host != "gift") return
+        val code = cleanCode(uri.getQueryParameter("code")) ?: return
+        prefs().edit().putString("gift", code).putBoolean("giftAuto", false).apply()
+    }
+
+    /** First launch after installing from a gift link (Play referrer "gift=CODE"): use it without asking. */
+    private fun giftFromInstall() {
+        if (prefs().getBoolean("refChecked", false)) return
+        val client = InstallReferrerClient.newBuilder(this).build()
+        runCatching {
+            client.startConnection(object : InstallReferrerStateListener {
+                override fun onInstallReferrerSetupFinished(code: Int) {
+                    if (code == InstallReferrerClient.InstallReferrerResponse.OK) {
+                        val ref = runCatching { client.installReferrer.installReferrer }.getOrNull().orEmpty()
+                        val gift = cleanCode(Uri.parse("x://x?$ref").getQueryParameter("gift"))
+                        val e = prefs().edit().putBoolean("refChecked", true)
+                        if (gift != null && prefs().getString("gift", null) == null) e.putString("gift", gift).putBoolean("giftAuto", true)
+                        e.apply()
+                        giveGift()
+                    } else if (code == InstallReferrerClient.InstallReferrerResponse.FEATURE_NOT_SUPPORTED) {
+                        prefs().edit().putBoolean("refChecked", true).apply()
+                    }
+                    runCatching { client.endConnection() }
+                }
+
+                override fun onInstallReferrerServiceDisconnected() {}
+            })
+        }
+    }
+
+    /** Hand a waiting gift code to the web screen, once. */
+    fun giveGift() = runOnUiThread {
+        val code = cleanCode(prefs().getString("gift", null)) ?: return@runOnUiThread
+        val auto = prefs().getBoolean("giftAuto", false)
+        web.evaluateJavascript("window.haruGift ? (window.haruGift('$code'${if (auto) ", true" else ""}), 1) : -1") { r ->
+            if (r == "1") prefs().edit().remove("gift").remove("giftAuto").apply()
+        }
+    }
+
     private fun askNotificationPermission() {
         if (Build.VERSION.SDK_INT < 33 || askedPermission) return
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
@@ -197,6 +251,7 @@ class MainActivity : Activity() {
                 when (body.optString("type")) {
                     "ready" -> {
                         flush()
+                        giveGift()
                         if (Notifier.pendingOpen) openAsk()
                     }
                     "schedule" -> {

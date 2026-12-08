@@ -25,6 +25,13 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- harujelly://gift?code=CODE (선물 링크) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:host="gift" android:scheme="harujelly" />
+            </intent-filter>
         </activity>
 
         <!-- fires at each asking time and shows 「아직 OO 중이에요?」 -->
