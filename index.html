@@ -2905,6 +2905,76 @@ html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-s
 body:has(#app.thD) :is(.gift,#nzPick,#frtoast),body:has(#app.thD) :is(.gift,#nzPick,#frtoast) *{font-family:"Gaegu","Noto Sans KR",sans-serif!important;font-size-adjust:.5}
 #app.thD .tr-big{background-color:var(--tacc)!important;color:var(--ink)!important;font-weight:700;border-radius:30% 27% 31% 26%/27% 31% 26% 30%}
 #app.thD .tr-h1{font-size:32px;font-weight:700}
+/* ---- second pass: places the first pass missed ---- */
+/* clock on the ask card */
+#app.thD .nclock{filter:url(#inkwob);overflow:visible}
+#app.thD .nclock circle:nth-of-type(1){fill:#fff;stroke:#151515;stroke-width:2}
+#app.thD .nclock circle:nth-of-type(2){fill:none}
+#app.thD .nclock rect,#app.thD .nclock ellipse{display:none}
+#app.thD .nclock line{stroke:#151515}
+#app.thD .nclock line:nth-of-type(2){stroke:#e8503a}
+#app.thD .nclock circle:nth-of-type(3){fill:#151515}
+#app.thD .nh .ai{background-image:none!important;background-color:var(--tacc);box-shadow:inset 0 0 0 1.6px var(--ink)!important;filter:url(#inkwob)}
+#app.thD .selsheet .nh .ai.aiempty{background:transparent!important;box-shadow:none!important;outline:1.5px dashed var(--ink);outline-offset:-1px}
+/* mood faces */
+#app.thD .mb2{background:#f6cf5f!important;box-shadow:inset 0 0 0 1.8px var(--ink)!important;filter:url(#inkwob);border-radius:12px 10px 13px 9px/10px 13px 9px 12px;color:var(--ink)}
+#app.thD .mb2.m3{background:#f0a060!important}
+#app.thD .mb2.m2{background:#cfe3ea!important}
+#app.thD .moods button.on .mb2{box-shadow:inset 0 0 0 3.2px var(--ink)!important}
+/* back button, ghost buttons, primary buttons */
+#app.thD .tr-back.tr-back2{background:var(--tacc)!important;box-shadow:inset 0 0 0 2px var(--ink)!important;filter:url(#inkwob);text-shadow:none;color:var(--ink)}
+#app.thD .tr-back.tr-back2::after{display:none}
+#app.thD .ghost{background:transparent!important;box-shadow:inset 0 0 0 1.7px var(--ink);color:var(--ink);border-radius:14px 11px 15px 10px/11px 15px 10px 14px}
+#app.thD .ghost.warn{color:#c2452d}
+#app.thD .pri,#app.thD .pl-cta{background:var(--tacc)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 2px var(--ink)!important;filter:url(#inkwob)}
+#app.thD .tr-note i{background:var(--tacc)!important;box-shadow:inset 0 0 0 1.6px var(--ink)!important}
+/* my buttons, colour swatches, category buttons */
+#app.thD .edchip{background:var(--jc)!important;box-shadow:inset 0 0 0 1.8px var(--ink)!important;filter:url(#inkwob)}
+#app.thD .edchip.on{box-shadow:inset 0 0 0 3.4px var(--ink)!important}
+#app.thD .edchip.add{background:transparent!important;box-shadow:none!important;outline:1.7px dashed var(--ink);outline-offset:-2px;color:var(--ink)}
+#app.thD .addsw .sw{background:var(--jc)!important;box-shadow:inset 0 0 0 1.7px var(--ink)!important;filter:url(#inkwob)}
+#app.thD .addsw .sw.on{box-shadow:inset 0 0 0 3.6px var(--ink)!important}
+#app.thD .edcat button{box-shadow:inset 0 0 0 1.6px var(--ink);background:color-mix(in srgb,var(--jc) 30%,transparent)!important}
+#app.thD .addc button{background:var(--jc)!important;box-shadow:inset 0 0 0 1.8px var(--ink)!important;filter:url(#inkwob);opacity:1}
+#app.thD .edcat button.on{background:var(--jc)!important;box-shadow:inset 0 0 0 3px var(--ink)}
+#app.thD .sheet.sc::before{display:none}
+#app.thD .j7 .selpart{box-shadow:inset 0 0 0 2.6px #fff!important;background:rgba(255,255,255,.14)}
+/* 광장: friend jellies */
+#app.thD .frp-plaza{background:transparent!important;box-shadow:inset 0 0 0 2px var(--ink);filter:url(#inkwob)}
+#app.thD .frp-plaza:after{background:transparent;border-top:2px solid var(--ink)}
+#app.thD .frp-plaza i{background:var(--c)!important;box-shadow:inset 0 0 0 2px var(--ink)}
+#app.thD .frp-plaza i:before{background:var(--ink);box-shadow:13px 0 0 var(--ink)}
+#app.thD .frp-plaza i.d:before{background:#fff;box-shadow:13px 0 0 #fff}
+#app.thD .tr-run .frb .bd{background:var(--bean)!important;box-shadow:inset 0 0 0 1.8px var(--ink)!important}
+#app.thD .tr-run .frb small{color:var(--ink)}
+#app.thD .pl-jelly b{background:var(--tacc)!important;box-shadow:inset 0 0 0 2px var(--ink)!important;filter:url(#inkwob)}
+#app.thD .pl-feat li,#app.thD .pl-plan{background:transparent!important;box-shadow:inset 0 0 0 1.7px var(--ink)!important}
+#app.thD .pl-plan.on{background:rgba(246,207,95,.45)!important;box-shadow:inset 0 0 0 3px var(--ink)!important}
+#app.thD .pl-feat li:before{background:var(--tacc);box-shadow:inset 0 0 0 1.4px var(--ink)}
+#app.thD .frp button:not(.shx):not(.nx):not([class*="link"]):not(.frp-add){box-shadow:inset 0 0 0 1.8px var(--ink)}
+#app.thD .frp .frp-add{border:0;outline:1.7px dashed var(--ink);outline-offset:-2px;color:var(--ink)}
+/* 마음 리셋 */
+body:has(#app.thD) #nzMed{background:#ece7dc url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 390 844%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22m%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.011 0.016%22 numOctaves=%224%22 seed=%2241%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0.50 -0.215%22/%3E%3C/filter%3E%3Cfilter id=%22l%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.02 0.013%22 numOctaves=%223%22 seed=%2248%22/%3E%3CfeColorMatrix values=%220 0 0 0 1  0 0 0 0 1  0 0 0 0 0.98  0 0 0 0.7 -0.33%22/%3E%3C/filter%3E%3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%222%22 seed=%2244%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.3  0 0 0 0 0.24  0 0 0 0 0.16  0.12 0.12 0.12 0 -0.15%22/%3E%3C/filter%3E%3Crect width=%22390%22 height=%22844%22 fill=%22%23ece7dc%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23m)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23l)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23g)%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
+body:has(#app.thD) #nzMed *{font-family:"Gaegu","Noto Sans KR",sans-serif!important}
+body:has(#app.thD) #nzMed{font-size-adjust:.5}
+body:has(#app.thD) #nzMed .nzm-ring{filter:url(#inkwob)}
+body:has(#app.thD) #nzMed .nzm-ring .bg{stroke:rgba(21,21,21,.22);stroke-width:2;stroke-dasharray:1.2 1.6}
+body:has(#app.thD) #nzMed .nzm-ring .fg{stroke:#151515;stroke-width:3.2}
+body:has(#app.thD) #nzMed .nzm-jelly b{background:var(--j)!important;box-shadow:inset 0 0 0 3px #151515!important;filter:url(#inkwob)}
+body:has(#app.thD) #nzMed .nzm-jelly .hl{display:none}
+body:has(#app.thD) #nzMed .ce{border-color:#151515}
+body:has(#app.thD) #nzMed.done .ce{background:#151515}
+body:has(#app.thD) #nzMed .cm{background:#151515}
+body:has(#app.thD) #nzMed .nzm-sh{display:none}
+body:has(#app.thD) #nzMed :is(.nzm-n,.nzm-t){color:#151515;font-weight:700}
+body:has(#app.thD) #nzMed .nzm-t{color:#2f9be6}
+body:has(#app.thD) #nzPick .nzk button{background:transparent;box-shadow:inset 0 0 0 1.8px #151515;color:#151515}
+body:has(#app.thD) #nzPick .nzk button.sel{background:#f6cf5f;box-shadow:inset 0 0 0 3px #151515}
+body:has(#app.thD) #nzPick .nzv span{background:#151515}
+body:has(#app.thD) #nzPick input[type=range]{accent-color:#151515}
+body:has(#app.thD) .nztip{background:#f9f6ef;color:#151515;box-shadow:inset 0 0 0 1.8px #151515;font-family:"Gaegu","Noto Sans KR",sans-serif}
+/* long design row fits in every language */
+.thpick{flex-wrap:wrap;justify-content:flex-end}
 </style>
 <!-- doodle:end -->
 <script>
