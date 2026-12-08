@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>하루젤리 선물</title>
+<meta property="og:site_name" content="하루젤리">
+<meta property="og:title" content="하루젤리 선물이 도착했어요">
+<meta property="og:description" content="눌러서 이용권을 받아 보세요">
+<meta property="og:image" content="https://__HOST__/icon-512.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBF7EF">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#FBF7EF;color:#253A30;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{width:min(380px,calc(100vw - 32px));padding:28px 22px 24px;margin:24px 0;background:#FFFDF8;border-radius:30px;box-shadow:0 18px 40px -22px rgba(37,58,48,.35);text-align:center}
+img.ic{width:96px;height:96px;border-radius:24px;display:block;margin:0 auto 6px;box-shadow:0 10px 22px -12px rgba(37,58,48,.4)}
+.nm{margin:0;font-size:14px;color:#9A8F78}
+h1{margin:14px 0 0;font-size:24px;line-height:1.35;font-weight:700}
+.msg{margin:12px 0 0;font-size:16px}
+.sub{margin:10px 0 0;font-size:14px;color:#7A6F5A;line-height:1.5}
+.cta{display:block;width:100%;margin-top:22px;border:0;border-radius:18px;padding:15px;font:inherit;font-size:17px;font-weight:700;background:#F7CF5C;color:#253A30;box-shadow:inset 0 -4px 0 rgba(150,100,10,.18);cursor:pointer;text-decoration:none}
+.cta[disabled]{opacity:.5}
+.alt{display:inline-block;margin-top:14px;border:0;background:none;font:inherit;font-size:14px;color:#9A8F78;text-decoration:underline;cursor:pointer}
+.fine{margin:14px 0 0;font-size:12px;color:#B0A58E}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="ic" src="/icon-512.png" alt="">
+  <p class="nm" data-t="app">하루젤리</p>
+  <h1 id="h">…</h1>
+  <p class="msg" id="msg" hidden></p>
+  <p class="sub" id="sub" hidden></p>
+  <button class="cta" id="go" hidden></button>
+  <button class="alt" id="have" hidden></button>
+  <p class="fine" id="fine" hidden></p>
+</main>
+<script>
+(function(){
+  var APP_STORE='https://apps.apple.com/app/id6842743001';
+  var PLAY_ID='io.github.jinyoup00.harujelly';
+  var PLAY_READY=false; // true once the Android app is on Play
+  var T={
+    ko:{app:'하루젤리',open:'선물을 열고 있어요',from:function(n,p){return (n?n+'님이 ':'')+p+' 이용권을\n선물했어요'},y:'1년',m:'1달',sub:function(p){return '받은 날부터 '+p+' 동안 하루젤리를 쓸 수 있어요'},go:'앱 받고 선물 받기',have:'이미 하루젤리가 있어요',fine:'앱을 받아 처음 열면 「선물 받기」가 보여요',used:'이미 받은 선물이에요',usedSub:'선물 링크는 한 번만 쓸 수 있어요',none:'선물을 찾지 못했어요',noneSub:'링크가 맞는지 보낸 친구에게 확인해 주세요',soon:'안드로이드 앱은 곧 나와요',pc:'휴대폰에서 이 링크를 열어 주세요'},
+    en:{app:'HaruJelly',open:'Opening your gift',from:function(n,p){return (n?n+' gave you':'You got')+' a '+p+' Pass'},y:'1-year',m:'1-month',sub:function(p){return 'Use HaruJelly for '+(p==='1-year'?'a year':'a month')+' from the day you accept it'},go:'Get the app and the gift',have:'I already have HaruJelly',fine:'Open the app after installing and you will see "Redeem gift"',used:'This gift was already redeemed',usedSub:'A gift link works only once',none:"Couldn't find the gift",noneSub:'Please check the link with the friend who sent it',soon:'The Android app is coming soon',pc:'Open this link on your phone'},
+    ja:{app:'ハルゼリー',open:'プレゼントを開けています',from:function(n,p){return (n?n+'さんが':'')+p+'利用券を\nプレゼントしました'},y:'1年',m:'1か月',sub:function(p){return '受け取った日から'+p+'間ハルゼリーを使えます'},go:'アプリを入手してギフトを受け取る',have:'ハルゼリーはもう持っています',fine:'アプリを入手して最初に開くと「プレゼントを受け取る」が出ます',used:'すでに受け取ったプレゼントです',usedSub:'ギフトリンクは1回だけ使えます',none:'プレゼントが見つかりません',noneSub:'送ってくれた友だちにリンクを確かめてください',soon:'Androidアプリはもうすぐ出ます',pc:'スマートフォンでこのリンクを開いてください'},
+    zh:{app:'哈鲁果冻',open:'正在打开礼物',from:function(n,p){return (n?n+' ':'')+'送你'+p+'会员'},y:'1年',m:'1个月',sub:function(p){return '从领取当天起可使用哈鲁果冻'+p},go:'下载应用并领取礼物',have:'我已经有哈鲁果冻了',fine:'下载后第一次打开应用，就会看到“领取礼物”',used:'这个礼物已被领取',usedSub:'礼物链接只能用一次',none:'找不到礼物',noneSub:'请向送礼的朋友确认链接',soon:'安卓应用即将推出',pc:'请在手机上打开这个链接'},
+    es:{app:'HaruJelly',open:'Abriendo tu regalo',from:function(n,p){return (n?n+' te regaló':'Te regalaron')+' un Pase de '+p},y:'1 año',m:'1 mes',sub:function(p){return 'Usa HaruJelly durante '+p+' desde el día en que lo aceptes'},go:'Descargar la app y recibir el regalo',have:'Ya tengo HaruJelly',fine:'Al abrir la app por primera vez verás «Canjear regalo»',used:'Este regalo ya se canjeó',usedSub:'El enlace solo vale una vez',none:'No encontramos el regalo',noneSub:'Comprueba el enlace con quien te lo envió',soon:'La app para Android llegará pronto',pc:'Abre este enlace en tu teléfono'},
+    fr:{app:'HaruJelly',open:'Ouverture du cadeau',from:function(n,p){return (n?n+' vous offre':'On vous offre')+' un Pass '+p},y:'1 an',m:'1 mois',sub:function(p){return 'Utilisez HaruJelly pendant '+p+' à partir du jour où vous l’acceptez'},go:'Installer l’app et recevoir le cadeau',have:'J’ai déjà HaruJelly',fine:'Au premier lancement de l’app, « Utiliser le cadeau » s’affiche',used:'Ce cadeau a déjà été utilisé',usedSub:'Un lien cadeau ne sert qu’une fois',none:'Cadeau introuvable',noneSub:'Vérifiez le lien avec la personne qui l’a envoyé',soon:'L’app Android arrive bientôt',pc:'Ouvrez ce lien sur votre téléphone'}
+  };
+  var lang=(navigator.language||'ko').slice(0,2).toLowerCase(), L=T[lang]||T.en;
+  document.documentElement.lang=T[lang]?lang:'en';
+  var $=function(id){return document.getElementById(id)};
+  var show=function(el,text){el.textContent=text;el.hidden=false};
+  document.querySelector('[data-t=app]').textContent=L.app;
+  var code=(location.pathname.split('/g/')[1]||new URLSearchParams(location.search).get('gift')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
+  $('h').style.whiteSpace='pre-line';
+  function fail(a,b){$('h').textContent=a;show($('sub'),b)}
+  if(code.length!==8){fail(L.none,L.noneSub);return}
+  $('h').textContent=L.open;
+  // the gift link itself is what the app looks for after install
+  function copy(text){
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).catch(function(){old(text)});return}}catch(e){}
+    old(text);
+    function old(t){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);document.execCommand('copy');a.remove()}catch(e){}}
+  }
+  fetch('/api/g/peek',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:code})})
+   .then(function(r){return r.json().then(function(j){j.ok=r.ok&&j.ok;return j})})
+   .then(function(g){
+    if(!g.ok||g.revoked){fail(L.none,L.noneSub);return}
+    if(g.used){fail(L.used,L.usedSub);return}
+    var per=g.days&&g.days<300?L.m:L.y;
+    $('h').textContent=L.from(g.from||'',per);
+    if(g.msg)show($('msg'),'“'+g.msg+'”');
+    show($('sub'),L.sub(per));
+    var link=location.origin+'/g/'+code;
+    if(ios||android){
+      show($('go'),L.go);
+      if(android&&!PLAY_READY){$('go').disabled=true;show($('fine'),L.soon)}
+      else show($('fine'),L.fine);
+      $('go').onclick=function(){copy(link);setTimeout(function(){location.href=ios?APP_STORE:'https://play.google.com/store/apps/details?id='+PLAY_ID+'&referrer='+encodeURIComponent('gift='+code)},120)};
+      if(!(android&&!PLAY_READY)){show($('have'),L.have);$('have').onclick=function(){location.href='harujelly://gift?code='+code}}
+    }else show($('fine'),L.pc);
+   }).catch(function(){fail(L.none,L.noneSub)});
+})();
+</script>
+</body>
+</html>

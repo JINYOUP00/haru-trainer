@@ -87,3 +87,42 @@ test('구매는 됐는데 선물 링크를 못 만들면, 구매한 선물을 �
   expect(calls[calls.length - 1].jws).toBe('aaa.bbb.ccc');
   expect((await saved(app)).gpPend).toBeFalsy();
 });
+
+test('선물 상품만 스토어에 있을 때는 기록을 잠그지 않아요 (이용권을 살 수 없으니까요)', async ({ app }) => {
+  const locked = (list) => app.evaluate((list) => {
+    window.webkit = { messageHandlers: { haru: { postMessage() {} } } };
+    window.haruStore.on({ event: 'products', ok: true, list });
+    return window.plLocked();
+  }, list);
+  expect(await locked(ONCE), '선물 상품만 있으면 잠그면 안 돼요').toBe(false);
+  const PLUS = [{ id: 'io.github.jinyoup00.harujelly.plus.yearly', price: '₩19,000', unit: 'year' }, { id: 'io.github.jinyoup00.harujelly.plus.monthly', price: '₩1,900', unit: 'month' }];
+  expect(await locked(ONCE.concat(PLUS)), '이용권 상품이 있고 이용권이 없으면 잠겨요').toBe(true);
+});
+
+test('선물 링크로 와서 앱을 처음 연 사람에게만 「선물 받기」 가 뜨고, 한 번 누르면 바로 받아요', async ({ app }) => {
+  // someone already using the app never sees it
+  expect(await app.evaluate(() => window.haruGiftHint()), '쓰던 사람에게는 뜨면 안 돼요').toBe(0);
+  await expect(app.locator('.gpsh')).toHaveCount(0);
+});
+
+test('처음 연 사람: 「선물 받기」 한 번으로 이용권이 들어가요', async ({ page }) => {
+  const { openApp } = require('./helpers');
+  await openApp(page, { state: null });
+  await page.context().route(/\/api\/g\/peek$/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, from: '진엽', msg: '', days: 365, used: false }) }));
+  const redeems = [];
+  await page.context().route(/\/api\/g\/redeem$/, (r) => { redeems.push(r.request().postDataJSON()); return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, from: '진엽', until: Date.now() + 365 * 864e5 }) }); });
+  await page.evaluate(() => {
+    // the iPhone app answers 「선물 받기」 with the code from the copied link
+    window.webkit = { messageHandlers: { haru: { postMessage: (m) => { if (m.type === 'giftPaste') window.haruGift('ABCD2345', true); } } } };
+  });
+  expect(await page.evaluate(() => window.haruGiftHint())).toBe(1);
+  await tap(page, page.locator('.gpsh [data-gphint]'));
+  await expect(page.locator('.gpsh')).toContainText('선물을 받았어요!');
+  expect(redeems.length, '한 번만 받아야 해요').toBe(1);
+  expect(redeems[0].code).toBe('ABCD2345');
+  expect((await saved(page)).gpass.code).toBe('ABCD2345');
+  // then the first-time setup continues
+  await tap(page, page.locator('.gpsh [data-shdone]').last());
+  await expect(page.locator('.sheet').first()).toBeVisible();
+  await expect(page.locator('.gpsh')).toHaveCount(0);
+});

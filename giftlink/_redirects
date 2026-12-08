@@ -1,0 +1,3 @@
+/api/*  https://time-account-jelly-a1ac61.netlify.app/api/:splat  200
+/g/*    /g.html  200
+/       https://jinyoup00.github.io/haru-trainer/  302

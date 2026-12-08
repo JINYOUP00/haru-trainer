@@ -1,5 +1,5 @@
 // 아래 줄 버튼, 설정, 메모, 처음 시작
-const { test, expect, state, today, tap, tapAt, swipe, settle, openApp, seedState } = require('./helpers');
+const { test, expect, state, today, filled, tap, tapAt, swipe, settle, openApp, seedState } = require('./helpers');
 
 test('마음 리셋 버튼은 누르면 켜지고 다시 누르면 꺼져요 (점검 중에는 소리를 내지 않아요)', async ({ app }) => {
   const btn = app.locator('[data-noise]');
@@ -62,6 +62,25 @@ test('설정은 열리고, ✕ / 바깥 누르기 / 왼쪽으로 밀기로 닫�
   await swipe(app, 330, h.y + h.height / 2, 60, h.y + h.height / 2);
   await expect(sheet, '왼쪽으로 밀면 닫혀야 해요').toHaveCount(0);
   expect((await state(app)).page, '설정을 닫을 때 뒤 화면이 넘어가면 안 돼요').toBe(0);
+});
+
+test('설정에서 「낙서」 디자인을 누르면 바뀌고, 그 상태에서도 젤리가 눌려요', async ({ app }) => {
+  await tap(app, '[data-set]');
+  const pick = app.locator('#sheet [data-theme="D"]');
+  await expect(pick).toBeVisible();
+  await app.waitForTimeout(400);
+  await tap(app, pick);
+  await expect(app.locator('#app'), '낙서 디자인으로 바뀌어야 해요').toHaveClass(/\bthD\b/);
+  await expect(app.locator('#sheet [data-theme="D"]'), '고른 버튼이 표시돼야 해요').toHaveClass(/\bon\b/);
+  await tap(app, '#sheet [data-shdone]');
+  await expect(app.locator('#sheet .sheet')).toHaveCount(0);
+  await tap(app, filled(app, 14));
+  await expect(app.locator('.selsheet'), '낙서 디자인에서도 젤리를 누르면 정보가 떠야 해요').toBeVisible();
+  await tap(app, app.locator('.selsheet .nx'));
+  await tap(app, '[data-set]');
+  await app.waitForTimeout(400);
+  await tap(app, app.locator('#sheet [data-theme="B"]'));
+  await expect(app.locator('#app'), '크림으로 되돌아가야 해요').toHaveClass(/\bthB\b/);
 });
 
 test('설정이 열려 있는 동안 뒤의 젤리는 눌리지 않아요', async ({ app }) => {
