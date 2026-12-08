@@ -38,7 +38,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        Notifier.shared.handle(response)
-        completionHandler()
+        // iOS may put the app back to sleep right after this is called, so wait until the next reminders are set.
+        DispatchQueue.main.async { Notifier.shared.handle(response) { completionHandler() } }
     }
 }
