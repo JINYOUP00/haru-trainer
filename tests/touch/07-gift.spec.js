@@ -87,3 +87,14 @@ test('구매는 됐는데 선물 링크를 못 만들면, 구매한 선물을 �
   expect(calls[calls.length - 1].jws).toBe('aaa.bbb.ccc');
   expect((await saved(app)).gpPend).toBeFalsy();
 });
+
+test('선물 상품만 스토어에 있을 때는 기록을 잠그지 않아요 (이용권을 살 수 없으니까요)', async ({ app }) => {
+  const locked = (list) => app.evaluate((list) => {
+    window.webkit = { messageHandlers: { haru: { postMessage() {} } } };
+    window.haruStore.on({ event: 'products', ok: true, list });
+    return window.plLocked();
+  }, list);
+  expect(await locked(ONCE), '선물 상품만 있으면 잠그면 안 돼요').toBe(false);
+  const PLUS = [{ id: 'io.github.jinyoup00.harujelly.plus.yearly', price: '₩19,000', unit: 'year' }, { id: 'io.github.jinyoup00.harujelly.plus.monthly', price: '₩1,900', unit: 'month' }];
+  expect(await locked(ONCE.concat(PLUS)), '이용권 상품이 있고 이용권이 없으면 잠겨요').toBe(true);
+});
