@@ -155,3 +155,11 @@ test('광장에서 「찔러보기」 를 누르면 글 없이 친구 젤리가 
   await expect(row).not.toHaveClass(/\bpoking\b/);
   expect(errors, '앱에서 스크립트 오류가 났어요').toEqual([]);
 });
+
+test('꾹 눌러도 글자가 선택되지 않아요 (글 쓰는 칸만 빼고)', async ({ page }) => {
+  await openApp(page);
+  const sel = (q) => page.evaluate((q) => { const e = document.querySelector(q); const c = getComputedStyle(e); return c.webkitUserSelect || c.userSelect; }, q);
+  for (const q of ['body', '#app', '.tr-run', '.j7', '.legend, .lg, .sdots']) expect(await sel(q), q).toBe('none');
+  await page.evaluate(() => { const i = document.createElement('input'); i.id = 'selprobe'; document.getElementById('app').appendChild(i); });
+  expect(await sel('#selprobe')).toBe('text');
+});
