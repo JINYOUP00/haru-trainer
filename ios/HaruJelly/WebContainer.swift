@@ -23,6 +23,8 @@ struct WebContainer: UIViewRepresentable {
         // this build plays 집중 소리 itself, so it keeps going with the screen locked
         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_NOISE=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         config.userContentController.addUserScript(WKUserScript(source: "window.HARU_HAPTIC=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        // this build sends Apple's signed purchase record for gifts and opens gift links (harujelly://gift?code=…)
+        config.userContentController.addUserScript(WKUserScript(source: "window.HARU_GIFT=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         // TestFlight (and Xcode) builds only: lets the web show the paid/free test switch in settings
         if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
             config.userContentController.addUserScript(WKUserScript(source: "window.HARU_TF=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -59,6 +61,8 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         nc.addObserver(self, selector: #selector(openAsk), name: Notifier.openAsk, object: nil)
         nc.addObserver(self, selector: #selector(openIfPending), name: UIApplication.didBecomeActiveNotification, object: nil)
         nc.addObserver(self, selector: #selector(noiseStopped), name: Noise.didStop, object: nil)
+        nc.addObserver(self, selector: #selector(giftIfPending), name: Bridge.giftLink, object: nil)
+        nc.addObserver(self, selector: #selector(giftIfPending), name: UIApplication.didBecomeActiveNotification, object: nil)
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -68,6 +72,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             flush()
             Task { @MainActor in Store.shared.handle(["op": "status"]) }
             if Notifier.shared.pendingOpen { openAsk() }
+            giftIfPending()
         case "schedule":
             guard let data = try? JSONSerialization.data(withJSONObject: body),
                   let plan = try? JSONDecoder().decode(Notifier.Plan.self, from: data) else { return }
@@ -133,6 +138,27 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         guard let web = web else { return }
         web.evaluateJavaScript("window.haruNative ? (document.dispatchEvent(new CustomEvent('haru-ask')), 1) : -1") { result, _ in
             if let n = result as? Int, n == 1 { Notifier.shared.pendingOpen = false }
+        }
+    }
+
+    // A gift link (harujelly://gift?code=ABCD2345) opened the app: show that gift on the web screen.
+    static let giftLink = Notification.Name("haru.giftLink")
+    static var pendingGift: String?
+
+    static func open(_ url: URL) {
+        guard url.scheme == "harujelly", url.host == "gift",
+              let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "code" })?.value else { return }
+        let code = raw.uppercased().filter { ($0 >= "A" && $0 <= "Z") || ($0 >= "0" && $0 <= "9") }
+        guard code.count == 8 else { return }
+        pendingGift = code
+        NotificationCenter.default.post(name: giftLink, object: nil)
+    }
+
+    /// The link can arrive before the page is ready; keep the code until the page has taken it.
+    @objc func giftIfPending() {
+        guard let web = web, let code = Bridge.pendingGift else { return }
+        web.evaluateJavaScript("window.haruGift ? (window.haruGift('\(code)'), 1) : -1") { result, _ in
+            if let n = result as? Int, n == 1, Bridge.pendingGift == code { Bridge.pendingGift = nil }
         }
     }
 
