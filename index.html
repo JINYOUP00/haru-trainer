@@ -2819,6 +2819,9 @@ document.querySelectorAll('.tr-cta2').forEach(f=>{if(!f.querySelector('.tr-noise
 #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-size:16px!important;padding-left:4px!important;padding-right:4px!important}
 #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-cam{width:52px}
 html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-size:min(16px,3.7vw)!important}
+/* long-press must never select text or bring up the copy / look up bubble; only typing fields and the recovery code stay selectable */
+html,body,#app,#app *,body>*{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable],[contenteditable] *,#app input,#app textarea,#app .frgrp .sub{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #app .tr-cam.tr-noise{width:52px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #app .tr-cam.tr-noise:not(.on){background:var(--tsurf,#F1E9DA)!important;color:var(--tsfg,#253A30)!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.06)!important}
 #app .tr-cam.tr-noise svg.nzi{width:30px;height:30px;transform-origin:50% 80%}
