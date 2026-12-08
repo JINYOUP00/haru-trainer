@@ -73,6 +73,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             Task { @MainActor in Store.shared.handle(["op": "status"]) }
             if Notifier.shared.pendingOpen { openAsk() }
             giftIfPending()
+            giftHintOnce()
         case "schedule":
             guard let data = try? JSONSerialization.data(withJSONObject: body),
                   let plan = try? JSONDecoder().decode(Notifier.Plan.self, from: data) else { return }
@@ -90,6 +91,10 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             // long-press on a jelly and each 30-min part picked while dragging
             let style: UIImpactFeedbackGenerator.FeedbackStyle = (body["style"] as? String) == "light" ? .light : .medium
             DispatchQueue.main.async { UIImpactFeedbackGenerator(style: style).impactOccurred() }
+        case "giftPaste":
+            // the person tapped 「선물 받기」: read the copied gift link (iOS asks to allow the paste)
+            let code = Bridge.giftCode(in: UIPasteboard.general.string ?? "") ?? ""
+            web?.evaluateJavaScript("window.haruGift && window.haruGift('\(code)', true)", completionHandler: nil)
         case "asked":
             // answered inside the app: clear that question from the notification list
             Notifier.shared.clearDelivered()
@@ -152,6 +157,33 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         guard code.count == 8 else { return }
         pendingGift = code
         NotificationCenter.default.post(name: giftLink, object: nil)
+    }
+
+    /// A gift link looks like https://…/g/ABCD2345, …?gift=ABCD2345 or harujelly://gift?code=ABCD2345.
+    static func giftCode(in text: String) -> String? {
+        let t = text.uppercased()
+        for mark in ["/G/", "GIFT=", "CODE="] {
+            guard let r = t.range(of: mark) else { continue }
+            let code = String(t[r.upperBound...].prefix { ($0 >= "A" && $0 <= "Z") || ($0 >= "0" && $0 <= "9") })
+            if code.count == 8 { return code }
+        }
+        return nil
+    }
+
+    /// First open after install: someone who came from a gift link has that link copied on the phone.
+    /// Looking only at "is there a web address copied" does not read it and shows no iOS prompt,
+    /// so people who just downloaded the app never see anything.
+    func giftHintOnce() {
+        let key = "haru.giftHintDone"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        guard Bridge.pendingGift == nil else { return }
+        UIPasteboard.general.detectPatterns(for: [.probableWebURL]) { [weak self] result in
+            guard case .success(let found) = result, found.contains(.probableWebURL) else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                self?.web?.evaluateJavaScript("window.haruGiftHint && window.haruGiftHint()", completionHandler: nil)
+            }
+        }
     }
 
     /// The link can arrive before the page is ready; keep the code until the page has taken it.
