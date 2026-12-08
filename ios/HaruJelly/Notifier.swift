@@ -44,16 +44,37 @@ final class Notifier {
     func clearDelivered() { center.removeDeliveredNotifications(withIdentifiers: ids) }
 
     // MARK: plan from the web app
-    func apply(_ plan: Plan) {
+    /// Each new plan replaces the one before it; a slower, older one must not add its reminders afterwards.
+    private var generation = 0
+    /// "ok" or "denied" (notifications switched off for 하루젤리 in the phone's settings).
+    private(set) var auth = ""
+    static let authChanged = Notification.Name("haruAuthChanged")
+
+    /// Must be called on the main thread. `done` runs once every reminder has been handed to iOS
+    /// (so an answer picked while the app is closed isn't cut off halfway through).
+    func apply(_ plan: Plan, done: (() -> Void)? = nil) {
         if let data = try? JSONEncoder().encode(plan) { defaults.set(data, forKey: "plan") }
         Notifier.onTheme?(plan.theme)
         registerCategory(plan)
+        generation += 1
+        let gen = generation
         center.removePendingNotificationRequests(withIdentifiers: ids)
         // a question already answered in the app shouldn't stay in the notification list
         center.removeDeliveredNotifications(withIdentifiers: ids)
-        guard plan.on, plan.ask, let until = plan.until else { return }
-        center.requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
+        guard plan.on, plan.ask, let until = plan.until else { checkAuth(); done?(); return }
+        // The first time, iOS asks 「알림을 허용할까요?」. Reminders added before the answer are thrown away,
+        // so they are added only after it.
+        center.requestAuthorization(options: [.alert, .sound, .badge]) { [weak self] granted, _ in
+            DispatchQueue.main.async {
+                guard let self = self else { done?(); return }
+                self.setAuth(granted ? "ok" : "denied")
+                guard granted, gen == self.generation else { done?(); return }
+                self.schedule(plan, until: until, done: done)
+            }
+        }
+    }
 
+    private func schedule(_ plan: Plan, until: Int, done: (() -> Void)?) {
         let now = Date()
         let day0 = Calendar.current.startOfDay(for: now)
         let step = max(30, plan.every)
@@ -62,6 +83,7 @@ final class Notifier {
         var n = 0
         let title = plan.act.map { L10n.still($0) } ?? L10n.t("ask")
         let body = plan.act == nil ? L10n.t("askBody") : L10n.t("contBody")
+        let group = DispatchGroup()
         while minute < until * 30 && n < ids.count {
             let slot = minute / 30
             if !inSleep(slot, plan) {
@@ -74,11 +96,32 @@ final class Notifier {
                 content.userInfo = watchInfo(plan)
                 let fire = day0.addingTimeInterval(TimeInterval(minute * 60))
                 let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, fire.timeIntervalSince(now)), repeats: false)
-                center.add(UNNotificationRequest(identifier: ids[n], content: content, trigger: trigger))
+                group.enter()
+                center.add(UNNotificationRequest(identifier: ids[n], content: content, trigger: trigger)) { _ in group.leave() }
                 n += 1
             }
             minute += step
         }
+        group.notify(queue: .main) { done?() }
+    }
+
+    /// Looks up whether notifications are allowed and tells the web screen when that changed.
+    func checkAuth() {
+        center.getNotificationSettings { [weak self] settings in
+            let s: String
+            switch settings.authorizationStatus {
+            case .denied: s = "denied"
+            case .notDetermined: s = ""
+            default: s = "ok"
+            }
+            DispatchQueue.main.async { self?.setAuth(s) }
+        }
+    }
+
+    private func setAuth(_ s: String) {
+        guard s != auth else { return }
+        auth = s
+        NotificationCenter.default.post(name: Notifier.authChanged, object: nil)
     }
 
     /// What the Apple Watch needs to draw its jelly buttons: the current activity and the rest, with colors.
@@ -114,19 +157,21 @@ final class Notifier {
     }
 
     // MARK: answers from the notification
-    func handle(_ response: UNNotificationResponse) {
+    func handle(_ response: UNNotificationResponse, done: @escaping () -> Void) {
         let id = response.actionIdentifier
         let t = response.notification.date.timeIntervalSince1970 * 1000
         if id == "same" {
             keepSame(t: t)
+            done()
         } else if id.hasPrefix("act|") {
             let parts = id.split(separator: "|", maxSplits: 2).map(String.init)
-            guard parts.count == 3 else { return }
-            pick(Btn(c: parts[1], s: parts[2]), t: t)
+            guard parts.count == 3 else { done(); return }
+            pick(Btn(c: parts[1], s: parts[2]), t: t, done: done)
         } else {
             // 「다른 거 해요」 or a plain tap: open the app on the question.
             pendingOpen = true
             DispatchQueue.main.async { NotificationCenter.default.post(name: Notifier.openAsk, object: nil) }
+            done()
         }
     }
 
@@ -134,20 +179,19 @@ final class Notifier {
     func keepSame(t: Double) { enqueue(["t": t, "same": true]) }
 
     /// An activity picked on the notification, the Watch or the expanded banner.
-    func pick(_ chosen: Btn, t: Double) {
+    func pick(_ chosen: Btn, t: Double, done: (() -> Void)? = nil) {
         enqueue(["t": t, "c": chosen.c, "s": chosen.s])
         // Keep the next questions right even if the app stays closed.
-        if var p = savedPlan() {
-            var rest = p.buttons.filter { $0 != chosen }
-            if let old = p.cur, old != chosen {
-                rest.insert(old, at: 0)
-                DispatchQueue.main.async { NotificationCenter.default.post(name: Notifier.pickedOther, object: nil) }
-            }
-            p.cur = chosen
-            p.act = Notifier.statusName(chosen.s)
-            p.buttons = Array(rest.prefix(6))
-            apply(p)
+        guard var p = savedPlan() else { done?(); return }
+        var rest = p.buttons.filter { $0 != chosen }
+        if let old = p.cur, old != chosen {
+            rest.insert(old, at: 0)
+            DispatchQueue.main.async { NotificationCenter.default.post(name: Notifier.pickedOther, object: nil) }
         }
+        p.cur = chosen
+        p.act = Notifier.statusName(chosen.s)
+        p.buttons = Array(rest.prefix(6))
+        apply(p, done: done)
     }
 
     /// A jelly tapped on the Apple Watch notification: ["t": ms, "same": true] or ["t": ms, "c": …, "s": …].

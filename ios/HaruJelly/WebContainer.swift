@@ -61,6 +61,8 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         nc.addObserver(self, selector: #selector(openAsk), name: Notifier.openAsk, object: nil)
         nc.addObserver(self, selector: #selector(openIfPending), name: UIApplication.didBecomeActiveNotification, object: nil)
         nc.addObserver(self, selector: #selector(noiseStopped), name: Noise.didStop, object: nil)
+        nc.addObserver(self, selector: #selector(notifState), name: Notifier.authChanged, object: nil)
+        nc.addObserver(self, selector: #selector(checkNotif), name: UIApplication.didBecomeActiveNotification, object: nil)
         nc.addObserver(self, selector: #selector(giftIfPending), name: Bridge.giftLink, object: nil)
         nc.addObserver(self, selector: #selector(giftIfPending), name: UIApplication.didBecomeActiveNotification, object: nil)
     }
@@ -74,6 +76,8 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             if Notifier.shared.pendingOpen { openAsk() }
             giftIfPending()
             giftHintOnce()
+            notifState()
+            checkNotif()
         case "schedule":
             guard let data = try? JSONSerialization.data(withJSONObject: body),
                   let plan = try? JSONDecoder().decode(Notifier.Plan.self, from: data) else { return }
@@ -95,6 +99,11 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             // the person tapped 「선물 받기」: read the copied gift link (iOS asks to allow the paste)
             let code = Bridge.giftCode(in: UIPasteboard.general.string ?? "") ?? ""
             web?.evaluateJavaScript("window.haruGift && window.haruGift('\(code)', true)", completionHandler: nil)
+        case "openSettings":
+            // 「알림이 꺼져 있어요」: straight to 하루젤리's notification switch in the phone's settings
+            let raw: String
+            if #available(iOS 16.0, *) { raw = UIApplication.openNotificationSettingsURLString } else { raw = UIApplication.openSettingsURLString }
+            if let url = URL(string: raw) { DispatchQueue.main.async { UIApplication.shared.open(url) } }
         case "asked":
             // answered inside the app: clear that question from the notification list
             Notifier.shared.clearDelivered()
@@ -133,6 +142,16 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     @objc func noiseStopped() {
         web?.evaluateJavaScript("window.haruNoise && window.haruNoise.stopped()", completionHandler: nil)
     }
+
+    /// Notifications allowed or switched off: the web screen shows 「알림이 꺼져 있어요」 when they are off.
+    @objc func notifState() {
+        let s = Notifier.shared.auth
+        guard !s.isEmpty else { return }
+        web?.evaluateJavaScript("window.haruNotifState && window.haruNotifState('\(s)')", completionHandler: nil)
+    }
+
+    /// Coming back from the phone's settings, the switch may have changed.
+    @objc func checkNotif() { Notifier.shared.checkAuth() }
 
     /// A tap on the banner can arrive before the page is visible; try again once the app is in front.
     @objc func openIfPending() {
