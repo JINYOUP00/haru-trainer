@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="하루젤리">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@300;400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* five phone frames side by side, same palette and same sample day; page itself stays quiet */
 :root{--green:#253A30;--sage:#818C6D;--sand:#C5B58F;--cream:#F4F0E7;--teal:#4E7A72;--clay:#B9785A;--gray:#9A9088;
@@ -2352,7 +2352,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 if(S.theme==null)S.theme='B';
 if(!S.history)S.history=[];
 const app=document.getElementById('app');
-const applyTheme=()=>{app.classList.remove('thA','thB','thC');app.classList.add('th'+S.theme)};applyTheme();
+const applyTheme=()=>{app.classList.remove('thA','thB','thC','thD');app.classList.add('th'+S.theme)};applyTheme();
 const brand=app.querySelector('.apphd span');if(brand)brand.textContent='하루젤리';
 const untilT=i=>i>=48?'자정':`${i<24?'오전':'오후'} ${Math.floor(i/2)%12===0?12:Math.floor(i/2)%12}:${i%2?'30':'00'}`;
 function active(){const t=S.train;return !!(t&&!t.ended&&t.date===dk(new Date())&&nowSlot()<t.until)}
@@ -2463,7 +2463,7 @@ app.addEventListener('change',e=>{if(e.target.id==='trainUntil'){S.lastUntil=+e.
 const baseSheet=sheetHtml;
 sheetHtml=function(){const h=baseSheet();if(!h)return h;
  const ev=S.every||60;const rowQ=`<div class="srow"><span>조용히 알림 보내기 <small style="display:block;font-size:11px;opacity:.7">소리와 진동 없이 알림만 살짝 와요</small></span><button class="tog ${S.quiet?'on':''}" role="switch" aria-checked="${S.quiet?'true':'false'}" aria-label="조용히 알림 보내기" data-quiet="1"><i></i></button></div>`;const row0=`<div class="srow"><span>묻는 간격</span><div class="thpick evpick">${[[30,'30분'],[60,'1시간'],[120,'2시간']].map(([m,l])=>`<button data-every="${m}" class="${ev===m?'on':''}" aria-pressed="${ev===m}">${l}</button>`).join('')}</div></div>`;
- const row=`<div class="srow"><span>디자인</span><div class="thpick">${[['A','밤'],['B','크림'],['C','노랑']].map(([k,l])=>`<button data-theme="${k}" class="sw${k} ${S.theme===k?'on':''}" aria-pressed="${S.theme===k}">${l}</button>`).join('')}</div></div>`;
+ const row=`<div class="srow"><span>디자인</span><div class="thpick">${[['A','밤'],['B','크림'],['C','노랑'],['D','낙서']].map(([k,l])=>`<button data-theme="${k}" class="sw${k} ${S.theme===k?'on':''}" aria-pressed="${S.theme===k}">${l}</button>`).join('')}</div></div>`;
  return h.replace('<div class="srow"><label for="bed">',row+'<div class="srow"><label for="bed">').replace('매시간 「지금 뭐 해요?」','「지금 뭐 해요?」 묻기').replace(/(<div class="srow"><label for="hourly">[\s\S]*?<\/button><\/div>)/,'$1'+row0+rowQ)};
 // notification card brand
 const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>하루젤리</b>')};
@@ -2832,6 +2832,81 @@ html:not([lang=ko]) #app .tr-cta2:has(.tr-noise):has([data-cert]) .tr-btn{font-s
 .nztip{position:fixed;z-index:81;background:#253A30;color:#FFF8E8;font-size:14px;padding:9px 13px;border-radius:14px;transition:opacity .5s;pointer-events:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .nztip.out{opacity:0}
 </style>
+<!-- doodle:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkwob" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<style>
+/* ---- 낙서 디자인 (thD): paper background, pen outlines, Gaegu lettering ---- */
+#app.thD{--ink:#151515;--dacc:#2f9be6;--tbg:#ece7dc;--tfg:#151515;--tmut:#4d463b;--tsurf:transparent;--tsfg:#151515;--tsmut:#4d463b;--tline:#151515;--tacc:#f6cf5f;--tonacc:#151515;--tdone:transparent;--tonDone:#151515;--tpast:transparent;--tnow:transparent;--tnote:rgba(246,207,95,.4);
+ --sans:"Gaegu","Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;--disp:"Gaegu","Jua","Noto Sans KR",sans-serif;--tdisp:"Gaegu","Jua","Noto Sans KR",sans-serif;
+ background:#ece7dc url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 390 844%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22m%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.011 0.016%22 numOctaves=%224%22 seed=%2241%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0.50 -0.215%22/%3E%3C/filter%3E%3Cfilter id=%22l%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.02 0.013%22 numOctaves=%223%22 seed=%2248%22/%3E%3CfeColorMatrix values=%220 0 0 0 1  0 0 0 0 1  0 0 0 0 0.98  0 0 0 0.7 -0.33%22/%3E%3C/filter%3E%3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%222%22 seed=%2244%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.3  0 0 0 0 0.24  0 0 0 0 0.16  0.12 0.12 0.12 0 -0.15%22/%3E%3C/filter%3E%3Crect width=%22390%22 height=%22844%22 fill=%22%23ece7dc%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23m)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23l)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23g)%22/%3E%3C/svg%3E") center/100% 100% no-repeat;font-family:var(--sans);font-size-adjust:.5}
+#app.thD *{font-family:var(--sans)!important}
+#app.thD .scr{isolation:isolate}
+/* one big fold on some pages only (하루, 달): leaning, off to one side */
+#app.thD .scr::before{content:"";position:absolute;z-index:-1;top:-6%;bottom:-6%;width:2.2px;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(107,90,64,.24) 0 32%,rgba(255,255,255,.5) 32% 100%);box-shadow:-3px 0 5px rgba(138,122,96,.07)}
+#app.thD:has(.sdots button:nth-child(1).on) .scr::before{opacity:1;left:67%;transform:rotate(3.4deg)}
+#app.thD:has(.sdots button:nth-child(4).on) .scr::before{opacity:1;left:24%;transform:rotate(-2.3deg)}
+/* pen outlines: flat fill, black wobbly line */
+#app.thD :is(.gear,.jar,.tr-pill,.tr-fill,.tr-btn,.tr-cam,.j7.f,.bar7,.tr-card,.tr-stats div,.tr-big,.selbar,.scope7,.tr-note){background-image:none!important;box-shadow:inset 0 0 0 2px var(--ink)!important;filter:url(#inkwob)}
+#app.thD :is(.gear,.jar,.tr-fill,.tr-cam,.tr-card,.tr-stats div,.selbar,.scope7,.tr-pill){background-color:transparent!important;color:var(--ink)!important}
+#app.thD .jar{box-shadow:inset 0 0 0 2.2px var(--ink)!important;border-radius:22px 26px 24px 28px/26px 22px 28px 24px}
+#app.thD .gear{border-radius:11px 9px 12px 8px/9px 12px 8px 11px}
+#app.thD .tr-btn{border-radius:16px 13px 17px 12px/13px 17px 12px 16px;color:var(--ink)!important;font-weight:700}
+#app.thD .tr-btn:not(.tr-stop):not(.tr-done){background-color:var(--tacc)!important}
+#app.thD :is(.tr-stop,.tr-done){background-color:transparent!important}
+#app.thD .tr-cam{border-radius:15px 12px 16px 13px/12px 16px 13px 15px}
+#app.thD .tr-cam svg{color:var(--ink)}
+#app.thD .tr-pill{font-size:14px}
+#app.thD .tr-hrs,#app.thD .tr-h1{color:var(--dacc)}
+#app.thD .tr-hrs b{font-weight:700}#app.thD .tr-hrs>span{font-weight:700}
+/* jellies: marker colour inside a pen line */
+#app.thD .j7.f,#app.thD .bar7{background-color:var(--jc)!important;border-radius:12px 10px 13px 9px/10px 13px 9px 12px}
+#app.thD .j7.f::after,#app.thD .bar7::after{left:9px;top:8px;width:18px;max-width:40%;height:2.5px;aspect-ratio:auto;border-radius:2px;background:#fff;opacity:.75;transform:rotate(-3deg)}
+#app.thD .j7.f.gray{background-color:transparent!important;box-shadow:none!important;outline:1.6px dashed rgba(21,21,21,.5);outline-offset:-2px}
+#app.thD .j7.f.gray::after{display:none}
+#app.thD .j7.now{background:transparent!important;outline:2px dashed var(--ink);outline-offset:-2px;border-radius:11px}
+#app.thD .j7.past{background:rgba(211,194,171,.55)!important;outline:1.6px dashed rgba(21,21,21,.45);outline-offset:-2px}
+#app.thD .dots i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+#app.thD .dots .on i{background:var(--ink)}
+#app.thD .keys7 i{background:var(--jc)!important;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:4px 3px 4px 3px}
+/* windows that sit on top: lighter paper so they stand apart */
+#app.thD :is(.sheet,.nt,.ask:not(.chg):not(.memo)){background:#f9f6ef url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 390 844%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22m%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.011 0.016%22 numOctaves=%224%22 seed=%2212%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0.28 -0.118%22/%3E%3C/filter%3E%3Cfilter id=%22l%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.02 0.013%22 numOctaves=%223%22 seed=%2219%22/%3E%3CfeColorMatrix values=%220 0 0 0 1  0 0 0 0 1  0 0 0 0 0.98  0 0 0 0.7 -0.33%22/%3E%3C/filter%3E%3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%222%22 seed=%2215%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.3  0 0 0 0 0.24  0 0 0 0 0.16  0.12 0.12 0.12 0 -0.15%22/%3E%3C/filter%3E%3Crect width=%22390%22 height=%22844%22 fill=%22%23f9f6ef%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23m)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23l)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23g)%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;color:var(--ink)!important;box-shadow:inset 0 0 0 2.2px var(--ink),4px 6px 0 rgba(58,47,32,.12)!important}
+#app.thD .sheet :is(h2,h3,.sht),#app.thD .ask .q,#app.thD .nt .nq{color:var(--dacc)!important}
+#app.thD .srow{background:transparent;box-shadow:inset 0 0 0 1.6px var(--ink);border-radius:14px 11px 15px 10px/11px 15px 10px 14px;color:var(--ink)}
+#app.thD .tog{background:transparent;box-shadow:inset 0 0 0 1.8px var(--ink)}
+#app.thD .tog i{background:#fff;box-shadow:inset 0 0 0 1.8px var(--ink)}
+#app.thD .tog.on{background:var(--tacc)}
+#app.thD .thpick button{box-shadow:inset 0 0 0 1.6px var(--ink);background:transparent;color:var(--ink)}
+#app.thD .thpick button.on{background:var(--tacc);box-shadow:inset 0 0 0 2.2px var(--ink)}
+.thpick .swD{background:#ece7dc;color:#151515;font-family:"Gaegu",var(--sans);box-shadow:inset 0 0 0 1.6px #151515;border-radius:12px 9px 13px 8px/9px 13px 8px 12px}
+.thpick .swD.on{box-shadow:inset 0 0 0 2.4px #151515,0 0 0 2px #fff}
+#app.thD .thpick :is(.swA,.swB,.swC){background:transparent}
+#app.thD .j7.f::before{display:none}
+#app.thD .j7.f:not([data-md])::after{filter:none;background:#fff;height:2.5px;width:18px;left:9px;top:8px}
+/* week / month / year stacks */
+#app.thD .sjb{background:transparent!important}
+#app.thD .sj.empty .sjb{outline:1.4px dashed rgba(21,21,21,.35);outline-offset:-1px;opacity:1!important}
+#app.thD .sjf i{background:var(--jc)!important;box-shadow:inset 0 0 0 1.7px var(--ink)!important;filter:url(#inkwob)}
+/* activity chips and card buttons */
+#app.thD :is(.nchips button,.ask .ans button,.ncont){background:var(--jc,transparent)!important;box-shadow:inset 0 0 0 2px var(--ink)!important;filter:url(#inkwob);border-radius:13px 10px 14px 9px/10px 14px 9px 13px}
+#app.thD #notif .ncont{background:var(--tacc)!important;color:var(--ink)!important;border-radius:17px 13px 18px 12px/13px 18px 12px 17px}
+#app.thD .ncont i{background:var(--jc)!important;box-shadow:inset 0 0 0 1.6px var(--ink)!important}
+#app.thD .ask .ans button.cur{box-shadow:inset 0 0 0 3.4px var(--ink)!important}
+#app.thD .addbtn{background:transparent!important;box-shadow:none!important;outline:1.8px dashed var(--ink);outline-offset:-2px;color:var(--ink)!important;border:0!important}
+#app.thD .nt .ask{background:transparent!important;box-shadow:none!important}
+#app.thD :is(.nx,.ndel,.shx){background:transparent!important;box-shadow:inset 0 0 0 1.8px var(--ink)!important;color:var(--ink)!important}
+#app.thD .nb b{color:var(--dacc)!important;font-weight:700}
+#app.thD :is(input[type=text],input:not([type]),textarea,select){background:transparent!important;box-shadow:inset 0 0 0 1.6px var(--ink)!important;color:var(--ink)!important;border-radius:12px 9px 13px 8px/9px 13px 8px 12px}
+#app.thD .nfoot button,#app.thD .nalt,#app.thD .nh span{color:var(--tmut)!important}
+/* mascot: same jelly, drawn with a pen */
+#app.thD .tr-run .bd{background:var(--bean)!important;box-shadow:inset 0 0 0 1.8px var(--ink)!important}
+#app.thD .tr-run .bbar,#app.thD .tr-run .bbar .hh{background:var(--ink)!important;box-shadow:none!important}
+#app.thD .tr-run .shadow{display:none}
+#app.thD .frp,body:has(#app.thD) :is(.gift,#nzPick,#frtoast){background:#f9f6ef url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 390 844%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22m%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.011 0.016%22 numOctaves=%224%22 seed=%2212%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0.28 -0.118%22/%3E%3C/filter%3E%3Cfilter id=%22l%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.02 0.013%22 numOctaves=%223%22 seed=%2219%22/%3E%3CfeColorMatrix values=%220 0 0 0 1  0 0 0 0 1  0 0 0 0 0.98  0 0 0 0.7 -0.33%22/%3E%3C/filter%3E%3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%222%22 seed=%2215%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.3  0 0 0 0 0.24  0 0 0 0 0.16  0.12 0.12 0.12 0 -0.15%22/%3E%3C/filter%3E%3Crect width=%22390%22 height=%22844%22 fill=%22%23f9f6ef%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23m)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23l)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23g)%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;color:#151515!important;box-shadow:inset 0 0 0 2.2px #151515,4px 6px 0 rgba(58,47,32,.12)!important}
+body:has(#app.thD) :is(.gift,#nzPick,#frtoast),body:has(#app.thD) :is(.gift,#nzPick,#frtoast) *{font-family:"Gaegu","Noto Sans KR",sans-serif!important;font-size-adjust:.5}
+#app.thD .tr-big{background-color:var(--tacc)!important;color:var(--ink)!important;font-weight:700;border-radius:30% 27% 31% 26%/27% 31% 26% 30%}
+#app.thD .tr-h1{font-size:32px;font-weight:700}
+</style>
+<!-- doodle:end -->
 <script>
 // ---- phone notifications (home-screen web app): push every hour even when the app is closed ----
 (function(){
