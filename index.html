@@ -2219,7 +2219,7 @@ function plusHtml(){const on=isPlus(),tr=plTrial(),yp=plPrice('yearly'),mp=plPri
  return head+`<p class="sub pl-c">${tr?`처음 ${tr}일은 무료예요.<br>체험 중에 해지하면 결제되지 않아요`:'이용권으로 계속 기록할 수 있어요.<br>지난 기록은 언제든 볼 수 있어요'}</p>
  <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
  <div class="pl-plans" role="radiogroup">
-  <button class="pl-plan ${plan==='yearly'?'on':''}" data-plan="yearly" role="radio" aria-checked="${plan==='yearly'}"><span class="pl-badge">2달치 아껴요</span><b>1년</b><strong>${yp}</strong><small>한 달에 약 1,583원</small></button>
+  <button class="pl-plan ${plan==='yearly'?'on':''}" data-plan="yearly" role="radio" aria-checked="${plan==='yearly'}"><span class="pl-badge">2달치 아껴요</span><b>1년</b><strong>${yp}</strong>${/^₩\s?19,000$/.test(yp)?'<small>한 달에 약 1,583원</small>':''}</button>
   <button class="pl-plan ${plan==='monthly'?'on':''}" data-plan="monthly" role="radio" aria-checked="${plan==='monthly'}"><b>1달</b><strong>${mp}</strong><small>매달 결제</small></button>
  </div>
  <button class="pl-cta" data-plusbuy="1" ${PL.busy?'disabled':''}>${PL.busy?'잠시만요…':tr?`${tr}일 무료 체험 시작`:'이용권 시작하기'}</button>
@@ -3039,6 +3039,11 @@ body:lang(zh):has(#app.thD) :is(.gift,#nzPick,#frtoast,#nzMed,.nztip),body:lang(
 #app.thD .j7 .mb2.eng{background:none!important;box-shadow:none!important;filter:none;border-radius:0;color:#151515;opacity:.92}
 #app.thD .j7[style*="#3E4558"] .mb2.eng{color:#fff}
 #app.thD .moods button.moodx{background:transparent!important;box-shadow:inset 0 0 0 1.8px var(--ink)!important;color:var(--ink)}
+/* week dots on the start screen: empty days are pen outlines, done days are filled */
+#app.thD .tr-dots i{background:transparent!important;box-shadow:inset 0 0 0 1.6px var(--ink);border-radius:5px 4px 5px 4px/4px 5px 4px 5px}
+#app.thD .tr-dots i.on{background:#7FB59A!important}
+/* the close button floats over scrolling sheets: give it paper so text does not show through */
+#app.thD .sheet>.shx{background:#f9f6ef!important}
 </style>
 <!-- doodle:end -->
 <script>

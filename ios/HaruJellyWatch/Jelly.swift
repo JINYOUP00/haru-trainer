@@ -135,7 +135,7 @@ struct JellyGrid: View {
             }
             .padding(.horizontal, 2)
         }
-        .background(Look.doodle ? Look.paper.ignoresSafeArea() : nil)
+        .background(Look.doodle ? Look.paper.ignoresSafeArea(edges: .bottom) : nil)
     }
 }
 

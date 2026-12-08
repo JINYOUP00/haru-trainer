@@ -35,7 +35,7 @@ struct WatchHome: View {
                         .foregroundColor(Look.doodle ? Look.ink : nil)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Look.doodle ? Look.paper.ignoresSafeArea() : nil)
+                .background(Look.doodle ? Look.paper.ignoresSafeArea(edges: .bottom) : nil)
             } else if let ask {
                 JellyGrid(tiles: ask.all) { tile in
                     Phone.shared.send(tile, t: Date().timeIntervalSince1970 * 1000)
@@ -47,7 +47,7 @@ struct WatchHome: View {
                     .font(Look.doodle ? Look.font(17) : .system(size: 14)).multilineTextAlignment(.center)
                     .foregroundColor(Look.doodle ? Look.ink : .gray)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Look.doodle ? Look.paper.ignoresSafeArea() : nil)
+                    .background(Look.doodle ? Look.paper.ignoresSafeArea(edges: .bottom) : nil)
             }
         }
         .onAppear { ask = Ask.last() }
