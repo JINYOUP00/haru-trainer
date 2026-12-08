@@ -38,13 +38,15 @@ final class Notifier {
     private let defaults = UserDefaults(suiteName: Notifier.group) ?? .standard
     private let ids = (0..<64).map { "ask-\($0)" }
     var pendingOpen = false
+    /// Set by the iPhone app (WatchLink) to pass the design on to the watch. The notification extension leaves it empty.
+    static var onTheme: ((String?) -> Void)?
 
     func clearDelivered() { center.removeDeliveredNotifications(withIdentifiers: ids) }
 
     // MARK: plan from the web app
     func apply(_ plan: Plan) {
         if let data = try? JSONEncoder().encode(plan) { defaults.set(data, forKey: "plan") }
-        WatchLink.shared.setTheme(plan.theme)
+        Notifier.onTheme?(plan.theme)
         registerCategory(plan)
         center.removePendingNotificationRequests(withIdentifiers: ids)
         // a question already answered in the app shouldn't stay in the notification list

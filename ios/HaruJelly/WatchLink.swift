@@ -6,6 +6,7 @@ final class WatchLink: NSObject, WCSessionDelegate {
     static let shared = WatchLink()
 
     func start() {
+        Notifier.onTheme = { [weak self] in self?.setTheme($0) }
         guard WCSession.isSupported() else { return }
         WCSession.default.delegate = self
         WCSession.default.activate()
