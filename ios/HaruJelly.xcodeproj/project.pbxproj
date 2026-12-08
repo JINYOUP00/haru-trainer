@@ -446,6 +446,7 @@
 				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HaruJelly/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
 				INFOPLIST_KEY_NSCameraUsageDescription = "인증 사진을 찍어 젤리 기록을 얹을 때 카메라를 써요.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "만든 인증 사진을 사진첩에 저장할 때 써요.";
@@ -477,6 +478,7 @@
 				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = SUL56J78CZ;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HaruJelly/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "하루젤리";
 				INFOPLIST_KEY_NSCameraUsageDescription = "인증 사진을 찍어 젤리 기록을 얹을 때 카메라를 써요.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "만든 인증 사진을 사진첩에 저장할 때 써요.";

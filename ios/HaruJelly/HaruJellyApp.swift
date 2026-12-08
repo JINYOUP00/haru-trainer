@@ -10,6 +10,7 @@ struct HaruJellyApp: App {
             WebContainer()
                 .background(Color(red: 0.984, green: 0.969, blue: 0.937))
                 .ignoresSafeArea(edges: .bottom)
+                .onOpenURL { Bridge.open($0) }
         }
     }
 }

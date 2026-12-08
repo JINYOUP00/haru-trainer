@@ -1,5 +1,5 @@
 // 「지금 뭐 해요?」 로 지금 하는 일을 넣을 때
-const { test, expect, state, today, tap, settle, openApp, seedState, NOW_SLOT } = require('./helpers');
+const { test, expect, state, today, tap, settle, openApp, seedState, seedDays, TODAY, NOW_SLOT } = require('./helpers');
 
 test('「지금 뭐 해요?」 를 눌러 답하면 지금 시간 칸에 채워져요 (가장 오래된 빈칸이 아니라)', async ({ app }) => {
   await tap(app, '[data-train-ask]');
@@ -41,5 +41,19 @@ test('물어볼 시간이 되면 질문 카드가 저절로 떠요', async ({ pa
   await settle(page, 3000);
   await expect(page.locator('#notif .nt.open')).toBeVisible();
   await expect(page.locator('#notif')).toContainText('아직 운동 중이에요?');
+  expect(errors).toEqual([]);
+});
+
+test('「○분째」 숫자는 화면을 켜 둔 채로도 시간이 가는 만큼 올라가요', async ({ page }) => {
+  // 독서를 15:00부터 하는 중, 지금은 15:10
+  const days = seedDays();
+  days[TODAY][NOW_SLOT] = { c: 'grow', s: '독서' };
+  const errors = await openApp(page, { state: seedState({ days }) });
+  const num = page.locator('.tr-hrs > b');
+  await expect(page.locator('.tr-pill')).toContainText('독서 중 · 오후 3:00부터');
+  await expect(num).toHaveText('10');
+  await expect(page.locator('.tr-hrs > span')).toHaveText('분째');
+  await settle(page, 15 * 60 * 1000); // 15분 뒤 (15:25)
+  await expect(num, '15:25에는 25분째여야 해요').toHaveText('25');
   expect(errors).toEqual([]);
 });
