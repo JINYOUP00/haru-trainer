@@ -2271,7 +2271,12 @@ const plNative=()=>{try{return !!(window.webkit&&window.webkit.messageHandlers&&
 const plPost=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign({type:'store'},o))}catch(_){}};
 const plId=k=>'io.github.jinyoup00.harujelly.plus.'+k;
 function tfMode(){if(!window.HARU_TF)return '';try{return localStorage.getItem('haru-tf')||''}catch(_){return ''}}
-window.isPlus=()=>tfMode()==='plus'?true:tfMode()==='free'?false:!!((S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now()))||(S.gpass&&S.gpass.until>Date.now()));
+// 1.1 전부터 쓰던 분은 계속 무료예요: 1.0 앱(선물 기능 없음)에서 연 적이 있거나, 12월 9일 전에 남긴 기록이 있는 분.
+// (시작한 날짜만으로는 안 돼요: 시차 때문에 새로 설치한 사람도 예전 날짜가 될 수 있어요)
+const PL_EARLY_BEFORE='2026-12-09';
+if(!S.early&&((plNative()&&!window.HARU_GIFT)||Object.keys(S.days||{}).some(k=>k<PL_EARLY_BEFORE&&Object.keys(S.days[k]||{}).length))){S.early=1;save()}
+window.plEarly=()=>!!S.early;
+window.isPlus=()=>tfMode()==='plus'?true:tfMode()==='free'?false:plEarly()||!!((S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now()))||(S.gpass&&S.gpass.until>Date.now()));
 window.haruStore={on(m){if(!m)return;
  if(m.event==='products'){PL.products=m.ok?(m.list||[]):[];}
  else if(m.event==='status'){S.plus={on:!!m.plus,until:m.until||0,trial:!!m.trial,product:m.product||''};save()}
@@ -2287,15 +2292,15 @@ function plDate(ms){const d=new Date(ms);return `${d.getFullYear()}년 ${d.getMo
 window.plLocked=()=>tfMode()==='free'||!!(plNative()&&plProd('yearly')&&plProd('monthly')&&!isPlus());
 document.addEventListener('click',e=>{if(!plLocked())return;const t=e.target.closest('.ans button,.nchips button,[data-s],[data-ns],[data-mood],[data-chc],[data-clear],[data-infm],#memoin,#imemo,[data-mksave],[data-edsave],[data-train-on],[data-nsame],[data-nc]');if(!t||t.closest('.plsh,.btnsh'))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();PL.msg='';J7.notif=false;J7.sheet='plus';try{renderNotif()}catch(_){}renderSheet()},true);
-function plInfo(){if(tfMode()==='plus')return {on:true,until:Date.now()+30*864e5};if(tfMode()==='free')return {};const a=S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now())?S.plus:null;return a||(S.gpass&&S.gpass.until>Date.now()?{on:true,until:S.gpass.until,gift:1}:{})}
+function plInfo(){if(tfMode()==='plus')return {on:true,until:Date.now()+30*864e5};if(tfMode()==='free')return {};if(plEarly())return {on:true,early:1};const a=S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now())?S.plus:null;return a||(S.gpass&&S.gpass.until>Date.now()?{on:true,until:S.gpass.until,gift:1}:{})}
 function plusRow(){if(!plReady()&&!isPlus())return '';const on=isPlus();
- return `<button class="sgrp plrow" data-plusopen="1"><span class="pl-jelly"><b><i></i><i></i></b></span><span class="pl-tx"><b>하루젤리 이용권</b><span>${on?(plInfo().trial?'무료 체험 중':'사용 중')+(plInfo().until?` · ${plDate(plInfo().until)}까지`:''):plTrial()?`${plTrial()}일 무료 체험`:'이용권으로 계속 기록해요'}</span></span><span class="pl-go">›</span></button>`}
+ return `<button class="sgrp plrow" data-plusopen="1"><span class="pl-jelly"><b><i></i><i></i></b></span><span class="pl-tx"><b>하루젤리 이용권</b><span>${on?(plInfo().early?'처음부터 함께해서 무료예요':plInfo().trial?'무료 체험 중':'사용 중')+(plInfo().until?` · ${plDate(plInfo().until)}까지`:''):plTrial()?`${plTrial()}일 무료 체험`:'이용권으로 계속 기록해요'}</span></span><span class="pl-go">›</span></button>`}
 const X16='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function plusHtml(){const on=isPlus(),tr=plTrial(),yp=plPrice('yearly'),mp=plPrice('monthly'),plan=PL.plan,price=plan==='yearly'?yp:mp,per=plan==='yearly'?'1년':'1달';
  const feats=[['젤리로 하루 기록','정해 둔 시간마다 살짝 물어보고, 하루를 젤리로 쌓아요'],['주 · 달 · 년 모아 보기','쌓인 젤리와 그래프로 내 시간을 돌아봐요'],['광장과 7일째 선물','친구와 함께하고, 한 주 리포트를 선물로 받아요'],['광고 없이','처음부터 끝까지 광고가 없어요']];
  const head=`<div class="shbg" data-shx="1"></div><div class="sheet plsh" role="dialog" aria-label="하루젤리 이용권"><button class="shx" data-shdone="1" aria-label="닫기">${X16}</button>
  <div class="pl-hero"><span class="pl-jelly big"><b><i></i><i></i></b></span><span class="pl-spark s1"></span><span class="pl-spark s2"></span><span class="pl-spark s3"></span></div><h3>하루젤리 이용권</h3>`;
- if(on)return head+`<p class="sub pl-c">${plInfo().gift?'선물 받은 이용권을 쓰고 있어요':plInfo().trial?'무료 체험 중이에요':'이용권을 쓰고 있어요'}${plInfo().until?`<br>${plDate(plInfo().until)}${plInfo().trial?'에 첫 결제가 돼요':'까지'}`:''}</p>
+ if(on)return head+`<p class="sub pl-c">${plInfo().early?'처음부터 함께해 주셔서 고마워요.<br>지금처럼 계속 무료로 기록해요':plInfo().gift?'선물 받은 이용권을 쓰고 있어요':plInfo().trial?'무료 체험 중이에요':'이용권을 쓰고 있어요'}${plInfo().until?`<br>${plDate(plInfo().until)}${plInfo().trial?'에 첫 결제가 돼요':'까지'}`:''}</p>
   <ul class="pl-feat">${feats.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
   ${plInfo().gift?'':'<button class="ghost pl-wide" data-plusmanage="1">구독 관리 · 해지</button>'}</div>`;
  if(!plNative()&&!S.plusPreview)return head+`<p class="sub pl-c">이용권은 아이폰 앱에서 시작할 수 있어요</p><a class="pl-cta" href="https://apps.apple.com/app/id6842743001" target="_blank" rel="noopener">App Store에서 열기</a></div>`;
