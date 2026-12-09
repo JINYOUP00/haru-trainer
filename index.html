@@ -1708,6 +1708,31 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 .natoff .ptx{display:flex;flex-direction:column;gap:2px;min-width:0}.natoff .ptx span{font-size:12px;color:#7A6F5A;line-height:1.45}
 .natoff button,#app .tr-noff{flex:none;border:0;border-radius:999px;padding:7px 12px;background:rgba(240,132,60,.16);color:#B5541A;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .pushrow .ptx span{font-size:12px;color:#7A6F5A;line-height:1.45}
+
+/* ---- 다듬기 (2026-12-09 화면 점검) ---- */
+/* 이용권: 작은 글씨를 읽기 쉽게, 닫기 버튼이 글자를 가리지 않게 */
+#app .pl-plan small,#app .pl-fine{color:#6F6450}
+#app .pl-fine{font-size:12px}
+#app .pl-badge{color:#3B2A22}
+#app .gp-redeem>button{color:#A9503C;min-height:44px}
+#app .pl-links a,#app .pl-links button{min-height:44px;display:inline-flex;align-items:center}
+#app .plsh .pl-feat li{padding-right:50px}
+/* 작은 버튼: 모양은 그대로, 눌리는 범위만 44 이상으로 */
+.gear,button.tr-pill,.tr-fill,#notif .nx,.frp-hd .nx,.sdots button{position:relative}
+.gear::after,button.tr-pill::after,.tr-fill::after,#notif .nx::after,.frp-hd .nx::after,.sheet .shx::after{content:"";position:absolute;inset:-6px}
+button.tr-pill::after,.tr-fill::after{inset:-8px -2px}
+.sdots button::after{content:"";position:absolute;inset:-14px -5px}
+#notif .nchips button{min-height:44px}
+#notif .nfoot button{min-height:44px}
+/* 질문 카드: 시계, 제목, 시간 안내를 가운데 한 줄기로 */
+#notif .nb.nbig{flex-direction:column;text-align:center;gap:6px}
+#notif .nb.nbig>div{align-items:center}
+#notif .nalt{color:#5F675F;text-align:center}
+/* 시작화면: 작은 폰에서 제목 끝 글자만 혼자 떨어지지 않게 */
+.tr-h1{font-size:min(44px,10.6vw);word-break:keep-all}
+/* 광장 */
+#app .frp-link{color:#6F6450;min-height:44px}
+#app .frp-empty .frp-plaza{width:100%}
 </style>
 </head>
 <body>
@@ -2703,7 +2728,7 @@ function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr,v=J7.frpView||'';let
   const rqRow=(x,btn)=>`<div class="frp-row frp-rq">${bean('#D9D2C4')}<div class="frp-tx"><b>${esc(frName(x))}</b>${x.nick?`<span>${esc(x.id)}</span>`:''}</div>${btn}</div>`;
   const reqs=(RQ.length?`<div class="frp-sec">친구 요청</div><div class="frp-list">${RQ.map(x=>rqRow(x,`<button class="frp-yes" data-frp-acc="${esc(x.id)}">수락</button><button class="frp-nope" data-frp-dec="${esc(x.id)}">거절</button>`)).join('')}</div>`:'')+(OUT.length?`<div class="frp-sec">보낸 요청</div><div class="frp-list">${OUT.map(x=>rqRow(x,`<button class="frp-nope" data-frp-can="${esc(x.id)}">취소</button>`)).join('')}</div>`:'');
   body=`<div class="frp-me">${bean('#F7CF5C')}<div class="frp-tx"><span>내 아이디${f.nick?` <i>${esc(f.id)}</i>`:''}</span><b>${esc(f.nick||f.id)}</b></div><button class="frp-nickbtn" data-frp-nick="1">닉네임</button></div>${nk!=null?`<div class="frp-in"><input id="frpnick" maxlength="12" placeholder="닉네임" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(nk)}"><button data-frp-nicksave="1">저장</button></div>${nm==='taken'?'<p class="frp-no">이미 누가 쓰고 있어요</p>':nm==='bad'?'<p class="frp-no">2~12자, 글자·숫자·_만 돼요</p>':nm==='net'?'<p class="frp-no">잠시 뒤에 다시 해 주세요</p>':'<p class="frp-hint">비워 두면 아이디가 보여요</p>'}`:''}${S.frHide?'<p class="frp-in-note">지금은 안에 들어와 있어요. 친구들 광장에는 내가 보이지 않아요.</p>':''}${msg}
-   ${reqs}${L.length?`${reqs?'<div class="frp-sec">친구</div>':''}<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4',sel=!x.demo&&J7.frpSel===x.id;return `<div class="frp-row${on?' on':''}${sel?' sel':''}"${x.demo?'':` data-frp-row="${esc(x.id)}"`}><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><div class="frp-nm"><b>${esc(frName(x))}</b>${x.ed?'<em class="frp-ed">수정</em>':''}</div><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div><button class="frp-poke" data-poke="${esc(x.id)}" aria-label="${esc(frName(x))} 찔러보기">찔러보기</button>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(frName(x))} 응원하기">${HEART}</button>`:''}</div>${sel?`<div class="frp-del">${J7.frpDel===x.id?`<span>친구를 삭제할까요?</span><button class="frp-delyes" data-frp-delyes="${esc(x.id)}">삭제</button><button class="frp-nope" data-frp-delno="1">취소</button>`:`<button class="frp-nope" data-frp-del="${esc(x.id)}">친구 삭제</button>`}</div>`:''}`}).join('')}</div>`:reqs?'':`<div class="frp-empty"><p>아직 광장에 친구가 없어요.<br>아이디로 찾거나 초대를 보내 보세요</p></div>`}`;
+   ${reqs}${L.length?`${reqs?'<div class="frp-sec">친구</div>':''}<div class="frp-list">${L.map(x=>{const on=!!x.st,col=on?colorOf(x.st.c,x.st.s):'#D9D2C4',sel=!x.demo&&J7.frpSel===x.id;return `<div class="frp-row${on?' on':''}${sel?' sel':''}"${x.demo?'':` data-frp-row="${esc(x.id)}"`}><span class="frp-bean" style="--bean:${col}"><b><i></i><i></i></b></span><div class="frp-tx"><div class="frp-nm"><b>${esc(frName(x))}</b>${x.ed?'<em class="frp-ed">수정</em>':''}</div><span>${on?esc(x.st.s)+' 중':'쉬는 중'}</span></div><button class="frp-poke" data-poke="${esc(x.id)}" aria-label="${esc(frName(x))} 찔러보기">찔러보기</button>${on?`<button class="frp-cheer" data-cheer="${esc(x.id)}" aria-label="${esc(frName(x))} 응원하기">${HEART}</button>`:''}</div>${sel?`<div class="frp-del">${J7.frpDel===x.id?`<span>친구를 삭제할까요?</span><button class="frp-delyes" data-frp-delyes="${esc(x.id)}">삭제</button><button class="frp-nope" data-frp-delno="1">취소</button>`:`<button class="frp-nope" data-frp-del="${esc(x.id)}">친구 삭제</button>`}</div>`:''}`}).join('')}</div>`:reqs?'':`<div class="frp-empty"><div class="frp-plaza" aria-hidden="true"><i style="--c:#7CC3DA;left:8%"></i><i class="d" style="--c:#3E4558;left:30%;bottom:26px"></i><i style="--c:#B8C47E;left:54%"></i><i style="--c:#F4A47F;left:76%;bottom:22px"></i></div><p>아직 광장에 친구가 없어요.<br>아이디로 찾거나 초대를 보내 보세요</p></div>`}`;
   foot=`<div class="frp-btns"><button data-frp-findopen="1">친구 찾기</button><button class="pri" data-frp-invite="1">초대하기</button></div>${window.giftCan&&giftCan()?'<button class="frp-gift" data-gpopen="1">이용권 선물하기</button>':''}`;
  }
  const title=v==='find'&&f&&f.id?'친구 찾기':'광장';
