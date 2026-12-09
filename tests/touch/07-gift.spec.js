@@ -91,12 +91,29 @@ test('구매는 됐는데 선물 링크를 못 만들면, 구매한 선물을 �
 test('선물 상품만 스토어에 있을 때는 기록을 잠그지 않아요 (이용권을 살 수 없으니까요)', async ({ app }) => {
   const locked = (list) => app.evaluate((list) => {
     window.webkit = { messageHandlers: { haru: { postMessage() {} } } };
+    S.since = '2027-01-01'; S.early = 0; // a new user who started with 1.1
     window.haruStore.on({ event: 'products', ok: true, list });
     return window.plLocked();
   }, list);
   expect(await locked(ONCE), '선물 상품만 있으면 잠그면 안 돼요').toBe(false);
   const PLUS = [{ id: 'io.github.jinyoup00.harujelly.plus.yearly', price: '₩19,000', unit: 'year' }, { id: 'io.github.jinyoup00.harujelly.plus.monthly', price: '₩1,900', unit: 'month' }];
   expect(await locked(ONCE.concat(PLUS)), '이용권 상품이 있고 이용권이 없으면 잠겨요').toBe(true);
+});
+
+test('1.1 전부터 쓰던 사람은 이용권 상품이 있어도 잠그지 않아요', async ({ app }) => {
+  const PLUS = [{ id: 'io.github.jinyoup00.harujelly.plus.yearly', price: '₩19,000', unit: 'year' }, { id: 'io.github.jinyoup00.harujelly.plus.monthly', price: '₩1,900', unit: 'month' }];
+  const r = await app.evaluate((list) => {
+    window.webkit = { messageHandlers: { haru: { postMessage() {} } } };
+    window.haruStore.on({ event: 'products', ok: true, list });
+    const old = window.plLocked();
+    S.since = '2027-01-01'; S.early = 1; // opened once in the 1.0 app
+    const opened10 = window.plLocked();
+    S.early = 0;
+    return { old, opened10, fresh: window.plLocked() };
+  }, PLUS);
+  expect(r.old, '12월 10일 전에 시작한 사람은 무료예요').toBe(false);
+  expect(r.opened10, '1.0 앱에서 연 적이 있으면 무료예요').toBe(false);
+  expect(r.fresh, '1.1로 새로 시작한 사람은 잠겨요').toBe(true);
 });
 
 test('선물 링크로 와서 앱을 처음 연 사람에게만 「선물 받기」 가 뜨고, 한 번 누르면 바로 받아요', async ({ app }) => {
@@ -115,6 +132,7 @@ test('처음 연 사람: 「선물 받기」 한 번으로 이용권이 들어�
     // the iPhone app answers 「선물 받기」 with the code from the copied link
     window.webkit = { messageHandlers: { haru: { postMessage: (m) => { if (m.type === 'giftPaste') window.haruGift('ABCD2345', true); } } } };
   });
+  await page.evaluate(() => { S.since = '2027-01-01'; }); // someone who starts with 1.1 (earlier users stay free)
   expect(await page.evaluate(() => window.haruGiftHint())).toBe(1);
   await tap(page, page.locator('.gpsh [data-gphint]'));
   await expect(page.locator('.gpsh')).toContainText('선물을 받았어요!');
