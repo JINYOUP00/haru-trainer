@@ -80,3 +80,34 @@ test('광장은 바깥(어두운 부분)을 눌러도 닫혀요', async ({ app }
   await settle(app, 400);
   await expect(app.locator('#frpanel .frp')).toHaveCount(0);
 });
+
+test('하루 왼쪽에 빼꼼 젤리와 「광장」 글씨가 보이고, 누르면 광장이 열려요', async ({ app }) => {
+  const tab = app.locator('#app .frtab');
+  await expect(tab).toBeVisible();
+  await expect(tab).toContainText('광장');
+  const box = await tab.boundingBox();
+  expect(Math.round(box.x), '화면 왼쪽 끝에 붙어 있어야 해요').toBe(0);
+  expect(box.height, '눌리는 범위 높이').toBeGreaterThanOrEqual(44);
+  // it must really be on top there (not clipped away by the screen's side margin)
+  const hit = await app.evaluate(() => { const e = document.elementFromPoint(8, document.querySelector('#app .frtab').getBoundingClientRect().top + 20); return !!(e && e.closest('.frtab')); });
+  expect(hit, '빼꼼 젤리가 가려지면 안 돼요').toBe(true);
+  await tap(app, tab);
+  await expect(app.locator('#frpanel .frp')).toBeVisible();
+  expect((await state(app)).plaza).toBe(true);
+});
+
+test('빼꼼 젤리는 하루 화면에서만 보여요: 다른 화면으로 넘기면 숨고, 돌아오면 다시 나와요', async ({ app }) => {
+  const tab = app.locator('#app .frtab');
+  const shown = () => tab.evaluate((e) => getComputedStyle(e).opacity === '1' && e.getBoundingClientRect().right > 10);
+  expect(await shown()).toBe(true);
+  await swipePage(app, 1);
+  await expectPage(app, 1);
+  expect(await shown(), '채운 시간에서는 숨어야 해요').toBe(false);
+  expect((await state(app)).plaza).toBe(false);
+  await swipePage(app, -1);
+  await expectPage(app, 0);
+  expect(await shown(), '하루로 돌아오면 다시 보여야 해요').toBe(true);
+  // a jelly's edit sheet is open → the tab steps aside
+  await tap(app, filled(app, 14));
+  await expect(tab).toHaveCount(0);
+});

@@ -1730,6 +1730,17 @@ button.tr-pill::after,.tr-fill::after{inset:-8px -2px}
 #notif .nalt{color:#5F675F;text-align:center}
 /* 시작화면: 작은 폰에서 제목 끝 글자만 혼자 떨어지지 않게 */
 .tr-h1{font-size:min(44px,10.6vw);word-break:keep-all}
+/* 광장 tab: a friend jelly peeks in from the left edge of 하루 to hint the swipe (a tap opens 광장 too) */
+/* the screen clips at its 20px gutter; widen the 하루 container to the left screen edge so the peeking jelly shows */
+#app #v7in.mode-on{margin-left:-20px;padding-left:20px}
+#app .frtabw{position:relative;height:0;margin:0 0 -8px;flex:none}
+#app .frtab{position:absolute;left:-20px;top:8px;margin:0;width:32px;height:78px;padding:0 0 6px;border:0;border-radius:0;background:none;box-shadow:none;z-index:4;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:visible;-webkit-tap-highlight-color:transparent;min-height:0}
+#app .frtab span{width:19px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:700 10.5px/1 var(--sans);letter-spacing:1.5px;color:var(--tmut);white-space:nowrap}
+#app .frtab i{position:absolute;top:2px;left:-22px;width:40px;height:33px;border-radius:46% 46% 40% 40%/58% 58% 42% 42%;background:radial-gradient(60% 50% at 60% 24%,rgba(255,255,255,.65),transparent 60%),#7CC3DA;transform:rotate(10deg);box-shadow:1px 2px 3px rgba(37,58,48,.14);animation:frtabPeek 7s ease-in-out infinite}
+#app .frtab i:before{content:"";position:absolute;left:25px;top:13px;width:3.5px;height:5.5px;border-radius:2px;background:#253A30;box-shadow:8px 0 0 #253A30}
+#app .frtab:active i{transform:translateX(4px) rotate(4deg)}
+@keyframes frtabPeek{0%,82%,100%{transform:rotate(10deg)}88%{transform:translateX(4px) rotate(2deg)}94%{transform:translateX(1px) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){#app .frtab i{animation:none}}
 /* 광장 */
 #app .frp-link{color:#6F6450;min-height:44px}
 #app .frp-empty .frp-plaza{width:100%}
@@ -1896,7 +1907,8 @@ function j7html(){
   const rlab=`<div class="molab">${rdD.getMonth()+1}월 ${rdD.getDate()}일</div>`;
   const tbars=barsOf([rc],0,'아직 채운 젤리가 없어요');
   const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div></div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''} ${bClass(k,SCS.indexOf(k),ix)}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
-  return `${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}<div class="pager swipe" id="j7pager">${pages}</div>
+  const frtab=J7.sel||J7.askOpen?'':`<div class="frtabw"><button class="frtab" data-frtab="1" aria-label="광장"${ix?' style="transform:translateX(-40px);opacity:0"':''}><i></i><span>광장</span></button></div>`;
+  return `${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}${frtab}<div class="pager swipe" id="j7pager">${pages}</div>
  <div class="keys7">${(pc=>CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}${pc?`<b class="kpct">${pc[k]}%</b>`:''}</span>`).join(''))(legendPct(ix))}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
  return `${top}${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}
  <div class="pager ${J7.view==='log'?'lockx':''} ${J7.dslide||''}" id="j7pager">
@@ -2782,7 +2794,9 @@ function frPanel(){if(J7.frDrag)return;let el=document.getElementById('frpanel')
  // refreshing an open panel must not replay the slide-in (it looked like a bounce every 15s)
  const old=el.querySelector('.frp'),top=old?old.scrollTop:0;el.classList.toggle('still',!!old);el.innerHTML=frPanelHtml();const nw=el.querySelector('.frp');if(nw&&top)nw.scrollTop=top}
 window.frOpenX=v=>frOpen(v);function frOpen(v){J7.frOpen=v;frPanel();clearInterval(FR.live);if(v){frSync().then(frPanel);FR.live=setInterval(()=>frSync().then(()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.closest('#frpanel'))return;frPanel()}),15e3)}}
+document.addEventListener('scroll',e=>{const pg=e.target;if(!pg||pg.id!=='j7pager')return;const t=document.querySelector('#app .frtab');if(t){const x=Math.min(pg.scrollLeft,40);t.style.transform=x?`translateX(${-x}px)`:'';t.style.opacity=x>30?0:''}},true);
 app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopPropagation();frOpen(false);return}
+ if(e.target.closest('[data-frtab]')){e.stopPropagation();if(!J7.sheet&&!J7.frOpen)frOpen(true);return}
  if(e.target.closest('[data-frp-hide]')){e.stopPropagation();S.frHide=!S.frHide;save();frPanel();frSync();return}
  if(e.target.closest('[data-frp-set]')){e.stopPropagation();frOpen(false);J7.sheet=true;J7.sheetFrom='frp';renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)sheetTo(el)},200);return}},true);
 (()=>{let x0=null,y0=0,t0=0,lft=0;const onDay=()=>{const pg=document.getElementById('j7pager');return view()==='on'&&!J7.sheet&&!J7.sel&&!J7.frOpen&&(!pg||pg.scrollLeft<4)};
@@ -3118,6 +3132,10 @@ body:has(#app.thD) :is(.gift,#nzPick,#frtoast),body:has(#app.thD) :is(.gift,#nzP
 #app.thD .sheet.sc::before{display:none}
 #app.thD .j7 .selpart{box-shadow:inset 0 0 0 2.6px #fff!important;background:rgba(255,255,255,.14)}
 /* 광장: friend jellies */
+#app.thD .frtab span{font:700 15px/1 var(--sans);letter-spacing:0;color:var(--ink)}
+#app.thD .frtab{height:86px}
+#app.thD .frtab i{left:-24px;background:#7CC3DA;box-shadow:none;border:2px solid var(--ink);filter:url(#inkwob)}
+#app.thD .frtab i:before{left:26px;background:var(--ink);box-shadow:8px 0 0 var(--ink)}
 #app.thD .frp-plaza{background:transparent!important;box-shadow:inset 0 0 0 2px var(--ink);filter:url(#inkwob)}
 #app.thD .frp-plaza:after{background:transparent;border-top:2px solid var(--ink)}
 #app.thD .frp-plaza i{background:var(--c)!important;box-shadow:inset 0 0 0 2px var(--ink)}
