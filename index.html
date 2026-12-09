@@ -2258,10 +2258,11 @@ const plNative=()=>{try{return !!(window.webkit&&window.webkit.messageHandlers&&
 const plPost=o=>{try{window.webkit.messageHandlers.haru.postMessage(Object.assign({type:'store'},o))}catch(_){}};
 const plId=k=>'io.github.jinyoup00.harujelly.plus.'+k;
 function tfMode(){if(!window.HARU_TF)return '';try{return localStorage.getItem('haru-tf')||''}catch(_){return ''}}
-// 1.1 전부터 쓰던 분은 계속 무료예요: 1.0 앱(선물 기능 없음)에서 연 적이 있거나, 12월 10일 전에 시작한 분
-const PL_EARLY_BEFORE='2026-12-10';
-if(plNative()&&!window.HARU_GIFT&&!S.early){S.early=1;save()}
-window.plEarly=()=>!!S.early||!!(S.since&&S.since<PL_EARLY_BEFORE);
+// 1.1 전부터 쓰던 분은 계속 무료예요: 1.0 앱(선물 기능 없음)에서 연 적이 있거나, 12월 9일 전에 남긴 기록이 있는 분.
+// (시작한 날짜만으로는 안 돼요: 시차 때문에 새로 설치한 사람도 예전 날짜가 될 수 있어요)
+const PL_EARLY_BEFORE='2026-12-09';
+if(!S.early&&((plNative()&&!window.HARU_GIFT)||Object.keys(S.days||{}).some(k=>k<PL_EARLY_BEFORE&&Object.keys(S.days[k]||{}).length))){S.early=1;save()}
+window.plEarly=()=>!!S.early;
 window.isPlus=()=>tfMode()==='plus'?true:tfMode()==='free'?false:plEarly()||!!((S.plus&&S.plus.on&&(!S.plus.until||S.plus.until>Date.now()))||(S.gpass&&S.gpass.until>Date.now()));
 window.haruStore={on(m){if(!m)return;
  if(m.event==='products'){PL.products=m.ok?(m.list||[]):[];}
