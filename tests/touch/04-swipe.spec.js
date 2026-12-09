@@ -111,3 +111,66 @@ test('빼꼼 젤리는 하루 화면에서만 보여요: 다른 화면으로 넘
   await tap(app, filled(app, 14));
   await expect(tab).toHaveCount(0);
 });
+
+// ---- 켜기 전 홈 화면 (시작화면) ----
+const { openApp, seedState } = require('./helpers');
+async function openStart(page, viewport) {
+  if (viewport) await page.setViewportSize(viewport);
+  const errors = await openApp(page, { state: seedState({ train: null }) });
+  await expect(page.locator('.tr-start .tr-big')).toBeVisible();
+  return errors;
+}
+
+test('켜기 전 홈 화면에서도 오른쪽으로 밀면 광장이 열리고, 왼쪽으로 밀면 닫혀요', async ({ page }) => {
+  const errors = await openStart(page);
+  await swipe(page, 40, 420, 300, 420, { steps: 6 });
+  await expect(page.locator('#frpanel .frp')).toBeVisible();
+  expect((await state(page)).plaza).toBe(true);
+  await swipe(page, 300, 420, 40, 420, { steps: 6 });
+  expect((await state(page)).plaza, '왼쪽으로 밀면 닫혀야 해요').toBe(false);
+  await expect(page.locator('.tr-start .tr-big'), '닫은 뒤에는 홈 화면 그대로').toBeVisible();
+  expect(await page.evaluate(() => !!S.train), '미는 것만으로 켜지면 안 돼요').toBe(false);
+  // a swipe to the left or straight down opens nothing
+  await swipe(page, 300, 300, 40, 300, { steps: 6 });
+  await swipe(page, 200, 200, 210, 500, { steps: 6 });
+  expect((await state(page)).plaza).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test('켜기 전 홈 화면에도 빼꼼 젤리가 보이고, 누르면 광장이 열려요. 켜기 버튼은 그대로 눌려요', async ({ page }) => {
+  const errors = await openStart(page);
+  const tab = page.locator('#app .tr-start .frtab');
+  await expect(tab).toBeVisible();
+  const box = await tab.boundingBox();
+  expect(Math.round(box.x), '화면 왼쪽 끝에 붙어 있어야 해요').toBe(0);
+  const big = await page.locator('.tr-start .tr-big').boundingBox();
+  expect(box.x + box.width, '켜기 버튼을 가리면 안 돼요').toBeLessThanOrEqual(big.x);
+  await tap(page, tab);
+  await expect(page.locator('#frpanel .frp')).toBeVisible();
+  await swipe(page, 300, 420, 40, 420, { steps: 6 });
+  expect((await state(page)).plaza).toBe(false);
+  await tap(page, '.tr-start .tr-big');
+  expect(await page.evaluate(() => !!S.train), '켜기를 누르면 하루가 시작돼요').toBe(true);
+  expect(errors).toEqual([]);
+});
+
+for (const vp of [{ width: 320, height: 568 }, { width: 344, height: 700 }, { width: 360, height: 740 }, { width: 390, height: 844 }]) {
+  test(`홈 화면 안내 문구는 어절 중간에서 끊기지 않고, 마지막 줄에 한두 글자만 남지 않아요 (폭 ${vp.width})`, async ({ page }) => {
+    await openStart(page, vp);
+    const lines = await page.evaluate(() => {
+      const el = document.querySelector('.tr-start .tr-sub'), r = document.createRange(), out = [];
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) for (let i = 0; i < n.length; i++) {
+        r.setStart(n, i); r.setEnd(n, i + 1);
+        const q = r.getBoundingClientRect(); if (!q.width && n.data[i] !== ' ') continue;
+        const y = Math.round(q.top); let L = out.find((l) => Math.abs(l.y - y) < 4);
+        if (!L) { L = { y, t: '' }; out.push(L); } L.t += n.data[i];
+      }
+      return out.map((l) => l.t.trim());
+    });
+    for (const l of lines) expect(l.length, `「${l}」 줄이 너무 짧아요`).toBeGreaterThanOrEqual(6);
+    // every line ends at a word end: joined back with spaces it reads as the original sentences
+    expect(lines.join(' ')).toBe('켜면 끝나는 시간까지 가끔 살짝 물어볼게요. 잠자는 시간엔 조용히 있어요.');
+  });
+}

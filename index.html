@@ -1730,6 +1730,10 @@ button.tr-pill::after,.tr-fill::after{inset:-8px -2px}
 #notif .nalt{color:#5F675F;text-align:center}
 /* 시작화면: 작은 폰에서 제목 끝 글자만 혼자 떨어지지 않게 */
 .tr-h1{font-size:min(44px,10.6vw);word-break:keep-all}
+/* start screen small print: lines are split evenly, so 「요.」 never drops to a line of its own; Korean breaks only at spaces */
+#app .tr-start .tr-sub{text-wrap:balance;line-break:strict}
+:lang(ko) #app .tr-start .tr-sub{word-break:keep-all}
+#app .tr-start .frtabw{margin:0 0 -16px}
 /* 광장 tab: a friend jelly peeks in from the left edge of 하루 to hint the swipe (a tap opens 광장 too) */
 /* the screen clips at its 20px gutter; widen the 하루 container to the left screen edge so the peeking jelly shows */
 #app #v7in.mode-on{margin-left:-20px;padding-left:20px}
@@ -2526,6 +2530,7 @@ function startHtml(){const now=nowSlot();let u=S.lastUntil!=null?S.lastUntil:(S.
   <div class="tr-head"><span class="tr-eyebrow">${d.getMonth()+1}월 ${d.getDate()}일 ${WDK[d.getDay()]}요일</span>
   <h1 class="tr-h1">오늘은 어떤<br>젤리가 쌓일까요?</h1>
   <p class="tr-sub">켜면 끝나는 시간까지 가끔 살짝 물어볼게요.<br>잠자는 시간엔 조용히 있어요.</p></div>
+  <div class="frtabw"><button class="frtab" data-frtab="1" aria-label="광장"><i></i><span>광장</span></button></div>
   <button class="tr-big" data-train-on="1"><span>켜기</span></button>
   <div class="tr-card"><label for="trainUntil">끝나는 시간</label><select id="trainUntil">${opts}</select></div>
   <div class="tr-foot"><span>이번 주 쌓은 날</span><span class="tr-dots">${w.h}</span><b>${w.n}일</b><button class="tr-link" data-train-log="1">기록 보기</button></div>
@@ -2799,7 +2804,7 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopProp
  if(e.target.closest('[data-frtab]')){e.stopPropagation();if(!J7.sheet&&!J7.frOpen)frOpen(true);return}
  if(e.target.closest('[data-frp-hide]')){e.stopPropagation();S.frHide=!S.frHide;save();frPanel();frSync();return}
  if(e.target.closest('[data-frp-set]')){e.stopPropagation();frOpen(false);J7.sheet=true;J7.sheetFrom='frp';renderSheet();setTimeout(()=>{const el=document.querySelector('.frgrp');if(el)sheetTo(el)},200);return}},true);
-(()=>{let x0=null,y0=0,t0=0,lft=0;const onDay=()=>{const pg=document.getElementById('j7pager');return view()==='on'&&!J7.sheet&&!J7.sel&&!J7.frOpen&&(!pg||pg.scrollLeft<4)};
+(()=>{let x0=null,y0=0,t0=0,lft=0;const onDay=()=>{const pg=document.getElementById('j7pager');const v=view();return (v==='on'||v==='start')&&!J7.sheet&&!J7.sel&&!J7.frOpen&&(v!=='on'||!pg||pg.scrollLeft<4)};
  const start=(x,y,tg)=>{x0=null;if(!onDay()||!tg.closest||!tg.closest('#app')||tg.closest('.sheet,.selsheet,#notif,input,textarea,select'))return;x0=x;y0=y;t0=Date.now()};
  const end=(x,y)=>{if(x0==null)return;if(J7.dragged&&Date.now()-J7.dragged<400){x0=null;return}const dx=x-x0,dy=Math.abs(y-y0);x0=null;if(dx>70&&dy<dx*.6&&Date.now()-t0<900)frOpen(true)};
  document.addEventListener('touchstart',e=>{const t=e.touches[0];start(t.clientX,t.clientY,e.target)},{passive:true});
