@@ -13,12 +13,15 @@ module.exports = {
   reporter: [['list'], [require.resolve('./report.js')]],
   use: {
     ...iphone, // phone-sized screen with a touch screen
-    browserName: 'chromium',
     locale: 'ko-KR',
     timezoneId: 'Asia/Seoul',
     screenshot: 'only-on-failure',
     trace: 'off',
-    // never make sound on the computer that runs the checks
-    launchOptions: { args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] },
   },
+  projects: [
+    // the check that gates every deploy (Chrome's engine, real touch input)
+    { name: 'chromium', use: { browserName: 'chromium', launchOptions: { args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] } } }, // never make sound on the computer that runs the checks
+    // the same checks in Safari's engine, for what only an iPhone shows; checks that need the browser to scroll by itself are left out
+    { name: 'safari', use: { browserName: 'webkit' }, grepInvert: /@native-scroll|@chromium-only/ },
+  ],
 };

@@ -33,7 +33,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: 손가락 동작 점검
         working-directory: tests/touch
-        run: npx playwright test -c .
+        run: npx playwright test -c . --project=chromium
       - name: 실패한 화면 저장
         if: failure()
         uses: actions/upload-artifact@v4
@@ -42,9 +42,35 @@ jobs:
           path: tests/touch/test-results
           retention-days: 14
 
+  # 같은 점검을 아이폰 사파리 방식(WebKit)으로 한 번 더. 아이폰에서만 생기는 오류를 잡아요.
+  safari:
+    name: 사파리 방식 점검
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        working-directory: tests/touch
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps webkit
+      - name: 사파리 방식 점검
+        working-directory: tests/touch
+        run: npx playwright test -c . --project=safari
+      - name: 실패한 화면 저장
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-check-screens
+          path: tests/touch/test-results
+          retention-days: 14
+
   deploy:
     name: 실제 앱으로 내보내기
-    needs: check
+    needs: [check, safari]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

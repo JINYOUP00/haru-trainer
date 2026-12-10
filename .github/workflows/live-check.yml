@@ -1,0 +1,51 @@
+# 하루젤리 매일 아침 실제 앱 점검.
+# 사람들이 실제로 쓰는 앱과 실제 서버(광장, 선물, 알림)를 한 바퀴 돌려 봅니다.
+# 시험용 아이디 두 개(zz로 시작)를 만들어 친구 요청 → 수락 → 삭제까지 해 보고, 끝나면 지웁니다. 앱은 고치지 않고 알려 주기만 합니다.
+name: 실제 앱 아침 점검
+
+on:
+  schedule:
+    - cron: '0 22 * * *' # 매일 한국 시간 아침 7시
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tests/live/**', '.github/workflows/live-check.yml']
+
+concurrency:
+  group: live-check
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    name: 실제 앱 점검
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 마지막으로 올린 내용 가져오기
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git show FETCH_HEAD:index.html > "$RUNNER_TEMP/expected.html"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        working-directory: tests/live
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: 실제 앱 점검
+        working-directory: tests/live
+        env:
+          EXPECTED_HTML: ${{ runner.temp }}/expected.html
+        run: npx playwright test -c .
+      - name: 실패한 화면 저장
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-check-screens
+          path: tests/live/test-results
+          retention-days: 14
