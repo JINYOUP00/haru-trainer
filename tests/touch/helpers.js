@@ -90,6 +90,7 @@ async function openApp(page, opts = {}) {
       OscillatorNode.prototype.start = function (...a) { window.__audio.osc++; return start.apply(this, a); };
     }
   }, { state: opts.state === undefined ? seedState(opts.extra) : opts.state, wk: isWK(page) });
+  if (opts.before) await opts.before(page); // e.g. a stand-in server that must be there before the app's very first call
   await page.goto(opts.url || '/index.html');
   await page.waitForSelector('#v7in > *');
   await page.clock.runFor(600);

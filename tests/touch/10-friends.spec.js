@@ -107,8 +107,8 @@ test('닉네임은 겹치면 안 되고, 정하면 아이디는 그대로인 채
 
 test('초대 링크는 비밀 코드가 있을 때만 바로 친구가 되고, 없으면 요청이 돼요', async ({ page }) => {
   // a link made by 초대하기 (with its code)
-  const errors = await openApp(page, { extra: ME, url: '/index.html?f=bora&k=goodgoodgoodgood' });
-  const sv = await fakeServer(page);
+  let sv; // the app answers the link within a second of opening, so the stand-in server has to be ready first
+  const errors = await openApp(page, { extra: ME, url: '/index.html?f=bora&k=goodgoodgoodgood', before: async () => { sv = await fakeServer(page); } });
   await settle(page, 1200);
   await expect(page.locator('#frtoast')).toContainText('bora님과 친구가 됐어요');
   expect(called(sv, 'add')[0]).toMatchObject({ friend: 'bora', token: 'goodgoodgoodgood' });
