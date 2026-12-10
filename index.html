@@ -2626,14 +2626,18 @@ sheetHtml=function(){const h=baseSheet();if(!h)return h;
 const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>하루젤리</b>')};
 // ---- 친구: 같은 걸 하는 친구가 옆에서 같이 뜀, 응원하기 ----
 const FR={list:[],req:[],out:[],busy:false,t:0};
+// the last friend list is kept on the phone, so 광장 shows friends at once on opening (what they are doing is shown only if it is under 2 minutes old; the server answer replaces it a moment later)
+(()=>{const f=S.fr;if(!f||!f.id)return;const c=f.c,fresh=c&&Date.now()-c.t<12e4;if(c&&Array.isArray(c.list)){FR.list=c.list.map(x=>fresh?x:{...x,st:null});FR.req=c.req||[];FR.out=c.out||[]}else FR.list=(f.list||[]).map(id=>({id,st:null}))})();
 const frName=x=>x&&(x.nick||x.id)||'';const frNameOf=id=>{const x=FR.list.concat(FR.req,FR.out).find(y=>y.id===id);return x?frName(x):id};
 const frApi=(p,o)=>fetch((window.API_BASE||'')+'/api/f/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}).then(r=>r.json().then(j=>({ok:r.ok,status:r.status,...j}))).catch(()=>({ok:false,error:'net'}));
 const frKey=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
 function frToast(msg,ic){let el=document.getElementById('frtoast');if(!el){el=document.createElement('div');el.id='frtoast';document.body.appendChild(el)}
  el.innerHTML=`${ic===''?'':`<i class="frheart">${ic||HEART}</i>`}<span>${esc(msg)}</span>`;el.className='show';clearTimeout(el._t);el._t=setTimeout(()=>{el.className=''},3200)}
-async function frSync(){const f=S.fr;if(!f||!f.id||FR.busy)return;FR.busy=true;
+// one talk with the server at a time: whoever asks while one is on its way waits for that same answer (before, 광장 opened during the first sync stayed empty)
+function frSync(){if(FR.p)return FR.p;return FR.p=frSync1().finally(()=>{FR.p=null})}
+async function frSync1(){const f=S.fr;if(!f||!f.id||FR.busy)return;FR.busy=true;
  const e=active()?curEntry():null;const r=await frApi('sync',{id:f.id,key:f.key,st:e&&!S.frHide?{s:e.s,c:e.c,since:S.train&&S.train.startMs}:null,inside:!!S.frHide});FR.busy=false;
- if(r.ok){const before=JSON.stringify([FR.list,FR.req,FR.out]);FR.list=r.friends||[];FR.req=r.req||[];FR.out=r.out||[];f.list=FR.list.map(x=>x.id);if(typeof r.nick==='string')f.nick=r.nick;
+ if(r.ok){const before=JSON.stringify([FR.list,FR.req,FR.out]);FR.list=r.friends||[];FR.req=r.req||[];FR.out=r.out||[];f.list=FR.list.map(x=>x.id);if(typeof r.nick==='string')f.nick=r.nick;f.c={t:Date.now(),list:FR.list,req:FR.req,out:FR.out};
   const seen=f.rq||[];FR.req.filter(x=>!seen.includes(x.id)).slice(0,2).forEach((x,k)=>setTimeout(()=>frToast(`${frName(x)}님이 친구 요청을 보냈어요`,''),k*1400));f.rq=FR.req.map(x=>x.id);save();
   (r.cheers||[]).slice(-3).forEach((c,k)=>setTimeout(()=>c.k==='poke'?frToast(`${c.nick||c.from}님이 툭 찔러봤어요`,''):frToast(`${c.nick||c.from}님이 응원했어요!`),k*1400));
   if(before!==JSON.stringify([FR.list,FR.req,FR.out])&&view()==='on'&&!J7.notif&&!J7.sheet)render()}}
