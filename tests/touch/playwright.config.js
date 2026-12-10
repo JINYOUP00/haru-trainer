@@ -22,6 +22,6 @@ module.exports = {
     // the check that gates every deploy (Chrome's engine, real touch input)
     { name: 'chromium', use: { browserName: 'chromium', launchOptions: { args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] } } }, // never make sound on the computer that runs the checks
     // the same checks in Safari's engine, for what only an iPhone shows; checks that need the browser to scroll by itself are left out
-    { name: 'safari', use: { browserName: 'webkit' }, grepInvert: /@native-scroll|@chromium-only/ },
+    { name: 'safari', use: { browserName: 'webkit', serviceWorkers: 'block' /* the stand-in server answers the page directly */ }, grepInvert: /@native-scroll|@chromium-only/ },
   ],
 };

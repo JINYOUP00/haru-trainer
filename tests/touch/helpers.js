@@ -116,6 +116,9 @@ async function wkTouch(page, type, x, y) {
     const list = name === 'touchend' ? [] : [mk()];
     const ev = new Event(name, { bubbles: true, cancelable: true, composed: true });
     for (const [k, v] of [['touches', list], ['targetTouches', list], ['changedTouches', [mk()]]]) Object.defineProperty(ev, k, { value: v });
+    // a phone sends pointer events next to the touch events; the app listens to both
+    const pe = { touchstart: 'pointerdown', touchmove: 'pointermove', touchend: 'pointerup' }[name];
+    tg.dispatchEvent(new PointerEvent(pe, { bubbles: true, cancelable: true, composed: true, view: window, pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: st.x, clientY: st.y, button: name === 'touchmove' ? -1 : 0, buttons: name === 'touchend' ? 0 : 1 }));
     const go = tg.dispatchEvent(ev);
     // a short touch that did not move is a tap: the browser would follow it with a click
     if (name === 'touchend' && go && !st.moved && Date.now() - st.t < 400) {
