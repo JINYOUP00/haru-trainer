@@ -2815,13 +2815,33 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopProp
  const start=(x,y,tg)=>{x0=null;if(!onDay()||!tg.closest||!tg.closest('#app')||tg.closest('.sheet,.selsheet,#notif,input,textarea,select'))return;x0=x;y0=y;t0=Date.now()};
  const end=(x,y)=>{if(x0==null)return;if(J7.dragged&&Date.now()-J7.dragged<400){x0=null;return}const dx=x-x0,dy=Math.abs(y-y0);x0=null;if(dx>70&&dy<dx*.6&&Date.now()-t0<900)frOpen(true)};
  document.addEventListener('touchstart',e=>{const t=e.touches[0];start(t.clientX,t.clientY,e.target)},{passive:true});
- document.addEventListener('touchend',e=>{const t=e.changedTouches[0];end(t.clientX,t.clientY)},{passive:true});
+ /* open by dragging to the right: 광장 comes out exactly as far as the finger has moved; let go and it settles open or slides back */
+ let om=0,ow=0,opos=0,opx=0,opt=0,ocx=0,oct=0,busy=0;
+ document.addEventListener('touchmove',e=>{if(x0==null)return;const t=e.touches[0],n=Date.now();
+  if(!om){const dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
+   // another finger gesture (a held jelly, a boundary being moved) already owns this touch
+   if(e.defaultPrevented||(J7.dragged&&n-J7.dragged<400)){x0=null;return}
+   if(dx<6&&dx>-6&&dy<6)return;if(!(dx>0&&dx>dy)||!onDay()){x0=null;return}
+   frOpen(true);const p=pn();if(!p){x0=null;return}om=1;J7.frDrag=true;ow=p.offsetWidth;opx=x0;opt=t0;x0=ocx=t.clientX;oct=n}
+  opos=Math.max(0,Math.min(ow,t.clientX-x0));const p=pn(),g=bgp();
+  if(p){p.style.animation='none';p.style.transition='none';p.style.transform=`translateX(${opos-ow}px)`}
+  if(g){g.style.animation='none';g.style.transition='none';g.style.opacity=String(opos/ow)}
+  if(n-oct>=40){opx=ocx;opt=oct;ocx=t.clientX;oct=n}
+  if(e.cancelable)e.preventDefault()},{passive:false});
+ const oEnd=(x,cancel)=>{if(!om)return false;om=0;x0=null;const p=pn(),g=bgp(),n=Date.now();if(!p){J7.frDrag=false;frOpen(false);return true}
+  // a flick decides by its direction; a slow drag by how far 광장 has come out
+  const v=n-opt>0&&n-opt<300?(x-opx)/(n-opt):0,open=!cancel&&(v>.3||(v>-.3&&opos>ow*.4));busy=1;
+  if(open){p.style.transition='transform .24s cubic-bezier(.2,.8,.3,1)';p.style.transform='translateX(0)';if(g){g.style.transition='opacity .24s';g.style.opacity='1'}setTimeout(()=>{busy=0;J7.frDrag=false;if(J7.frOpen)frPanel()},250)}
+  else{p.style.transition='transform .2s cubic-bezier(.4,0,.9,.6)';p.style.transform='translateX(-105%)';if(g){g.style.transition='opacity .2s';g.style.opacity='0'}setTimeout(()=>{busy=0;J7.frDrag=false;frOpen(false)},200)}
+  return true};
+ document.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(!oEnd(t.clientX,false))end(t.clientX,t.clientY)},{passive:true});
+ document.addEventListener('touchcancel',()=>{oEnd(0,true);x0=null},{passive:true});
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')start(e.clientX,e.clientY,e.target)});
  document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')end(e.clientX,e.clientY)});
  /* close by swiping back to the left */
  // the panel follows the finger to the left; let go past a third of its width (or with a quick flick) and it slides away, otherwise it springs back
  let fy=0,fdx=0,fmode=0,ft=0;const pn=()=>document.querySelector('#frpanel .frp'),bgp=()=>document.querySelector('#frpanel .frp-bg');
- document.addEventListener('touchstart',e=>{lft=0;fmode=0;if(!J7.frOpen||!e.target.closest||!e.target.closest('.frp,.frp-bg')||e.target.closest('input,textarea,select'))return;lft=e.touches[0].clientX;fy=e.touches[0].clientY;fdx=0;ft=Date.now()},{passive:true});
+ document.addEventListener('touchstart',e=>{lft=0;fmode=0;if(busy||om||!J7.frOpen||!e.target.closest||!e.target.closest('.frp,.frp-bg')||e.target.closest('input,textarea,select'))return;lft=e.touches[0].clientX;fy=e.touches[0].clientY;fdx=0;ft=Date.now()},{passive:true});
  document.addEventListener('touchmove',e=>{if(!lft)return;const t=e.touches[0],dx=t.clientX-lft,dy=t.clientY-fy;
   if(!fmode){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(dx<0&&Math.abs(dx)>Math.abs(dy)){fmode=1;J7.frDrag=true}else{lft=0;return}}
   fdx=Math.min(0,dx);const p=pn(),g=bgp();if(p){p.style.animation='none';p.style.transition='none';p.style.transform=`translateX(${fdx}px)`}

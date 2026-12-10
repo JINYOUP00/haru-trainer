@@ -69,6 +69,88 @@ test('하루에서 오른쪽으로 밀면 광장이 열리고, 손가락을 따�
   expect(await state(app), '광장을 닫은 뒤에는 하루 화면 그대로').toMatchObject({ plaza: false, page: 0, scroll: 0 });
 });
 
+// ---- 광장이 손가락을 따라 나와요 ----
+// starts a slow drag to the right at (x, y): after this the panel is out by exactly `out`
+async function dragOut(page, x, y, out) {
+  await pressDown(page, x, y, 30);
+  await moveTo(page, x, y, x + 30, y, 3, 30); // the first little move only tells the app which way the finger goes
+  const b0 = await page.locator('#frpanel .frp').boundingBox();
+  const base = Math.round(b0.x + b0.width);
+  if (base > 30) throw new Error('광장이 손가락보다 앞서 나왔어요: ' + base);
+  await moveTo(page, x + 30, y, x + 30 + (out - base), y, 6, 80);
+  return x + 30 + (out - base);
+}
+const rightEdge = async (page) => { const b = await page.locator('#frpanel .frp').boundingBox(); return Math.round(b.x + b.width); };
+
+test('하루에서 오른쪽으로 천천히 밀면 광장이 손가락이 움직인 만큼만 따라 나와요', async ({ app }) => {
+  const x = await dragOut(app, 40, 420, 60);
+  const panel = app.locator('#frpanel .frp');
+  await expect(panel).toBeVisible();
+  expect(await rightEdge(app), '손가락이 60 움직였으면 광장도 60만큼').toBe(60);
+  await moveTo(app, x, 420, x + 50, 420, 5, 80);
+  expect(await rightEdge(app), '더 밀면 그만큼 더').toBe(110);
+  await moveTo(app, x + 50, 420, x - 20, 420, 5, 80);
+  expect(await rightEdge(app), '되돌리면 광장도 같이 들어가요').toBe(40);
+  // let go while it is only a little out: it slides back and 하루 is as it was
+  await lift(app, x - 20, 420);
+  await app.waitForTimeout(300);
+  await settle(app, 400);
+  await expect(panel, '조금만 끌고 놓으면 다시 들어가요').toHaveCount(0);
+  expect(await state(app)).toMatchObject({ plaza: false, page: 0, scroll: 0, sel: null, askOpen: false });
+});
+
+test('광장을 반쯤 끌어내고 놓으면 끝까지 열리고, 친구 목록도 그대로 보여요', async ({ app }) => {
+  const x = await dragOut(app, 40, 420, 180);
+  const panel = app.locator('#frpanel .frp');
+  expect(await rightEdge(app)).toBe(180);
+  await lift(app, x, 420);
+  await app.waitForTimeout(400);
+  await settle(app, 400);
+  await expect(panel).toBeVisible();
+  expect(Math.round((await panel.boundingBox()).x), '끝까지 열려야 해요').toBe(0);
+  expect((await state(app)).plaza).toBe(true);
+  await expect(panel).toContainText('광장');
+  // and the opened panel can be dragged shut again as before
+  const w = (await panel.boundingBox()).width;
+  await pressDown(app, 300, 300, 30);
+  await moveTo(app, 300, 300, 300 - w * 0.6, 300, 8, 60);
+  await lift(app, 300 - w * 0.6, 300);
+  await app.waitForTimeout(400);
+  await settle(app, 400);
+  await expect(panel).toHaveCount(0);
+});
+
+test('짧게 휙 밀어도 광장이 열리고, 끌어내다 왼쪽으로 휙 되돌리면 닫혀요', async ({ app }) => {
+  await swipe(app, 40, 420, 200, 420, { steps: 4 });
+  await expect(app.locator('#frpanel .frp')).toBeVisible();
+  expect((await state(app)).plaza).toBe(true);
+  await swipe(app, 300, 420, 40, 420, { steps: 6 });
+  expect((await state(app)).plaza).toBe(false);
+  // far out, then a quick flick back to the left
+  const x = await dragOut(app, 40, 420, 280);
+  await moveTo(app, x, 420, x - 120, 420, 3, 16);
+  expect(await rightEdge(app), '아직 절반 넘게 나와 있는 상태에서').toBe(160);
+  await lift(app, x - 120, 420);
+  await app.waitForTimeout(300);
+  await settle(app, 400);
+  await expect(app.locator('#frpanel .frp')).toHaveCount(0);
+  expect((await state(app)).plaza).toBe(false);
+});
+
+test('위아래로 움직이거나 젤리를 꾹 누른 채 움직일 때는 광장이 따라 나오지 않아요', async ({ app }) => {
+  await pressDown(app, 200, 300, 30);
+  await moveTo(app, 200, 300, 230, 460, 6, 40);
+  await expect(app.locator('#frpanel .frp')).toHaveCount(0);
+  await lift(app, 230, 460);
+  expect((await state(app)).plaza).toBe(false);
+  const c = await center(filled(app, 14));
+  await pressDown(app, c.x, c.y, 700);
+  await moveTo(app, c.x, c.y, c.x + 120, c.y, 6, 40);
+  await expect(app.locator('#frpanel .frp'), '꾹 누른 뒤 움직이는 건 광장 동작이 아니에요').toHaveCount(0);
+  await lift(app, c.x + 120, c.y);
+  expect((await state(app)).plaza).toBe(false);
+});
+
 test('광장은 바깥(어두운 부분)을 눌러도 닫혀요', async ({ app }) => {
   await swipe(app, 40, 420, 300, 420, { steps: 6 });
   await expect(app.locator('#frpanel .frp')).toBeVisible();
@@ -130,6 +212,14 @@ test('켜기 전 홈 화면에서도 오른쪽으로 밀면 광장이 열리고,
   expect((await state(page)).plaza, '왼쪽으로 밀면 닫혀야 해요').toBe(false);
   await expect(page.locator('.tr-start .tr-big'), '닫은 뒤에는 홈 화면 그대로').toBeVisible();
   expect(await page.evaluate(() => !!S.train), '미는 것만으로 켜지면 안 돼요').toBe(false);
+  // slowly: 광장 follows the finger here too
+  const x = await dragOut(page, 40, 420, 90);
+  expect(await rightEdge(page), '홈 화면에서도 손가락만큼 따라 나와요').toBe(90);
+  await lift(page, x, 420);
+  await page.waitForTimeout(300);
+  await settle(page, 400);
+  expect((await state(page)).plaza, '조금만 끌고 놓으면 다시 들어가요').toBe(false);
+  expect(await page.evaluate(() => !!S.train)).toBe(false);
   // a swipe to the left or straight down opens nothing
   await swipe(page, 300, 300, 40, 300, { steps: 6 });
   await swipe(page, 200, 200, 210, 500, { steps: 6 });
