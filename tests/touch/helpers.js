@@ -69,7 +69,9 @@ async function openApp(page, opts = {}) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.context().route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   await page.clock.install({ time: new Date(NOW) });
-  await page.addInitScript((state) => {
+  await page.addInitScript(({ state, wk }) => {
+    // Safari's engine refuses a stand-in answer from another site, so there the app talks to "the server" at its own address (the stand-ins answer there)
+    if (wk) Object.defineProperty(window, 'API_BASE', { get: () => '', set() {}, configurable: true });
     if (!sessionStorage.getItem('seeded')) {
       localStorage.clear();
       if (state) localStorage.setItem('ta-jelly-v1', JSON.stringify(state));
@@ -87,7 +89,7 @@ async function openApp(page, opts = {}) {
       const start = OscillatorNode.prototype.start;
       OscillatorNode.prototype.start = function (...a) { window.__audio.osc++; return start.apply(this, a); };
     }
-  }, opts.state === undefined ? seedState(opts.extra) : opts.state);
+  }, { state: opts.state === undefined ? seedState(opts.extra) : opts.state, wk: isWK(page) });
   await page.goto(opts.url || '/index.html');
   await page.waitForSelector('#v7in > *');
   await page.clock.runFor(600);
@@ -109,9 +111,12 @@ async function wkTouch(page, type, x, y) {
     if (name === 'touchstart') Object.assign(st, { target: document.elementFromPoint(x, y) || document.body, x0: x, y0: y, x, y, moved: false, t: Date.now() });
     else if (name === 'touchmove') { if (Math.hypot(x - st.x0, y - st.y0) > 8) st.moved = true; st.x = x; st.y = y; }
     const tg = st.target && st.target.isConnected ? st.target : document.body;
-    const mk = () => new Touch({ identifier: 1, target: tg, clientX: st.x, clientY: st.y, pageX: st.x + scrollX, pageY: st.y + scrollY, screenX: st.x, screenY: st.y });
+    // WebKit on a computer will not build a Touch itself, so a plain event carries the same fields the app reads
+    const mk = () => ({ identifier: 1, target: tg, clientX: st.x, clientY: st.y, pageX: st.x + scrollX, pageY: st.y + scrollY, screenX: st.x, screenY: st.y });
     const list = name === 'touchend' ? [] : [mk()];
-    const go = tg.dispatchEvent(new TouchEvent(name, { bubbles: true, cancelable: true, composed: true, touches: list, targetTouches: list, changedTouches: [mk()] }));
+    const ev = new Event(name, { bubbles: true, cancelable: true, composed: true });
+    for (const [k, v] of [['touches', list], ['targetTouches', list], ['changedTouches', [mk()]]]) Object.defineProperty(ev, k, { value: v });
+    const go = tg.dispatchEvent(ev);
     // a short touch that did not move is a tap: the browser would follow it with a click
     if (name === 'touchend' && go && !st.moved && Date.now() - st.t < 400) {
       const el = document.elementFromPoint(st.x, st.y);
