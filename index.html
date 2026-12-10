@@ -3185,6 +3185,20 @@ body:has(#app.thD) .nztip{background:#f9f6ef;color:#151515;box-shadow:inset 0 0 
 :lang(zh) #app.thD{--sans:"ZCOOL KuaiLe","Gaegu","Noto Sans KR",sans-serif;font-size-adjust:.44}
 body:lang(ja):has(#app.thD) :is(.gift,#nzPick,#frtoast,#nzMed,.nztip),body:lang(ja):has(#app.thD) :is(.gift,#nzPick,#frtoast,#nzMed) *{font-family:"Yomogi","Gaegu",sans-serif!important}
 body:lang(zh):has(#app.thD) :is(.gift,#nzPick,#frtoast,#nzMed,.nztip),body:lang(zh):has(#app.thD) :is(.gift,#nzPick,#frtoast,#nzMed) *{font-family:"ZCOOL KuaiLe","Gaegu",sans-serif!important}
+/* ---- line breaks: Korean never splits inside a word, and no line is left with a lone syllable or two ---- */
+:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
+body{text-wrap-style:pretty}
+#giftlay .gift h2,#giftlay .g-praise,#giftlay .g-when,#giftlay .g-ht span,#sheet p,#sheet .sheet span,#v7in p{text-wrap:balance}
+.tr-stats b:not(.tr-topact){white-space:nowrap}
+/* 낙서 lettering is wider: the weekly gift card's lines are sized to fit on one line each */
+body:has(#app.thD) #giftlay .gstep-box h2{font-size:21px;line-height:1.35}
+body:has(#app.thD) #giftlay .g-hero{gap:12px;padding:14px}
+body:has(#app.thD) #giftlay .g-jelly{width:72px;height:64px}
+body:has(#app.thD) #giftlay .g-ht span{font-size:12px}
+body:lang(ko):has(#app.thD) #giftlay .g-ht span{white-space:nowrap}
+body:has(#app.thD) #giftlay .g-when{font-size:13px}
+body:has(#app.thD) #giftlay .g-praise{font-size:13px}body:has(#app.thD) #giftlay .g-praise b{font-size:15px}
+#app.thD .tr-stats b:not(.tr-topact){font-size:min(26px,6.4vw)}
 /* gift, plaza friend list, cert */
 #app.thD .gp-opt{background:transparent!important;box-shadow:inset 0 0 0 1.7px var(--ink)!important;color:var(--ink)}
 #app.thD .gp-opt.on{background:rgba(246,207,95,.5)!important;box-shadow:inset 0 0 0 3.2px var(--ink)!important}
