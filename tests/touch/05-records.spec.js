@@ -5,7 +5,7 @@ const head = (page) => page.locator('#v7in').innerText();
 async function go(app, ix) { for (let i = 0; i < ix; i++) await swipePage(app, 1); await expectPage(app, ix); }
 async function pullDown(app) { await swipe(app, 200, 300, 200, 560, { stepMs: 20, settle: 900 }); await app.waitForTimeout(300); await settle(app, 400); }
 
-test('주에서 하루를 누르면 그 날의 막대 그래프가 열리고, 옆으로 밀면 날짜가 바뀌어요', async ({ app }) => {
+test('주에서 하루를 누르면 그 날의 막대 그래프가 열리고, 옆으로 밀면 날짜가 바뀌어요', { tag: '@native-scroll' }, async ({ app }) => {
   await go(app, 2);
   await tap(app, app.locator('.jar.week [data-day="-1"]'));
   expect(await state(app)).toMatchObject({ view: 'log', scope: 'day', off: -1 });
@@ -22,7 +22,7 @@ test('주에서 하루를 누르면 그 날의 막대 그래프가 열리고, �
   expect((await state(app)).view, '넘기는 동안 그래프 화면이 닫히면 안 돼요').toBe('log');
 });
 
-test('달에서 주를, 년에서 달을 눌러도 막대 그래프가 열려요', async ({ app }) => {
+test('달에서 주를, 년에서 달을 눌러도 막대 그래프가 열려요', { tag: '@native-scroll' }, async ({ app }) => {
   await go(app, 3);
   await tap(app, app.locator('.jar.month [data-wk]').first());
   expect(await state(app)).toMatchObject({ view: 'log', scope: 'week' });
@@ -37,7 +37,7 @@ test('달에서 주를, 년에서 달을 눌러도 막대 그래프가 열려요
   expect(await head(app)).toContain('12월');
 });
 
-test('막대 그래프 화면은 아래로 끌어내리면 닫혀요', async ({ app }) => {
+test('막대 그래프 화면은 아래로 끌어내리면 닫혀요', { tag: '@native-scroll' }, async ({ app }) => {
   await go(app, 2);
   await tap(app, app.locator('.jar.week [data-day="-1"]'));
   expect((await state(app)).view).toBe('log');
@@ -47,7 +47,7 @@ test('막대 그래프 화면은 아래로 끌어내리면 닫혀요', async ({ 
   await expect(app.locator('[data-train-ask]'), '하루젤리 첫 화면으로 돌아와야 해요').toBeVisible();
 });
 
-test('조금만 끌어내리면 닫히지 않고 제자리로 돌아와요', async ({ app }) => {
+test('조금만 끌어내리면 닫히지 않고 제자리로 돌아와요', { tag: '@native-scroll' }, async ({ app }) => {
   await go(app, 2);
   await tap(app, app.locator('.jar.week [data-day="-1"]'));
   await swipe(app, 200, 300, 200, 360, { stepMs: 20 });

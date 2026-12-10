@@ -1,0 +1,7 @@
+{
+  "name": "haru-jelly-live-check",
+  "private": true,
+  "description": "하루젤리 매일 아침 실제 앱 점검",
+  "scripts": { "test": "playwright test -c ." },
+  "devDependencies": { "playwright": "1.63.0" }
+}

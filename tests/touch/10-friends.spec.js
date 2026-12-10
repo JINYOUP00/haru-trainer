@@ -1,33 +1,7 @@
 // 광장: 친구 요청(수락·거절·취소), 친구 삭제, 닉네임, 한 명용 초대 링크
 const { test, expect, tap, swipe, settle, openApp } = require('./helpers');
 
-// a small stand-in for the friends server: it keeps what the phone sends and answers like the real one
-async function fakeServer(page, start) {
-  const sv = Object.assign({ friends: [], req: [], out: [], nick: '', calls: [], taken: ['젤리왕'], users: ['bora', 'chan', 'dami', 'haru'] }, start);
-  await page.context().route(/\/api\/f\/[a-z]+$/, async (r) => {
-    const op = r.request().url().split('/').pop(), b = r.request().postDataJSON() || {};
-    sv.calls.push({ op, ...b });
-    const send = (o, status = 200) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(o) });
-    const ids = () => sv.friends.map((x) => x.id);
-    if (op === 'sync' && sv.slow) await new Promise((res) => setTimeout(res, sv.slow)); // a sleepy server, like the real one waking up
-    if (op === 'sync' && sv.down) return r.abort();
-    if (op === 'sync') return send({ ok: true, friends: sv.friends, cheers: [], req: sv.req, out: sv.out, nick: sv.nick });
-    if (op === 'check') return send({ ok: true, exists: sv.users.includes(b.q) });
-    if (op === 'add') {
-      if (!sv.users.includes(b.friend)) return send({ error: 'nouser' }, 404);
-      if (b.token === 'goodgoodgoodgood') { sv.friends.push({ id: b.friend, st: null }); return send({ ok: true, state: 'friends', friends: ids() }); }
-      sv.out.push({ id: b.friend }); return send({ ok: true, state: 'pending', friends: ids() });
-    }
-    if (op === 'accept') { const x = sv.req.find((y) => y.id === b.friend); sv.req = sv.req.filter((y) => y !== x); sv.friends.push({ ...x, st: null }); return send({ ok: true, friends: ids() }); }
-    if (op === 'decline') { sv.req = sv.req.filter((y) => y.id !== b.friend); return send({ ok: true, friends: ids() }); }
-    if (op === 'cancel') { sv.out = sv.out.filter((y) => y.id !== b.friend); return send({ ok: true, friends: ids() }); }
-    if (op === 'remove') { sv.friends = sv.friends.filter((y) => y.id !== b.friend); return send({ ok: true, friends: ids() }); }
-    if (op === 'nick') { if (sv.taken.includes(b.nick)) return send({ error: 'taken' }, 409); sv.nick = b.nick; return send({ ok: true, nick: b.nick }); }
-    if (op === 'invite') return send({ ok: true, token: 'goodgoodgoodgood', days: 7 });
-    return send({ error: 'not found' }, 404);
-  });
-  return sv;
-}
+const { fakeServer } = require('./fake-friends');
 const ME = { fr: { id: 'anna', key: 'k'.repeat(36), list: [] } };
 async function openPlaza(page) {
   await swipe(page, 40, 420, 300, 420, { steps: 6 });
@@ -133,8 +107,8 @@ test('닉네임은 겹치면 안 되고, 정하면 아이디는 그대로인 채
 
 test('초대 링크는 비밀 코드가 있을 때만 바로 친구가 되고, 없으면 요청이 돼요', async ({ page }) => {
   // a link made by 초대하기 (with its code)
-  const errors = await openApp(page, { extra: ME, url: '/index.html?f=bora&k=goodgoodgoodgood' });
-  const sv = await fakeServer(page);
+  let sv; // the app answers the link within a second of opening, so the stand-in server has to be ready first
+  const errors = await openApp(page, { extra: ME, url: '/index.html?f=bora&k=goodgoodgoodgood', before: async () => { sv = await fakeServer(page); } });
   await settle(page, 1200);
   await expect(page.locator('#frtoast')).toContainText('bora님과 친구가 됐어요');
   expect(called(sv, 'add')[0]).toMatchObject({ friend: 'bora', token: 'goodgoodgoodgood' });

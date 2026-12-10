@@ -26,6 +26,8 @@ APP_ROOT=/다른/폴더 tests/touch/run.sh   # 다른 폴더에 있는 앱을 �
 | `06-buttons` | 아래 줄 버튼(마음 리셋 포함), 설정, 메모, 처음 시작 |
 | `07-gift` | 이용권 선물하기 창 (한 번 결제, 구독 말 없음) |
 | `09-boundary` | 색이 다른 젤리 사이를 꾹 누르고 밀면 경계가 5분씩 움직이고 시간 말풍선이 뜸, 채운 젤리와 빈 젤리 사이도 됨, 옆 젤리는 5분 이상 남음, 짧게 누르면 그대로 |
+| `10-friends` | 광장: 친구 요청·수락·삭제·닉네임·초대 링크, 앱을 켜자마자 열어도 친구가 보임 |
+| `12-slow-server` | 서버가 늦게 대답하거나 대답이 없을 때 광장과 선물이 헷갈리게 굴지 않음 (두 번 눌러도 한 번만 보냄) |
 
 ## How it works (for whoever edits these)
 
@@ -34,3 +36,10 @@ APP_ROOT=/다른/폴더 tests/touch/run.sh   # 다른 폴더에 있는 앱을 �
 - No sound is ever played: the browser is muted and the audio objects are stubbed; the test only checks that sound was asked for. Calls to the backend are blocked.
 - When app behaviour changes on purpose, change the matching check in the same commit. Never delete or skip a check just to get a pass.
 - New touch behaviour or a fixed touch bug → add a check for it here.
+
+## 사파리 방식 점검, 매일 아침 실제 앱 점검
+
+- **사파리 방식 (WebKit)**: 같은 점검을 아이폰 사파리 엔진으로 한 번 더 돌려요. GitHub 에서 `사파리 방식 점검` 으로 돌고, 이것도 통과해야 실제 앱으로 나가요. 직접 돌리려면 `ENGINE=safari tests/touch/run.sh` (먼저 `npx playwright install webkit`).
+  WebKit takes no raw touch input, so `helpers.js` makes the touch and pointer events inside the page there. The browser then does not scroll by itself, so checks that need that carry `{ tag: '@native-scroll' }` and run in Chrome's engine only. Server stand-ins answer at the app's own address in this run (WebKit refuses a stand-in answer from another site).
+- **매일 아침 실제 앱 점검** (`tests/live`, GitHub 의 `실제 앱 아침 점검`, 매일 한국 시간 7시): 실제 앱을 열어 보고, 마지막으로 올린 내용과 같은지 보고, 광장·선물·알림 서버가 대답하는지 보고, 시험용 아이디 두 개(`zz…`)로 친구 요청 → 수락 → 삭제까지 해 본 뒤 아이디를 지워요. 앱은 고치지 않아요.
+- A stand-in server that the app calls in its first second must be registered with `openApp(page, { before })`, not after `openApp`.

@@ -69,7 +69,9 @@ async function openApp(page, opts = {}) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.context().route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   await page.clock.install({ time: new Date(NOW) });
-  await page.addInitScript((state) => {
+  await page.addInitScript(({ state, wk }) => {
+    // Safari's engine refuses a stand-in answer from another site, so there the app talks to "the server" at its own address (the stand-ins answer there)
+    if (wk) Object.defineProperty(window, 'API_BASE', { get: () => '', set() {}, configurable: true });
     if (!sessionStorage.getItem('seeded')) {
       localStorage.clear();
       if (state) localStorage.setItem('ta-jelly-v1', JSON.stringify(state));
@@ -87,7 +89,8 @@ async function openApp(page, opts = {}) {
       const start = OscillatorNode.prototype.start;
       OscillatorNode.prototype.start = function (...a) { window.__audio.osc++; return start.apply(this, a); };
     }
-  }, opts.state === undefined ? seedState(opts.extra) : opts.state);
+  }, { state: opts.state === undefined ? seedState(opts.extra) : opts.state, wk: isWK(page) });
+  if (opts.before) await opts.before(page); // e.g. a stand-in server that must be there before the app's very first call
   await page.goto(opts.url || '/index.html');
   await page.waitForSelector('#v7in > *');
   await page.clock.runFor(600);
@@ -99,7 +102,34 @@ async function cdp(page) {
   if (!page.__cdp) page.__cdp = await page.context().newCDPSession(page);
   return page.__cdp;
 }
+// Safari's engine (WebKit) takes no raw touch input from outside, so there the same touch events are made inside the page:
+// the app's own touch handling runs as on a phone, but the browser does not scroll by itself (checks that need that are tagged @native-scroll).
+const isWK = (page) => page.context().browser().browserType().name() === 'webkit';
+async function wkTouch(page, type, x, y) {
+  await page.evaluate(({ type, x, y }) => {
+    const name = { touchStart: 'touchstart', touchMove: 'touchmove', touchEnd: 'touchend' }[type];
+    const st = window.__wk || (window.__wk = {});
+    if (name === 'touchstart') Object.assign(st, { target: document.elementFromPoint(x, y) || document.body, x0: x, y0: y, x, y, moved: false, t: Date.now() });
+    else if (name === 'touchmove') { if (Math.hypot(x - st.x0, y - st.y0) > 8) st.moved = true; st.x = x; st.y = y; }
+    const tg = st.target && st.target.isConnected ? st.target : document.body;
+    // WebKit on a computer will not build a Touch itself, so a plain event carries the same fields the app reads
+    const mk = () => ({ identifier: 1, target: tg, clientX: st.x, clientY: st.y, pageX: st.x + scrollX, pageY: st.y + scrollY, screenX: st.x, screenY: st.y });
+    const list = name === 'touchend' ? [] : [mk()];
+    const ev = new Event(name, { bubbles: true, cancelable: true, composed: true });
+    for (const [k, v] of [['touches', list], ['targetTouches', list], ['changedTouches', [mk()]]]) Object.defineProperty(ev, k, { value: v });
+    // a phone sends pointer events next to the touch events; the app listens to both
+    const pe = { touchstart: 'pointerdown', touchmove: 'pointermove', touchend: 'pointerup' }[name];
+    tg.dispatchEvent(new PointerEvent(pe, { bubbles: true, cancelable: true, composed: true, view: window, pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: st.x, clientY: st.y, button: name === 'touchmove' ? -1 : 0, buttons: name === 'touchend' ? 0 : 1 }));
+    const go = tg.dispatchEvent(ev);
+    // a short touch that did not move is a tap: the browser would follow it with a click
+    if (name === 'touchend' && go && !st.moved && Date.now() - st.t < 400) {
+      const el = document.elementFromPoint(st.x, st.y);
+      if (el) el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true, view: window, clientX: st.x, clientY: st.y }));
+    }
+  }, { type, x, y });
+}
 async function touch(page, type, x, y) {
+  if (isWK(page)) return wkTouch(page, type, x, y);
   const c = await cdp(page);
   await c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(y), id: 1 }] });
 }
@@ -107,6 +137,8 @@ async function touch(page, type, x, y) {
 async function settle(page, ms = 400) { await page.clock.runFor(ms); await page.waitForTimeout(40); }
 
 async function tapAt(page, x, y) {
+  // in Safari's engine a tap is a real one from the browser, so its own hit-testing and click are what is checked
+  if (isWK(page)) { await page.touchscreen.tap(x, y); await settle(page, 440); return; }
   await touch(page, 'touchStart', x, y);
   await page.clock.runFor(40);
   await touch(page, 'touchEnd', x, y);

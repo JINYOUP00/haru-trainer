@@ -1,7 +1,7 @@
 // 옆으로 넘기기: 하루 → 채운 시간 → 주 → 달 → 년, 그리고 광장
 const { test, expect, state, today, filled, empty, center, swipe, swipePage, expectPage, pressDown, moveTo, lift, settle, tap, PAGES } = require('./helpers');
 
-test('옆으로 밀면 하루 → 채운 시간 → 주 → 달 → 년 순서로 넘어가고, 되돌아와요', async ({ app }) => {
+test('옆으로 밀면 하루 → 채운 시간 → 주 → 달 → 년 순서로 넘어가고, 되돌아와요', { tag: '@native-scroll' }, async ({ app }) => {
   await expectPage(app, 0);
   for (let i = 1; i <= 4; i++) {
     await swipePage(app, 1);
@@ -18,7 +18,7 @@ test('옆으로 밀면 하루 → 채운 시간 → 주 → 달 → 년 순서�
   expect((await state(app)).plaza, '하루로 돌아오는 것만으로 광장이 열리면 안 돼요').toBe(false);
 });
 
-test('빈 젤리 위에서 밀기 시작해도 다음 화면으로 넘어가요', async ({ app }) => {
+test('빈 젤리 위에서 밀기 시작해도 다음 화면으로 넘어가요', { tag: '@native-scroll' }, async ({ app }) => {
   const c = await center(empty(app, 27));
   await swipe(app, c.x + 50, c.y, c.x - 220, c.y);
   await expectPage(app, 1);
@@ -26,7 +26,7 @@ test('빈 젤리 위에서 밀기 시작해도 다음 화면으로 넘어가요'
   expect(Object.keys(await today(app)).length).toBe(11);
 });
 
-test('채운 젤리 위에서 밀기 시작해도 다음 화면으로 넘어가요', async ({ app }) => {
+test('채운 젤리 위에서 밀기 시작해도 다음 화면으로 넘어가요', { tag: '@native-scroll' }, async ({ app }) => {
   const c = await center(filled(app, 14));
   await swipe(app, c.x + 100, c.y, c.x - 170, c.y);
   await expectPage(app, 1);
@@ -96,7 +96,7 @@ test('하루 왼쪽에 빼꼼 젤리와 「광장」 글씨가 보이고, 누르
   expect((await state(app)).plaza).toBe(true);
 });
 
-test('빼꼼 젤리는 하루 화면에서만 보여요: 다른 화면으로 넘기면 숨고, 돌아오면 다시 나와요', async ({ app }) => {
+test('빼꼼 젤리는 하루 화면에서만 보여요: 다른 화면으로 넘기면 숨고, 돌아오면 다시 나와요', { tag: '@native-scroll' }, async ({ app }) => {
   const tab = app.locator('#app .frtab');
   const shown = () => tab.evaluate((e) => getComputedStyle(e).opacity === '1' && e.getBoundingClientRect().right > 10);
   expect(await shown()).toBe(true);

@@ -2625,7 +2625,7 @@ sheetHtml=function(){const h=baseSheet();if(!h)return h;
 // notification card brand
 const baseNotif=notifHtml;notifHtml=function(){return baseNotif().replace('<b>TIME ACCOUNT</b>','<b>하루젤리</b>')};
 // ---- 친구: 같은 걸 하는 친구가 옆에서 같이 뜀, 응원하기 ----
-const FR={list:[],req:[],out:[],busy:false,t:0};
+const FR={list:[],req:[],out:[],busy:false,t:0,act:new Set()};
 // the last friend list is kept on the phone, so 광장 shows friends at once on opening (what they are doing is shown only if it is under 2 minutes old; the server answer replaces it a moment later)
 (()=>{const f=S.fr;if(!f||!f.id)return;const c=f.c,fresh=c&&Date.now()-c.t<12e4;if(c&&Array.isArray(c.list)){FR.list=c.list.map(x=>fresh?x:{...x,st:null});FR.req=c.req||[];FR.out=c.out||[]}else FR.list=(f.list||[]).map(id=>({id,st:null}))})();
 const frName=x=>x&&(x.nick||x.id)||'';const frNameOf=id=>{const x=FR.list.concat(FR.req,FR.out).find(y=>y.id===id);return x?frName(x):id};
@@ -2770,7 +2770,10 @@ document.addEventListener('input',e=>{if(e.target.id==='frpid'){J7.frpId=e.targe
   frpT=setTimeout(async()=>{const r=await frApi('check',{q:v});if((J7.frpId||'').trim().toLowerCase()!==v)return;if(r&&r.error==='net')return set(null);set(r.exists?'taken':'ok')},350)}
  if(e.target.id==='frpq')J7.frpQ=e.target.value;if(e.target.id==='frpnick')J7.frpNick=e.target.value},true);
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(id==='frpid'||id==='frpq'||id==='frpnick'){e.preventDefault();const b=document.querySelector(id==='frpid'?'[data-frp-make]':id==='frpq'?'[data-frp-find]':'[data-frp-nicksave]');b&&b.click()}},true);
-document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-frp-make],[data-frp-old],[data-frp-restore],[data-frp-findopen],[data-frp-back],[data-frp-find],[data-frp-add],[data-frp-invite],[data-frp-acc],[data-frp-dec],[data-frp-can],[data-frp-del],[data-frp-delyes],[data-frp-delno],[data-frp-nick],[data-frp-nicksave]');if(!t)return;e.stopPropagation();e.preventDefault();J7.frpMsg='';
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-frp-make],[data-frp-old],[data-frp-restore],[data-frp-findopen],[data-frp-back],[data-frp-find],[data-frp-add],[data-frp-invite],[data-frp-acc],[data-frp-dec],[data-frp-can],[data-frp-del],[data-frp-delyes],[data-frp-delno],[data-frp-nick],[data-frp-nicksave]');if(!t)return;e.stopPropagation();e.preventDefault();
+ // a second tap on the same button while the server is still answering does nothing (a sleepy server made two requests out of a double tap)
+ const k=Object.keys(t.dataset).filter(x=>x.indexOf('frp')===0).map(x=>x+':'+t.dataset[x]).join();if(FR.act.has(k))return;FR.act.add(k);try{await frpAct(t)}finally{FR.act.delete(k)}},true);
+async function frpAct(t){J7.frpMsg='';
  const me={id:S.fr&&S.fr.id,key:S.fr&&S.fr.key},later='잠시 뒤에 다시 해 주세요';
  // a friend request: accept, decline (quietly), or take back one I sent
  if(t.dataset.frpAcc||t.dataset.frpDec||t.dataset.frpCan){const v=t.dataset.frpAcc||t.dataset.frpDec||t.dataset.frpCan,op=t.dataset.frpAcc?'accept':t.dataset.frpDec?'decline':'cancel',nm=frNameOf(v);
@@ -2796,7 +2799,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.c
  if(t.dataset.frpFind){const q=(J7.frpQ||'').trim().toLowerCase();if(!q)return;if(q===S.fr.id){J7.frpMsg='내 아이디예요';frPanel();return}
   const r=await frApi('check',{q});J7.frpFound=r.exists?{ok:1,id:q,friend:(S.fr.list||[]).includes(q)}:{ok:0,id:q};frPanel();return}
  if(t.dataset.frpAdd){const v=t.dataset.frpAdd;const r=await frApi('add',{id:S.fr.id,key:S.fr.key,friend:v});
-  if(r.ok){S.fr.list=r.friends;save();J7.frpView='';J7.frpFound=null;await frSync();frPanel();if(r.state==='pending')frToast(`${v}님에게 친구 요청을 보냈어요`,'');else frToast(`${v}님과 친구가 됐어요!`)}else{J7.frpMsg='친구 추가가 안 됐어요. 잠시 뒤에 다시 해 주세요';frPanel()}return}},true);
+  if(r.ok){S.fr.list=r.friends;save();J7.frpView='';J7.frpFound=null;await frSync();frPanel();if(r.state==='pending')frToast(`${v}님에게 친구 요청을 보냈어요`,'');else frToast(`${v}님과 친구가 됐어요!`)}else{J7.frpMsg='친구 추가가 안 됐어요. 잠시 뒤에 다시 해 주세요';frPanel()}return}}
 // tapping a friend's row (not its buttons) opens 「친구 삭제」 under it
 document.addEventListener('click',e=>{const row=e.target.closest&&e.target.closest('.frp-row[data-frp-row]');if(!row||e.target.closest('button'))return;const v=row.dataset.frpRow;J7.frpSel=J7.frpSel===v?null:v;J7.frpDel=null;frPanel()},true);
 function frPanel(){if(J7.frDrag)return;let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}
