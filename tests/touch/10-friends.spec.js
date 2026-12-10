@@ -9,6 +9,8 @@ async function fakeServer(page, start) {
     sv.calls.push({ op, ...b });
     const send = (o, status = 200) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(o) });
     const ids = () => sv.friends.map((x) => x.id);
+    if (op === 'sync' && sv.slow) await new Promise((res) => setTimeout(res, sv.slow)); // a sleepy server, like the real one waking up
+    if (op === 'sync' && sv.down) return r.abort();
     if (op === 'sync') return send({ ok: true, friends: sv.friends, cheers: [], req: sv.req, out: sv.out, nick: sv.nick });
     if (op === 'check') return send({ ok: true, exists: sv.users.includes(b.q) });
     if (op === 'add') {
@@ -148,5 +150,39 @@ test('초대 링크는 비밀 코드가 있을 때만 바로 친구가 되고, �
   await tap(page, page.locator('#frpanel [data-frp-invite]'));
   await expect.poll(() => page.evaluate(() => window.__shared && window.__shared.url)).toMatch(/\?f=anna&k=goodgoodgoodgood$/);
   expect(called(sv, 'invite').length).toBe(1);
+  expect(errors, '앱에서 스크립트 오류가 났어요').toEqual([]);
+});
+
+// ---- 처음 열 때도 친구가 보여야 해요 (앱을 켜자마자 광장으로 가면 비어 보이던 문제) ----
+for (const where of ['하루', '켜기 전 홈']) {
+  test(`${where} 화면: 앱을 켜자마자 광장을 처음 열어도 친구가 보여요 (서버 대답이 늦어도)`, async ({ page }) => {
+    const errors = await openApp(page, { extra: where === '하루' ? ME : { ...ME, train: null } });
+    const sv = await fakeServer(page, { slow: 2000, friends: [{ id: 'bora', nick: '보라돌이', st: { s: '업무', c: 'work' } }, { id: 'chan', st: null }] });
+    await page.clock.runFor(1100); // the app's own first check-in with the server has just left and is still waiting
+    await expect.poll(() => called(sv, 'sync').length, { message: '앱이 켜지며 보낸 첫 확인이 아직 대답을 기다리는 중이어야 해요', timeout: 800 }).toBe(1);
+    await swipe(page, 40, 420, 300, 420, { steps: 6, wait: 200, settle: 300 });
+    const panel = page.locator('#frpanel .frp');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('[data-frp-row]'), '대답이 오면 닫았다 다시 열지 않아도 친구가 보여야 해요').toHaveCount(2, { timeout: 4000 });
+    await expect(panel.locator('[data-frp-row="bora"]')).toContainText('업무 중');
+    await expect(panel.locator('.frp-empty')).toHaveCount(0);
+    expect(errors, '앱에서 스크립트 오류가 났어요').toEqual([]);
+  });
+}
+
+test('한 번 본 친구는 앱을 다시 켜면 서버 대답을 기다리지 않고 바로 보여요', async ({ page }) => {
+  const errors = await openApp(page, { extra: { ...ME, train: null } });
+  const sv = await fakeServer(page, { friends: [{ id: 'bora', nick: '보라돌이', st: { s: '업무', c: 'work' } }], req: [{ id: 'chan' }] });
+  await openPlaza(page);
+  await expect(page.locator('#frpanel [data-frp-row="bora"]')).toBeVisible();
+  sv.down = true; // from here the server does not answer at all
+  await page.reload();
+  await page.waitForSelector('#v7in > *');
+  await page.clock.runFor(300);
+  await swipe(page, 40, 420, 300, 420, { steps: 6, wait: 200, settle: 300 });
+  const panel = page.locator('#frpanel .frp');
+  await expect(panel.locator('[data-frp-row="bora"]'), '지난번에 본 친구가 바로 보여야 해요').toContainText('보라돌이');
+  await expect(panel.locator('.frp-rq', { hasText: 'chan' }), '받은 요청도 그대로 보여요').toBeVisible();
+  await expect(panel.locator('.frp-empty'), '「아직 친구가 없어요」 가 잠깐이라도 나오면 안 돼요').toHaveCount(0);
   expect(errors, '앱에서 스크립트 오류가 났어요').toEqual([]);
 });
