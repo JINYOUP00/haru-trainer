@@ -14,7 +14,7 @@ async function phone(browser, errors) {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   await page.addInitScript((KEY) => {
-    if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify({ v: 1, since: '2026-01-01', days: {}, bed: 46, wake: 14, hourly: true, custom: [], asked: {}, setup: true, moodV: 2, history: [] }));
+    if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify({ v: 1, since: '2026-01-01', days: {}, bed: 46, wake: 14, hourly: true, custom: [], asked: {}, setup: true, moodV: 2, history: [], tips: { jelly: 1, plaza: 1, noise: 1, unit: 1, stop: 1, cam: 1 } }));
   }, KEY);
   if (process.env.LIVE_API_TO) { // dry run on a developer's computer: send server calls to a local stand-in
     await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());

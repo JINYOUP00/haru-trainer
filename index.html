@@ -1429,7 +1429,7 @@ body.wig #app .ans>button[data-s]::after,body.wig #app .nchips>button[data-ns]::
 #app .apphd .giftb{margin-left:auto;margin-right:8px;position:relative}
 #app .apphd .giftb+.memob{margin-left:0}
 #app .apphd .gb-mini{display:block;width:20px;height:16px;margin:4px auto 0;border-radius:5px;background:linear-gradient(90deg,transparent 8px,#F08A7E 8px,#F08A7E 12px,transparent 12px),#F7CF5C;box-shadow:0 -5px 0 -2px #F2C24A;animation:gBob 1.6s ease-in-out infinite}
-#frpanel.still .frp,#frpanel.still .frp-bg{animation:none!important}
+#frpanel.still .frp,#frpanel.still .frp-bg,#frpanel.still .frptc{animation:none!important}
 
 /* info view: the chosen jelly stays a little bigger while its info is shown */
 #app .jar .j7.f.isel{scale:1.06;z-index:3;transform-origin:50% 60%;filter:drop-shadow(0 6px 8px rgba(37,58,48,.22));transition:scale .25s cubic-bezier(.3,1.4,.5,1)}
@@ -1722,6 +1722,21 @@ html.kb #app .frp{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%);padding-
 .gear::after,button.tr-pill::after,.tr-fill::after,#notif .nx::after,.frp-hd .nx::after,.sheet .shx::after{content:"";position:absolute;inset:-6px}
 button.tr-pill::after,.tr-fill::after{inset:-8px -2px}
 .sdots button::after{content:"";position:absolute;inset:-14px -5px}
+/* the five pages by name (하루 · 채운 시간 · 주 · 월 · 년): where you are, and where you can go */
+#app .sdots.named{gap:2px;padding:0 0 4px}
+#app .sdots.named button{padding:5px 11px;border-radius:14px;min-height:0;min-width:0}
+#app .sdots.named button b{font-size:12px;font-weight:700;color:var(--tmut);white-space:nowrap;opacity:.8}
+#app .sdots.named button.on{background:var(--tfg)}
+#app .sdots.named button.on b{color:var(--tbg);opacity:1}
+#app .sdots.named button::after{inset:-12px -1px}
+:lang(es) #app .sdots.named button,:lang(fr) #app .sdots.named button{padding:5px 7px}
+/* 주 · 월 · 년 pages: the top-left shows the period instead of today's status */
+#app .tr-per .tr-pill{visibility:hidden}
+#app .tr-on-head .tr-subrow{min-height:28px}/* the same height on every page, so nothing shifts while the pages slide */
+#app .tr-per .tr-hrs>b{font-size:40px;line-height:52px;white-space:nowrap}
+:lang(es) #app .tr-per .tr-hrs>b,:lang(fr) #app .tr-per .tr-hrs>b{font-size:32px}
+#app .tr-per .tr-sub i{font-style:normal;opacity:.6;margin:0 5px}
+.mode-on .pager.swipe .jar.week>.molab,.mode-on .pager.swipe .jar.year>.molab,.mode-on .pager.swipe .jar.month .molab{visibility:hidden}
 #notif .nchips button{min-height:44px}
 #notif .nfoot button{min-height:44px}
 /* 질문 카드: 시계, 제목, 시간 안내를 가운데 한 줄기로 */
@@ -1739,15 +1754,47 @@ button.tr-pill::after,.tr-fill::after{inset:-8px -2px}
 #app #v7in.mode-on{margin-left:-20px;padding-left:20px}
 #app .frtabw{position:relative;height:0;margin:0 0 -8px;flex:none}
 #app .frtab{position:absolute;left:-20px;top:8px;margin:0;width:32px;height:78px;padding:0 0 6px;border:0;border-radius:0;background:none;box-shadow:none;z-index:4;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:visible;-webkit-tap-highlight-color:transparent;min-height:0}
+/* the same jelly, carried on the right edge of the open 광장 */
+#app .frptc{position:absolute;left:0;top:0;width:min(84%,360px);height:0;z-index:45;pointer-events:none;animation:frpIn .32s cubic-bezier(.3,.7,.4,1) both}
+#app:has(#frpanel.hastab .frp) #v7in .frtab{visibility:hidden}
+#app:not(.thD) .frpt span{color:#FFFDF8!important}
+#app .frpt{position:absolute;left:100%;top:0;pointer-events:auto;margin:0;width:32px;height:78px;padding:0 0 6px;border:0;border-radius:0;background:none;box-shadow:none;z-index:4;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:visible;-webkit-tap-highlight-color:transparent;min-height:0}
 #app .frtab span{width:19px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:700 10.5px/1 var(--sans);letter-spacing:1.5px;color:var(--tmut);white-space:nowrap}
+#app .frpt span{width:19px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:700 10.5px/1 var(--sans);letter-spacing:1.5px;color:var(--tmut);white-space:nowrap}
 #app .frtab i{position:absolute;top:2px;left:-22px;width:40px;height:33px;border-radius:46% 46% 40% 40%/58% 58% 42% 42%;background:radial-gradient(60% 50% at 60% 24%,rgba(255,255,255,.65),transparent 60%),#7CC3DA;transform:rotate(10deg);box-shadow:1px 2px 3px rgba(37,58,48,.14);animation:frtabPeek 7s ease-in-out infinite}
+#app .frpt i{position:absolute;top:2px;left:-22px;width:40px;height:33px;border-radius:46% 46% 40% 40%/58% 58% 42% 42%;background:radial-gradient(60% 50% at 60% 24%,rgba(255,255,255,.65),transparent 60%),#7CC3DA;transform:rotate(10deg);box-shadow:1px 2px 3px rgba(37,58,48,.14);animation:frtabPeek 7s ease-in-out infinite}
 #app .frtab i:before{content:"";position:absolute;left:25px;top:13px;width:3.5px;height:5.5px;border-radius:2px;background:#253A30;box-shadow:8px 0 0 #253A30}
+#app .frpt i:before{content:"";position:absolute;left:25px;top:13px;width:3.5px;height:5.5px;border-radius:2px;background:#253A30;box-shadow:8px 0 0 #253A30}
 #app .frtab:active i{transform:translateX(4px) rotate(4deg)}
 @keyframes frtabPeek{0%,82%,100%{transform:rotate(10deg)}88%{transform:translateX(4px) rotate(2deg)}94%{transform:translateX(1px) rotate(12deg)}}
 @media (prefers-reduced-motion:reduce){#app .frtab i{animation:none}}
 /* 광장 */
 #app .frp-link{color:#6F6450;min-height:44px}
 #app .frp-empty .frp-plaza{width:100%}
+
+/* ---- 처음 쓰는 사람 안내: 말풍선 (one at a time, each only once) and the first minute ---- */
+#app .cm{position:absolute;z-index:60;max-width:230px;padding:10px 14px;border-radius:16px;background:#253A30;color:#FFFDF6;font:15px/1.4 var(--tdisp);box-shadow:0 6px 18px rgba(37,58,48,.28);pointer-events:none;animation:cmIn .3s cubic-bezier(.3,1.4,.5,1) both;word-break:keep-all;text-wrap:balance}
+#app .cm.out{opacity:0;transition:opacity .18s}
+#app .cmcatch{position:absolute;inset:0;z-index:59}
+#app .cm>i{position:absolute;width:12px;height:12px;background:inherit;transform:rotate(45deg)}
+#app .cm.t>i{bottom:-5px}#app .cm.b>i{top:-5px}#app .cm.r>i{left:-5px}
+@keyframes cmIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#app .cm{animation:none}}
+#app.thA .cm{background:#F7CF5C;color:#14201B;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#app.thC .cm{background:#17201B;color:#F7F1E3}
+#app.thD .cm{background:#fffdf6;color:var(--ink);border:2.2px solid var(--ink);border-radius:17px 13px 18px 12px/13px 18px 12px 17px;font:700 18px/1.3 var(--sans);box-shadow:none}
+#app.thD .cm>i{border:2.2px solid var(--ink)}
+#app.thD .cm.t>i{bottom:-8.5px;border-top:0;border-left:0}#app.thD .cm.b>i{top:-8.5px;border-bottom:0;border-right:0}#app.thD .cm.r>i{left:-8.5px;border-top:0;border-right:0}
+#app .sheet.obsh{gap:14px;padding-top:26px}
+#app .sheet.obsh .sub{margin:-6px 0 4px}
+#app .obnote{display:flex;gap:12px;align-items:center;margin:8px 0 12px;padding:14px 16px;border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(37,58,48,.14);color:#253A30}
+#app .obnote>i{width:38px;height:38px;border-radius:12px;flex:none;background:linear-gradient(#F9DA7A,#F5C84B)}
+#app .obnote small{display:block;font-size:12px;opacity:.6}
+#app .obnote b{font:400 16px/1.3 var(--tdisp)}
+#app .oblater{display:block;margin:2px auto 0;padding:10px 18px;border:0;background:none;font:14px var(--sans);color:#253A30;opacity:.65;min-height:44px}
+#app.thD .obnote{background:#fffdf6;border:2.2px solid var(--ink);box-shadow:none;border-radius:20px 16px 22px 15px/16px 22px 15px 20px}
+#app.thD .obnote>i{background:#F5C84B;border:2px solid var(--ink)}
+#app.thD .obnote b{font:700 19px/1.3 var(--sans)}#app.thD .oblater{font:700 17px var(--sans);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1905,7 +1952,7 @@ function j7html(){
  const top=(J7.view==='log'?'':tabs)+`<div class="top7"><div class="pnav"><button data-off="-1" aria-label="이전">‹</button><b>${title}</b><button data-off="1" aria-label="다음" ${J7.off>=0?'disabled':''}>›</button></div>${J7.view==='log'?'':sc==='day'&&bl.length?`<button class="fillbtn" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl.length}개 채우기`}</button>`:''}</div>`;
  let selbar='';
  if(sc==='day'&&J7.sel&&J7.sel.info){const e=cs[J7.sel.i];if(e)selbar=infoHtml(cs,e);else J7.sel=null}else if(sc==='day'&&J7.sel){const e=cs[J7.sel.i];if(e)selbar=`<div class="selsheet nt open"><div class="nh"><i class="ai" style="background:${colorOf(e.c,e.s)}"></i><b>${esc(e.s)}</b><span>${minT(J7.sel.i*30+((cs.cut||{})[J7.sel.i]||0))}–${minT((J7.sel.i+J7.sel.n)*30+((cs.cut||{})[J7.sel.i+J7.sel.n]||0))}</span><button class="ndel" data-clear="1" aria-label="지우기"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c.05.7.6 1.3 1.3 1.3h3.2c.7 0 1.25-.6 1.3-1.3l.6-8.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nx" data-selx="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>`+`<div class="ask chg"><div class="ans" style="${chipCols()}">${allButtons().map(([c,x])=>`<button data-chc="${c}" data-chs="${esc(x)}" class="${c===e.c&&x===e.s?'cur':''}" style="--jc:${colorOf(c,x)}">${esc(x)}</button>`).join('')}<button data-addopen="chg" class="addbtn">${J7.adding==='chg'?'✕':'＋ 추가'}</button></div>${addForm('chg')}</div>`+(J7.memo?`<div class="ask memo"><div class="moods">${MOODS.map(x=>`<button data-mood="${x}" class="${e.f===x?'on':''}" aria-label="${MOODN[x-1]}">${moodBean(x)}</button>`).join('')}<button data-moodx="1" class="moodx${e.f?'':' off'}" aria-label="감정 지우기"${e.f?'':' tabindex="-1"'}>${X16}</button></div><div class="mcols">${MEMOC.map(x=>{const cur=J7.memoCol||blockMemoCol(cs,J7.sel.i)||MEMOC[0];return `<button data-mcol="${x}" class="${cur===x?'on':''}" style="--mc:${x}" aria-label="메모 색"></button>`}).join('')}</div><div class="mline"><input id="memoin" maxlength="40" placeholder="메모" value="${esc(J7.memoText!=null?J7.memoText:(e.m||blockMemo(cs,J7.sel.i)))}" enterkeyhint="done"></div></div>`:'')+'</div>';else J7.sel=null}
- if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','채운 시간','주','달','년'],ix=J7.spage||0;J7.page=ix;
+ if(J7.swipe){const SCS=['day','rank','week','month','year'],LB=['하루','채운 시간','주','월','년'],ix=J7.spage||0;J7.page=ix;
   const tc=cellsOf(today0()),rdD=new Date(today0());rdD.setDate(rdD.getDate()+(J7.rday||0));const rc=J7.rday?cellsOf(rdD):tc,tt={};rc.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5});(rc.adj||[]).forEach(([e,h])=>{const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+h});
   const tall=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]),tr=tall.slice(0,6),tm=tr.length?tr[0][2]:1;
   const rlab=`<div class="molab">${rdD.getMonth()+1}월 ${rdD.getDate()}일</div>`;
@@ -1913,7 +1960,7 @@ function j7html(){
   const pages=SCS.map(k=>k==='rank'?`<div class="pg pg2 ${J7.anim2?'go':''}"><div class="jar rankjar">${rlab}<div class="rank">${tbars}</div></div></div>`:`<div class="pg ${(J7.pgr||{})[k]?'pg2 go':''}"><div class="jar ${k} ${(J7.pgr||{})[k]?'graph':''} ${bClass(k,SCS.indexOf(k),ix)}">${k==='day'?`<div class="molab daylab">${today0().getMonth()+1}월 ${today0().getDate()}일</div>`+sqRows(tc,nowiOf(today0()),gridStart(tc,nowiOf(today0()))):((J7.pgr||{})[k]?periodGraph(k):k==='month'?monPage():(k==='week'?'<div class="molab">이번 주</div>':`<div class="molab">${today0().getFullYear()}년</div>`)+scopeView(k,0).html)}</div></div>`).join('');
   const frtab=J7.sel||J7.askOpen?'':`<div class="frtabw"><button class="frtab" data-frtab="1" aria-label="광장"${ix?' style="transform:translateX(-40px);opacity:0"':''}><i></i><span>광장</span></button></div>`;
   return `${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}${frtab}<div class="pager swipe" id="j7pager">${pages}</div>
- <div class="keys7">${(pc=>CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}${pc?`<b class="kpct">${pc[k]}%</b>`:''}</span>`).join(''))(legendPct(ix))}</div><div class="dots sdots">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l} 보기"><i></i>${k===ix?`<b>${l}</b>`:''}</button>`).join('')}</div>`}
+ <div class="keys7">${(pc=>CATS.map(k=>`<span><i style="--jc:${JC[k]}"></i>${C[k].n}${pc?`<b class="kpct">${pc[k]}%</b>`:''}</span>`).join(''))(legendPct(ix))}</div><div class="dots sdots named">${LB.map((l,k)=>`<button data-swp="${k}" class="${k===ix?'on':''}" aria-label="${l==='월'?'달':l} 보기"><b>${l}</b></button>`).join('')}</div>`}
  return `${top}${sc==='day'&&fl.length&&J7.askOpen?ask:''}${selbar}
  <div class="pager ${J7.view==='log'?'lockx':''} ${J7.dslide||''}" id="j7pager">
   <div class="pg"><div class="jar ${sc}">${sc==='day'?`<div class="molab daylab">${viewDate().getMonth()+1}월 ${viewDate().getDate()}일</div>`+(J7.off<0&&!cs.some(e=>e&&!e.a)?'<div class="none7 dayempty">이날은 기록이 없어요</div>':sqRows(cs,nowi,start)):SV.html}</div></div>
@@ -2016,8 +2063,8 @@ pg.addEventListener('touchend',tEnd,{passive:true});pg.addEventListener('touchca
  if(J7.touching){J7.scrollT=Date.now();return}J7.scrollT=0;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n!==J7.page&&n===0&&pg.scrollLeft<2&&J7.swipe&&(J7.progT||0)>(J7.userT||0)&&Date.now()-J7.progT<600){pg.scrollLeft=J7.page*pg.clientWidth;return}if(n!==J7.page&&J7.swipe){J7.page=n;J7.spage=n;if(n!==1){J7.rday=0;J7.pie=false}J7.scope=['day','day','week','month','year'][n];J7.off=0;J7.moff=0;J7.sel=null;J7.askOpen=false;J7.drop=new Set();J7.anim2=n===1;render();J7.anim2=false;return}if(n!==J7.page){J7.page=n;J7.anim2=n===1;J7.drop=new Set();render();J7.anim2=false}};
  if('onscrollend' in pg)pg.addEventListener('scrollend',()=>{if(J7.touching)return;clearTimeout(pg._t);pg._commit()})}
 // move the page dots and legend % the moment the swipe crosses halfway, before the page re-renders
-function liveDots(pg){if(!J7.swipe)return;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n===pg._ln)return;pg._ln=n;const LB=['하루','채운 시간','주','달','년'],SCS=['day','rank','week','month','year'];
- document.querySelectorAll('.sdots button').forEach((b,k)=>{b.classList.toggle('on',k===n);b.innerHTML=`<i></i>${k===n?`<b>${LB[k]}</b>`:''}`});
+function liveDots(pg){if(!J7.swipe)return;const n=Math.round(pg.scrollLeft/pg.clientWidth);if(n===pg._ln)return;pg._ln=n;
+ document.querySelectorAll('.sdots button').forEach((b,k)=>b.classList.toggle('on',k===n));
  const pc=legendPct(n);document.querySelectorAll('.keys7 span').forEach((sp,k)=>{let el=sp.querySelector('.kpct');if(!pc){el&&el.remove();return}if(!el){el=document.createElement('b');el.className='kpct';sp.appendChild(el)}el.textContent=pc[CATS[k]]+'%'})}
 function barsOf(list,big,none){const tt={};let tot=0;list.forEach(cs=>{cs.forEach(e=>{if(!e||e.a)return;const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+.5;tot+=.5});(cs.adj||[]).forEach(([e,h])=>{const k=e.c+'|'+e.s;tt[k]=(tt[k]||0)+h;tot+=h})});
  const all=Object.entries(tt).map(([k,h])=>{const[c,sub]=k.split('|');return[c,sub,h]}).sort((a,b)=>b[2]-a[2]);
@@ -2153,7 +2200,6 @@ app.addEventListener('change',e=>{if(e.target.id==='bed'||e.target.id==='wake'){
 
 J7.lastDk=dk(new Date());J7.lastSlot=nowSlot();
 render();
-if(!S.setup){J7.sheet=true;renderSheet()}
 setInterval(()=>tick(),15000);setTimeout(()=>tick(),1500);
 
 /* memos: the memo of the whole same-activity block, and a sheet that gathers every memo */
@@ -2516,7 +2562,7 @@ function active(){const t=S.train;return !!(t&&!t.ended&&t.date===dk(new Date())
 function sheetTo(el){const s=el&&el.closest('.sheet');if(!s)return;const r=el.getBoundingClientRect(),rs=s.getBoundingClientRect();s.scrollTop+=r.top-rs.top-(rs.height-r.height)/2;const a=document.getElementById('app');if(a)a.scrollTop=0}
 // swipe left on a sheet = go back (closes it; back to the friends list if it came from there)
 (()=>{let x0=null,y0=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=(e.target.closest&&e.target.closest('#sheet .sheet')&&!e.target.closest('input,textarea,select'))?t.clientX:null;y0=t.clientY},{passive:true});
- document.addEventListener('touchend',e=>{if(x0==null||!J7.sheet)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(dx<-70&&Math.abs(dy)<Math.abs(dx)*.6){const from=J7.sheetFrom;J7.sheetFrom=null;if(!S.setup){S.setup=true;save()}J7.sheet=false;renderSheet();rerender();if(from==='frp'&&typeof frOpen==='function')setTimeout(()=>frOpen(true),60)}},{passive:true})})();
+ document.addEventListener('touchend',e=>{if(x0==null||!J7.sheet)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(dx<-70&&Math.abs(dy)<Math.abs(dx)*.6){if(!S.setup&&J7.sheet===true)return;/* the first-time steps are not swiped away */const from=J7.sheetFrom;J7.sheetFrom=null;if(!S.setup){S.setup=true;save()}J7.sheet=false;renderSheet();rerender();if(from==='frp'&&typeof frOpen==='function')setTimeout(()=>frOpen(true),60)}},{passive:true})})();
 function view(){if(J7.view==='log')return 'log';if(active())return 'on';if(S.train)return 'summary';return 'start'}
 function windowCells(){const t=S.train;if(!t)return [];const d=new Date(t.date+'T00:00:00');const cs=cellsOf(d);const end=Math.min(t.until,t.date===dk(new Date())?nowSlot()+1:48);
  const out=[];for(let i=t.start;i<end;i++)out.push([i,cs[i]]);return out}
@@ -2558,7 +2604,16 @@ function statusText(){const cs=cellsOf(today0()),n=nowSlot();let k=-1;for(const 
  if(k<0)return '지금 뭐 해요?';const e=cs[k];let a=k;while(a>0&&cs[a-1]&&!cs[a-1].a&&cs[a-1].c===e.c&&cs[a-1].s===e.s)a--;
  return `${STATUS[e.s]||e.s} 중 · ${hm(a)}부터`}
 window.beanHtml=beanHtml;
-function onHead(){const t=S.train;const el=Math.max(0,Date.now()-t.startMs);const hrs=Math.floor(el/3600000)+1;
+// 주 · 월 · 년 pages: which period is on screen, and how much time it holds
+function perHead(){const ix=J7.swipe?(J7.spage||0):0;if(ix<2)return '';const k=['week','month','year'][ix-2],T=today0();let h=0;
+ periodRange(k).list.forEach(cs=>{cs.forEach(e=>{if(e&&!e.a)h+=.5});(cs.adj||[]).forEach(([,x])=>h+=x)});
+ const hrs=`${h>=100?Math.round(h):Math.round(h*2)/2}시간`;let big,sub='';
+ if(k==='week'){const a=new Date(T);a.setDate(a.getDate()-((a.getDay()+6)%7));const b=new Date(a);b.setDate(b.getDate()+6);big='이번 주';sub=`${a.getMonth()+1}월 ${a.getDate()}일 – ${b.getMonth()+1}월 ${b.getDate()}일`}
+ else if(k==='month'){const f=new Date(T.getFullYear(),T.getMonth()+(J7.moff||0),1);big=`${f.getMonth()+1}월`;sub=`${f.getFullYear()}년`}
+ else big=`${T.getFullYear()}년`;
+ return `<div class="tr-on-head tr-per" data-per="${k}"><button class="tr-pill" tabindex="-1" aria-hidden="true" disabled><i></i>.</button>
+  <div class="tr-hrs per"><b>${big}</b>${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry())}</div><p class="tr-sub tr-subrow"><span class="perline">${sub?`<span>${sub}</span><i>·</i>`:''}<span>${hrs}</span></span></p></div>`}
+function onHead(){const ph=perHead();if(ph)return ph;const t=S.train;const el=Math.max(0,Date.now()-t.startMs);const hrs=Math.floor(el/3600000)+1;
  const cs=cellsOf(today0());let bl=0;for(let i=t.start;i<nowSlot();i++)if(!cs[i])bl++;
  const pk=Math.max(1,Math.round((S.every||60)/30)),nx=(Math.floor(nowSlot()/pk)+1)*pk;const next=window.notifOff&&notifOff()?'<button class="tr-noff" data-notifset="1">알림이 꺼져 있어요</button>':(nx<t.until?`다음 기록 ${untilT(nx)}`:'곧 끝나요');
  return `<div class="tr-on-head"><button class="tr-pill" data-train-ask="1"><i></i>${esc(statusText())}</button>
@@ -2696,7 +2751,7 @@ let natLast='';
 function natTop(cur,n){const cnt={};const t=today0();for(let k=0;k<14;k++){const d=new Date(t);d.setDate(d.getDate()-k);cellsOf(d).forEach(e=>{if(!e||e.a)return;const key=e.c+'|'+e.s;cnt[key]=(cnt[key]||0)+1})}
  allButtons().forEach(([c,s])=>{const key=c+'|'+s;cnt[key]=(cnt[key]||0)+.01});
  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k])=>{const[c,s]=k.split('|');return{c,s}}).filter(x=>!(cur&&x.c===cur.c&&x.s===cur.s)).slice(0,n||6)}
-function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active()&&!(window.plLocked&&plLocked());const e=on?curEntry():null;
+function nativeSchedule(){if(!NATIVE)return;const t=S.train,on=active()&&!(window.plLocked&&plLocked())&&!!S.setup;/* a new arrival is asked about notifications at the end of the first-time steps, not before */const e=on?curEntry():null;
  const msg={type:'schedule',on,date:t&&t.date,until:t&&t.until,every:S.every||60,bed:S.bed,wake:S.wake,ask:!!S.hourly,quiet:!!S.quiet,theme:S.theme||'B',
   act:e?actName(e.s):null,cur:e?{c:e.c,s:e.s}:null,buttons:natTop(e),all:natTop(null,16),colors:Object.fromEntries(allButtons().map(([c,x])=>[x,colorOf(c,x)]))};
  const j=JSON.stringify(msg);if(j===natLast)return;natLast=j;try{window.webkit.messageHandlers.haru.postMessage(msg)}catch(_){}}
@@ -2755,7 +2810,7 @@ function frPanelHtml(){if(!J7.frOpen)return '';const f=S.fr,v=J7.frpView||'';let
  const title=v==='find'&&f&&f.id?'친구 찾기':'광장';
  const left=v==='find'&&f&&f.id?BK:'';
  const hide=f&&f.id&&v!=='find'?`<button class="frp-hide${S.frHide?' on':''}" data-frp-hide="1">${S.frHide?'광장으로 나가기':'들어가서 하기'}</button>`:'';
- return `<div class="frp-bg" data-frp-x="1"></div><aside class="frp" role="dialog" aria-label="${title}"><div class="frp-hd">${left}<h3>${title}</h3>${hide}${X}</div><div class="frp-body">${body}</div><div class="frp-ft">${foot}</div></aside>`}
+ return `<div class="frp-bg" data-frp-x="1"></div><div class="frptc"><button class="frpt" data-frp-x="1" aria-label="닫기"><i></i><span>광장</span></button></div><aside class="frp" role="dialog" aria-label="${title}"><div class="frp-hd">${left}<h3>${title}</h3>${hide}${X}</div><div class="frp-body">${body}</div><div class="frp-ft">${foot}</div></aside>`}
 // each invite link carries a secret code from the server: it makes one person a friend right away, for 7 days
 async function frInviteUrl(){const f=S.fr;if(!f)return null;const r=await frApi('invite',{id:f.id,key:f.key});if(!r.ok||!r.token)return null;const q='?f='+encodeURIComponent(f.id)+'&k='+r.token;
  return /^https?:/.test(location.protocol)&&!/app\.test/.test(location.host)?location.origin+location.pathname+q:'https://jinyoup00.github.io/haru-trainer/'+q}
@@ -2804,7 +2859,11 @@ async function frpAct(t){J7.frpMsg='';
 document.addEventListener('click',e=>{const row=e.target.closest&&e.target.closest('.frp-row[data-frp-row]');if(!row||e.target.closest('button'))return;const v=row.dataset.frpRow;J7.frpSel=J7.frpSel===v?null:v;J7.frpDel=null;frPanel()},true);
 function frPanel(){if(J7.frDrag)return;let el=document.getElementById('frpanel');if(!el){el=document.createElement('div');el.id='frpanel';app.appendChild(el)}
  // refreshing an open panel must not replay the slide-in (it looked like a bounce every 15s)
- const old=el.querySelector('.frp'),top=old?old.scrollTop:0;el.classList.toggle('still',!!old);el.innerHTML=frPanelHtml();const nw=el.querySelector('.frp');if(nw&&top)nw.scrollTop=top}
+ const old=el.querySelector('.frp'),top=old?old.scrollTop:0;el.classList.toggle('still',!!old);if(!old&&J7.frOpen){const t=document.querySelector('#v7in .frtab');const r=t&&t.getBoundingClientRect();J7.frTabY=r&&r.height?r.top-app.getBoundingClientRect().top:null}
+ el.innerHTML=frPanelHtml();const nw=el.querySelector('.frp');if(nw&&top)nw.scrollTop=top;
+ const tc=el.querySelector('.frptc');el.classList.toggle('hastab',!!tc&&J7.frTabY!=null);if(tc){if(J7.frTabY==null)tc.style.display='none';else tc.style.top=J7.frTabY+'px'}
+ // the 빼꼼 젤리 rides on the panel's edge: whatever moves the panel (a finger, the slide in or out) moves it too
+ if(!el._tabObs){el._tabObs=new MutationObserver(ms=>{if(!ms.some(m=>m.target.classList&&m.target.classList.contains('frp')))return;const p=el.querySelector('.frp'),c=el.querySelector('.frptc');if(!p||!c)return;c.style.animation=p.style.animation;c.style.transition=p.style.transition;c.style.transform=p.style.transform});el._tabObs.observe(el,{attributes:true,attributeFilter:['style'],subtree:true})}}
 window.frOpenX=v=>frOpen(v);function frOpen(v){J7.frOpen=v;frPanel();clearInterval(FR.live);if(v){frSync().then(frPanel);FR.live=setInterval(()=>frSync().then(()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.closest('#frpanel'))return;frPanel()}),15e3)}}
 document.addEventListener('scroll',e=>{const pg=e.target;if(!pg||pg.id!=='j7pager')return;const t=document.querySelector('#app .frtab');if(t){const x=Math.min(pg.scrollLeft,40);t.style.transform=x?`translateX(${-x}px)`:'';t.style.opacity=x>30?0:''}},true);
 app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopPropagation();frOpen(false);return}
@@ -2851,6 +2910,67 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-frp-x]')){e.stopProp
   else{p.style.transition='transform .28s cubic-bezier(.3,1.3,.5,1)';p.style.transform='translateX(0)';if(g){g.style.transition='opacity .2s';g.style.opacity='1'}setTimeout(()=>{J7.frDrag=false},290)}};
  document.addEventListener('touchend',fEnd,{passive:true});document.addEventListener('touchcancel',fEnd,{passive:true})})();
 
+// ---- 처음 쓰는 사람 안내 ----
+// 1) 말풍선: one short bubble on a button, one at a time, each shown only once (S.tips). It never blocks a touch: any touch closes it and goes through.
+// 2) 첫 1분 (S.setup not yet true, step in S.ob): 1 try the question card → 2 the first jelly → 3 sleep hours → 4 notifications.
+(function(){
+const app=document.getElementById('app');
+const TIPS=[['jelly','#j7pager .pg:first-child .jar [data-b]','젤리를 누르면 고칠 수 있어요','t'],['plaza','#v7in .frtab','친구 젤리가 지금 뭐 하는지 보여요','r'],['noise','[data-noise]','1분 숨 고르기. 시작 전에 눌러 보세요','t'],['unit','[data-train-cycle]','몇 분마다 물어볼지 바꿔요','t'],['stop','[data-train-end]','오늘 기록을 마무리해요','t'],['cam','[data-cert]','오늘 젤리를 사진에 담아요','t']];
+let cur=null,nextAt=Date.now()+1200,soonT=0,retry=0;
+// the thing the bubble points at must be on screen and not under a card, a sheet or 광장
+function seen(el){if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect();if(!r.width||!r.height)return false;const x=Math.max(1,r.left+r.width/2),y=r.top+Math.min(r.height/2,24);if(y<0||x>innerWidth||y>innerHeight)return false;const top=document.elementFromPoint(x,y);return !!top&&(el.contains(top)||top.contains(el))&&!top.closest('.frp,.frp-bg,.sheet,.shbg')}
+function place(){if(!cur)return;const el=document.querySelector(cur.sel),t=cur.el;if(!el)return;const r=el.getBoundingClientRect(),a=app.getBoundingClientRect(),W=a.width,tw=t.offsetWidth,th=t.offsetHeight,cx=r.left-a.left+r.width/2,ar=t.firstElementChild;let x,y;
+ if(cur.pl==='r'){x=r.right-a.left+12;y=r.top-a.top+Math.min(r.height/2,20)-th/2;ar.style.top=(th/2-7)+'px';ar.style.left=''}
+ else{x=Math.max(10,Math.min(W-tw-10,cx-tw/2));y=cur.pl==='t'?r.top-a.top-th-12:r.bottom-a.top+12;ar.style.left=Math.max(12,Math.min(tw-26,cx-x-7))+'px';ar.style.top=''}
+ t.style.left=x+'px';t.style.top=y+'px'}
+function show(key,sel,text,pl,o){kill();const el=document.querySelector(sel);if(!seen(el))return false;const t=document.createElement('div');t.className='cm '+pl;t.setAttribute('role','status');t.dataset.tip=key;t.innerHTML='<i></i>';t.appendChild(document.createTextNode(window.haruT?haruT(text):text));app.appendChild(t);
+ cur=Object.assign({key,sel,pl,el:t,at:Date.now()},o||{});if(cur.block){const c=document.createElement('div');c.className='cmcatch';app.appendChild(c);cur.catch=c}place();return true}
+function kill(){if(!cur)return;const t=cur.el,c=cur.catch;cur=null;t.classList.add('out');setTimeout(()=>t.remove(),200);if(c)setTimeout(()=>c.remove(),450)}
+function done(){if(!cur)return;const c=cur;if(!c.ob){S.tips=S.tips||{};S.tips[c.key]=1;save()}nextAt=Date.now()+30000;kill();if(c.then)c.then()}
+function idle(){return !!S.setup&&view()==='on'&&!J7.sheet&&!J7.sel&&!J7.askOpen&&!J7.frOpen&&!J7.notif&&!J7.gift&&!(J7.spage>0)&&!document.hidden}
+function tryNext(){if(cur){if(cur.block){place();return}if(!seen(document.querySelector(cur.sel))||(!cur.ob&&!idle()))kill();else place();return}
+ if(!idle()||Date.now()<nextAt)return;const s=S.tips||{};for(const [k,sel,text,pl] of TIPS){if(s[k])continue;if(show(k,sel,text,pl))return}
+ if(retry++<5&&TIPS.some(([k])=>!s[k]))soon(1200)/* the button may still be sliding into place */}
+function soon(ms){clearTimeout(soonT);soonT=setTimeout(tryNext,ms||350)}
+// any touch closes the bubble (after it has been up long enough to be read) and still does what it was meant to do
+document.addEventListener('pointerdown',()=>{if(cur&&!cur.sticky&&Date.now()-cur.at>600)done()},true);
+document.addEventListener('visibilitychange',()=>soon(600));addEventListener('resize',()=>soon(200));
+setInterval(()=>{if(!cur&&S.setup)tryNext()},5000);
+
+// ---- 첫 1분 ----
+const hasJelly=()=>document.querySelector('#j7pager .pg:first-child .jar [data-b]');
+function obAsk(){if(S.setup||S.ob!==1||J7.sheet)return;J7.obAsk=true;J7.notifSrc='manual';J7.notif='open';renderNotif();setTimeout(()=>{if(S.ob===1&&J7.notif==='open')show('ob1','#notif .nchips','지금 하는 걸 하나 눌러 보세요','b',{ob:1,sticky:1})},450)}
+function obJelly(n){if(S.setup||S.ob!==2)return;n=n||0;if(hasJelly()&&show('ob2','#j7pager .pg:first-child .jar [data-b]','첫 젤리! 이렇게 하루가 쌓여요','t',{ob:1,block:1,then:()=>setTimeout(()=>obGo(3),250)}))return;if(n>5){obGo(3);return}setTimeout(()=>obJelly(n+1),400)}
+function obGo(n){if(S.setup)return;S.ob=n;save();J7.obAsk=false;kill();if(n>=3){if(J7.notif==='open'){J7.notif=null;_rn()}J7.sheet=true;renderSheet()}}
+function obStart(){if(S.setup)return;if(!S.ob)S.ob=1;
+ if(S.ob<=2){if(!active()){const now=nowSlot();S.train={date:dk(new Date()),start:now,startMs:Date.now(),until:S.bed>now?S.bed:48};J7.scope='day';J7.spage=0;J7.off=0;J7.lastView='on'}save();render();if(S.ob===1)setTimeout(obAsk,500);else setTimeout(obJelly,500)}
+ else{J7.sheet=true;renderSheet()}}
+function obNotif(){if(NATIVE)return !!S.hourly;J7.obProbe=true;try{return sheetHtml().indexOf('data-push="on"')>=0}catch(_){return false}finally{J7.obProbe=false}}
+function obDone(){S.setup=true;delete S.ob;const now=nowSlot();if(S.train&&active()&&S.bed>now)S.train.until=S.bed;save();try{sync()}catch(_){}J7.sheet=false;renderSheet();rerender();nextAt=Date.now()+20000;setTimeout(tick,600)}
+const _sh=sheetHtml;
+sheetHtml=function(){if(S.setup||J7.sheet!==true||J7.obProbe)return _sh().replace('<div class="sgrp srow2"><button class="ghost" data-testask="1">','<button class="ghost" data-tipsagain="1">안내 다시 보기</button><div class="sgrp srow2"><button class="ghost" data-testask="1">');if(!(S.ob>=3))S.ob=3;
+ if(S.ob===4){const e=curEntry();return `<div class="shbg"></div><div class="sheet obsh" role="dialog" aria-label="휴대폰 알림"><h3>가끔 살짝 물어봐도 될까요?</h3><p class="sub">알림으로 물어보면, 답만 누르면 끝이에요.</p>
+  <div class="obnote"><i></i><div><small><span>하루젤리</span> · <span>지금</span></small><b>${e?`아직 ${esc(actName(e.s))} 중이에요?`:'지금 뭐 해요?'}</b></div></div>
+  <button class="pri" data-ob-done="1"${NATIVE?'':' data-push="on"'}>알림 켜기</button>${NATIVE?'':'<button class="oblater" data-ob-done="1">나중에</button>'}</div>`}
+ return `<div class="shbg"></div><div class="sheet obsh" role="dialog" aria-label="잠자는 시간"><h3>언제 자고 일어나요?</h3><p class="sub">자는 동안엔 묻지 않아요.</p>
+  <div class="srow ob"><label for="bed">잠드는 시간</label><select id="bed">${timeOpts(S.bed)}</select></div>
+  <div class="srow ob"><label for="wake">일어나는 시간</label><select id="wake">${timeOpts(S.wake)}</select></div>
+  <button class="pri" data-ob-next="1">다음</button></div>`};
+app.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-tipsagain]')){e.stopPropagation();S.tips={};save();J7.sheet=false;J7.spage=0;J7.page=0;renderSheet();rerender();nextAt=0;soon(500);return}
+ const b=e.target.closest&&e.target.closest('[data-ob-next],[data-ob-done]');if(!b||S.setup)return;
+ if(b.dataset.obNext){e.stopPropagation();if(obNotif()){S.ob=4;save();J7._shk=null;renderSheet()}else obDone();return}
+ obDone()},true);// 「알림 켜기」 also carries data-push="on": the phone's own question comes up right after
+const _rn=renderNotif;
+renderNotif=function(){_rn();if(!S.setup&&S.ob===1&&J7.obAsk){if(J7.notif==='done'){J7.obAsk=false;S.ob=2;save();kill();setTimeout(obJelly,500)}else if(!J7.notif)obGo(3);else if(cur)requestAnimationFrame(place)}soon()};
+const _r=render;render=function(){_r();retry=0;soon()};
+const _rs=renderSheet;renderSheet=function(){_rs();soon(60)};
+const _gh=window.haruGiftHint;if(_gh)window.haruGiftHint=()=>{const r=_gh();if(r&&!S.setup){J7.obAsk=false;kill();if(J7.notif){J7.notif=null;_rn()}}return r};
+// if a first-time step was left half way (the app was closed, a gift sheet came in between), pick it up again
+setInterval(()=>{if(S.setup||J7.sheet||cur||document.hidden)return;if(S.ob>=3||!active()){obStart();return}if(S.ob===1&&!J7.notif)obAsk();else if(S.ob===2&&J7.notif!=='done')obJelly()},4000);
+window.haruTips={cur:()=>cur&&cur.key,again(){S.tips={};save();nextAt=0;soon(200)}};
+if(!S.setup)obStart();else soon(1500);
+})();
+
 })();
 
 /* how long the current activity has been going, from where its jelly run starts */
@@ -2858,7 +2978,7 @@ function curRunHtml(hrs){const t=S.train,cs=cellsOf(today0()),now=nowSlot();let 
  const st=today0().getTime()+a*1800000;const min=Math.max(0,Math.floor((Date.now()-st)/60000));if(min<60)return `<b>${Math.max(1,min)}</b><span>분째</span>`;const h=Math.floor(min/60),m=min%60>=30?30:0;return `<b>${h}</b><span>시간${m?' 30분':''}째</span>`}
 
 /* the screen is only redrawn every 30 minutes, so the "N분째" counter is refreshed here on every tick */
-function runTick(){const h=document.querySelector('.tr-hrs'),t=S.train;if(!h||!t)return;const html=curRunHtml(Math.floor(Math.max(0,Date.now()-t.startMs)/3600000)+1);if(h.dataset.run===html)return;
+function runTick(){const h=document.querySelector('.tr-hrs'),t=S.train;if(!h||!t||h.classList.contains('per'))return;const html=curRunHtml(Math.floor(Math.max(0,Date.now()-t.startMs)/3600000)+1);if(h.dataset.run===html)return;
  const d=document.createElement('div');d.innerHTML=html;const b=h.querySelector(':scope>b'),sp=h.querySelector(':scope>span');if(!b||!sp)return;h.dataset.run=html;b.textContent=d.querySelector('b').textContent;sp.textContent=d.querySelector('span').textContent}
 
 // ---- 7일째 선물: every 7 logged days, a gift box opens into a jelly report of the week ----
@@ -3091,6 +3211,8 @@ input,textarea,[contenteditable],[contenteditable] *,#app input,#app textarea,#a
 #app.thD .j7.past{background:rgba(211,194,171,.55)!important;outline:1.6px dashed rgba(21,21,21,.45);outline-offset:-2px}
 #app.thD .dots i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
 #app.thD .dots .on i{background:var(--ink)}
+#app.thD .sdots.named button.on{background:none;box-shadow:inset 0 0 0 2px var(--ink);border-radius:14px 11px 15px 10px/11px 15px 10px 14px}
+#app.thD .sdots.named button b{font-size:15px;color:var(--tmut)}#app.thD .sdots.named button.on b{color:var(--ink)}
 #app.thD .keys7 i{background:var(--jc)!important;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:4px 3px 4px 3px}
 /* windows that sit on top: lighter paper so they stand apart */
 #app.thD :is(.sheet,.nt,.ask:not(.chg):not(.memo)){background:#f9f6ef url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 390 844%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22m%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.011 0.016%22 numOctaves=%224%22 seed=%2212%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0.28 -0.118%22/%3E%3C/filter%3E%3Cfilter id=%22l%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.02 0.013%22 numOctaves=%223%22 seed=%2219%22/%3E%3CfeColorMatrix values=%220 0 0 0 1  0 0 0 0 1  0 0 0 0 0.98  0 0 0 0.7 -0.33%22/%3E%3C/filter%3E%3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%222%22 seed=%2215%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.3  0 0 0 0 0.24  0 0 0 0 0.16  0.12 0.12 0.12 0 -0.15%22/%3E%3C/filter%3E%3Crect width=%22390%22 height=%22844%22 fill=%22%23f9f6ef%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23m)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23l)%22/%3E%3Crect width=%22390%22 height=%22844%22 filter=%22url(%23g)%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;color:var(--ink)!important;box-shadow:inset 0 0 0 2.2px var(--ink),4px 6px 0 rgba(58,47,32,.12)!important}
@@ -3167,9 +3289,13 @@ body:has(#app.thD) :is(.gift,#nzPick,#frtoast),body:has(#app.thD) :is(.gift,#nzP
 #app.thD .j7 .selpart{box-shadow:inset 0 0 0 2.6px #fff!important;background:rgba(255,255,255,.14)}
 /* 광장: friend jellies */
 #app.thD .frtab span{font:700 15px/1 var(--sans);letter-spacing:0;color:var(--ink)}
+#app.thD .frpt span{font:700 15px/1 var(--sans);letter-spacing:0;color:var(--ink)}
 #app.thD .frtab{height:86px}
+#app.thD .frpt{height:86px}
 #app.thD .frtab i{left:-24px;background:#7CC3DA;box-shadow:none;border:2px solid var(--ink);filter:url(#inkwob)}
+#app.thD .frpt i{left:-24px;background:#7CC3DA;box-shadow:none;border:2px solid var(--ink);filter:url(#inkwob)}
 #app.thD .frtab i:before{left:26px;background:var(--ink);box-shadow:8px 0 0 var(--ink)}
+#app.thD .frpt i:before{left:26px;background:var(--ink);box-shadow:8px 0 0 var(--ink)}
 #app.thD .frp-plaza{background:transparent!important;box-shadow:inset 0 0 0 2px var(--ink);filter:url(#inkwob)}
 #app.thD .frp-plaza:after{background:transparent;border-top:2px solid var(--ink)}
 #app.thD .frp-plaza i{background:var(--c)!important;box-shadow:inset 0 0 0 2px var(--ink)}

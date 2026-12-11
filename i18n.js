@@ -81,6 +81,23 @@
     '이전': ['Previous', '前へ', '上一页', 'Anterior', 'Précédent'],
     '다음': ['Next', '次へ', '下一页', 'Siguiente', 'Suivant'],
     '이번 주': ['This week', '今週', '本周', 'Esta semana', 'Cette semaine'],
+    // 처음 쓰는 사람 안내: 말풍선 and the first minute
+    '젤리를 누르면 고칠 수 있어요': ['Tap a jelly to change it', 'ゼリーをタップすると直せます', '点一下果冻就能修改', 'Toca una gelatina para cambiarla', 'Touchez une gelée pour la modifier'],
+    '친구 젤리가 지금 뭐 하는지 보여요': ['See what your friends’ jellies are up to', '友だちのゼリーが今なにをしているか見られます', '看看朋友的果冻现在在做什么', 'Mira qué hacen las gelatinas de tus amigos', 'Voyez ce que font les gelées de vos amis'],
+    '1분 숨 고르기. 시작 전에 눌러 보세요': ['A one-minute breather. Tap before you start', '1分ひと呼吸。始める前に押してみて', '一分钟深呼吸。开始前点一下', 'Un minuto para respirar. Tócalo antes de empezar', 'Une minute pour souffler. Touchez avant de commencer'],
+    '몇 분마다 물어볼지 바꿔요': ['Change how often it asks', 'たずねる間隔を変えます', '更改多久问一次', 'Cambia cada cuánto pregunta', 'Changez la fréquence des questions'],
+    '오늘 기록을 마무리해요': ['Wrap up today’s log', '今日の記録を終わります', '结束今天的记录', 'Termina el registro de hoy', 'Terminez la journée'],
+    '오늘 젤리를 사진에 담아요': ['Put today’s jellies in a photo', '今日のゼリーを写真に残します', '把今天的果冻放进照片', 'Pon las gelatinas de hoy en una foto', 'Mettez vos gelées du jour en photo'],
+    '지금 하는 걸 하나 눌러 보세요': ['Tap what you’re doing now', '今していることを1つ押してみて', '点一下你现在在做的事', 'Toca lo que estás haciendo', 'Touchez ce que vous faites'],
+    '첫 젤리! 이렇게 하루가 쌓여요': ['First jelly! This is how your day stacks up', 'はじめてのゼリー！こうして1日が積もります', '第一块果冻！一天就这样堆起来', '¡Primera gelatina! Así se apila tu día', 'Première gelée ! Votre journée s’empile ainsi'],
+    '언제 자고 일어나요?': ['When do you sleep and wake up?', 'いつ寝て、いつ起きますか？', '你几点睡、几点起？', '¿Cuándo duermes y te despiertas?', 'Quand dormez-vous ?'],
+    '자는 동안엔 묻지 않아요.': ['No questions while you sleep.', '寝ている間はたずねません。', '睡觉时不会问你。', 'No preguntamos mientras duermes.', 'Aucune question pendant votre sommeil.'],
+    '가끔 살짝 물어봐도 될까요?': ['May we ask you now and then?', 'ときどき、そっと聞いてもいいですか？', '可以偶尔轻轻问你一下吗？', '¿Podemos preguntarte de vez en cuando?', 'On peut vous demander de temps en temps ?'],
+    '알림으로 물어보면, 답만 누르면 끝이에요.': ['We ask with a notification. Just tap your answer.', '通知でたずねます。答えを押すだけです。', '我们用通知来问，点一下回答就好。', 'Preguntamos con una notificación. Solo toca tu respuesta.', 'On vous demande par notification. Touchez juste la réponse.'],
+    '알림 켜기': ['Turn on notifications', '通知をオンにする', '开启通知', 'Activar notificaciones', 'Activer les notifications'],
+    '안내 다시 보기': ['Show the tips again', 'ヒントをもう一度見る', '再看一遍提示', 'Ver los consejos otra vez', 'Revoir les astuces'],
+    '나중에': ['Later', 'あとで', '以后再说', 'Más tarde', 'Plus tard'],
+    '잠자는 시간': ['Sleep hours', '寝る時間', '睡觉时间', 'Horas de sueño', 'Sommeil'],
     '한 일': ['What I did', 'やったこと', '做了什么', 'Lo que hice', "Ce que j'ai fait"],
     '자정': ['Midnight', '0:00', '午夜', 'Medianoche', 'Minuit'],
     '칸 채우기': ['Fill this slot', 'をうめる', '填这一格', 'Llenar', 'Remplir'],
@@ -446,6 +463,7 @@
   function ing(ko) { return ING[ko] || ('on ' + A(ko)); }
 
   var P = [
+    [/^(\d+\.\d+)시간$/, function (m) { return m[1] + [' h', '時間', '小时', ' h', ' h'][L]; }],
     [/^(\d+)월 (\d+)일 (.)(?:요일)?$/, function (m) { return mdw(m[1], m[2], m[3]); }],
     [/^(\d+)월 (\d+)일$/, function (m) { return md(m[1], m[2]); }],
     [/^(\d+)월 (\d+)일 – (?:(\d+)월 )?(\d+)일$/, function (m) { return md(m[1], m[2]) + ' – ' + (m[3] ? md(m[3], m[4]) : ((lang === 'ja' || lang === 'zh') ? m[4] + '日' : (lang === 'en' ? m[4] : md(m[1], m[4])))); }],
@@ -542,6 +560,7 @@
     if (!s || !HANGUL.test(s)) return s;
     var lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0], core = s.trim();
     if (ctx === 'wd' && core === '일') return lead + ['Sun', '日', '周日', 'dom', 'dim'][L] + tail;
+    if (ctx === 'tab' && core === '월') return lead + D['달'][L] + tail; // the page strip: 월 is the month page there, not Monday
     var hit = cache[core];
     if (hit === undefined) {
       hit = D[core] ? D[core][L] : null;
@@ -553,7 +572,7 @@
   window.haruT = function (s) { return T(s); };
 
   var ATTRS = ['placeholder', 'aria-label', 'title'];
-  function ctxOf(el) { return el && el.closest && el.closest('.sjl, .mh') ? 'wd' : ''; }
+  function ctxOf(el) { return el && el.closest ? (el.closest('.sjl, .mh') ? 'wd' : el.closest('.sdots') ? 'tab' : '') : ''; }
   function doText(n) {
     var p = n.parentNode; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'TEXTAREA') return;
     var v = n.nodeValue; if (!HANGUL.test(v)) return;

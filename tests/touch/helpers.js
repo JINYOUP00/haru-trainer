@@ -41,9 +41,11 @@ function seedDays() {
 const ASKED = { [`${TODAY}@15`]: 1, [`${TODAY}@p1-30`]: 1, [`${TODAY}@p4-7`]: 1 };
 // the day was started at 7:00 and runs until 23:00 → the app opens on the 하루 (jelly wall) screen
 const TRAIN = { date: TODAY, start: 14, startMs: new Date('2026-12-06T07:00:00+09:00').getTime(), until: 46 };
+// someone who has already seen every first-time 말풍선 (the bubbles have their own checks in 13-guide.spec.js)
+const TIPS_SEEN = { jelly: 1, plaza: 1, noise: 1, unit: 1, stop: 1, cam: 1 };
 function seedState(extra) {
   return Object.assign(
-    { v: 1, since: '2026-11-20', days: seedDays(), bed: 46, wake: 14, hourly: true, custom: [], asked: ASKED, setup: true, moodV: 2, history: [], train: TRAIN, gifts: { 7: 1, 14: 1, 21: 1 } },
+    { v: 1, since: '2026-11-20', days: seedDays(), bed: 46, wake: 14, hourly: true, custom: [], asked: ASKED, setup: true, moodV: 2, history: [], train: TRAIN, gifts: { 7: 1, 14: 1, 21: 1 }, tips: TIPS_SEEN },
     extra || {}
   );
 }
@@ -211,7 +213,7 @@ const filled = (page, b) => page.locator(`#j7pager .pg:first-child .jar [data-b=
 const empty = (page, e) => page.locator(`#j7pager .pg:first-child .jar [data-e="${e}"]`);
 // the point over the k-th 30-min part of a jelly that spans n parts
 async function partPoint(loc, k, n) { const c = await center(loc); return { x: c.box.x + (c.box.width * (k + 0.5)) / n, y: c.y }; }
-const PAGES = ['하루', '채운 시간', '주', '달', '년'];
+const PAGES = ['하루', '채운 시간', '주', '월', '년'];
 async function expectPage(page, ix) {
   await expect.poll(async () => { const s = await state(page); return [Math.round(s.scroll / s.width), s.page]; }, { message: `${PAGES[ix]} 화면이어야 해요` }).toEqual([ix, ix]);
 }
