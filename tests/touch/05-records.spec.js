@@ -44,7 +44,7 @@ test('막대 그래프 화면은 아래로 끌어내리면 닫혀요', { tag: '@
   await pullDown(app);
   expect((await state(app)).view, '아래로 끌면 돌아가야 해요').toBeNull();
   await expect(app.locator('[data-train-back]')).toHaveCount(0);
-  await expect(app.locator('[data-train-ask]'), '하루젤리 첫 화면으로 돌아와야 해요').toBeVisible();
+  await expect(app.locator('.tr-on-head .tr-hrs > b'), '하루젤리 주 화면으로 돌아와야 해요').toHaveText('이번 주'); // the 주 page now shows its period, not today's status
 });
 
 test('조금만 끌어내리면 닫히지 않고 제자리로 돌아와요', { tag: '@native-scroll' }, async ({ app }) => {

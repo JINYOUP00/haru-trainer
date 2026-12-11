@@ -115,17 +115,21 @@ test('메모 목록이 열리고 닫혀요', async ({ app }) => {
   await expect(sheet).toHaveCount(0);
 });
 
-test('처음 켠 사람: 잠자는 시간을 정하고 시작하면 켜기 화면이 나와요', async ({ page }) => {
+test('처음 켠 사람: 질문 카드에 답하고 잠자는 시간을 정하면 하루 화면이 나와요', async ({ page }) => {
+  // the first-time steps are checked one by one in 13-guide.spec.js; this is the whole way through
   const errors = await openApp(page, { state: null });
+  await page.clock.runFor(1500);
+  await tap(page, page.locator('#notif .nchips button').first());
+  await page.clock.runFor(1200);
+  await tapAt(page, 200, 500);
+  await page.clock.runFor(800);
   const sheet = page.locator('#sheet .sheet');
-  await expect(sheet).toContainText('잠자는 시간');
+  await expect(sheet).toContainText('잠드는 시간');
   await page.waitForTimeout(400);
-  await tap(page, page.locator('#sheet button', { hasText: '시작하기' }));
+  await tap(page, page.locator('#sheet button', { hasText: '다음' }));
   await expect(sheet).toHaveCount(0);
-  await expect(page.locator('[data-train-on]')).toBeVisible();
-  await tap(page, '[data-train-on]');
   await expect(page.locator('[data-train-ask]')).toBeVisible();
-  await expect(page.locator('#j7pager .jar .j7.now')).toBeVisible();
+  await expect(page.locator('#j7pager .jar [data-b]').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 
