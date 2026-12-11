@@ -95,6 +95,28 @@
     '가끔 살짝 물어봐도 될까요?': ['May we ask you now and then?', 'ときどき、そっと聞いてもいいですか？', '可以偶尔轻轻问你一下吗？', '¿Podemos preguntarte de vez en cuando?', 'On peut vous demander de temps en temps ?'],
     '알림으로 물어보면, 답만 누르면 끝이에요.': ['We ask with a notification. Just tap your answer.', '通知でたずねます。答えを押すだけです。', '我们用通知来问，点一下回答就好。', 'Preguntamos con una notificación. Solo toca tu respuesta.', 'On vous demande par notification. Touchez juste la réponse.'],
     '알림 켜기': ['Turn on notifications', '通知をオンにする', '开启通知', 'Activar notificaciones', 'Activer les notifications'],
+    // cheers, the day's own line, tomorrow's jelly, recommend
+    '꾸준함이 쌓였어요. 정말 단단해요.': ['Steady work adds up. Really solid.', 'コツコツが積み重なりました。たのもしいです。', '坚持一点点累积起来了，真扎实。', 'La constancia se nota. Muy sólido.', 'La régularité paie. Du solide.'],
+    '조금씩 자라고 있어요. 멋져요!': ['You’re growing bit by bit. Lovely!', '少しずつ成長しています。すてき！', '你在一点点成长，真棒！', 'Vas creciendo poco a poco. ¡Genial!', 'Vous grandissez petit à petit. Bravo !'],
+    '몸이 고마워할 거예요. 잘하고 있어요!': ['Your body will thank you. Keep it up!', '体がよろこんでいます。その調子！', '身体会感谢你的，做得好！', 'Tu cuerpo te lo agradece. ¡Vas bien!', 'Votre corps vous dit merci. Continuez !'],
+    '함께한 시간이 이만큼 쌓였어요.': ['This much time together.', 'いっしょに過ごした時間がこんなに。', '在一起的时间已经这么多了。', 'Todo este tiempo juntos.', 'Tout ce temps passé ensemble.'],
+    '즐거운 시간도 소중한 젤리예요.': ['Fun time is a precious jelly too.', '楽しい時間も大切なゼリーです。', '开心的时间也是珍贵的果冻。', 'El tiempo divertido también cuenta.', 'Les bons moments comptent aussi.'],
+    '하루를 돌본 시간이에요. 큰일 했어요.': ['Time spent caring for your days. That matters.', '毎日をととのえた時間です。おつかれさま。', '这是照顾生活的时间，很了不起。', 'Tiempo cuidando tu día a día. Eso vale mucho.', 'Du temps pour prendre soin du quotidien. Ça compte.'],
+    '사흘째 이어가고 있어요. 좋은 출발이에요!': ['Three days running. A great start!', '3日つづいています。いいスタート！', '已经连续三天了，好的开始！', 'Tres días seguidos. ¡Buen comienzo!', 'Trois jours d’affilée. Beau départ !'],
+    '일주일을 꼬박 채웠어요. 대단해요!': ['A whole week, every day. Amazing!', '1週間まるごと続きました。すごい！', '整整坚持了一周，了不起！', 'Una semana entera. ¡Increíble!', 'Une semaine entière. Chapeau !'],
+    '2주째예요. 이제 습관이 됐네요.': ['Two weeks in. It’s a habit now.', '2週間です。もう習慣ですね。', '两周了，已经成为习惯了。', 'Dos semanas. Ya es un hábito.', 'Deux semaines. C’est une habitude.'],
+    '한 달을 채웠어요. 정말 멋져요!': ['A full month. Wonderful!', '1か月続きました。本当にすてき！', '坚持了一个月，真棒！', 'Un mes completo. ¡Maravilloso!', 'Un mois complet. Magnifique !'],
+    '50일이에요. 꾸준함이 빛나요.': ['50 days. Your steadiness shines.', '50日です。コツコツが光っています。', '50天了，坚持在发光。', '50 días. Tu constancia brilla.', '50 jours. Votre régularité brille.'],
+    '100일이에요. 진심으로 축하해요!': ['100 days. Congratulations!', '100日です。おめでとうございます！', '100天了，衷心祝贺！', '100 días. ¡Felicidades!', '100 jours. Félicitations !'],
+    '200일이에요. 정말 대단해요!': ['200 days. Truly amazing!', '200日です。本当にすごい！', '200天了，真了不起！', '200 días. ¡Increíble de verdad!', '200 jours. Vraiment impressionnant !'],
+    '1년을 채웠어요. 진심으로 축하해요!': ['A full year. Congratulations!', '1年続きました。おめでとうございます！', '坚持了一整年，衷心祝贺！', 'Un año entero. ¡Felicidades!', 'Une année entière. Félicitations !'],
+    '고른 젤리를 채웠어요. 멋져요!': ['You filled the jelly you picked. Nice!', '選んだゼリーを積みました。すてき！', '你选的果冻填上了，真棒！', 'Llenaste la gelatina que elegiste. ¡Genial!', 'Vous avez rempli la gelée choisie. Bravo !'],
+    '오늘의 젤리': ['Today’s jelly', '今日のゼリー', '今天的果冻', 'Gelatina de hoy', 'Gelée du jour'],
+    '내일 더 채우고 싶은 젤리': ['A jelly to fill more tomorrow', '明日もっと積みたいゼリー', '明天想多填一点的果冻', 'Una gelatina para llenar más mañana', 'Une gelée à remplir davantage demain'],
+    '친구에게 추천하기': ['Tell a friend', '友だちにすすめる', '推荐给朋友', 'Recomendar a un amigo', 'Recommander à un ami'],
+    '추천 링크를 복사했어요': ['Link copied', 'リンクをコピーしました', '已复制链接', 'Enlace copiado', 'Lien copié'],
+    '링크를 복사하지 못했어요': ['Couldn’t copy the link', 'リンクをコピーできませんでした', '无法复制链接', 'No se pudo copiar el enlace', 'Impossible de copier le lien'],
+    '하루를 기록하는 가장 간단한 방법, 하루젤리. 같이 써 봐요!': ['Haru Jelly: the simplest way to log your day. Try it with me!', '一日を記録するいちばんかんたんな方法、ハルゼリー。いっしょに使おう！', '哈鲁果冻：记录一天最简单的方法。一起用吧！', 'Haru Jelly: la forma más simple de registrar tu día. ¡Pruébala conmigo!', 'Haru Jelly : la façon la plus simple de noter sa journée. Essayons ensemble !'],
     '안내 다시 보기': ['Show the tips again', 'ヒントをもう一度見る', '再看一遍提示', 'Ver los consejos otra vez', 'Revoir les astuces'],
     '나중에': ['Later', 'あとで', '以后再说', 'Más tarde', 'Plus tard'],
     '잠자는 시간': ['Sleep hours', '寝る時間', '睡觉时间', 'Horas de sueño', 'Sommeil'],
@@ -463,6 +485,11 @@
   function ing(ko) { return ING[ko] || ('on ' + A(ko)); }
 
   var P = [
+    [/^(\d+)일 연속$/, function (m) { return [m[1] + ' days in a row', m[1] + '日連続', '连续' + m[1] + '天', m[1] + ' días seguidos', m[1] + ' jours d’affilée'][L]; }],
+    [/^고른 젤리 「(.+)」[을를] (\d+(?:\.\d+)?)시간 채웠어요\. 마음먹은 대로 했네요!$/, function (m) { var a = A(m[1]), h = m[2]; return ['You filled ' + h + ' h of ' + a + ', the jelly you picked. Just as you meant to!', '選んだ「' + a + '」を' + h + '時間積みました。決めたとおりですね！', '你选的「' + a + '」填了' + h + '小时，说到做到！', 'Llenaste ' + h + ' h de ' + a + ', la gelatina que elegiste. ¡Tal como querías!', h + ' h de ' + a + ', la gelée choisie. Comme prévu !'][L]; }],
+    [/^평소보다 「(.+)」[을를] (\d+(?:\.\d+)?)시간 더 했어요\. 멋져요!$/, function (m) { var a = A(m[1]), h = m[2]; return [h + ' h more ' + a + ' than usual. Nice!', 'いつもより「' + a + '」が' + h + '時間多めでした。すてき！', '「' + a + '」比平时多了' + h + '小时，真棒！', h + ' h más de ' + a + ' que de costumbre. ¡Genial!', h + ' h de ' + a + ' en plus que d’habitude. Bravo !'][L]; }],
+    [/^평소보다 (\d+(?:\.\d+)?)시간 더 채웠어요\. 알찬 하루였어요\.$/, function (m) { var h = m[1]; return [h + ' h more than usual. A full day.', 'いつもより' + h + '時間多く積みました。充実した一日でした。', '比平时多填了' + h + '小时，充实的一天。', h + ' h más que de costumbre. Un día completo.', h + ' h de plus que d’habitude. Une journée bien remplie.'][L]; }],
+    [/^지난번보다 「(.+)」[이가] (.+) 늘었어요$/, function (m) { var a = A(m[1]), d = T(m[2]); return [a + ' is up ' + d + ' from last time', '前回より「' + a + '」が' + d + '増えました', '「' + a + '」比上次多了' + d, a + ' subió ' + d + ' respecto a la vez anterior', a + ' : ' + d + ' de plus que la dernière fois'][L]; }],
     [/^(\d+\.\d+)시간$/, function (m) { return m[1] + [' h', '時間', '小时', ' h', ' h'][L]; }],
     [/^(\d+)월 (\d+)일 (.)(?:요일)?$/, function (m) { return mdw(m[1], m[2], m[3]); }],
     [/^(\d+)월 (\d+)일$/, function (m) { return md(m[1], m[2]); }],
@@ -490,7 +517,7 @@
     [/^(.+) · 오늘 마무리$/, function (m) { return A(m[1]) + ' · ' + ["Today's wrap-up", '今日のまとめ', '今日总结', 'Resumen del día', 'Bilan du jour'][L]; }],
     [/^(.+) (\d+(?:\.\d+)?)시간, 잘했어요!$/, function (m) { var a = A(m[1]); return [m[2] + 'h of ' + a + '. Well done!', a + ' ' + m[2] + '時間、よくできました！', a + ' ' + m[2] + '小时，做得好！', a + ': ' + m[2] + ' h. ¡Bien hecho!', a + ' : ' + m[2] + ' h. Bravo !'][L]; }],
     [/^([\s\S]*?) ?(\S+)부터 (\S+)까지 (.+)에 가장 길게 몰입했어요\.$/, function (m) {
-      var a = A(m[4]), pre = m[1] ? tr(m[1]) + ' ' : '';
+      var a = A(m[4]), pre = m[1] ? T(m[1]) + ' ' : '';
       return pre + ['Your longest focus was ' + a + ', ' + m[2] + '–' + m[3] + '.', m[2] + '〜' + m[3] + 'の' + a + 'にいちばん長く集中しました。', m[2] + '到' + m[3] + '专注' + a + '最久。', 'Tu mayor enfoque: ' + a + ', de ' + m[2] + ' a ' + m[3] + '.', 'Votre plus long focus : ' + a + ', de ' + m[2] + ' à ' + m[3] + '.'][L];
     }],
     [/^(.+) (\d+(?:\.\d+)?)시간$/, function (m) { return A(m[1]) + ' ' + m[2] + tr('시간'); }],
