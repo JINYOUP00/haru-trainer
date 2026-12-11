@@ -19,6 +19,6 @@ It taps, long-presses and swipes through the app on a phone-sized touch screen (
 
 Push to `main` (the person's approval is needed). The GitHub Action 「손가락 동작 점검」 runs the same check and, only when it passes, moves `gh-pages` to that commit, which is what makes the change live. If the check fails there, the live app stays as it was. Do not push to `gh-pages` yourself unless the Action is unavailable and the check passed locally.
 
-The Action also runs the same checks in Safari's engine (job 「사파리 방식 점검」, WebKit is not installed in cloud sessions, so read that job's result after pushing your branch); the deploy waits for both. Every morning at 07:00 KST the Action 「실제 앱 아침 점검」 (`tests/live`) walks the live app and the real server.
+The Action also runs the same checks in Safari's engine (job 「사파리 방식 점검」, WebKit is not installed in cloud sessions, so read that job's result after pushing your branch); the deploy waits for both. Every morning at about 06:17 KST the Action 「실제 앱 아침 점검」 (`tests/live`) walks the live app and the real server.
 
 Details of the checks: `tests/touch/README.md`.
