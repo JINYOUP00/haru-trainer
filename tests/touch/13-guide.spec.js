@@ -1,5 +1,5 @@
 // 처음 쓰는 사람 안내: 주 · 월 · 년 화면 표시, 아래 이름줄, 광장 빼꼼 젤리, 한 번만 나오는 말풍선, 첫 1분
-const { test, expect, state, expectPage, swipePage } = require('./helpers');
+const { test, expect, state, expectPage } = require('./helpers');
 const H = require('./helpers');
 const { tap, tapAt, settle, seedState, openApp } = H;
 
@@ -29,9 +29,7 @@ test.describe('주 · 월 · 년 화면 표시', () => {
   test('아래 이름줄에 다섯 화면 이름이 다 보이고, 지금 화면만 표시돼요', async ({ app }) => {
     await expect(app.locator('.sdots button')).toHaveText(['하루', '채운 시간', '주', '월', '년']);
     await expect(app.locator('.sdots button.on')).toHaveText('하루');
-    await swipePage(app, 1);
-    await swipePage(app, 1);
-    await expectPage(app, 2);
+    await goPage(app, 2); // by tapping the name (swiping between pages is checked in 04-swipe; Safari's engine cannot scroll by itself here)
     await expect(app.locator('.sdots button.on')).toHaveText('주');
     await expect(app.locator('.tr-hrs > b')).toHaveText('이번 주');
     // the strip fits on a phone screen
