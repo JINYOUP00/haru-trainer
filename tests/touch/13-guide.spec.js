@@ -26,6 +26,18 @@ test.describe('주 · 월 · 년 화면 표시', () => {
     await expect(app.locator('.tr-pill')).toBeVisible();
   });
 
+  test('이름을 눌러 여러 화면을 건너갈 때, 지나가는 화면에서 멈추지 않아요', async ({ app }) => {
+    await goPage(app, 4);
+    await tap(app, '[data-swp="0"]');
+    // a stalled frame half way (on 주) used to count as arriving there
+    const mid = await app.evaluate(() => { const pg = document.getElementById('j7pager'); pg.scrollTo({ left: 2 * pg.clientWidth, behavior: 'instant' }); pg._commit(); return J7.page; });
+    expect(mid, '지나가는 「주」 화면이 도착한 화면이 되면 안 돼요').toBe(4);
+    await app.evaluate(() => { const pg = document.getElementById('j7pager'); pg.scrollTo({ left: 0, behavior: 'instant' }); pg._commit(); });
+    await settle(app, 300);
+    await expectPage(app, 0);
+    await expect(app.locator('.tr-pill')).toBeVisible();
+  });
+
   test('아래 이름줄에 다섯 화면 이름이 다 보이고, 지금 화면만 표시돼요', async ({ app }) => {
     await expect(app.locator('.sdots button')).toHaveText(['하루', '채운 시간', '주', '월', '년']);
     await expect(app.locator('.sdots button.on')).toHaveText('하루');
