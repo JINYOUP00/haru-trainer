@@ -1780,6 +1780,43 @@ button.tr-pill::after,.tr-fill::after{inset:-8px -2px}
 #app .cm.t>i{bottom:-5px}#app .cm.b>i{top:-5px}#app .cm.r>i{left:-5px}
 @keyframes cmIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#app .cm{animation:none}}
+/* ---- 응원 메시지, 내일의 젤리 ---- */
+#app #cheer{position:absolute;left:12px;right:12px;top:10px;z-index:60;display:flex;align-items:center;gap:12px;text-align:left;border:0;padding:12px 16px 12px 12px;border-radius:22px;background:#FFFDF7;color:#253A30;font-family:var(--sans);box-shadow:0 12px 30px -10px rgba(40,30,10,.4);transform:translateY(-150%);opacity:0;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .25s;cursor:pointer}
+#app #cheer.show{transform:none;opacity:1}
+#cheer .ch-j{flex:none;position:relative;width:44px;height:44px;border-radius:15px;background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.8) 0 7%,transparent 8%),linear-gradient(180deg,color-mix(in srgb,var(--jc) 62%,#fff),var(--jc));box-shadow:inset 0 -6px 9px -4px color-mix(in srgb,var(--jc) 55%,#000);animation:chHop .7s ease-in-out 3}
+#cheer .ch-j i{position:absolute;top:17px;width:5px;height:7px;border-radius:3px;background:#253A30}#cheer .ch-j i:nth-child(1){left:13px}#cheer .ch-j i:nth-child(2){right:13px}
+#cheer .ch-j b{position:absolute;left:50%;top:26px;width:10px;height:5px;margin-left:-5px;border-radius:0 0 8px 8px;background:#253A30}
+#cheer .ch-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+#cheer .ch-t>b{font:400 19px/1.25 var(--tdisp);display:block}#cheer .ch-t>b em{font-style:normal}#cheer .ch-t>b small{font:500 12px var(--sans);opacity:.65;margin-right:2px}
+#cheer .ch-t>span{font-size:13px;line-height:1.4;opacity:.8;word-break:keep-all}
+#cheer .ch-pop{position:absolute;left:34px;top:22px;width:0;height:0;pointer-events:none}
+#cheer .ch-pop i{position:absolute;width:7px;height:7px;border-radius:3px;opacity:0}
+#cheer.show .ch-pop i{animation:chPop .9s ease-out .25s both}
+#cheer .ch-pop .c0{background:#F08A7E;--x:-30px;--y:-26px}#cheer .ch-pop .c1{background:#F7CF5C;--x:-6px;--y:-36px}#cheer .ch-pop .c2{background:#7CC3DA;--x:22px;--y:-30px}#cheer .ch-pop .c3{background:#B8C47E;--x:36px;--y:-8px}#cheer .ch-pop .c4{background:#C9A7E8;--x:-38px;--y:-4px}#cheer .ch-pop .c5{background:#F4A47F;--x:30px;--y:16px}#cheer .ch-pop .c6{background:#7FB59A;--x:-26px;--y:20px}#cheer .ch-pop .c7{background:#8FA8E0;--x:4px;--y:30px}
+@keyframes chPop{0%{opacity:1;transform:translate(0,0) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(90deg)}}
+@keyframes chHop{0%,100%{transform:none}40%{transform:translateY(-6px) scale(1.04,.96)}60%{transform:translateY(0) scale(.96,1.04)}}
+@media (prefers-reduced-motion:reduce){#cheer .ch-j,#cheer.show .ch-pop i{animation:none}#app #cheer{transition:opacity .25s}}
+#app.thA #cheer{background:#2A3B32;color:#F4F0E7;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+#app.thC #cheer{background:#17201B;color:#F7F1E3}
+#app.thD #cheer{background:#fffdf6;color:var(--ink);border:2.2px solid var(--ink);border-radius:20px 16px 22px 15px/16px 22px 15px 20px;box-shadow:none}
+#app.thD #cheer .ch-j{background:var(--jc);box-shadow:inset 0 0 0 2px var(--ink)}#app.thD #cheer .ch-j i,#app.thD #cheer .ch-j b{background:var(--ink)}
+#app.thD #cheer .ch-t>b{font:700 22px/1.2 var(--sans)}#app.thD #cheer .ch-t>span{font:700 16px/1.3 var(--sans);opacity:1}#app.thD #cheer .ch-t>b small{font:700 14px var(--sans)}
+.tr-aim{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tr-sum:has(.tr-aim){gap:12px}.tr-sum:has(.tr-aim) .tr-chart{min-height:136px}
+.tr-aim>span{font-size:13px;font-weight:500;color:var(--tmut);padding:0 2px}
+.tr-aimc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px;-webkit-overflow-scrolling:touch}
+.tr-aimc::-webkit-scrollbar{display:none}
+.tr-aimc button{flex:none;-webkit-tap-highlight-color:transparent;outline:0;display:flex;align-items:center;gap:7px;min-height:44px;font:700 14px var(--sans);border:0;border-radius:16px;padding:0 15px 0 12px;background:var(--tsurf);color:var(--tsfg);cursor:pointer}
+.tr-aimc button::before{content:"";width:14px;height:14px;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--jc) 62%,#fff),var(--jc))}
+.tr-aimc button.on{box-shadow:inset 0 0 0 2.5px var(--jc);background:color-mix(in srgb,var(--jc) 22%,var(--tbg))}
+#app.thC .tr-aimc button.on{background:var(--jc);color:#17201B;box-shadow:inset 0 0 0 2.5px #17201B}
+#app.thD .tr-aimc button{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);font:700 17px var(--sans)}
+#app.thD .tr-aimc button::before{background:var(--jc);box-shadow:inset 0 0 0 1.6px var(--ink)}
+#app.thD .tr-aimc button.on{background:var(--jc);box-shadow:inset 0 0 0 2.8px var(--ink)}
+.tr-aiml{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-size:14px;color:var(--tmut)}
+.tr-aiml i{width:14px;height:14px;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--jc) 62%,#fff),var(--jc))}
+.tr-aiml b{color:var(--tfg);font-weight:700}
+#app.thD .tr-aiml{font:700 17px var(--sans)}#app.thD .tr-aiml i{background:var(--jc);box-shadow:inset 0 0 0 1.6px var(--ink)}
 #app.thA .cm{background:#F7CF5C;color:#14201B;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #app.thC .cm{background:#17201B;color:#F7F1E3}
 #app.thD .cm{background:#fffdf6;color:var(--ink);border:2.2px solid var(--ink);border-radius:17px 13px 18px 12px/13px 18px 12px 17px;font:700 18px/1.3 var(--sans);box-shadow:none}
@@ -1803,7 +1840,7 @@ button.tr-pill::after,.tr-fill::after{inset:-8px -2px}
  <div id="notif" aria-live="polite"></div>
  <div id="sheet"></div>
 </div>
-<script>window.WEBVER='2026.12.06 20:36';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
+<script>window.WEBVER='2026.12.11 21:09';window.API_BASE='https://time-account-jelly-a1ac61.netlify.app';</script>
 <script>
 document.getElementById('app').querySelector('.scr').insertAdjacentHTML('afterbegin','<div class="apphd"><span>TIME ACCOUNT</span><button class="gear" data-set="1" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>');
 // TIME ACCOUNT jelly web app. 1 square = 1 hour, half = 30 min; jelly stacks bottom-up.
@@ -2575,7 +2612,7 @@ function startHtml(){const now=nowSlot();let u=S.lastUntil!=null?S.lastUntil:(S.
  return `<div class="tr-start">
   <div class="tr-head"><span class="tr-eyebrow">${d.getMonth()+1}월 ${d.getDate()}일 ${WDK[d.getDay()]}요일</span>
   <h1 class="tr-h1">오늘은 어떤<br>젤리가 쌓일까요?</h1>
-  <p class="tr-sub">켜면 끝나는 시간까지 가끔 살짝 물어볼게요.<br>잠자는 시간엔 조용히 있어요.</p></div>
+  <p class="tr-sub">켜면 끝나는 시간까지 가끔 살짝 물어볼게요.<br>잠자는 시간엔 조용히 있어요.</p>${window.aimLine?aimLine():''}</div>
   <div class="frtabw"><button class="frtab" data-frtab="1" aria-label="광장"><i></i><span>광장</span></button></div>
   <button class="tr-big" data-train-on="1"><span>켜기</span></button>
   <div class="tr-card"><label for="trainUntil">끝나는 시간</label><select id="trainUntil">${opts}</select></div>
@@ -2628,13 +2665,15 @@ function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=
  const bars=ranked.length?ranked.map(([c,l,h],i)=>`<div class="bc"><div class="hrs">${fmt(h)}</div><div class="bar7" style="height:${Math.max(8,h/mx*70)}%;--jc:${colorOf(c,l)};animation-delay:${i*.08}s"></div><div class="bl">${esc(l)}</div></div>`).join(''):'<div class="none7">채운 젤리가 없어요</div>';
  const top=ranked[0],PR={work:'일에 꾸준히 집중했어요. 오늘 정말 단단했어요.',grow:'나를 키우는 데 시간을 썼어요. 내일의 내가 고마워할 거예요.',health:'몸을 챙긴 하루였어요. 정말 잘했어요.',rel:'소중한 사람들과 함께한 하루였어요. 멋져요.',fun:'즐거움으로 채운 하루, 그것도 잘한 거예요.',life:'생활을 차곡차곡 챙겼어요. 그것도 큰 일이에요.'};
  const head=top?`${esc(top[1])} ${fmt(top[2])}시간, 잘했어요!`:'오늘, 수고했어요.';
- const note=top?(PR[top[0]]||'오늘 하루를 알차게 채웠어요.')+(best.n>=2?` ${slotT(best.i)}부터 ${slotT(best.i+best.n)}까지 ${esc(best.s)}에 가장 길게 몰입했어요.`:''):'내일은 젤리를 하나씩 채워 봐요.';
+ const coach=top&&window.coachLine?coachLine(t.date,tot,hours):'';
+ const note=top?(coach||PR[top[0]]||'오늘 하루를 알차게 채웠어요.')+(best.n>=2?` ${slotT(best.i)}부터 ${slotT(best.i+best.n)}까지 ${esc(best.s)}에 가장 길게 몰입했어요.`:''):'내일은 젤리를 하나씩 채워 봐요.';
  const endT=untilT(Math.min(t.until,t.date===dk(new Date())?nowSlot():t.until));
  return `<div class="tr-sum">
   <div class="tr-head"><span class="tr-eyebrow">${endT} · 오늘 마무리</span><h1 class="tr-h1">${head}</h1></div>
   <div class="tr-stats"><div><span>채운 시간</span><b>${fmt(hours)}<small>시간</small></b></div><div><span>가장 많이</span><b class="tr-topact">${top?esc(top[1]):'-'}</b></div><div><span>최장 몰입</span><b>${fmt(best.n/2)}<small>시간</small></b></div></div>
   <div class="jar tr-chart"><span class="tr-ct">${dd.getMonth()+1}월 ${dd.getDate()}일</span><div class="rank go">${bars}</div></div>
   <div class="tr-note"><i></i><p>${note}</p></div>
+  ${window.aimHtml?aimHtml():''}
   <button class="tr-btn tr-done" data-train-save="1">저장하고 쉬기</button>
  </div>`}
 
@@ -2657,7 +2696,7 @@ J7.lastView=view();
 const sync=()=>{try{window.pushSync&&window.pushSync()}catch(e){}};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-train-on],[data-train-end],[data-train-save],[data-train-ask],[data-train-log],[data-train-back],[data-theme],[data-every],[data-quiet],[data-train-cycle]');if(!b)return;e.stopPropagation();
  if(b.dataset.trainOn){const sel=document.getElementById('trainUntil');const u=sel?+sel.value:48;S.lastUntil=u;
-  S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};J7.scope='day';J7.spage=0;J7.off=0;save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
+  S.train={date:dk(new Date()),start:nowSlot(),startMs:Date.now(),until:u};if(S.aimNext){S.aim={date:S.train.date,c:S.aimNext.c,s:S.aimNext.s};delete S.aimNext}J7.scope='day';J7.spage=0;J7.off=0;save();sync();J7.first=true;J7.view=null;J7.lastView='on';render();
   setTimeout(()=>{J7.notifSrc='manual';J7.notif='open';renderNotif()},700);return}
  if(b.dataset.trainEnd){S.train.until=Math.max(S.train.start+1,nowSlot()+1);S.train.ended=true;save();sync();J7.lastView='summary';render();return}
  if(b.dataset.trainSave){const w=windowCells();S.history.push({date:S.train.date,hours:w.filter(([,x])=>x&&!x.a).length/2});S.history=S.history.slice(-400);S.train=null;save();sync();J7.lastView='start';render();return}
@@ -2971,6 +3010,69 @@ window.haruTips={cur:()=>cur&&cur.key,again(){S.tips={};save();nextAt=0;soon(200
 if(!S.setup)obStart();else soon(1500);
 })();
 
+// ---- 목적에 맞게: 응원 메시지 (activity hours, streak, 오늘의 젤리), 마무리 한마디, 내일의 젤리, 친구에게 추천하기 ----
+(function(){
+const app=document.getElementById('app');
+const HRS=[10,50,100,200,300,500,1000],STK=[3,7,14,30,50,100,200,365];
+const HMSG={work:'꾸준함이 쌓였어요. 정말 단단해요.',grow:'조금씩 자라고 있어요. 멋져요!',health:'몸이 고마워할 거예요. 잘하고 있어요!',rel:'함께한 시간이 이만큼 쌓였어요.',fun:'즐거운 시간도 소중한 젤리예요.',life:'하루를 돌본 시간이에요. 큰일 했어요.'};
+const SMSG={3:'사흘째 이어가고 있어요. 좋은 출발이에요!',7:'일주일을 꼬박 채웠어요. 대단해요!',14:'2주째예요. 이제 습관이 됐네요.',30:'한 달을 채웠어요. 정말 멋져요!',50:'50일이에요. 꾸준함이 빛나요.',100:'100일이에요. 진심으로 축하해요!',200:'200일이에요. 정말 대단해요!',365:'1년을 채웠어요. 진심으로 축하해요!'};
+function totals(){const tot={};for(const k in (S.days||{})){const rec=S.days[k]||{};for(let i=0;i<48;i++){const x=rec[i];if(!x||typeof x!=='object'||x.a||!x.s)continue;const key=x.c+'|'+x.s;tot[key]=(tot[key]||0)+.5}}return tot}
+// days in a row with at least one jelly, counted back from today (or from yesterday while today is still empty)
+function streak(){const set=new Set(giftDays()),d=today0();if(!set.has(dk(d)))d.setDate(d.getDate()-1);let n=0,from='';while(set.has(dk(d))){n++;from=dk(d);d.setDate(d.getDate()-1)}return {n,from}}
+function due(){const out=[],tot=totals();
+ for(const key in tot){const[c,s]=key.split('|');if(s==='SNS')continue;let top=0;for(const n of HRS)if(tot[key]>=n)top=n;if(top)out.push({k:'h:'+s+':'+top,t:'h',c,s,n:top,w:top})}
+ const st=streak();let sn=0;for(const n of STK)if(st.n>=n)sn=n;if(sn)out.push({k:'s:'+sn+':'+st.from,t:'s',n:sn,w:5000+sn});
+ const a=S.aim;if(a&&a.date===dk(new Date())&&!a.hit){const rec=S.days[a.date]||{};if(Object.values(rec).some(x=>x&&typeof x==='object'&&!x.a&&x.s===a.s&&x.c===a.c))out.push({k:'a:'+a.date,t:'a',c:a.c,s:a.s,w:9000})}
+ return out}
+let cur=null,hideT=0,dirty=true,wait=null;
+function idle(){return !!S.setup&&view()==='on'&&!J7.sheet&&!J7.notif&&!J7.gift&&!J7.frOpen&&!J7.sel&&!document.hidden}
+function hide(){if(!cur)return;const el=cur;cur=null;clearTimeout(hideT);el.classList.remove('show');setTimeout(()=>el.remove(),400)}
+function show(m){hide();const col=m.t==='s'?'#F7CF5C':colorOf(m.c,m.s);const el=document.createElement('button');el.id='cheer';el.setAttribute('role','status');el.dataset.cheerKey=m.k;
+ const title=m.t==='h'?`<span>${esc(actName(m.s))}</span> <em>${m.n}시간</em>`:m.t==='s'?`<em>${m.n}일 연속</em>`:`<small>오늘의 젤리</small> <span>${esc(actName(m.s))}</span>`;
+ const body=m.t==='h'?(HMSG[m.c]||HMSG.life):m.t==='s'?SMSG[m.n]:'고른 젤리를 채웠어요. 멋져요!';
+ el.innerHTML=`<span class="ch-j" style="--jc:${col}"><i></i><i></i><b></b></span><span class="ch-t"><b>${title}</b><span>${body}</span></span><span class="ch-pop" aria-hidden="true">${Array.from({length:8},(_,k)=>`<i class="c${k}"></i>`).join('')}</span>`;
+ app.appendChild(el);cur=el;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));try{haptic('light')}catch(_){}
+ hideT=setTimeout(hide,7000)}
+function check(){if(!S.setup)return;const list=due();
+ // the first time, everything already reached is taken as known: nobody gets a pile of old cheers
+ if(!S.cheer){S.cheer={};list.forEach(m=>{if(m.t!=='a')S.cheer[m.k]=1});_save();}
+ const fresh=list.filter(m=>!S.cheer[m.k]);if(!fresh.length){wait=null;return}
+ if(!idle()){wait=1;return}
+ fresh.sort((a,b)=>b.w-a.w);const m=fresh[0];fresh.forEach(x=>S.cheer[x.k]=1);if(m.t==='a'&&S.aim)S.aim.hit=1;
+ const ks=Object.keys(S.cheer);if(ks.length>300){const keep={};ks.slice(-200).forEach(k=>keep[k]=1);S.cheer=keep}
+ wait=null;_save();show(m)}
+const _save=save;save=function(){_save();dirty=true};
+setInterval(()=>{if(dirty||wait){dirty=false;try{check()}catch(_){}}},1500);
+app.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#cheer')){e.stopPropagation();hide()}},true);
+window.haruCheer={streak:()=>streak().n,check,cur:()=>cur&&cur.dataset.cheerKey};
+
+// ---- 마무리 한마디: one line from the day's own numbers (only good news; nothing is said when there is none) ----
+// 을/를, 이/가 by the last letter (받침)
+const josa=window.haruJosa=(w,a,b)=>{w=String(w);const ch=w.charCodeAt(w.length-1);return ch>=0xAC00&&ch<=0xD7A3&&(ch-0xAC00)%28?a:b};
+window.coachLine=function(date,tot,hours){const f=h=>Math.round(h*2)/2;
+ const a=S.aim;if(a&&a.date===date){const h=tot[a.c+'|'+a.s]||0;if(h>0)return `고른 젤리 「${esc(actName(a.s))}」${josa(actName(a.s),'을','를')} ${f(h)}시간 채웠어요. 마음먹은 대로 했네요!`}
+ const prev=giftDays().filter(k=>k<date).slice(-7);if(prev.length<3)return '';
+ const sum={};let all=0;prev.forEach(k=>{const rec=S.days[k]||{};for(let i=0;i<48;i++){const x=rec[i];if(!x||typeof x!=='object'||x.a||!x.s)continue;const key=x.c+'|'+x.s;sum[key]=(sum[key]||0)+.5;all+=.5}});
+ let best=null;for(const key in tot){const[c,s]=key.split('|');if(!['grow','health','rel'].includes(c))continue;const d=f(tot[key]-(sum[key]||0)/prev.length);if(d>=.5&&(!best||d>best.d))best={s,d}}
+ if(best)return `평소보다 「${esc(actName(best.s))}」${josa(actName(best.s),'을','를')} ${best.d}시간 더 했어요. 멋져요!`;
+ const d=f(hours-all/prev.length);if(d>=1)return `평소보다 ${d}시간 더 채웠어요. 알찬 하루였어요.`;
+ return ''};
+// ---- 내일의 젤리: pick one thing to fill more tomorrow (optional). It shows on the start screen and is cheered when it is filled ----
+window.aimHtml=function(){const a=S.aimNext;return `<div class="tr-aim"><span>내일 더 채우고 싶은 젤리</span><div class="tr-aimc">${allButtons().filter(([,s])=>s!=='SNS').map(([c,s])=>`<button data-aim="${esc(c)}|${esc(s)}" class="${a&&a.c===c&&a.s===s?'on':''}" aria-pressed="${!!(a&&a.c===c&&a.s===s)}" style="--jc:${colorOf(c,s)}">${esc(actName(s))}</button>`).join('')}</div></div>`};
+window.aimLine=function(){const a=S.aimNext;return a?`<p class="tr-aiml"><i style="--jc:${colorOf(a.c,a.s)}"></i><span>오늘의 젤리</span><b>${esc(actName(a.s))}</b></p>`:''};
+app.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-aim]');if(!b)return;e.stopPropagation();const[c,s]=b.dataset.aim.split('|');
+ if(S.aimNext&&S.aimNext.c===c&&S.aimNext.s===s)delete S.aimNext;else S.aimNext={c,s};_save();
+ document.querySelectorAll('.tr-aimc button').forEach(x=>{const on=!!S.aimNext&&x.dataset.aim===S.aimNext.c+'|'+S.aimNext.s;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});try{haptic('light')}catch(_){}},true);
+
+// ---- 친구에게 추천하기 (설정): the phone's own share sheet (카톡, 문자…), or the link is copied ----
+const RECO_URL='https://apps.apple.com/app/id6842743001';
+async function reco(){const text='하루를 기록하는 가장 간단한 방법, 하루젤리. 같이 써 봐요!';
+ try{if(navigator.share){await navigator.share({title:'하루젤리',text,url:RECO_URL});return}}catch(e){if(!e||e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+'\n'+RECO_URL);frToast('추천 링크를 복사했어요')}catch(_){frToast('링크를 복사하지 못했어요')}}
+const _sh2=sheetHtml;sheetHtml=function(){const h=_sh2();if(!h||J7.sheet!==true)return h;return h.replace('<button class="ghost" data-tipsagain="1">안내 다시 보기</button>','<div class="sgrp srow2"><button class="ghost" data-reco="1">친구에게 추천하기</button><button class="ghost" data-tipsagain="1">안내 다시 보기</button></div>')};
+app.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-reco]')){e.stopPropagation();reco()}},true);
+})();
+
 })();
 
 /* how long the current activity has been going, from where its jelly run starts */
@@ -2990,7 +3092,9 @@ function giftData(){const days=giftDays().slice(-7),tot={},hour=Array.from({leng
  const strip=hour.map(o=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];if(!e)return null;const[c,s]=e[0].split('|');return{c,s,n:Object.values(o).reduce((a,b)=>a+b,0)}});
  const mx=Math.max(1,...strip.map(x=>x?x.n:0));const top=rank[0];const bi=top?band[top.k].indexOf(Math.max(...band[top.k])):0;
  const f=k=>{const[y,m,d]=k.split('-').map(Number);return `${m}월 ${d}일`};
- return {days,from:days.length?f(days[0]):'',to:days.length?f(days[days.length-1]):'',rank,strip,mx,top,band:['새벽','아침','오후','저녁'][bi],bandT:['0–6시','6–12시','12–18시','18–24시'][bi],all}}
+ const pd=giftDays().slice(-14,-7),pt={};if(pd.length===7)pd.forEach(k=>{const rec=S.days[k]||{};for(let i=0;i<48;i++){const x=rec[i];if(!x||typeof x!=='object'||x.a||!x.s)continue;const key=x.c+'|'+x.s;pt[key]=(pt[key]||0)+1}});
+ let up=null;if(pd.length===7)rank.forEach(r=>{if(!['grow','health','rel'].includes(r.c))return;const d=r.n-(pt[r.k]||0);if(d>=2&&(!up||d>up.d))up={s:r.s,d}});
+ return {days,from:days.length?f(days[0]):'',to:days.length?f(days[days.length-1]):'',rank,strip,mx,top,up,band:['새벽','아침','오후','저녁'][bi],bandT:['0–6시','6–12시','12–18시','18–24시'][bi],all}}
 function giftHtml(){const st=J7.gift;if(!st)return '';
  if(st==='box')return `<div class="gift-bg"></div><div class="gift gstep-box" role="dialog" aria-label="선물"><p class="gift-k">${J7.giftN}일째 선물</p><h2>일주일 동안 쌓인 젤리가<br>선물로 왔어요</h2>
   <button class="gbox${J7.giftOpening?' open':''}" data-gift-open="1" aria-label="선물 열기"><span class="gb-lid"><i class="gb-bow l"></i><i class="gb-bow r"></i><i class="gb-knot"></i></span><span class="gb-body"><i class="gb-face"><b></b><b></b></i></span><span class="gb-pop">${Array.from({length:14},(_,k)=>`<i class="p${k}"></i>`).join('')}</span></button>
@@ -3001,7 +3105,7 @@ function giftHtml(){const st=J7.gift;if(!st)return '';
  return `<div class="gift-bg"></div><div class="gift gstep-card" role="dialog" aria-label="일주일 선물"><button class="shx" data-gift-done="1" aria-label="닫기"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <p class="gift-k">${g.from} – ${g.to} · ${g.days.length}일</p>
   <div class="g-hero"><span class="g-jelly" style="--jc:${col}"><i class="g-eyes"><b></b><b></b></i><i class="g-smile"></i></span><div class="g-ht"><span>이번 주에 가장 많이 한 건</span><h2>${esc(t.s)}</h2><em>${durT(t.n)}</em></div></div>
-  <div class="g-sec"><h4>많이 한 순서</h4>${bars}</div>
+  <div class="g-sec"><h4>많이 한 순서</h4>${bars}${g.up?`<p class="g-when g-up">지난번보다 「${esc(g.up.s)}」${window.haruJosa?haruJosa(g.up.s,'이','가'):'가'} ${durT(g.up.d)} 늘었어요</p>`:''}</div>
   <div class="g-sec"><h4>하루 중 언제</h4><div class="g-strip">${strip}</div><div class="g-ticks"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div><p class="g-when">「${esc(t.s)}」는 주로 ${g.band}(${g.bandT})에 했어요</p></div>
   <p class="g-praise"><b>일주일 동안 ${durT(g.all)}을 채웠어요.</b><br>꾸준히 쌓아 온 젤리예요. 정말 잘했어요!</p>
   <button class="g-ok" data-gift-done="1">고마워요</button></div>`}
