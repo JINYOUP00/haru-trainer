@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf8"><style>
+html,body{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#c9a57c}
+.wood{position:absolute;inset:0;background:
+ repeating-linear-gradient(92deg,rgba(120,80,40,.10) 0 3px,transparent 3px 46px,rgba(255,235,200,.08) 46px 49px,transparent 49px 120px),
+ repeating-linear-gradient(88deg,rgba(90,55,25,.07) 0 2px,transparent 2px 77px),
+ linear-gradient(160deg,#e3c49c 0%,#d2ae82 45%,#b98f63 100%)}
+.light{position:absolute;inset:0;background:
+ linear-gradient(118deg,rgba(255,244,214,.75) 0%,rgba(255,244,214,.35) 30%,transparent 55%),
+ radial-gradient(900px 700px at 15% 8%,rgba(255,250,230,.6),transparent 70%)}
+.blind{position:absolute;left:-200px;top:-100px;width:1600px;height:1400px;transform:rotate(-28deg);opacity:.16;
+ background:repeating-linear-gradient(0deg,#3a2410 0 46px,transparent 46px 150px);filter:blur(14px)}
+.leaf{position:absolute;background:#2c1b0c;opacity:.20;filter:blur(16px);border-radius:80% 10% 80% 10%}
+/* book */
+.book{position:absolute;left:150px;top:560px;width:800px;height:560px;transform:rotate(-7deg);filter:drop-shadow(0 34px 34px rgba(60,35,10,.38))}
+.pg{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(90deg,#fbf6ea,#f3ecdb)}
+.pg.l{left:0;border-radius:14px 4px 4px 14px;background:linear-gradient(90deg,#f7f1e2 0%,#fbf7ec 70%,#e2d8c2 100%)}
+.pg.r{right:0;border-radius:4px 14px 14px 4px;background:linear-gradient(90deg,#d9cfb8 0%,#f9f4e8 12%,#fbf7ec 100%)}
+.ln{position:absolute;left:12%;right:12%;height:7px;border-radius:4px;background:#b9ae98;opacity:.55}
+.cover{position:absolute;inset:-14px -16px -18px -16px;background:#6f8f72;border-radius:20px;z-index:-1}
+.mark{position:absolute;left:54%;top:-10px;width:34px;height:250px;background:linear-gradient(#f4a47f,#e98f6a);border-radius:0 0 4px 4px}
+/* cup */
+.saucer{position:absolute;left:560px;top:150px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fffdf6,#efe6d4 62%,#d9cdb6);filter:drop-shadow(0 30px 30px rgba(60,35,10,.4))}
+.cup{position:absolute;left:640px;top:230px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffefb,#ece3d0);box-shadow:inset 0 -8px 16px rgba(120,90,50,.25)}
+.coffee{position:absolute;left:662px;top:252px;width:196px;height:196px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#c99869,#9a6638 70%,#7b4c26)}
+.art{position:absolute;left:712px;top:296px;width:96px;height:110px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 50% 35%,#fff5e3,#f1dcbd 60%,rgba(241,220,189,0) 72%)}
+.handle{position:absolute;left:850px;top:300px;width:110px;height:90px;border:26px solid #f3ecdb;border-left:0;border-radius:0 60px 60px 0;box-sizing:border-box;filter:drop-shadow(0 10px 8px rgba(60,35,10,.25))}
+/* pencil + notes */
+.pen{position:absolute;left:120px;top:1260px;width:560px;height:26px;border-radius:13px;background:linear-gradient(#f7cf5c,#e9b93f);transform:rotate(14deg);filter:drop-shadow(0 12px 10px rgba(60,35,10,.35))}
+.pen:after{content:"";position:absolute;right:-44px;top:0;border-left:46px solid #e9d2aa;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.note{position:absolute;left:660px;top:1190px;width:300px;height:300px;background:linear-gradient(#fbe9a6,#f6dd86);transform:rotate(9deg);filter:drop-shadow(0 16px 14px rgba(60,35,10,.3));border-radius:4px}
+.vig{position:absolute;inset:0;background:radial-gradient(1200px 1500px at 50% 45%,transparent 55%,rgba(50,28,8,.35))}
+.all{position:absolute;inset:0;filter:blur(1.4px) saturate(1.05)}
+</style><div class="all"><div class="wood"></div>
+<div class="saucer"></div><div class="cup"></div><div class="coffee"></div><div class="art"></div><div class="handle"></div>
+<div class="book"><div class="cover"></div><div class="pg l"></div><div class="pg r"></div><div class="mark"></div><div id="lines"></div></div>
+<div class="note"></div><div class="pen"></div>
+<div class="light"></div><div class="blind"></div>
+<div class="leaf" style="left:-80px;top:1100px;width:420px;height:220px;transform:rotate(30deg)"></div>
+<div class="leaf" style="left:-120px;top:1340px;width:520px;height:240px;transform:rotate(-12deg)"></div>
+<div class="leaf" style="left:40px;top:1560px;width:380px;height:200px;transform:rotate(48deg)"></div>
+<div class="vig"></div></div>
+<script>const L=document.getElementById('lines');let h='';for(const side of [0,1])for(let i=0;i<13;i++){const w=[76,70,74,60,76,72,40,76,68,74,71,76,50][(i+side*3)%13];h+=`<div class="ln" style="top:${10+i*6.4}%;left:${side*50+6}%;right:auto;width:${w*0.5}%"></div>`}L.innerHTML=h</script>

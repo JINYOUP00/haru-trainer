@@ -1,30 +1,38 @@
-Haru Jelly rassemble vos heures éparpillées en gelées.
+Des heures éparpillées ? On les range en gelées.
 
-Les jours où vous voulez vraiment en profiter, activez Haru Jelly. À l'intervalle choisi, l'app vous demande doucement « Tu fais quoi, là ? » et chaque réponse devient une gelée moelleuse qui s'empile. Au lieu de tout noter à la minute près, vous voyez d'un coup d'œil ce qui a rempli votre journée.
+Certains jours, on ne sait plus très bien où le temps est passé. Haru Jelly vous demande doucement « Toujours : Lecture ? » à l'intervalle choisi. Un geste, et ce moment devient une gelée toute douce qui s'empile. Sans noter minute par minute, vous voyez d'un coup d'œil comment vous passez vraiment votre journée, votre semaine et votre mois.
 
-■ Répondez depuis la notification
-· Toujours la même chose ? Touchez « Oui, toujours », c'est tout
-· Vos activités habituelles apparaissent en boutons
-· Répondez aussi depuis l'Apple Watch
+■ Un geste suffit
+· Toujours la même activité ? Touchez « Oui, toujours »
+· Vos activités les plus fréquentes apparaissent en boutons gelée
+· Répondez depuis la notification ou sur l'Apple Watch
 
 ■ Une journée qui s'empile en gelées
-· Une heure, c'est une gelée carrée ; 30 minutes, une demie
-· La même activité se fond en une seule gelée
-· Parcourez jour, semaine, mois et année
+· Une heure, c'est une gelée carrée ; 30 minutes, une demi-gelée
+· La même activité fusionne en une seule gelée
+· Touchez une gelée vide pour la remplir plus tard
+· Ajoutez une humeur ou une note avec signet pour vous souvenir du moment
 
-■ Un bilan bienveillant en fin de journée
-· Temps rempli, activité principale, plus long focus
-· Un mot qui commence par ce qui s'est bien passé
+■ Le temps rempli, d'un coup d'œil
+· Les activités du jour en barres de gelée
+· Passez de la semaine au mois et à l'année, touchez pour voir le graphique en barres
+· Balayez sur le côté pour revoir les jours passés
 
-■ À votre rythme
-· Une question toutes les 30 min, 1 h ou 2 h
+■ Photo du jour
+Prenez une photo et les barres de gelée du jour se posent dessus. Publiez-la en story Instagram ou enregistrez-la dans Photos.
+
+■ Pause de l'esprit
+Avant de commencer, écoutez un son d'une minute avec une gelée aux yeux fermés. Des sons de 5 et 10 minutes sont aussi proposés.
+
+■ Place
+Voyez ce que font vos amis en ce moment. Quand un ami fait la même chose que vous, sa gelée sautille à côté de la vôtre. Envoyez-lui un encouragement. Envie d'être tranquille ? Touchez « Rentrer ».
+
+■ À votre mesure
+· Une question toutes les 30 minutes, 1 heure ou 2 heures
 · Silence pendant votre sommeil
-· Vos propres boutons d'activité et l'humeur du moment
-
-■ Amis gelée
-Quand un ami fait la même chose que vous, sa gelée sautille à côté de la vôtre. Envoyez-lui un encouragement.
+· Créez vos propres boutons d'activité et vos couleurs
 
 ■ Votre journée reste sur votre téléphone
-Vos données sont stockées uniquement sur votre appareil. Ni publicité, ni pistage.
+Vos données sont stockées uniquement sur votre appareil. Vos amis ne voient votre activité du moment que si vous utilisez la Place. Ni publicité, ni pistage.
 
 Haru Jelly : votre journée, tout simplement.

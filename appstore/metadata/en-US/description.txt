@@ -1,30 +1,38 @@
-Haru Jelly gathers your scattered hours into jelly.
+Scattered hours? Sorted into jelly.
 
-On days you really want to make count, turn on Haru Jelly. At the interval you pick, it gently asks “What are you up to?”, and every answer becomes a soft jelly that stacks up. Instead of minute-by-minute logs, you see at a glance what filled your day.
+Some days you can't quite say where the time went. Haru Jelly gently asks “Still reading?” at the interval you pick. One tap, and that time becomes a soft jelly that stacks up. No minute-by-minute logging, yet you can see at a glance how you really spend your day, your week and your month.
 
-■ Answer right from the notification
+■ One tap and done
 · Still doing the same thing? Just tap “Yes, still”
-· Your most-used activities show up as buttons
-· Answer on Apple Watch, too
+· Your most-used activities show up as jelly buttons
+· Answer right from the notification or on Apple Watch
 
 ■ A day that stacks up in jelly
 · One hour is a square jelly, 30 minutes is half
 · The same activity melts into one jelly
-· Flip through day, week, month and year
+· Tap an empty jelly to fill it in later
+· Add a mood or a bookmarked note to remember the moment
 
-■ A warm wrap-up at the end of the day
-· Time filled, what you did most, your longest focus
-· A kind word that starts with what went well
+■ Time filled, at a glance
+· Today's activities as jelly bars
+· Flip through week, month and year, and tap to see bar charts
+· Swipe sideways to look back at earlier records
+
+■ Check-in photo
+Take a photo and today's jelly bars are placed on top of it. Post it to your Instagram Story or save it to Photos.
+
+■ Mind reset
+Before you start, listen to a one-minute sound with a jelly that closes its eyes. Five- and ten-minute sounds are there too.
+
+■ Plaza
+See what your friends are doing right now. When a friend is doing the same thing as you, their jelly hops next to yours. Send a cheer. Want to be on your own? Tap “Go inside”.
 
 ■ Made to fit you
 · Ask every 30 minutes, 1 hour or 2 hours
 · Quiet while you sleep
-· Make your own activity buttons, add a mood to any jelly
-
-■ Jelly Friends
-When a friend is doing the same thing as you, their jelly hops right next to yours. Send them a cheer.
+· Make your own activity buttons and colors
 
 ■ Your day stays on your phone
-Your records are stored only on your device. No ads, no tracking.
+Your records are stored only on your device. Only when you use the Plaza can friends see what you're doing now. No ads, no tracking.
 
 Haru Jelly: the simplest way to log a day.
