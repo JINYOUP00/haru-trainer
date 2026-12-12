@@ -51,6 +51,18 @@ test.describe('주 · 월 · 년 화면 표시', () => {
     expect(box[3]).toBeLessThanOrEqual(box[4]);
   });
 
+  test('화면을 다시 그린 직후에도 「하루」 이름 표시가 남아 있어요', async ({ app }) => {
+    // on an iPhone a scroll event of the pager that was just replaced can arrive late; it used to clear every name's mark, and 하루 (no scroll of its own) never got it back
+    const marks = await app.evaluate(() => {
+      const old = document.getElementById('j7pager');
+      old._commit && clearTimeout(old._t);
+      old.remove();
+      old.onscroll();
+      return [...document.querySelectorAll('.sdots button')].map((b) => b.classList.contains('on'));
+    });
+    expect(marks, '「하루」에 표시가 있어야 해요').toEqual([true, false, false, false, false]);
+  });
+
   for (const lang of ['en', 'ja', 'zh', 'es', 'fr']) {
     test(`이름줄과 기간 표시가 ${lang}에서도 화면 안에 들어가요`, async ({ page }) => {
       const errors = await openApp(page, { url: '/index.html?lang=' + lang });
