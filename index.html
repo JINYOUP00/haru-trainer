@@ -628,7 +628,7 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px s
 .tr-note{display:flex;gap:12px;align-items:flex-start;background:var(--tnote);border-radius:20px;padding:14px 16px}
 .tr-note i{flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,#F7CF5C 62%,#fff),#F7CF5C);box-shadow:inset 0 -4px 6px -3px #a07a10}
 .thC .tr-note i{background:linear-gradient(180deg,color-mix(in srgb,#7FB59A 62%,#fff),#7FB59A)}
-.tr-note p{margin:0;font-size:13px;line-height:1.6;color:var(--tfg)}
+.tr-note p{margin:0;font-size:13px;line-height:1.6;color:var(--tfg)}.nbt{white-space:nowrap}
 .thpick{display:flex;gap:6px}
 .thpick button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:12px;padding:7px 12px;cursor:pointer;box-shadow:inset 0 0 0 2px transparent}
 .thpick .swA{background:#14201B;color:#F7CF5C}.thpick .swB{background:#FBF7EF;color:#253A30}.thpick .swC{background:#F7CF5C;color:#17201B}
@@ -2657,8 +2657,8 @@ function onHead(){const ph=perHead();if(ph)return ph;const t=S.train;const el=Ma
   <div class="tr-hrs">${curRunHtml(hrs)}${(e=>beanHtml(curCat(),e?colorOf(e.c,e.s):null,workHours(),e&&e.s))(curEntry()).replace(/^(<div class="tr-run[^>]*?)( aria-hidden="true")?>/,(m,a)=>a+'>'+friendBeans())}</div><p class="tr-sub tr-subrow"><span>${next}</span>${bl?`<button class="tr-fill" data-askopen="1">${J7.askOpen?'✕':`빈칸 ${bl}개 채우기`}</button>`:''}</p></div>`}
 function onFoot(){return `<div class="tr-cta2">${window.nzBtn?nzBtn():''}<button class="tr-btn tr-u${S.every||60}" data-train-cycle="1">${({30:'30분',120:'2시간'})[S.every]||'1시간'} 단위</button><button class="tr-btn tr-stop" data-train-end="1">오늘은 그만</button>${window.certCan&&certCan()?`<button class="tr-cam" data-cert="1" aria-label="인증하기">${CAM_SVG}</button>`:''}</div>`}
 
-// a time in a sentence stays in one piece: Safari would break 「22:30」 after the colon (U+2060 = no break here, draws nothing)
-const nbT=t=>t.replace(':',':\u2060');
+// a time in a sentence stays in one piece: Safari would break 「22:30」 after the colon. The sentence is put into the reader's language first (the translator reads whole text pieces, and the spans cut the text up)
+const nbT=s=>(window.haruT?haruT(s):s).replace(/\d+:\d\d/g,m=>`<span class="nbt">${m}</span>`);
 function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=cellsOf(dd),dend=t.date===dk(new Date())?nowSlot()+1:48;const w=[];for(let i=0;i<dend;i++)w.push([i,dc[i]]);const filled=w.filter(([,e])=>e&&!e.a);
  const hours=filled.length/2+(dc.adj||[]).reduce((a,[,h])=>a+h,0);
  let best={n:0};for(let k=0;k<w.length;){const e=w[k][1];if(!e||e.a){k++;continue}let n=1;while(k+n<w.length&&w[k+n][1]&&w[k+n][1].c===e.c&&w[k+n][1].s===e.s)n++;if(n>best.n)best={n,i:w[k][0],s:e.s};k+=n}
@@ -2668,13 +2668,13 @@ function summaryHtml(){const t=S.train;const dd=new Date(t.date+'T00:00:00'),dc=
  const top=ranked[0],PR={work:'일에 꾸준히 집중했어요. 오늘 정말 단단했어요.',grow:'나를 키우는 데 시간을 썼어요. 내일의 내가 고마워할 거예요.',health:'몸을 챙긴 하루였어요. 정말 잘했어요.',rel:'소중한 사람들과 함께한 하루였어요. 멋져요.',fun:'즐거움으로 채운 하루, 그것도 잘한 거예요.',life:'생활을 차곡차곡 챙겼어요. 그것도 큰 일이에요.'};
  const head=top?`${esc(top[1])} ${fmt(top[2])}시간, 잘했어요!`:'오늘, 수고했어요.';
  const coach=top&&window.coachLine?coachLine(t.date,tot,hours):'';
- const note=top?(coach||PR[top[0]]||'오늘 하루를 알차게 채웠어요.')+(best.n>=2?` ${nbT(slotT(best.i))}부터 ${nbT(slotT(best.i+best.n))}까지 ${esc(best.s)}에 가장 길게 몰입했어요.`:''):'내일은 젤리를 하나씩 채워 봐요.';
+ const note=top?(coach||PR[top[0]]||'오늘 하루를 알차게 채웠어요.')+(best.n>=2?` ${slotT(best.i)}부터 ${slotT(best.i+best.n)}까지 ${esc(best.s)}에 가장 길게 몰입했어요.`:''):'내일은 젤리를 하나씩 채워 봐요.';
  const endT=untilT(Math.min(t.until,t.date===dk(new Date())?nowSlot():t.until));
  return `<div class="tr-sum">
   <div class="tr-head"><span class="tr-eyebrow">${endT} · 오늘 마무리</span><h1 class="tr-h1">${head}</h1></div>
   <div class="tr-stats"><div><span>채운 시간</span><b>${fmt(hours)}<small>시간</small></b></div><div><span>가장 많이</span><b class="tr-topact">${top?esc(top[1]):'-'}</b></div><div><span>최장 몰입</span><b>${fmt(best.n/2)}<small>시간</small></b></div></div>
   <div class="jar tr-chart"><span class="tr-ct">${dd.getMonth()+1}월 ${dd.getDate()}일</span><div class="rank go">${bars}</div></div>
-  <div class="tr-note"><i></i><p>${note}</p></div>
+  <div class="tr-note"><i></i><p>${nbT(note)}</p></div>
   ${window.aimHtml?aimHtml():''}
   <button class="tr-btn tr-done" data-train-save="1">저장하고 쉬기</button>
  </div>`}

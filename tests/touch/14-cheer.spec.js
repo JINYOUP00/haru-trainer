@@ -162,13 +162,13 @@ test.describe('내일의 젤리', () => {
         const p = document.querySelector('.tr-note p'), split = [];
         const times = [];
         const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n;
-        while ((n = w.nextNode())) { const re = /\d+:\u2060?\d\d/g; let m; while ((m = re.exec(n.nodeValue))) times.push([n, m.index, m.index + m[0].length, m[0]]); }
+        while ((n = w.nextNode())) { const re = /\d+:\d\d/g; let m; while ((m = re.exec(n.nodeValue))) times.push([n, m.index, m.index + m[0].length, m[0]]); }
         for (let wd = 40; wd <= 300; wd += 3) {
           p.style.width = wd + 'px';
           for (const [node, a, b, tx] of times) {
             const g = document.createRange(); g.setStart(node, a); g.setEnd(node, b);
             const ys = new Set([...g.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
-            if (ys.size > 1) split.push(tx.replace('\u2060', '') + ' @' + wd);
+            if (ys.size > 1) split.push(tx + ' @' + wd);
           }
         }
         return { fs: parseFloat(getComputedStyle(h).fontSize), lines: tops.length, step: tops.length > 1 ? tops[1] - tops[0] : 0, tall, times: times.length, split };
