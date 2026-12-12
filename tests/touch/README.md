@@ -43,5 +43,5 @@ APP_ROOT=/다른/폴더 tests/touch/run.sh   # 다른 폴더에 있는 앱을 �
 
 - **사파리 방식 (WebKit)**: 같은 점검을 아이폰 사파리 엔진으로 한 번 더 돌려요. GitHub 에서 `사파리 방식 점검` 으로 돌고, 이것도 통과해야 실제 앱으로 나가요. 직접 돌리려면 `ENGINE=safari tests/touch/run.sh` (먼저 `npx playwright install webkit`).
   WebKit takes no raw touch input, so `helpers.js` makes the touch and pointer events inside the page there. The browser then does not scroll by itself, so checks that need that carry `{ tag: '@native-scroll' }` and run in Chrome's engine only. Server stand-ins answer at the app's own address in this run (WebKit refuses a stand-in answer from another site).
-- **매일 아침 실제 앱 점검** (`tests/live`, GitHub 의 `실제 앱 아침 점검`, 매일 한국 시간 7시): 실제 앱을 열어 보고, 마지막으로 올린 내용과 같은지 보고, 광장·선물·알림 서버가 대답하는지 보고, 시험용 아이디 두 개(`zz…`)로 친구 요청 → 수락 → 삭제까지 해 본 뒤 아이디를 지워요. 앱은 고치지 않아요.
+- **매일 아침 실제 앱 점검** (`tests/live`, GitHub 의 `실제 앱 아침 점검`, 매일 한국 시간 아침 6시 17분쯤): 실제 앱을 열어 보고, 마지막으로 올린 내용과 같은지 보고, 광장·선물·알림 서버가 대답하는지 보고, 시험용 아이디 두 개(`zz…`)로 친구 요청 → 수락 → 삭제까지 해 본 뒤 아이디를 지워요. 앱은 고치지 않아요.
 - A stand-in server that the app calls in its first second must be registered with `openApp(page, { before })`, not after `openApp`.
