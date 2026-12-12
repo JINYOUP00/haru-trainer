@@ -147,6 +147,41 @@ test.describe('내일의 젤리', () => {
     await expect(page.locator('.tr-note')).toContainText('평소보다 「운동」을 2.5시간 더 했어요');
   });
 
+  for (const theme of ['D', undefined]) test(`오늘 마무리 큰 제목이 두 줄이 돼도 글씨가 겹치지 않고, 한마디 속 시간은 줄이 바뀌어도 쪼개지지 않아요 (${theme ? '낙서' : '기본'})`, async ({ page }) => {
+    {
+      await openApp(page, { extra: theme ? { theme } : {} });
+      await tap(page, '[data-train-end]');
+      const r = await page.evaluate(() => {
+        const h = document.querySelector('.tr-sum .tr-h1');
+        h.style.maxWidth = '200px'; // narrow enough that the title takes two lines or more
+        const rg = document.createRange(); rg.selectNodeContents(h);
+        const rs = [...rg.getClientRects()].filter((x) => x.width > 0);
+        const tops = [...new Set(rs.map((x) => Math.round(x.top)))].sort((a, b) => a - b);
+        const tall = Math.max(...rs.map((x) => x.height));
+        // the coach line: squeeze it through many widths and see that no time is ever split over two lines
+        const p = document.querySelector('.tr-note p'), split = [];
+        const times = [];
+        const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n;
+        while ((n = w.nextNode())) { const re = /\d+:\u2060?\d\d/g; let m; while ((m = re.exec(n.nodeValue))) times.push([n, m.index, m.index + m[0].length, m[0]]); }
+        for (let wd = 40; wd <= 300; wd += 3) {
+          p.style.width = wd + 'px';
+          for (const [node, a, b, tx] of times) {
+            const g = document.createRange(); g.setStart(node, a); g.setEnd(node, b);
+            const ys = new Set([...g.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
+            if (ys.size > 1) split.push(tx.replace('\u2060', '') + ' @' + wd);
+          }
+        }
+        return { fs: parseFloat(getComputedStyle(h).fontSize), lines: tops.length, step: tops.length > 1 ? tops[1] - tops[0] : 0, tall, times: times.length, split };
+      });
+      expect(r.lines, '제목이 두 줄 이상이어야 점검할 수 있어요').toBeGreaterThan(1);
+      expect(r.step + 1, `제목 줄 간격(${r.step})이 글씨 높이(${r.tall})보다 좁아서 두 줄이 겹쳐요 (${theme || '기본'})`).toBeGreaterThanOrEqual(r.tall);
+      // the handwriting font (Gaegu) is not loaded in this check; on a phone it is drawn 47px tall at 32px, so the lines need 1.47 times the size
+      if (theme === 'D') expect(r.step + 1, `낙서 글씨는 크기의 1.47배 높이로 그려지는데 줄 간격이 ${r.step}px뿐이라 두 줄이 겹쳐요`).toBeGreaterThanOrEqual(r.fs * 1.47);
+      expect(r.times, '한마디에 시간이 있어야 점검할 수 있어요').toBeGreaterThan(0);
+      expect(r.split, '시간이 두 줄로 쪼개졌어요').toEqual([]);
+    }
+  });
+
   test('마무리 한마디도 영어로 나와요', async ({ page }) => {
     const days = seedDays();
     for (let i = 27; i < 30; i++) days[TODAY][i] = { c: 'health', s: '운동' };
