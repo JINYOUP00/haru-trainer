@@ -55,3 +55,51 @@ test('조금만 끌어내리면 닫히지 않고 제자리로 돌아와요', { t
   await app.waitForTimeout(400);
   expect(await app.evaluate(() => document.getElementById('v7in').style.transform), '화면이 끌려 내려간 채 남으면 안 돼요').toBe('');
 });
+
+// ---- 주 · 월 · 년: 위쪽 기간 이름을 옆으로 밀면 기간이 바뀌어요 ----
+async function toPage(app, ix) { await tap(app, `[data-swp="${ix}"]`); await app.waitForTimeout(600); await settle(app, 600); await expectPage(app, ix); }
+async function swipeTop(app, dir) { // dir -1 = finger to the right (the period before), 1 = finger to the left (the period after)
+  const b = await app.locator('.tr-per .tr-hrs > b').boundingBox();
+  const y = b.y + b.height / 2, x = b.x + b.width / 2;
+  await swipe(app, dir < 0 ? x - 30 : x + 90, y, dir < 0 ? x + 90 : x - 30, y);
+}
+const big = (app) => app.locator('.tr-per .tr-hrs > b');
+
+test('주 화면 위쪽을 옆으로 밀면 지난 주, 그 전 주로 바뀌고, 이번 주보다 앞으로는 안 가요', async ({ app }) => {
+  await toPage(app, 2);
+  await expect(big(app)).toHaveText('이번 주');
+  await swipeTop(app, -1);
+  await expect(big(app)).toHaveText('지난 주');
+  await expect(app.locator('.tr-per')).toContainText('11월 23일 – 11월 29일');
+  await expect(app.locator('.jar.week [data-day="-13"]'), '아래 막대도 지난 주 것이어야 해요').toHaveCount(1);
+  await swipeTop(app, -1);
+  await expect(big(app)).toHaveText('11월 16일');
+  await swipeTop(app, 1);
+  await swipeTop(app, 1);
+  await expect(big(app)).toHaveText('이번 주');
+  await swipeTop(app, 1); // already the current week: it stays
+  await expect(big(app)).toHaveText('이번 주');
+  await expectPage(app, 2); // the page itself did not move
+});
+
+test('월, 년 화면 위쪽을 옆으로 밀어도 지난 달, 지난 해로 바뀌어요', async ({ app }) => {
+  await toPage(app, 3);
+  await expect(big(app)).toHaveText('12월');
+  await swipeTop(app, -1);
+  await expect(big(app)).toHaveText('11월');
+  await swipeTop(app, 1);
+  await expect(big(app)).toHaveText('12월');
+  await swipeTop(app, 1);
+  await expect(big(app)).toHaveText('12월');
+  await expectPage(app, 3);
+
+  await toPage(app, 4);
+  await expect(big(app)).toHaveText('2026년');
+  await swipeTop(app, -1);
+  await expect(big(app)).toHaveText('2025년');
+  await expect(app.locator('.jar.year [data-mon="-12"]'), '아래 막대도 2025년 것이어야 해요').toHaveCount(1);
+  await swipeTop(app, 1);
+  await expect(big(app)).toHaveText('2026년');
+  await expectPage(app, 4);
+  expect((await state(app)).plaza, '위쪽을 오른쪽으로 밀어도 광장이 열리면 안 돼요').toBe(false);
+});

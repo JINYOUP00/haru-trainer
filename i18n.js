@@ -81,6 +81,7 @@
     '이전': ['Previous', '前へ', '上一页', 'Anterior', 'Précédent'],
     '다음': ['Next', '次へ', '下一页', 'Siguiente', 'Suivant'],
     '이번 주': ['This week', '今週', '本周', 'Esta semana', 'Cette semaine'],
+    '지난 주': ['Last week', '先週', '上周', 'La semana pasada', 'La semaine dernière'],
     // 처음 쓰는 사람 안내: 말풍선 and the first minute
     '젤리를 누르면 고칠 수 있어요': ['Tap a jelly to change it', 'ゼリーをタップすると直せます', '点一下果冻就能修改', 'Toca una gelatina para cambiarla', 'Touchez une gelée pour la modifier'],
     '친구 젤리가 지금 뭐 하는지 보여요': ['See what your friends’ jellies are up to', '友だちのゼリーが今なにをしているか見られます', '看看朋友的果冻现在在做什么', 'Mira qué hacen las gelatinas de tus amigos', 'Voyez ce que font les gelées de vos amis'],
